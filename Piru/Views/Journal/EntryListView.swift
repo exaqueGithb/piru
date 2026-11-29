@@ -1,0 +1,712 @@
+import SwiftData
+import SwiftUI
+import TipKit
+
+struct EntryListView: View {
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.appNavigator) private var navigator
+    @Environment(\.opensRecordsBesideList) private var opensRecordsBesideList
+    /// Bubble heights grow with the text size, so a change re-lays the strip.
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    /// Every dose, newest first, current for the dose log's revision
+    /// (``DoseLogEntries``); reading it subscribes this view to the revision.
+    /// Never an unbounded `@Query` here: that re-fetches and re-sorts the
+    /// whole log on the main actor after every save.
+    private var entries: [DoseEntry] {
+        DoseLogEntries.shared.entries(in: modelContext)
+    }
+
+    @Query private var substanceColors: [SubstanceColor]
+
+    @Binding var searchText: String
+
+    /// When embedded in the Search tab: drop the "Journal" header + filter bar,
+    /// showing only the (recent / searched) entries.
+    var isSearchSurface = false
+
+    /// Search-surface only: invoked from the empty-results state to offer
+    /// searching the Library instead when a query finds no journal entries.
+    var onSwitchToLibrary: (() -> Void)?
+
+    @AppStorage("journalGrouping", store: UserDefaults(suiteName: AppIdentity.appGroup)) private var chosenGrouping: JournalGrouping = .timeline
+
+    /// The grouping on screen. Search always lists entries by day: a search asks
+    /// when something was taken, and the answer is a row with a date on it.
+    private var grouping: JournalGrouping {
+        isSearchSurface ? .byDay : chosenGrouping
+    }
+    @AppStorage("journalGroupKey", store: UserDefaults(suiteName: AppIdentity.appGroup)) private var groupKey: JournalGroupKey = .substance
+
+    /// Settings ▸ Journal's Day Starts At hour (`Calendar.journalDay`). Observed
+    /// on the view itself, never through `TimelinePreferences`: on Android a
+    /// wrapper nested in a DynamicProperty is read but not observed, so a change
+    /// made in Settings would not re-group the Journal until relaunch.
+    @AppStorage(Calendar.dayBoundaryHourKey, store: UserDefaults(suiteName: AppIdentity.appGroup)) private var dayBoundaryHour = 4
+    /// Settings ▸ Journal ▸ Hidden Classes. On the view for the same reason.
+    @AppStorage(JournalVisibility.hidesSupplementsKey, store: UserDefaults(suiteName: JournalVisibility.suite)) private var hidesSupplements = false
+    @AppStorage(JournalVisibility.hidesMedsKey, store: UserDefaults(suiteName: JournalVisibility.suite)) private var hidesMeds = false
+
+    /// The classes kept out of the list. Search still finds them: a search
+    /// asks when something was taken, hidden or not.
+    private var hiddenCategories: Set<SubstanceCategory> {
+        isSearchSurface ? [] : JournalVisibility.hiddenCategories(supplements: hidesSupplements, meds: hidesMeds)
+    }
+    @State private var showingCalendar = false
+
+    /// Rename / Move Doses / Share targets set from a session card's context
+    /// menu; the matching alert and sheets hang off the list.
+    @State private var cardActions = SessionCardActionModel()
+
+    /// Runs once per process, ahead of the first `@AppStorage` read above — a
+    /// raw value the enum no longer has would otherwise silently read as Days.
+    private static let persistedGroupingMigrated: Void = {
+        if let defaults = UserDefaults(suiteName: AppIdentity.appGroup) {
+            JournalGroupingMigration.migrate(in: defaults)
+        }
+    }()
+
+    init(searchText: Binding<String>, isSearchSurface: Bool = false, onSwitchToLibrary: (() -> Void)? = nil) {
+        _ = Self.persistedGroupingMigrated
+        _searchText = searchText
+        self.isSearchSurface = isSearchSurface
+        self.onSwitchToLibrary = onSwitchToLibrary
+    }
+
+    /// The Timeline grouping's day layouts — built lazily, only while that
+    /// grouping is selected. Shares the zoom preference with the pushed
+    /// timeline screen.
+    @State private var timelineModel = UnifiedTimelineModel()
+    /// Advanced by ``TimelineClockTick`` so the strip's "now" follows the clock.
+    @State private var clockTick = 0
+    /// Set once the first built strip has been scrolled to Now, so later
+    /// rebuilds leave the reader where they scrolled.
+    @State private var hasOpenedAtNow = false
+    @State private var viewportHeight = TimelineViewportHeight()
+    /// The pinned My Meds card's fold, moved by the timeline's scrolling and
+    /// read only by the card, so a scroll tick never re-evaluates this body.
+    @State private var headerFold = JournalHeaderFold()
+
+    /// The strip's display options plus the day cards' redose stacking, read
+    /// live from the app-group defaults the rest of the app writes.
+    private var prefs = TimelinePreferences()
+
+    /// Surface the live session as a hero card atop the Journal. Independent of
+    /// the tag/category filters — "what's active right now" is a status banner,
+    /// not part of the filtered history. The Timeline grouping already opens on
+    /// the live strip, which carries the same doses and phases, so the card is
+    /// omitted there rather than shown twice.
+    private var showActiveHero: Bool {
+        !isSearchSurface && grouping != .timeline && ActiveSessionManager.shared.hasActiveSession
+    }
+
+    /// The day-list card representing the currently-active session — the cluster
+    /// the user is in right now, matched by the *most-recent* active dose. (Using
+    /// the latest rather than the earliest keeps the badge on the real current
+    /// session even when an older long-acting dose in a separate, overlapping
+    /// session is still pharmacologically active.) The day list badges this
+    /// card's row as "Active".
+    private func activeSessionCard(states: [ActiveSubstanceState]) -> SessionCard? {
+        guard showActiveHero, let anchor = states.map(\.doseTimestamp).max() else { return nil }
+        for day in model.sessionDays {
+            for card in day.sessions
+                where card.doseTimestamps.contains(where: { abs($0.timeIntervalSince(anchor)) < 1 }) {
+                return card
+            }
+        }
+        return nil
+    }
+
+    // MARK: - Derived State
+
+    /// All journal state that isn't a persisted preference — the grouped
+    /// buckets, color map, category facets, tag list, the funnel's facet
+    /// selection, and which Grouped sections are folded shut — lives in this
+    /// observable model so recomputation happens off `body` and the view diffs a
+    /// single source of truth.
+    @State private var model = JournalModel()
+
+    /// Content fingerprint of the color assignments. Drives the recolor derive
+    /// on *edits*, not just adds and removes: recoloring an existing substance
+    /// mutates its `SubstanceColor` row in place, so the count is unchanged and
+    /// a count-only watch would leave the Day cards' baked-in tints stale.
+    /// Hashing substance + tint closes that gap.
+    private var colorSignature: Int {
+        var hasher = Hasher()
+        for color in substanceColors {
+            hasher.combine(color.substance)
+            hasher.combine(color.tint)
+        }
+        return hasher.finalize()
+    }
+
+    /// Resolve derived data + regroup — entries or colors changed. The derive
+    /// awaits the off-main substance batch cache and resolves the visible window
+    /// first (painting via `onPrefixReady`) before the tail, so a long history
+    /// never blocks the first frame. `animated` slides a freshly-logged session
+    /// in; the initial appear paints without animation.
+    private func rebuildAll(animated: Bool) async {
+        model.refreshColorMap(substanceColors)
+        await model.rebuildDerived(entries: entries, colors: substanceColors) {
+            applyRegroup(animated: animated)
+        }
+        applyRegroup(animated: animated)
+    }
+
+    private func applyRegroup(animated: Bool) {
+        if animated {
+            withAnimation(.smooth(duration: 0.35)) { regroup() }
+        } else {
+            regroup()
+        }
+    }
+
+    /// A filter / search / grouping change: collapse the Day window back to the
+    /// first page (a fresh result should start at the top) and re-bucket.
+    private func resetWindowAndRegroup() {
+        model.resetSessionWindow()
+        regroup()
+    }
+
+    /// Sentinel-driven: pull in the next page of older sessions, then re-bucket
+    /// with the wider window.
+    private func loadMoreSessions() {
+        model.growSessionWindow()
+        regroup()
+    }
+
+    /// Re-bucket for the current filter/grouping selection — no re-resolve.
+    private func regroup() {
+        model.setHiddenCategories(hiddenCategories, entries: entries)
+        model.regroup(
+            entries: entries,
+            grouping: grouping,
+            groupKey: groupKey,
+            searchText: searchText,
+            stackRedoses: prefs.stackRedoses,
+            revision: DoseLogService.shared.revision,
+            dayBoundaryHour: dayBoundaryHour,
+        )
+    }
+
+    // MARK: - Body
+
+    var body: some View {
+        ScrollViewReader { proxy in
+            list(proxy: proxy)
+        }
+    }
+
+    private func list(proxy: ScrollViewProxy) -> some View {
+        // Resolve the active states and the active session's card id *once*
+        // per body pass — building the states runs a substance resolve per
+        // active dose, and the card lookup scans sessionDays × sessions ×
+        // entries; the hero card and the day list's "Active" badge share them.
+        let activeStates = isSearchSurface ? [] : ActiveSessionManager.shared.activeSubstanceStates
+        let activeID = activeSessionCard(states: activeStates)?.id
+        return container {
+            rows(activeStates: activeStates, activeID: activeID)
+        }
+        .drivesHeaderFold(pinsHeader ? headerFold : nil)
+        .id(listIdentity)
+        // Held once the strip has opened at Now: the split it sets cuts the Now
+        // slice, and the pinned header folding or the tab bar minimizing
+        // mid-scroll would otherwise move the cut and jump the rows under the
+        // finger.
+        .onGeometryChange(for: CGFloat.self) { TimelineViewportHeight.visible(in: $0) } action: { height in
+            if !hasOpenedAtNow {
+                viewportHeight.value = height
+            }
+        }
+        .safeAreaBar(edge: .top) { pinnedHeader }
+        .themedPage()
+        .appNavigationBar("Journal", enabled: !isSearchSurface, showsOverflow: false)
+        .journalProfileSubtitle(enabled: !isSearchSurface)
+        .toolbar {
+            // One glass group: the funnel menu shapes what the list shows (the
+            // Timeline's display options, then the filters), and the ellipsis
+            // holds everything else (grouping thumbnails, Jump to Date,
+            // Settings, Help). The profile avatar sits apart at the leading edge.
+            if !isSearchSurface {
+                ToolbarItem(placement: .platformTopBarTrailing) {
+                    JournalFilterMenu(
+                        model: model,
+                        filterTags: $model.filterTags,
+                        filterCategories: $model.filterCategories,
+                        filterRoutes: $model.filterRoutes,
+                    ) {
+                        if grouping == .timeline {
+                            TimelineOptionsMenuContent(
+                                zoom: prefs.$zoom,
+                                compressGaps: prefs.$compressGaps,
+                                pkCurves: prefs.$pkCurves,
+                                curveScale: prefs.$curveScale,
+                                showsAxis: prefs.$showsAxis,
+                                bubbleStyle: prefs.$bubbleStyle,
+                            )
+                        }
+                    }
+                }
+                ProfileToolbarItem()
+                ToolbarItem(placement: .platformTopBarTrailing) {
+                    JournalOptionsButton(grouping: $chosenGrouping, groupKey: $groupKey) { showingCalendar = true }
+                }
+            }
+        }
+        .overlay {
+            // Gate the empty state on the first derive having finished: on a
+            // cold launch the initial rebuild awaits the substance-store
+            // warm-up, and flashing "No Entries" at a user who has entries
+            // reads as a blink of data loss. Until then, a spinner.
+            if model.filtered.isEmpty {
+                if model.hasDerivedOnce {
+                    emptyState
+                } else {
+                    ProgressView()
+                }
+            }
+        }
+        // Single derive driver: runs once on appear (paints fast, no animation)
+        // and re-runs whenever the dose log commits a change (an edit / add /
+        // delete — every mutation path bumps `DoseLogService.revision`),
+        // debouncing briefly and animating the diff in. Keying off the one
+        // observed Int — instead of hashing every entry's fields in `body` —
+        // keeps this view from subscribing to every property of every dose.
+        // The model's generation guard makes a newer run supersede an in-flight
+        // one, so the overlap on first appear can't corrupt state.
+        .refreshesSharedSessionMarks()
+        .task(id: DoseLogService.shared.revision) {
+            // A `.task(id:)` also fires on re-appearance (a tab switch, a
+            // pop back) with the id unchanged; the derived data is still
+            // current then, and re-deriving it costs a ~400 ms hang.
+            let revision = DoseLogService.shared.revision
+            if model.isDerived(atLogRevision: revision) { return }
+            let isFirst = !model.hasStartedLoading
+            model.hasStartedLoading = true
+            // A Journal made after another has derived this store (the Search
+            // tab's, or every Journal once a chosen skin re-creates the app's
+            // root) starts from what that one resolved; when it is current,
+            // only the buckets are left to build.
+            if isFirst, model.takeOver(in: modelContext, revision: revision, colors: substanceColors) {
+                model.refreshColorMap(substanceColors)
+                applyRegroup(animated: false)
+                return
+            }
+            if !isFirst {
+                // Animate the diff so a newly-logged session slides in and pushes
+                // the others down instead of snapping.
+                try? await Task.sleep(for: .milliseconds(100))
+                guard !Task.isCancelled else { return }
+            }
+            await rebuildAll(animated: !isFirst)
+            guard !Task.isCancelled else { return }
+            model.markDerived(logRevision: revision)
+            model.handOver(in: modelContext)
+        }
+        // Debounce the search filter: re-filtering the whole history runs on the
+        // main actor, so doing it on every keystroke stalled typing. An empty
+        // query (clearing search) regroups immediately. The `.task(id:)` cancels
+        // the prior pending filter when the text changes again.
+        .task(id: searchText) {
+            // First appear: the derive task owns the initial regroup, and it
+            // regroups with the live `searchText` when it lands — bucketing
+            // now would run against an empty `derived`. A pop back from a
+            // session re-fires this with the text unchanged, and resetting the
+            // Day window then would cut the list back to its first page under
+            // a reader scrolled into older sessions.
+            guard model.hasDerivedOnce, searchText != model.groupedSearchText else { return }
+            if !searchText.isEmpty {
+                try? await Task.sleep(for: .milliseconds(150))
+                guard !Task.isCancelled else { return }
+            }
+            resetWindowAndRegroup()
+        }
+        .onChange(of: grouping) {
+            headerFold.reset()
+            resetWindowAndRegroup()
+        }
+        .onChange(of: groupKey) { resetWindowAndRegroup() }
+        .onChange(of: model.filterSignature) { resetWindowAndRegroup() }
+        .onChange(of: dayBoundaryHour) { regroup() }
+        .onChange(of: hiddenCategories) { resetWindowAndRegroup() }
+        // The Timeline grouping's layouts. Waits a beat so the filter/search
+        // regroup above lands first — the timeline renders `model.filtered`
+        // whenever a filter or search is active, the raw log otherwise.
+        .task(id: timelineRebuildKey) {
+            guard grouping == .timeline else { return }
+            let hidden = hiddenCategories
+            let cacheable = !isSearchSurface && !model.hasActiveFilters && searchText.isEmpty && hidden.isEmpty
+            // The launch cache first, keyed off the store's identity, so a
+            // hit paints without reading `entries` (materializing the
+            // whole log on the main actor).
+            if cacheable, timelineModel.days.isEmpty,
+               await timelineModel.restoreCached(
+                   container: modelContext.container,
+                   revision: timelineRebuildKey.hashValue,
+                   zoom: prefs.zoom,
+                   compressGaps: prefs.compressGaps,
+                   pkCurves: prefs.pkCurves,
+                   curveScale: prefs.curveScale,
+                   showsAxis: prefs.showsAxis,
+                   bubbleStyle: prefs.bubbleStyle,
+                   showsVitals: prefs.showsVitals,
+               ) {
+                return
+            }
+            // The search surface keys this on the query text; a longer
+            // debounce there builds the strip once after typing pauses
+            // instead of once per keystroke.
+            try? await Task.sleep(for: .milliseconds(isSearchSurface ? 600 : 200))
+            guard !Task.isCancelled else { return }
+            let isFiltered = model.hasActiveFilters || !searchText.isEmpty
+            // Re-filter against this revision's doses first: a filter result
+            // left from before the commit can hold a dose it deleted.
+            if isFiltered { regroup() }
+            let source = isFiltered ? model.filtered : entries
+            await timelineModel.rebuild(
+                entries: source,
+                colors: substanceColors,
+                colorMap: substanceColors.colorMap,
+                revision: timelineRebuildKey.hashValue,
+                zoom: prefs.zoom,
+                compressGaps: prefs.compressGaps,
+                pkCurves: prefs.pkCurves,
+                curveScale: prefs.curveScale,
+                showsAxis: prefs.showsAxis,
+                bubbleStyle: prefs.bubbleStyle,
+                showsVitals: prefs.showsVitals,
+                hiding: hidden,
+                cacheable: cacheable,
+            )
+        }
+        .timelineClockTick($clockTick)
+        .onChange(of: timelineModel.days.isEmpty) { _, isEmpty in
+            guard !isEmpty, !hasOpenedAtNow, grouping == .timeline, !isSearchSurface else { return }
+            hasOpenedAtNow = true
+            if TimelineOpeningTarget.split(timelineModel.days, viewportHeight: viewportHeight.value) != nil {
+                proxy.scrollTo(TimelineOpeningTarget.nowRowID, anchor: .top)
+                // The card opens full: a Mac moves the fold on a phaseless
+                // scroll, and this one lands after the scroll's offset change.
+                Task { headerFold.reset() }
+            }
+        }
+        .onChange(of: timelineModel.builtPreferences) { old, _ in
+            // A display option re-laid the strip and moved Now on it: open at
+            // Now again, as on first appearance.
+            guard old != nil, hasOpenedAtNow, grouping == .timeline, !isSearchSurface,
+                  TimelineOpeningTarget.split(timelineModel.days, viewportHeight: viewportHeight.value) != nil
+            else { return }
+            proxy.scrollTo(TimelineOpeningTarget.nowRowID, anchor: .top)
+        }
+        .onChange(of: colorSignature) {
+            Task {
+                await rebuildAll(animated: true)
+                model.handOver(in: modelContext)
+            }
+        }
+        .sheet(isPresented: $showingCalendar) {
+            calendarSheet(proxy: proxy)
+                .presentationDetents([.medium])
+                .presentationBackground(.regularMaterial)
+        }
+        .sessionCardActions(cardActions, colors: substanceColors)
+    }
+
+    /// Over the timeline, the filter bar and My Meds stay pinned under the
+    /// navigation bar while the strip scrolls beneath them, the way Calendar
+    /// pins its all-day events over the hours: the strip opens at Now, and
+    /// the projected hours above Now would otherwise push the card off the
+    /// first screen. The day list keeps them as its first rows.
+    private var pinsHeader: Bool {
+        grouping == .timeline && !isSearchSurface
+    }
+
+    @ViewBuilder
+    private var pinnedHeader: some View {
+        if pinsHeader {
+            VStack(spacing: 0) {
+                if model.hasActiveFilters {
+                    filterBar
+                }
+                MyMedsCard(substanceColors: substanceColors, fold: headerFold)
+                    .padding(.rowStandard)
+            }
+        }
+    }
+
+    private var filterBar: some View {
+        @Bindable var model = self.model
+        return JournalActiveFilterBar(
+            tags: $model.filterTags,
+            categories: $model.filterCategories,
+            routes: $model.filterRoutes,
+            onClear: { model.clearFilters() },
+        )
+    }
+
+    /// The Journal's rows, shared by both containers.
+    @ViewBuilder
+    private func rows(activeStates: [ActiveSubstanceState], activeID: UUID?) -> some View {
+        // Active-filter summary — the funnel's accent fill alone says *that*
+        // something is filtered; this strip says *what*, chip-per-value, each
+        // removable in place. It only exists while filtering, so the common
+        // (unfiltered) case pays no standing row for it. Over the timeline it
+        // is pinned instead (``pinnedHeader``).
+        if !isSearchSurface, !pinsHeader, model.hasActiveFilters {
+            filterBar
+                .listRowInsets(.rowFlush)
+                .listRowSeparator(.hidden)
+                .listRowBackground(Color.clear)
+        }
+
+        // The daily meds front door — today's checklist, tap to log.
+        // Renders nothing while the
+        // user has no meds, so a recreational-only journal never sees it.
+        if !isSearchSurface, !pinsHeader {
+            MyMedsCard(substanceColors: substanceColors)
+                .listRowInsets(.rowStandard)
+                .listRowSeparator(.hidden)
+                .listRowBackground(Color.clear)
+        }
+
+        // The state card: what's active right now, as a compact live
+        // status (dose · ROA · phase · countdown). Tapping opens *today's
+        // session* — the app is organized around sessions, so this is the
+        // door to the session detail, not a separate timeline surface. The
+        // feed reads plan (My Meds) → state (Active Now) → log (History).
+        if showActiveHero {
+            ActiveNowCard(
+                states: activeStates,
+                entries: entries,
+                colors: substanceColors,
+                colorMap: model.colorMap,
+                onTap: {
+                    navigator.openRecord(.timeline, besideList: opensRecordsBesideList)
+                },
+            )
+            .listRowInsets(.rowStandard)
+            .listRowSeparator(.hidden)
+            .listRowBackground(Color.clear)
+        }
+
+        // No "History" label — the plan/state cards sit above, and the
+        // dated day headers below (Today, Yesterday, July 20…) already
+        // read as the record.
+
+        // Main content
+        switch grouping {
+        case .byDay: sessionGroupedContent(activeID: activeID)
+        case .timeline: timelineContent
+        case .grouped:
+            switch groupKey {
+            case .substance: JournalSubstanceSections(model: model)
+            case .category: JournalCategorySections(model: model)
+            }
+        }
+    }
+
+    /// The Timeline grouping keeps its 400-odd day slices in a `List`, whose
+    /// collection view recycles the cells that scroll away. The Days and
+    /// Grouped views show a windowed dozen rows, so they sit in one lazy
+    /// stack instead: one hosting view and one layout pass for the visible
+    /// rows, where a `List` gives every cell its own.
+    @ViewBuilder
+    private func container(@ViewBuilder content: () -> some View) -> some View {
+        if grouping == .timeline {
+            List {
+                content()
+            }
+            .listStyle(.plain)
+            #if canImport(UIKit)
+                .listSectionSpacing(.custom(2))
+            #endif
+        } else {
+            ScrollView {
+                LazyVStack(spacing: Spacing.xl) {
+                    content()
+                }
+                .padding(.horizontal, Spacing.xxl)
+            }
+        }
+    }
+
+    /// The List is recreated (scroll reset, fresh rows) when the view changes;
+    /// the Grouped key is part of that identity, the other views ignore it.
+    private var listIdentity: String {
+        grouping == .grouped ? "\(grouping.rawValue)|\(groupKey.rawValue)" : grouping.rawValue
+    }
+
+    private var timelineRebuildKey: String {
+        "\(grouping.rawValue)|\(DoseLogService.shared.revision)|\(prefs.layoutSignature)|\(dayBoundaryHour)|\(dynamicTypeSize)|\(searchText)|\(model.filterSignature)|\(hidesSupplements)|\(hidesMeds)|\(clockTick)"
+    }
+
+    /// The Timeline grouping rendered as list rows — the same continuous
+    /// strip the pushed timeline screen draws (day pills float over each
+    /// slice), under the pinned meds card; the strip's display options live
+    /// in the toolbar's ``JournalFilterMenu``. The slice holding Now is drawn
+    /// as two rows cut above Now, so the list can open at Now
+    /// (``TimelineOpeningTarget/split(_:viewportHeight:)``); each row draws
+    /// the whole slice and shows its own part.
+    private var timelineContent: some View {
+        let split = isSearchSurface ? nil : TimelineOpeningTarget.split(timelineModel.days, viewportHeight: viewportHeight.value)
+        return ForEach(timelineModel.days) { day in
+            if let split, split.id == day.id {
+                timelineRow(day)
+                    .frame(height: split.y, alignment: .top)
+                    .clipped()
+                    .id(day.date)
+                timelineRow(day)
+                    .frame(height: day.totalHeight - split.y, alignment: .bottom)
+                    .clipped()
+                    .id(TimelineOpeningTarget.nowRowID)
+            } else {
+                timelineRow(day)
+                    .id(day.date)
+            }
+        }
+    }
+
+    private func timelineRow(_ day: TimelineDayLayout) -> some View {
+        TimelineDayContent(day: day)
+            .equatable()
+            .listRowInsets(.rowFlush)
+            .listRowSeparator(.hidden)
+            .listRowBackground(Color.clear)
+    }
+
+    /// Scroll the day list to the selected calendar date. Switches to the Days
+    /// grouping if needed (the Timeline grouping scrolls in place), then
+    /// targets the nearest rendered day at or before the tapped date (the
+    /// list is newest-first), falling back to the oldest.
+    private func jump(to date: Date, proxy: ScrollViewProxy) {
+        if grouping == .timeline {
+            let target = Calendar.current.startOfDay(for: date)
+            Task {
+                try? await Task.sleep(for: .milliseconds(350))
+                guard let day = timelineModel.days.first(where: { $0.date <= target })
+                    ?? timelineModel.days.last else { return }
+                withAnimation {
+                    proxy.scrollTo(day.date, anchor: .top)
+                }
+            }
+            return
+        }
+        if grouping != .byDay {
+            chosenGrouping = .byDay
+            regroup()
+        }
+        let target = Calendar.current.startOfDay(for: date)
+        // The Day list is windowed, so an older target may not be built yet —
+        // grow the window page by page until it reaches back past the target
+        // (or the whole history is materialized). A deliberate calendar jump can
+        // afford the rebuilds; everyday scrolling never hits this.
+        while model.hasMoreSessions, (model.sessionDays.last?.date ?? .distantFuture) > target {
+            model.growSessionWindow()
+            regroup()
+        }
+        // Only days that actually put rows on screen are valid scroll targets —
+        // a day holding just the (excluded) live session renders nothing.
+        let activeID = activeSessionCard(states: ActiveSessionManager.shared.activeSubstanceStates)?.id
+        let rendered = model.sessionDays.filter { day in day.sessions.contains { $0.id != activeID } }
+        guard let day = rendered.first(where: { $0.date <= target }) ?? rendered.last else { return }
+        // Let the sheet dismissal (and a possible grouping switch, which
+        // recreates the List via `.id(grouping)`) settle before scrolling.
+        Task {
+            try? await Task.sleep(for: .milliseconds(350))
+            withAnimation {
+                proxy.scrollTo(day.id, anchor: .top)
+            }
+        }
+    }
+
+    // MARK: - Session Grouped Content
+
+    /// Sessions grouped under day headers — the Journal's primary view. Each day
+    /// is a `Section`; its rows are the sessions that started that day, newest
+    /// first. A maintenance session (only background meds) renders as a compact
+    /// row; everything else is a full card with a mini per-session timeline.
+    @ViewBuilder
+    private func sessionGroupedContent(activeID: UUID?) -> some View {
+        JournalDaySections(
+            days: model.sessionDays,
+            colorMap: model.colorMap,
+            activeID: activeID,
+            actions: cardActions,
+        )
+        // Load-more sentinel: when the last built day scrolls into view, pull
+        // in the next page of older sessions. Removed once the whole history
+        // is materialized (`hasMoreSessions == false`).
+        if model.hasMoreSessions {
+            Color.clear
+                .frame(height: 1)
+                .listRowInsets(.rowFlush)
+                .listRowSeparator(.hidden)
+                .listRowBackground(Color.clear)
+                .onAppear { loadMoreSessions() }
+        }
+    }
+
+    // MARK: - Empty State
+
+    /// The list is empty only because Hidden Classes hides what was logged.
+    /// Read only while the empty state shows.
+    private var hidesEveryEntry: Bool {
+        !hiddenCategories.isEmpty && !entries.isEmpty
+    }
+
+    private var emptyState: some View {
+        ContentUnavailableView {
+            Label(
+                searchText.isEmpty && !model.hasActiveFilters ? "No Entries" : "No Results",
+                systemImage: searchText.isEmpty && !model.hasActiveFilters ? "pill" : "magnifyingglass",
+            )
+        } description: {
+            Text(
+                model.hasActiveFilters ? "Try adjusting your filters." :
+                    !searchText.isEmpty ? "Try a different search term." :
+                    hidesEveryEntry ? "Every entry is in a class hidden in Settings ▸ Journal." :
+                    "Tap + to log your first entry.",
+            )
+        } actions: {
+            if isSearchSurface, !searchText.isEmpty, let onSwitchToLibrary {
+                Button("Search Library instead", action: onSwitchToLibrary)
+                    .buttonStyle(.borderedProminent)
+            }
+        }
+    }
+
+    // MARK: - Calendar Sheet
+
+    private func calendarSheet(proxy: ScrollViewProxy) -> some View {
+        NavigationStack {
+            JournalCalendarView(
+                entries: entries,
+                onSelectDate: { date in
+                    showingCalendar = false
+                    jump(to: date, proxy: proxy)
+                },
+            )
+            .navigationTitle("Jump to Date")
+            .inlineNavigationTitle()
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button { showingCalendar = false } label: { Image(systemName: "xmark") }
+                        .accessibilityLabel(Text("Close"))
+                }
+            }
+        }
+    }
+}
+
+// MARK: - Toolbar Menus
+
+/// The rows of the Journal options popover that act *after* it closes. A sheet
+/// can't be presented while the popover is still up (the root is already
+/// presenting), so the popover records the choice, dismisses, and the button
+/// fires it once the dismissal settles.
+enum JournalMenuAction {
+    case jumpToDate
+    case myMeds
+    case skins
+    case settings
+    case help
+}

@@ -1,0 +1,5304 @@
+[
+  {
+    "name": "Morphine",
+    "aliases_added": [],
+    "iupac_name": "(5α,6α)-7,8-didehydro-4,5-epoxy-17-methylmorphinan-3,6-diol",
+    "smiles": "CN1CC[C@]23c4c5ccc(O)c4O[C@H]2[C@H](O)C=C[C@H]3[C@H]1C5",
+    "inchikey": "BQJCRHHNABKAKU-NOSXKOESSA-N",
+    "cas": "57-27-2",
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "μ-opioid receptor (MOR)",
+        "δ-opioid receptor (DOR)",
+        "κ-opioid receptor (KOR)"
+      ],
+      "binding": [
+        {
+          "target": "MOR",
+          "ki_nm": 1.2,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": "DAMGO",
+          "action": "agonist",
+          "species": "rat",
+          "tissue_or_cell": "rat brain homogenate",
+          "radioligand_or_probe": "[3H]-DAMGO",
+          "reference": "pmid:1851921"
+        },
+        {
+          "target": "MOR",
+          "ki_nm": 1.168,
+          "ec50_nm": null,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "CHO membranes expressing recombinant human MOR",
+          "radioligand_or_probe": "[3H]-diprenorphine displacement / [35S]GTPγS",
+          "reference": "doi:10.1016/j.yrtph.2010.12.007",
+          "comparable_set": "volpe-2011-human-mor-ki",
+          "confidence": "HIGH"
+        },
+        {
+          "target": "MOR",
+          "action": "agonist",
+          "relative_tau": 0.18,
+          "comparable_set": "mcpherson-2010-rat-mopr-tau",
+          "reference_agonist": "DAMGO",
+          "species": "rat",
+          "tissue_or_cell": "rat MOPr, recombinant in HEK293",
+          "reference": "doi:10.1124/mol.110.066613",
+          "confidence": "HIGH"
+        },
+        {
+          "target": "MOR",
+          "action": "agonist",
+          "relative_tau": 0.18,
+          "comparable_set": "manandhar-2022-human-mor-tau",
+          "reference_agonist": "DAMGO",
+          "species": "human",
+          "tissue_or_cell": "human µ receptor (WT), recombinant in AtT20",
+          "reference": "doi:10.1002/prp2.921",
+          "confidence": "HIGH"
+        },
+        {
+          "target": "MOR",
+          "action": "agonist",
+          "intrinsic_activity_pct": 94,
+          "comparable_set": "chakraborty-2021-human-mor-gi1-emax",
+          "reference_agonist": "DAMGO",
+          "species": "human",
+          "tissue_or_cell": "human MOR, transient in HEK293T",
+          "reference": "doi:10.1021/acs.jmedchem.1c01273",
+          "confidence": "HIGH"
+        },
+        {
+          "target": "MOR",
+          "action": "agonist",
+          "relative_tau": 0.19,
+          "comparable_set": "review-meta-summary-not-comparable",
+          "reference_agonist": "DAMGO",
+          "species": "mixed",
+          "tissue_or_cell": "mixed (heterologous cell lines and endogenous tissue)",
+          "reference": "doi:10.1111/bph.12222",
+          "confidence": "MEDIUM"
+        },
+        {
+          "target": "MOR",
+          "action": "agonist",
+          "ki_nm": 1.1,
+          "ec50_nm": 15.6,
+          "intrinsic_activity_pct": 93,
+          "comparable_set": "toll-1998-human-mor",
+          "reference_agonist": "DAMGO",
+          "species": "human",
+          "tissue_or_cell": "human MOR in CHO cells",
+          "reference": "pmid:9686407",
+          "confidence": "HIGH"
+        }
+      ],
+      "functional": [
+        {
+          "target": "MOR",
+          "readout": "β-arrestin-2 recruitment",
+          "ec50_nm": null,
+          "emax_pct": null,
+          "reference_agonist": "DAMGO",
+          "species": "human",
+          "cell_system": "U2OS PathHunter",
+          "reference": null
+        }
+      ],
+      "biased_agonism": [
+        {
+          "target": "MOR",
+          "pathways_compared": [
+            "Gαi cAMP",
+            "β-arrestin-2"
+          ],
+          "bias_factor_log": 0.0,
+          "bias_reference_compound": "DAMGO",
+          "interpretation": "Morphine is the canonical reference compound used to define β-arrestin-2 over-recruitment liability; some analyses place it as marginally arrestin-biased relative to DAMGO, but the 'biased agonism rescues respiratory depression' hypothesis (originating from Bohn 1999/2000, KO mice) is now contested.",
+          "reference": "pmid:32052419"
+        }
+      ],
+      "receptor_oligomerisation": [
+        {
+          "complex": "μ/δ-opioid heteromer",
+          "evidence": "BRET in HEK293",
+          "functional_consequence": "Morphine binding at μ in μ/δ heteromer shifts pharmacology; δ-antagonists potentiate morphine analgesia and slow tolerance.",
+          "reference": "doi:10.1126/scisignal.2000807"
+        }
+      ],
+      "downstream_signalling": "Gαi/o coupling → inhibition of adenylyl cyclase (decreased cAMP), activation of GIRK potassium channels (hyperpolarisation), inhibition of N/P/Q-type Cav channels (decreased neurotransmitter release). Repeated activation drives GRK-mediated phosphorylation, β-arrestin-2 recruitment, receptor desensitisation and internalisation (morphine internalises MOR poorly compared with DAMGO/etorphine; the 'RAVE' paradox).",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "bioavailability_pct": 25,
+          "cmax_ng_per_ml": null,
+          "tmax_min": 60,
+          "auc_0_inf_ng_h_per_ml": null,
+          "half_life_min": 120,
+          "vd_l_per_kg": 3.5,
+          "clearance_ml_per_min_per_kg": 15,
+          "protein_binding_pct": 35,
+          "dose_in_study_mg": 30,
+          "subject_n": null,
+          "subject_demographics": "adult, mixed",
+          "reference": "pmid:3514045"
+        },
+        {
+          "route": "intravenous",
+          "bioavailability_pct": 100,
+          "half_life_min": 120,
+          "vd_l_per_kg": 3.5,
+          "clearance_ml_per_min_per_kg": 15,
+          "protein_binding_pct": 35,
+          "reference": "pmid:3514045"
+        }
+      ],
+      "concentration_effect": [
+        {
+          "effect": "analgesia (postoperative, patient-controlled demand)",
+          "concentration_unit": "ng/mL",
+          "threshold": 16,
+          "peak_effect": 21,
+          "reference": "pmid:7094501"
+        }
+      ]
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [
+      {
+        "with": "rifampicin",
+        "mechanism": "rifampicin induction of morphine clearance/transport (P-gp); the source explicitly found NO evidence of UGT induction",
+        "ki_um": null,
+        "clinical_effect": "morphine AUC reduced ~28% and Cmax ~41%; complete loss of analgesic effect in the crossover study",
+        "reference": "pmid:9272811"
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": "Receptor internalisation by morphine is paradoxically weaker than DAMGO; tolerance is driven more by signalling adaptation than receptor loss. Functional desensitisation occurs over days.",
+      "cross_tolerance": [
+        "all MOR full agonists (heroin, oxycodone, hydromorphone, fentanyl)"
+      ],
+      "withdrawal_syndrome": "Onset 6-12 h after last dose; peak 36-72 h; lasts 5-10 days. Symptoms: rhinorrhoea, lacrimation, mydriasis, piloerection, myalgia, abdominal cramps, diarrhoea, autonomic hyperactivity, dysphoria.",
+      "reference": "doi:10.1056/NEJMra1604339"
+    },
+    "off_targets": [
+      {
+        "target": "TLR4 (M3G metabolite)",
+        "ki_or_ic50_nm": null,
+        "concern_level": "low",
+        "clinical_consequence": "Proposed mechanism for opioid-induced hyperalgesia; clinical importance debated.",
+        "reference": "doi:10.1016/j.bbi.2009.08.004"
+      }
+    ],
+    "demographic_differences": {
+      "sex": "Women report stronger analgesia from morphine at equivalent plasma concentrations; mechanism likely receptor sensitivity rather than PK.",
+      "age": "Elderly (>65) have ~50% reduced clearance and higher Cmax; reduce dose 25-50%.",
+      "weight": null,
+      "renal_or_hepatic": "Renal failure: M6G/M3G accumulate dramatically → reduce dose, lengthen interval, or switch to hydromorphone/fentanyl."
+    },
+    "tags_to_add": [
+      "MOR-full-agonist",
+      "UGT2B7-substrate",
+      "active-glucuronide-M6G",
+      "OPRM1-sensitive"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "definitive human cloned MOR Ki measured in same lab as comparators"
+    ],
+    "references_consulted": [
+      "pmid:1851921",
+      "doi:10.1016/j.yrtph.2010.12.007",
+      "doi:10.1056/NEJMra1604339"
+    ]
+  },
+  {
+    "name": "6-Monoacetylmorphine",
+    "aliases_added": [
+      "6-AM",
+      "6-acetylmorphine"
+    ],
+    "iupac_name": "(5α,6α)-7,8-didehydro-4,5-epoxy-17-methylmorphinan-3-ol 6-acetate",
+    "smiles": "CC(=O)O[C@H]1C=C[C@H]2[C@H]3Cc4ccc(O)c5c4[C@@]2(CCN3C)[C@H]1O5",
+    "inchikey": "JJGYGPZNTOPXGV-SSTWWWIQSA-N",
+    "cas": "2784-73-8",
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "MOR",
+        "DOR"
+      ],
+      "binding": [
+        {
+          "target": "MOR",
+          "ki_nm": null,
+          "ec50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": "morphine",
+          "action": "agonist",
+          "species": "rat",
+          "tissue_or_cell": "rat thalamic membranes",
+          "radioligand_or_probe": "[3H]DAMGO; [35S]GTPγS",
+          "reference": "pmid:11448454"
+        }
+      ],
+      "functional": [
+        {
+          "target": "MOR",
+          "readout": "[35S]GTPγS binding",
+          "ec50_nm": null,
+          "emax_pct": 140,
+          "reference_agonist": "morphine (100%)",
+          "species": "rat",
+          "cell_system": "thalamic membranes",
+          "reference": "pmid:11448454"
+        }
+      ],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Same Gαi cascade as morphine; greater intrinsic efficacy at MOR; also activates DOR (Negus et al. 1994, pmid:8138935).",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "intravenous",
+          "bioavailability_pct": 100,
+          "half_life_min": 25,
+          "vd_l_per_kg": null,
+          "clearance_ml_per_min_per_kg": null,
+          "protein_binding_pct": null,
+          "reference": "pmid:31268284"
+        }
+      ],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "carboxylesterase (CES1, CES2) / pseudo-cholinesterase",
+        "fraction_of_clearance_pct": 100,
+        "metabolite_name": "morphine",
+        "metabolite_active": true,
+        "metabolite_potency_vs_parent_pct": 50,
+        "reference": "pmid:8930175",
+        "metabolite_potency_target": "MOR",
+        "metabolite_potency_basis": "receptor_affinity",
+        "metabolite_mechanism_vs_parent": "scaled"
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "ABCB1 (P-gp)"
+      ],
+      "phenotype_effects": "P-gp ablation in mice doubles brain accumulation of 6-MAM and morphine.",
+      "reference": "doi:10.1007/s11095-023-03545-6"
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "heroin",
+        "morphine",
+        "all MOR full agonists"
+      ],
+      "withdrawal_syndrome": "Inseparable from heroin/morphine withdrawal.",
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "heroin-metabolite",
+      "MOR-full-agonist",
+      "primary-active-species-after-heroin"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "human cloned MOR Ki measured against DAMGO"
+    ],
+    "references_consulted": [
+      "pmid:11448454",
+      "pmid:31268284",
+      "doi:10.1007/s11095-023-03545-6"
+    ]
+  },
+  {
+    "name": "Heroin",
+    "aliases_added": [
+      "3,6-diacetylmorphine",
+      "diacetylmorphine"
+    ],
+    "iupac_name": "(5α,6α)-7,8-didehydro-4,5-epoxy-17-methylmorphinan-3,6-diol diacetate",
+    "smiles": "CC(=O)O[C@H]1C=C[C@H]2[C@H]3Cc4ccc(OC(C)=O)c5c4[C@@]2(CCN3C)[C@H]1O5",
+    "inchikey": "GVGLGOZIDCSQPN-PVHGPHFFSA-N",
+    "cas": "561-27-3",
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "MOR (via 6-MAM/morphine)"
+      ],
+      "binding": [
+        {
+          "target": "MOR",
+          "ki_nm": null,
+          "action": "agonist",
+          "species": "rat",
+          "tissue_or_cell": "rat brain membranes",
+          "radioligand_or_probe": "[3H]DAMGO",
+          "reference": "pmid:11448454"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Acts predominantly as a lipophilic prodrug; rapid esterase hydrolysis (t½ ≈ 2-3 min) to 6-MAM then morphine. The fast onset/'rush' reflects BBB penetration of the diester rather than direct receptor activity.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "insufflation",
+          "bioavailability_pct": 50,
+          "tmax_min": 5,
+          "reference": "pmid:9083827"
+        },
+        {
+          "route": "smoked",
+          "bioavailability_pct": null,
+          "tmax_min": 1,
+          "reference": "pmid:7823539"
+        }
+      ],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "human carboxylesterase 1/2, pseudocholinesterase",
+        "fraction_of_clearance_pct": 100,
+        "metabolite_name": "6-MAM",
+        "metabolite_active": true,
+        "metabolite_potency_vs_parent_pct": null,
+        "reference": "pmid:31268284"
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "OPRM1"
+      ],
+      "phenotype_effects": "Same OPRM1 sensitivity as morphine; CES1 polymorphism could in principle alter hydrolysis but is not clinically established.",
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "morphine",
+        "all MOR full agonists"
+      ],
+      "withdrawal_syndrome": "As morphine but more abrupt — onset 4-8 h, peak 36-72 h, duration 5-10 d.",
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": "Renal failure prolongs M6G accumulation — same caveat as morphine."
+    },
+    "tags_to_add": [
+      "prodrug",
+      "MOR-full-agonist-via-metabolite",
+      "high-abuse-liability"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [],
+    "references_consulted": [
+      "pmid:11448454",
+      "pmid:31268284"
+    ]
+  },
+  {
+    "name": "Buprenorphine",
+    "aliases_added": [
+      "Subutex",
+      "Sublocade",
+      "Belbuca",
+      "Butrans"
+    ],
+    "iupac_name": "(2S)-2-[(5R,6R,7R,14S)-9α-cyclopropylmethyl-3-hydroxy-6-methoxy-4,5-epoxy-6,14-ethano-morphinan-7-yl]-3,3-dimethylbutan-2-ol",
+    "smiles": null,
+    "inchikey": "RMRJXGBAOAMLHD-IHFGGWKQSA-N",
+    "cas": "52485-79-7",
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "MOR",
+        "KOR",
+        "DOR",
+        "NOP (ORL-1)"
+      ],
+      "binding": [
+        {
+          "target": "MOR",
+          "ki_nm": 1.5,
+          "action": "partialAgonist",
+          "species": "human",
+          "tissue_or_cell": "CHO membranes expressing recombinant human MOR",
+          "radioligand_or_probe": "[3H]DAMGO",
+          "reference": "pmid:21866885"
+        },
+        {
+          "target": "KOR",
+          "ki_nm": 2.5,
+          "action": "antagonist",
+          "species": "human",
+          "tissue_or_cell": "CHO membranes",
+          "radioligand_or_probe": "[3H]U69593",
+          "reference": "pmid:21866885"
+        },
+        {
+          "target": "DOR",
+          "ki_nm": 6.1,
+          "action": "antagonist",
+          "species": "human",
+          "tissue_or_cell": "CHO membranes",
+          "radioligand_or_probe": "[3H]DPDPE",
+          "reference": "pmid:21866885"
+        },
+        {
+          "target": "NOP (ORL-1)",
+          "ki_nm": 77,
+          "action": "partialAgonist",
+          "species": "human",
+          "tissue_or_cell": "CHO membranes",
+          "radioligand_or_probe": "[3H]nociceptin",
+          "reference": "pmid:21866885"
+        },
+        {
+          "target": "MOR",
+          "action": "partialAgonist",
+          "relative_tau": 0.021,
+          "comparable_set": "mcpherson-2010-rat-mopr-tau",
+          "reference_agonist": "DAMGO",
+          "species": "rat",
+          "tissue_or_cell": "rat MOPr, recombinant in HEK293",
+          "reference": "doi:10.1124/mol.110.066613",
+          "confidence": "HIGH"
+        },
+        {
+          "target": "MOR",
+          "action": "partialAgonist",
+          "relative_tau": 0.02,
+          "comparable_set": "manandhar-2022-human-mor-tau",
+          "reference_agonist": "DAMGO",
+          "species": "human",
+          "tissue_or_cell": "human µ receptor (WT), recombinant in AtT20",
+          "reference": "doi:10.1002/prp2.921",
+          "confidence": "HIGH"
+        },
+        {
+          "target": "MOR",
+          "action": "partialAgonist",
+          "intrinsic_activity_pct": 44,
+          "comparable_set": "chakraborty-2021-human-mor-gi1-emax",
+          "reference_agonist": "DAMGO",
+          "species": "human",
+          "tissue_or_cell": "human MOR, transient in HEK293T",
+          "reference": "doi:10.1021/acs.jmedchem.1c01273",
+          "confidence": "HIGH"
+        },
+        {
+          "target": "MOR",
+          "action": "partialAgonist",
+          "ki_nm": 1.5,
+          "ec50_nm": 2.3,
+          "intrinsic_activity_pct": 66,
+          "comparable_set": "toll-1998-human-mor",
+          "reference_agonist": "DAMGO",
+          "species": "human",
+          "tissue_or_cell": "human MOR in CHO cells",
+          "reference": "pmid:9686407",
+          "confidence": "MEDIUM"
+        },
+        {
+          "target": "MOR",
+          "action": "partialAgonist",
+          "ki_nm": 0.2157,
+          "comparable_set": "volpe-2011-human-mor-ki",
+          "species": "human",
+          "tissue_or_cell": "human MOR (full-length OPRM1) in Chem-5 cell membranes",
+          "reference": "doi:10.1016/j.yrtph.2010.12.007",
+          "confidence": "HIGH"
+        }
+      ],
+      "functional": [
+        {
+          "target": "MOR",
+          "readout": "[35S]GTPγS",
+          "ec50_nm": null,
+          "emax_pct": 30,
+          "reference_agonist": "DAMGO (100%)",
+          "species": "human",
+          "cell_system": "CHO",
+          "reference": "doi:10.1523/JNEUROSCI.3723-08.2009"
+        }
+      ],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Partial Gαi activation, very slow MOR dissociation (>2 h), poor internalisation. Norbuprenorphine metabolite is a FULL agonist at MOR, DOR, NOP, and 10× more respiratory-depressant than parent in rats (Brown 2011, doi:10.1016/j.taap.2011.02.014), BUT does not cross the human BBB efficiently, which is why buprenorphine's clinical respiratory ceiling holds. Buprenorphine itself competitively blocks norbuprenorphine from CNS MOR (Brown 2011).",
+      "neuroimaging": [
+        {
+          "modality": "PET",
+          "finding": "16 mg sublingual buprenorphine produces ~80-95% MOR occupancy that persists 24-76 h; this is the basis for once-daily and depot dosing.",
+          "reference": "pmid:12902992"
+        }
+      ]
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "sublingual",
+          "bioavailability_pct": 30,
+          "tmax_min": 90,
+          "half_life_min": 1900,
+          "protein_binding_pct": 96,
+          "dose_in_study_mg": 8,
+          "subject_n": null,
+          "reference": "doi:10.2165/00003088-200544070-00001"
+        },
+        {
+          "route": "transdermal",
+          "bioavailability_pct": 15,
+          "half_life_min": 1800,
+          "reference": "doi:10.2165/00003088-200544070-00001"
+        },
+        {
+          "route": "intravenous",
+          "bioavailability_pct": 100,
+          "half_life_min": 180,
+          "vd_l_per_kg": 2.5,
+          "clearance_ml_per_min_per_kg": 19,
+          "protein_binding_pct": 96,
+          "reference": "doi:10.2165/00003088-200544070-00001"
+        }
+      ],
+      "concentration_effect": [
+        {
+          "effect": "respiratory rate (ceiling)",
+          "concentration_unit": "ng/mL",
+          "threshold": 2,
+          "peak_effect": 8,
+          "reference": "pmid:17185999"
+        }
+      ]
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP3A4",
+        "fraction_of_clearance_pct": 65,
+        "metabolite_name": "norbuprenorphine",
+        "metabolite_active": true,
+        "metabolite_potency_vs_parent_pct": 1000,
+        "reference": "doi:10.1124/dmd.105.003681",
+        "metabolite_potency_target": "MOR",
+        "metabolite_potency_basis": "receptor_affinity",
+        "metabolite_mechanism_vs_parent": "divergent"
+      },
+      {
+        "enzyme": "UGT1A1, UGT2B7",
+        "fraction_of_clearance_pct": 51,
+        "metabolite_name": "buprenorphine-3-glucuronide",
+        "metabolite_active": true,
+        "metabolite_potency_vs_parent_pct": null,
+        "reference": "pmid:19841060"
+      }
+    ],
+    "drug_interactions_pk": [
+      {
+        "with": "ritonavir / atazanavir / ketoconazole",
+        "mechanism": "strong CYP3A4 inhibition",
+        "ki_um": null,
+        "clinical_effect": "↑ buprenorphine AUC 1.5-3x",
+        "reference": "pmid:17643869"
+      },
+      {
+        "with": "rifampicin / efavirenz",
+        "mechanism": "CYP3A4 induction",
+        "ki_um": null,
+        "clinical_effect": "↓ buprenorphine AUC ≥50%, possible withdrawal",
+        "reference": null
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP3A4/5",
+        "OPRM1"
+      ],
+      "phenotype_effects": "CYP3A4 polymorphisms and inducers/inhibitors meaningfully alter buprenorphine and norbuprenorphine AUC. OPRM1 118G carriers may need higher maintenance doses.",
+      "reference": "doi:10.1124/dmd.105.003681"
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": "Very slow MOR off-rate (>2 h dissociation) means antagonist effects persist; withdrawal symptoms milder and slower-onset than full agonists.",
+      "cross_tolerance": [
+        "methadone",
+        "morphine (partial)"
+      ],
+      "withdrawal_syndrome": "Onset 24-72 h after last dose; peak 5-7 d; milder but more protracted than morphine; insomnia and dysphoria last weeks.",
+      "reference": "doi:10.1056/NEJMra1604339"
+    },
+    "off_targets": [
+      {
+        "target": "hERG",
+        "ki_or_ic50_nm": null,
+        "concern_level": "low",
+        "clinical_consequence": "Clinically meaningful QT prolongation rare; no torsades signal in routine use.",
+        "reference": null
+      }
+    ],
+    "demographic_differences": {
+      "sex": null,
+      "age": "Elderly: reduce initial dose; longer half-life.",
+      "weight": null,
+      "renal_or_hepatic": "Hepatic impairment: large F% changes; avoid in severe liver disease. Renal failure: no major dose change needed."
+    },
+    "tags_to_add": [
+      "MOR-partial-agonist",
+      "KOR-antagonist",
+      "ceiling-effect-respiratory",
+      "long-half-life",
+      "CYP3A4-substrate",
+      "OUD-treatment"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [],
+    "references_consulted": [
+      "doi:10.1523/JNEUROSCI.3723-08.2009",
+      "doi:10.2165/00003088-200544070-00001",
+      "doi:10.1124/dmd.105.004135"
+    ]
+  },
+  {
+    "name": "Methadone",
+    "aliases_added": [
+      "Dolophine",
+      "Methadose",
+      "Physeptone"
+    ],
+    "iupac_name": "(±)-6-(dimethylamino)-4,4-diphenylheptan-3-one",
+    "smiles": "CCC(=O)C(C(C)CN(C)C)(c1ccccc1)c1ccccc1",
+    "inchikey": "IFKPLJWIEQBPGG-UHFFFAOYSA-N",
+    "cas": "76-99-3",
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "MOR",
+        "NMDA receptor (non-competitive)",
+        "hERG (off-target)",
+        "SERT/NET"
+      ],
+      "binding": [
+        {
+          "target": "MOR (R-methadone)",
+          "ki_nm": 1.7,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "recombinant human MOR / membrane",
+          "radioligand_or_probe": "[3H]DAMGO",
+          "reference": "doi:10.1038/s41380-023-02353-z"
+        },
+        {
+          "target": "MOR (S-methadone)",
+          "ki_nm": 17,
+          "action": "partialAgonist",
+          "species": "human",
+          "tissue_or_cell": "recombinant human MOR",
+          "radioligand_or_probe": "[3H]DAMGO",
+          "reference": "doi:10.1038/s41380-023-02353-z"
+        },
+        {
+          "target": "NMDA receptor (MK-801 site)",
+          "ki_nm": null,
+          "ic50_nm": 7400,
+          "action": "channelBlocker",
+          "species": "rat",
+          "tissue_or_cell": "rat cortex",
+          "radioligand_or_probe": "[3H]MK-801",
+          "reference": "pmid:9058409"
+        },
+        {
+          "target": "hERG (S-methadone)",
+          "ki_nm": null,
+          "ic50_nm": 2000,
+          "action": "channelBlocker",
+          "species": "human",
+          "tissue_or_cell": "HEK293-hERG",
+          "reference": "pmid:17329992"
+        },
+        {
+          "target": "MOR",
+          "action": "agonist",
+          "relative_tau": 0.64,
+          "comparable_set": "mcpherson-2010-rat-mopr-tau",
+          "reference_agonist": "DAMGO",
+          "species": "rat",
+          "tissue_or_cell": "rat MOPr, recombinant in HEK293",
+          "reference": "doi:10.1124/mol.110.066613",
+          "confidence": "HIGH"
+        },
+        {
+          "target": "MOR",
+          "action": "agonist",
+          "ki_nm": 0.6,
+          "ec50_nm": 26.6,
+          "intrinsic_activity_pct": 116,
+          "comparable_set": "toll-1998-human-mor",
+          "reference_agonist": "DAMGO",
+          "species": "human",
+          "tissue_or_cell": "human MOR in CHO cells",
+          "reference": "pmid:9686407",
+          "confidence": "HIGH"
+        },
+        {
+          "target": "MOR",
+          "action": "agonist",
+          "ki_nm": 3.378,
+          "comparable_set": "volpe-2011-human-mor-ki",
+          "species": "human",
+          "tissue_or_cell": "human MOR (full-length OPRM1) in Chem-5 cell membranes",
+          "reference": "doi:10.1016/j.yrtph.2010.12.007",
+          "confidence": "HIGH"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [
+        {
+          "complex": "MOR-Gal1R heteromer",
+          "evidence": "Bossert 2023, BRET / heteromer-selective bias assays",
+          "functional_consequence": "S-methadone has selectively low efficacy at this complex, which is implicated in opioid reward; this is offered as a mechanism for low abuse liability of (S)-MTD (REL-1017/esmethadone).",
+          "reference": "doi:10.1038/s41380-023-02353-z"
+        }
+      ],
+      "downstream_signalling": "MOR Gαi cascade + non-competitive NMDA antagonism + SERT/NET reuptake inhibition. The NMDA antagonism is hypothesised to reduce opioid tolerance and treat neuropathic pain.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "bioavailability_pct": 80,
+          "tmax_min": 240,
+          "half_life_min": 1800,
+          "vd_l_per_kg": 4,
+          "clearance_ml_per_min_per_kg": 1.4,
+          "protein_binding_pct": 89,
+          "reference": "doi:10.2165/00003088-200241140-00003"
+        },
+        {
+          "route": "intravenous",
+          "bioavailability_pct": 100,
+          "half_life_min": 1800,
+          "reference": "doi:10.2165/00003088-200241140-00003"
+        }
+      ],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [
+      {
+        "with": "rifampicin",
+        "mechanism": "CYP3A4/2B6 induction",
+        "clinical_effect": "Precipitates methadone withdrawal in maintenance patients",
+        "reference": null
+      },
+      {
+        "with": "fluconazole / fluvoxamine",
+        "mechanism": "CYP3A4/2C19 inhibition",
+        "clinical_effect": "↑ methadone exposure, ↑ QT risk",
+        "reference": null
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2B6 (*6/*6, *18)"
+      ],
+      "phenotype_effects": "CYP2B6 *6/*6 (slow metabolisers) have ~50% higher S-methadone plasma concentrations → 4.5× increased TdP risk (Eap 2007). CPIC 2024 recommends genotype-informed dosing.",
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "morphine",
+        "heroin",
+        "all MOR full agonists (partial — NMDA antagonism modifies cross-tolerance)"
+      ],
+      "withdrawal_syndrome": "Onset 36-72 h, peak 6-10 d, lasts 3-6 weeks; protracted dysphoria common.",
+      "reference": "doi:10.1056/NEJMra1604339"
+    },
+    "off_targets": [
+      {
+        "target": "hERG",
+        "ki_or_ic50_nm": 2000,
+        "concern_level": "high",
+        "clinical_consequence": "QT prolongation, TdP, sudden cardiac death. ECG before initiation and at steady state recommended; risk ↑ above 100 mg/d.",
+        "reference": "pmid:17329992"
+      },
+      {
+        "target": "σ1",
+        "ki_or_ic50_nm": null,
+        "concern_level": "low",
+        "clinical_consequence": "Binds σ1; clinical relevance unclear.",
+        "reference": null
+      },
+      {
+        "target": "SERT",
+        "ki_or_ic50_nm": null,
+        "concern_level": "moderate",
+        "clinical_consequence": "Weak serotonin reuptake inhibition; documented serotonin toxicity reactions, including fatalities, when combined with MAOIs (including linezolid and moclobemide).",
+        "reference": "pmid:16051647"
+      }
+    ],
+    "demographic_differences": {
+      "sex": null,
+      "age": "Elderly: slower clearance, prolonged half-life — start low, go slow.",
+      "weight": null,
+      "renal_or_hepatic": "Modest changes with renal impairment; faecal excretion compensates. Hepatic impairment: caution."
+    },
+    "tags_to_add": [
+      "MOR-full-agonist",
+      "NMDA-antagonist",
+      "hERG-strong",
+      "CYP2B6-substrate",
+      "long-half-life",
+      "QT-prolonging"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [],
+    "references_consulted": [
+      "doi:10.1038/s41380-023-02353-z",
+      "pmid:17329992",
+      "doi:10.1002/cpt.2956",
+      "doi:10.2165/00003088-200241140-00003"
+    ]
+  },
+  {
+    "name": "Codeine",
+    "aliases_added": [
+      "methylmorphine",
+      "3-methylmorphine"
+    ],
+    "iupac_name": "(5α,6α)-7,8-didehydro-4,5-epoxy-3-methoxy-17-methylmorphinan-6-ol",
+    "smiles": "COc1ccc2C[C@H]3[C@@H]4C=C[C@H](O)[C@@H]5Oc1c2[C@]35CCN4C",
+    "inchikey": "DQOBVLMFPFTFAF-DHMYTKHGSA-N",
+    "cas": "76-57-3",
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "MOR (mostly via morphine metabolite)"
+      ],
+      "binding": [
+        {
+          "target": "MOR",
+          "ki_nm": 200,
+          "action": "agonist",
+          "species": "rat",
+          "tissue_or_cell": "rat brain",
+          "radioligand_or_probe": "[3H]DAMGO",
+          "reference": "pmid:1851921"
+        },
+        {
+          "target": "MOR",
+          "action": "agonist",
+          "ki_nm": 734.2,
+          "comparable_set": "volpe-2011-human-mor-ki",
+          "species": "human",
+          "tissue_or_cell": "human MOR, recombinant membranes (binding only)",
+          "reference": "doi:10.1016/j.yrtph.2010.12.007",
+          "confidence": "HIGH for affinity, LOW for efficacy"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Codeine itself is a weak MOR agonist; activity derives from CYP2D6 → morphine. Codeine-6-glucuronide (UGT2B7) is a minor active metabolite.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "bioavailability_pct": null,
+          "tmax_min": null,
+          "half_life_min": null,
+          "vd_l_per_kg": null,
+          "protein_binding_pct": null,
+          "reference": null
+        }
+      ],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6",
+        "fraction_of_clearance_pct": 10,
+        "metabolite_name": "morphine",
+        "metabolite_active": true,
+        "metabolite_potency_vs_parent_pct": 20000,
+        "reference": "pmid:32982255",
+        "metabolite_potency_target": "MOR",
+        "metabolite_potency_basis": "receptor_affinity",
+        "metabolite_mechanism_vs_parent": "scaled"
+      },
+      {
+        "enzyme": "CYP3A4",
+        "fraction_of_clearance_pct": 10,
+        "metabolite_name": "norcodeine",
+        "metabolite_active": false,
+        "reference": "pmid:32982255"
+      },
+      {
+        "enzyme": "UGT2B7",
+        "fraction_of_clearance_pct": 80,
+        "metabolite_name": "codeine-6-glucuronide",
+        "metabolite_active": true,
+        "metabolite_potency_vs_parent_pct": null,
+        "reference": "pmid:32982255"
+      }
+    ],
+    "drug_interactions_pk": [
+      {
+        "with": "paroxetine / fluoxetine / bupropion",
+        "mechanism": "CYP2D6 inhibition",
+        "clinical_effect": "Phenoconverts EM to PM → loss of codeine analgesia",
+        "reference": "pmid:8845855"
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2D6"
+      ],
+      "phenotype_effects": "CYP2D6 UM (≥3 functional copies, ~1-2% Caucasian, 30% Ethiopian): risk of fatal morphine intoxication from standard doses; multiple infant deaths reported in breastfeeding UM mothers and post-tonsillectomy children → FDA contraindicated codeine <12 yo (2017). CYP2D6 PM (~5-10% Caucasian): no analgesia. CPIC strongly recommends genotype-guided dosing or alternative.",
+      "reference": "doi:10.1038/clpt.2011.287"
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "morphine",
+        "hydrocodone",
+        "tramadol"
+      ],
+      "withdrawal_syndrome": "Mild morphine-type withdrawal at chronic doses.",
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": "AVOID in children <12 y and adolescents <18 y post-tonsillectomy (FDA black box).",
+      "weight": null,
+      "renal_or_hepatic": "Renal failure: morphine and M6G accumulate; reduce dose."
+    },
+    "tags_to_add": [
+      "CYP2D6-prodrug",
+      "pharmacogenetic-critical",
+      "MOR-via-metabolite"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [],
+    "references_consulted": [
+      "pmid:1851921",
+      "doi:10.1038/clpt.2011.287",
+      "https://www.nejm.org/doi/full/10.1056/NEJMoa041888"
+    ]
+  },
+  {
+    "name": "Tramadol",
+    "aliases_added": [
+      "Ultram",
+      "Tramal"
+    ],
+    "iupac_name": "(±)-cis-2-[(dimethylamino)methyl]-1-(3-methoxyphenyl)cyclohexanol",
+    "smiles": "COc1cccc(c1)C1(O)CCCCC1CN(C)C",
+    "inchikey": "TVYLLZQTGLZFBW-UHFFFAOYSA-N",
+    "cas": "27203-92-5",
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "MOR (weak; potent via M1 metabolite)",
+        "SERT",
+        "NET"
+      ],
+      "binding": [
+        {
+          "target": "MOR",
+          "ki_nm": 2100,
+          "action": "agonist",
+          "species": "rat",
+          "tissue_or_cell": "rat brain",
+          "radioligand_or_probe": "[3H]DAMGO",
+          "reference": "doi:10.1016/s0022-3565(25)11227-5"
+        },
+        {
+          "target": "MOR (+)-tramadol",
+          "ki_nm": 1300,
+          "action": "agonist",
+          "species": "rat",
+          "tissue_or_cell": "rat brain",
+          "radioligand_or_probe": "[3H]DAMGO",
+          "reference": "doi:10.1016/s0022-3565(25)11227-5"
+        },
+        {
+          "target": "MOR (−)-tramadol",
+          "ki_nm": 24800,
+          "action": "agonist",
+          "species": "rat",
+          "tissue_or_cell": "rat brain",
+          "radioligand_or_probe": "[3H]DAMGO",
+          "reference": "doi:10.1016/s0022-3565(25)11227-5"
+        },
+        {
+          "target": "SERT (+)-tramadol",
+          "ki_nm": 530,
+          "action": "reuptakeInhibitor",
+          "species": "rat",
+          "tissue_or_cell": "rat synaptosomes",
+          "radioligand_or_probe": "[3H]5-HT uptake",
+          "reference": "doi:10.1016/s0022-3565(25)11227-5"
+        },
+        {
+          "target": "NET (−)-tramadol",
+          "ki_nm": 430,
+          "action": "reuptakeInhibitor",
+          "species": "rat",
+          "tissue_or_cell": "rat synaptosomes",
+          "radioligand_or_probe": "[3H]NE uptake",
+          "reference": "doi:10.1016/s0022-3565(25)11227-5"
+        },
+        {
+          "target": "MOR",
+          "action": "agonist",
+          "ki_nm": 12486,
+          "comparable_set": "volpe-2011-human-mor-ki",
+          "species": "human",
+          "tissue_or_cell": "human MOR, recombinant membranes",
+          "reference": "doi:10.1016/j.yrtph.2010.12.007",
+          "confidence": "HIGH"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Two parallel mechanisms: (1) parent tramadol + M1 → MOR Gαi cascade; (2) parent → SERT/NET inhibition → enhanced descending inhibition. M1 (O-desmethyltramadol) is the dominant opioid effector.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "bioavailability_pct": 75,
+          "tmax_min": 120,
+          "half_life_min": 360,
+          "vd_l_per_kg": 3,
+          "protein_binding_pct": 20,
+          "reference": "doi:10.2165/00003088-200443130-00004"
+        }
+      ],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6",
+        "fraction_of_clearance_pct": 20,
+        "metabolite_name": "O-desmethyltramadol (M1)",
+        "metabolite_active": true,
+        "metabolite_potency_vs_parent_pct": 20000,
+        "reference": "pmid:28520365",
+        "metabolite_potency_target": "MOR",
+        "metabolite_potency_basis": "receptor_affinity",
+        "metabolite_mechanism_vs_parent": "scaled"
+      },
+      {
+        "enzyme": "CYP3A4 / CYP2B6",
+        "fraction_of_clearance_pct": 60,
+        "metabolite_name": "N-desmethyltramadol (M2)",
+        "metabolite_active": false,
+        "reference": "pmid:28520365"
+      }
+    ],
+    "drug_interactions_pk": [
+      {
+        "with": "SSRIs / SNRIs / MAOIs",
+        "mechanism": "additive serotonergic + CYP2D6 inhibition",
+        "clinical_effect": "serotonin syndrome; seizure threshold lowered",
+        "reference": "pmid:19724727"
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2D6"
+      ],
+      "phenotype_effects": "CYP2D6 PMs: poor analgesia (low M1). UMs: respiratory depression from low doses, multiple paediatric deaths; FDA contraindicates tramadol in children <12 y. CPIC 2021 guideline.",
+      "reference": "doi:10.1002/cpt.2149"
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "morphine (partial)"
+      ],
+      "withdrawal_syndrome": "Hybrid opioid + serotonergic/noradrenergic discontinuation syndrome — opioid (sweating, GI) PLUS atypical (panic, paraesthesias, hallucinations, severe insomnia) lasting 5-15 d.",
+      "reference": "pmid:12633909"
+    },
+    "off_targets": [
+      {
+        "target": "seizure threshold",
+        "ki_or_ic50_nm": null,
+        "concern_level": "moderate",
+        "clinical_consequence": "Lowers seizure threshold; risk amplified by SSRIs, bupropion, TCAs, and at supratherapeutic doses.",
+        "reference": "pmid:19724727"
+      },
+      {
+        "target": "5-HT3",
+        "ki_or_ic50_nm": null,
+        "concern_level": "low",
+        "clinical_consequence": "Minor 5-HT3 antagonism may contribute to anti-emetic / analgesic profile.",
+        "reference": null
+      }
+    ],
+    "demographic_differences": {
+      "sex": null,
+      "age": "Contraindicated <12 y; caution >65 (renal/hepatic decline).",
+      "weight": null,
+      "renal_or_hepatic": "Reduce dose in CKD and cirrhosis."
+    },
+    "tags_to_add": [
+      "MOR-weak-via-M1",
+      "SNRI",
+      "CYP2D6-prodrug",
+      "serotonin-syndrome-risk",
+      "seizure-risk"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [],
+    "references_consulted": [
+      "pmid:8788430",
+      "pmid:28520365",
+      "doi:10.2165/00003088-200443130-00004",
+      "doi:10.1002/cpt.2149"
+    ]
+  },
+  {
+    "name": "O-desmethyltramadol",
+    "aliases_added": [
+      "M1",
+      "O-DSMT"
+    ],
+    "iupac_name": "(±)-cis-2-[(dimethylamino)methyl]-1-(3-hydroxyphenyl)cyclohexanol",
+    "smiles": "Oc1cccc(c1)C1(O)CCCCC1CN(C)C",
+    "inchikey": "UWJUQVWARXYRCG-UHFFFAOYSA-N",
+    "cas": "73806-50-5",
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "MOR",
+        "SERT",
+        "NET"
+      ],
+      "binding": [
+        {
+          "target": "MOR (+)-O-DSMT",
+          "ki_nm": 3.4,
+          "action": "agonist",
+          "species": "rat",
+          "tissue_or_cell": "rat brain",
+          "radioligand_or_probe": "[3H]DAMGO",
+          "reference": "pmid:10961373",
+          "comparable_set": "gillen-2000-rat-mor"
+        },
+        {
+          "target": "MOR (−)-O-DSMT",
+          "ki_nm": 240,
+          "action": "agonist",
+          "species": "rat",
+          "tissue_or_cell": "rat brain",
+          "radioligand_or_probe": "[3H]DAMGO",
+          "reference": "pmid:10961373",
+          "comparable_set": "gillen-2000-rat-mor"
+        },
+        {
+          "target": "MOR",
+          "action": "agonist",
+          "relative_tau": 0.08,
+          "comparable_set": "manandhar-2022-human-mor-tau",
+          "reference_agonist": "DAMGO",
+          "species": "human",
+          "tissue_or_cell": "human µ receptor (WT), recombinant in AtT20",
+          "reference": "doi:10.1002/prp2.921",
+          "confidence": "HIGH"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "MOR Gαi cascade; retains tramadol-like monoamine effects but with much greater opioid contribution.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "bioavailability_pct": null,
+          "tmax_min": 90,
+          "half_life_min": 540,
+          "reference": "doi:10.2165/00003088-200443130-00004"
+        }
+      ],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "UGT2B7 / UGT1A8",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "O-DSMT-glucuronide",
+        "metabolite_active": false,
+        "reference": null
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "OPRM1"
+      ],
+      "phenotype_effects": "Bypasses CYP2D6 phenoconversion when administered directly; OPRM1 sensitivity applies as for any MOR agonist.",
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "morphine",
+        "all MOR agonists"
+      ],
+      "withdrawal_syndrome": "Opioid + monoaminergic, similar to tramadol.",
+      "reference": null
+    },
+    "off_targets": [
+      {
+        "target": "seizure threshold",
+        "ki_or_ic50_nm": null,
+        "concern_level": "moderate",
+        "clinical_consequence": "Inherits tramadol's seizure liability via mono­amine reuptake inhibition.",
+        "reference": null
+      }
+    ],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": "Renal failure: accumulates."
+    },
+    "tags_to_add": [
+      "MOR-full-agonist",
+      "tramadol-metabolite",
+      "SNRI",
+      "seizure-risk"
+    ],
+    "tags_to_remove": [
+      "tentative"
+    ],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "direct human Cmax for orally administered O-DSMT alone"
+    ],
+    "references_consulted": [
+      "pmid:8788430",
+      "doi:10.1124/dmd.105.005124"
+    ]
+  },
+  {
+    "name": "Oxycodone",
+    "aliases_added": [],
+    "iupac_name": "(5R,9R,13S,14S)-4,5α-epoxy-14-hydroxy-3-methoxy-17-methylmorphinan-6-one",
+    "smiles": "COc1ccc2C[C@H]3N(C)CC[C@@]45[C@H]2c1O[C@@H]4C(=O)CC[C@@]35O",
+    "inchikey": "RRBJUQIESOEPFU-RTKZEXODSA-N",
+    "cas": "76-42-6",
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "MOR",
+        "KOR (weak)"
+      ],
+      "binding": [
+        {
+          "target": "MOR",
+          "ki_nm": 25.87,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "recombinant hMOR",
+          "radioligand_or_probe": "[3H]DAMGO",
+          "reference": "doi:10.1016/j.yrtph.2010.12.007",
+          "comparable_set": "volpe-2011-human-mor-ki",
+          "confidence": "HIGH"
+        },
+        {
+          "target": "MOR",
+          "action": "agonist",
+          "relative_tau": 0.18,
+          "comparable_set": "mcpherson-2010-rat-mopr-tau",
+          "reference_agonist": "DAMGO",
+          "species": "rat",
+          "tissue_or_cell": "rat MOPr, recombinant in HEK293",
+          "reference": "doi:10.1124/mol.110.066613",
+          "confidence": "HIGH"
+        },
+        {
+          "target": "MOR",
+          "action": "agonist",
+          "relative_tau": 0.16,
+          "comparable_set": "manandhar-2022-human-mor-tau",
+          "reference_agonist": "DAMGO",
+          "species": "human",
+          "tissue_or_cell": "human µ receptor (WT), recombinant in AtT20",
+          "reference": "doi:10.1002/prp2.921",
+          "confidence": "HIGH"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "MOR Gαi cascade; some active influx transport into rat brain (parental oxycodone, not metabolites, dominates CNS effect in humans).",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "bioavailability_pct": null,
+          "tmax_min": null,
+          "half_life_min": null,
+          "vd_l_per_kg": null,
+          "protein_binding_pct": null,
+          "reference": null
+        }
+      ],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP3A4/5",
+        "fraction_of_clearance_pct": 45,
+        "metabolite_name": "noroxycodone",
+        "metabolite_active": false,
+        "metabolite_potency_vs_parent_pct": 0,
+        "reference": "pmid:16678548",
+        "metabolite_potency_target": "MOR"
+      },
+      {
+        "enzyme": "CYP2D6",
+        "fraction_of_clearance_pct": 11,
+        "metabolite_name": "oxymorphone",
+        "metabolite_active": true,
+        "metabolite_potency_vs_parent_pct": 800,
+        "reference": "pmid:16678548",
+        "metabolite_potency_target": "MOR",
+        "metabolite_potency_basis": "receptor_affinity",
+        "metabolite_mechanism_vs_parent": "scaled"
+      }
+    ],
+    "drug_interactions_pk": [
+      {
+        "with": "itraconazole / ritonavir",
+        "mechanism": "strong CYP3A4 inhibition",
+        "clinical_effect": "↑ oxycodone AUC 2-3×",
+        "reference": "pmid:20697700"
+      },
+      {
+        "with": "rifampicin",
+        "mechanism": "CYP3A4 induction",
+        "clinical_effect": "↓ oxycodone AUC ≥85%; loss of analgesia",
+        "reference": null
+      },
+      {
+        "with": "paroxetine",
+        "mechanism": "CYP2D6 inhibition",
+        "clinical_effect": "Reduces oxymorphone formation; small reduction in subjective effects",
+        "reference": null
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2D6",
+        "CYP3A4/5"
+      ],
+      "phenotype_effects": "CYP2D6 status modulates oxymorphone formation but oxycodone's parent activity means PM/UM effect is smaller than for codeine/tramadol. CYP3A inhibition is the bigger clinical lever.",
+      "reference": "doi:10.3390/pharmaceutics13091466"
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "morphine",
+        "all MOR full agonists"
+      ],
+      "withdrawal_syndrome": "Morphine-type, onset 8-12 h, peak 36-72 h.",
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": "Women: 25% higher Cmax/AUC than men.",
+      "age": "Elderly: ~25% reduced clearance.",
+      "weight": null,
+      "renal_or_hepatic": "Hepatic impairment: 2× AUC, halve dose. Renal failure: parent accumulates."
+    },
+    "tags_to_add": [
+      "MOR-full-agonist",
+      "CYP3A4-substrate",
+      "CYP2D6-minor",
+      "high-oral-F"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [],
+    "references_consulted": [
+      "doi:10.1016/j.yrtph.2010.12.007",
+      "doi:10.2165/00003088-199631040-00005",
+      "doi:10.3390/pharmaceutics13091466"
+    ]
+  },
+  {
+    "name": "Hydromorphone",
+    "aliases_added": [
+      "Dilaudid",
+      "Palladone"
+    ],
+    "iupac_name": "(5R,9R,13S,14S)-4,5α-epoxy-3-hydroxy-17-methylmorphinan-6-one",
+    "smiles": "Oc1ccc2C[C@H]3N(C)CC[C@@]45[C@H]2c1O[C@@H]4C(=O)CC[C@@]35[H]",
+    "inchikey": "VCBDZTFHHJZTFL-FTZVUAPPSA-N",
+    "cas": "466-99-9",
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "MOR"
+      ],
+      "binding": [
+        {
+          "target": "MOR",
+          "ki_nm": 0.3654,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "recombinant hMOR",
+          "radioligand_or_probe": "[3H]DAMGO",
+          "reference": "doi:10.1016/j.yrtph.2010.12.007",
+          "comparable_set": "volpe-2011-human-mor-ki",
+          "confidence": "HIGH for affinity, LOW for efficacy"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "MOR Gαi; no significant active metabolites in normal renal function.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "UGT2B7 (*2)"
+      ],
+      "phenotype_effects": "UGT2B7*2 (-840G>A) modestly alters PK in some Asian populations.",
+      "reference": "pmid:24706503"
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "morphine",
+        "all MOR full agonists"
+      ],
+      "withdrawal_syndrome": "Morphine-type.",
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": "Elderly: reduce dose.",
+      "weight": null,
+      "renal_or_hepatic": "Renal failure: H3G accumulates → myoclonus, seizures."
+    },
+    "tags_to_add": [
+      "MOR-full-agonist",
+      "UGT2B7-substrate",
+      "high-potency"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [],
+    "references_consulted": [
+      "doi:10.1016/j.yrtph.2010.12.007",
+      "doi:10.2165/11530830-000000000-00000",
+      "doi:10.1124/dmd.108.025130"
+    ]
+  },
+  {
+    "name": "Hydrocodone",
+    "aliases_added": [
+      "Norco",
+      "Vicodin",
+      "Lortab"
+    ],
+    "iupac_name": "(5R,9R,13S,14S)-4,5α-epoxy-3-methoxy-17-methylmorphinan-6-one",
+    "smiles": "COc1ccc2C[C@H]3N(C)CC[C@@]45[C@H]2c1O[C@@H]4C(=O)CC[C@@]35[H]",
+    "inchikey": "JUGFZMOUTBBFLM-LOIACEGESA-N",
+    "cas": "125-29-1",
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "MOR (mostly via hydromorphone metabolite in EMs; some direct activity)"
+      ],
+      "binding": [
+        {
+          "target": "MOR",
+          "ki_nm": 41.58,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "recombinant hMOR",
+          "radioligand_or_probe": "[3H]DAMGO",
+          "reference": "doi:10.1016/j.yrtph.2010.12.007",
+          "comparable_set": "volpe-2011-human-mor-ki",
+          "confidence": "HIGH for affinity, LOW for efficacy"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Hybrid of direct MOR activation + CYP2D6→hydromorphone bioactivation.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "bioavailability_pct": 60,
+          "tmax_min": 90,
+          "half_life_min": 240,
+          "vd_l_per_kg": null,
+          "protein_binding_pct": 36,
+          "reference": "doi:10.3389/fphar.2018.01122"
+        }
+      ],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP3A4",
+        "fraction_of_clearance_pct": 50,
+        "metabolite_name": "norhydrocodone",
+        "metabolite_active": false,
+        "reference": "pmid:14998425"
+      },
+      {
+        "enzyme": "CYP2D6",
+        "fraction_of_clearance_pct": 10,
+        "metabolite_name": "hydromorphone",
+        "metabolite_active": true,
+        "metabolite_potency_vs_parent_pct": 1000,
+        "reference": "pmid:14998425",
+        "metabolite_potency_target": "MOR",
+        "metabolite_potency_basis": "receptor_affinity",
+        "metabolite_mechanism_vs_parent": "scaled"
+      },
+      {
+        "enzyme": "UGT2B7",
+        "fraction_of_clearance_pct": 40,
+        "metabolite_name": "hydrocodone-glucuronide",
+        "metabolite_active": false,
+        "reference": "pmid:14998425"
+      }
+    ],
+    "drug_interactions_pk": [
+      {
+        "with": "paroxetine / fluoxetine",
+        "mechanism": "CYP2D6 inhibition",
+        "clinical_effect": "↓ hydromorphone exposure; some reduction in analgesia",
+        "reference": "pmid:7693389"
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2D6"
+      ],
+      "phenotype_effects": "CYP2D6 PMs have reduced analgesia; UMs may have exaggerated effects but less dramatic than codeine because parent has intrinsic activity.",
+      "reference": "pmid:7693389"
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "morphine"
+      ],
+      "withdrawal_syndrome": "Morphine-type.",
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "MOR-agonist",
+      "CYP3A4-substrate",
+      "CYP2D6-bioactivation"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [],
+    "references_consulted": [
+      "doi:10.1016/j.yrtph.2010.12.007",
+      "doi:10.3389/fphar.2018.01122",
+      "pmid:14998425",
+      "pmid:7693389"
+    ]
+  },
+  {
+    "name": "Oxymorphone",
+    "aliases_added": [
+      "Opana",
+      "Numorphan"
+    ],
+    "iupac_name": "(5R,9R,13S,14S)-4,5α-epoxy-3,14-dihydroxy-17-methylmorphinan-6-one",
+    "smiles": "Oc1ccc2C[C@H]3N(C)CC[C@@]45[C@H]2c1O[C@@H]4C(=O)CC[C@@]35O",
+    "inchikey": "YEDMKGCSUGQPEA-PVTMVUMOSA-N",
+    "cas": "76-41-5",
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "MOR"
+      ],
+      "binding": [
+        {
+          "target": "MOR",
+          "ki_nm": 0.4055,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "recombinant hMOR",
+          "radioligand_or_probe": "[3H]DAMGO",
+          "reference": "doi:10.1016/j.yrtph.2010.12.007",
+          "comparable_set": "volpe-2011-human-mor-ki",
+          "confidence": "HIGH for affinity, LOW for efficacy"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "MOR Gαi.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "bioavailability_pct": 10,
+          "tmax_min": 60,
+          "half_life_min": 480,
+          "protein_binding_pct": 10,
+          "reference": "pmid:18717508"
+        }
+      ],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "UGT2B7",
+        "fraction_of_clearance_pct": 80,
+        "metabolite_name": "oxymorphone-3-glucuronide",
+        "metabolite_active": false,
+        "reference": "pmid:38171419"
+      },
+      {
+        "enzyme": "CYP-mediated 6-keto reduction",
+        "fraction_of_clearance_pct": 10,
+        "metabolite_name": "6-OH-oxymorphone",
+        "metabolite_active": true,
+        "reference": "pmid:15098800"
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "UGT2B7",
+        "OPRM1"
+      ],
+      "phenotype_effects": "Less CYP-dependent than oxycodone; few clinically significant pharmacogenetic interactions.",
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "morphine"
+      ],
+      "withdrawal_syndrome": "Morphine-type.",
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": "Hepatic impairment dramatically increases oral F%; avoid in moderate-severe cirrhosis."
+    },
+    "tags_to_add": [
+      "MOR-full-agonist",
+      "high-potency",
+      "UGT2B7-substrate"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [],
+    "references_consulted": [
+      "doi:10.1016/j.yrtph.2010.12.007"
+    ]
+  },
+  {
+    "name": "Mitragynine",
+    "aliases_added": [
+      "MG",
+      "9-methoxycorynantheidine"
+    ],
+    "iupac_name": "methyl (E)-2-[(2S,3S,12bS)-3-ethyl-8-methoxy-1,2,3,4,6,7,12,12b-octahydroindolo[2,3-a]quinolizin-2-yl]-3-methoxyacrylate",
+    "smiles": "CC[C@H]1CN2CCc3c([C@H]2C[C@@H]1\\C(=C\\OC)C(=O)OC)[nH]c1cc(OC)ccc31",
+    "inchikey": "DMGSHALFIDDAKU-YEZKHASFSA-N",
+    "cas": "4098-40-2",
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "MOR (partial)",
+        "KOR (antagonist)",
+        "DOR (antagonist)",
+        "α2-adrenergic",
+        "5-HT2A/2C (weak)"
+      ],
+      "binding": [
+        {
+          "target": "MOR",
+          "ki_nm": 233,
+          "action": "partialAgonist",
+          "species": "human",
+          "tissue_or_cell": "CHO-K1 hMOR",
+          "radioligand_or_probe": "[3H]DAMGO",
+          "reference": "doi:10.1021/jacs.6b00360",
+          "ec50_nm": 339,
+          "intrinsic_activity_pct": 34,
+          "comparable_set": "kruegel-2016-human-mor-bret-emax",
+          "reference_agonist": "DAMGO",
+          "confidence": "MEDIUM"
+        },
+        {
+          "target": "KOR",
+          "ki_nm": 772,
+          "action": "antagonist",
+          "species": "human",
+          "tissue_or_cell": "CHO-K1 hKOR",
+          "radioligand_or_probe": "[3H]U69593",
+          "reference": "doi:10.1021/jacs.6b00360"
+        },
+        {
+          "target": "DOR",
+          "ki_nm": 8174,
+          "action": "antagonist",
+          "species": "human",
+          "tissue_or_cell": "CHO-K1 hDOR",
+          "radioligand_or_probe": "[3H]DPDPE",
+          "reference": "doi:10.1021/jacs.6b00360"
+        }
+      ],
+      "functional": [
+        {
+          "target": "MOR",
+          "readout": "β-arrestin-2 recruitment (PathHunter)",
+          "ec50_nm": null,
+          "emax_pct": 0,
+          "reference_agonist": "DAMGO (100%)",
+          "species": "human",
+          "cell_system": "U2OS",
+          "reference": "doi:10.1021/jacs.6b00360"
+        }
+      ],
+      "biased_agonism": [
+        {
+          "target": "MOR",
+          "pathways_compared": [
+            "Gαi cAMP",
+            "β-arrestin-2"
+          ],
+          "bias_factor_log": null,
+          "bias_reference_compound": "DAMGO",
+          "interpretation": "Mitragynine is G-protein biased (recruits β-arrestin-2 essentially not at all), which is the proposed mechanism for kratom's apparently lower respiratory depression at equianalgesic doses vs morphine. The 'biased agonism = safer opioid' hypothesis is now controversial (Conibear & Kelly 2019 / doi:10.1016/j.tips.2019.04.002); much of the safety may come from low intrinsic efficacy / partial agonism, not bias per se.",
+          "reference": "doi:10.1021/jacs.6b00360"
+        }
+      ],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "MOR partial Gαi without β-arrestin-2; some α2-adrenergic and weak 5-HT2 activity contribute to subjective profile. CYP3A4 converts mitragynine to 7-hydroxymitragynine in vivo: 7-OH-MG is the dominant pharmacologically active species after oral kratom (Kruegel 2019).",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "bioavailability_pct": null,
+          "tmax_min": 50,
+          "half_life_min": 1390,
+          "cmax_ng_per_ml": 159,
+          "dose_in_study_mg": null,
+          "subject_n": null,
+          "reference": "pmid:25995615"
+        },
+        {
+          "route": "oral",
+          "half_life_min": 2580,
+          "reference": "doi:10.3390/molecules29050984"
+        }
+      ],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP3A4",
+        "fraction_of_clearance_pct": 70,
+        "metabolite_name": "7-hydroxymitragynine",
+        "metabolite_active": true,
+        "metabolite_potency_vs_parent_pct": 1000,
+        "reference": "doi:10.1021/acscentsci.9b00141",
+        "metabolite_potency_target": "MOR",
+        "metabolite_potency_basis": "receptor_affinity",
+        "metabolite_mechanism_vs_parent": "scaled"
+      }
+    ],
+    "drug_interactions_pk": [
+      {
+        "with": "itraconazole / ketoconazole",
+        "mechanism": "CYP3A4 inhibition",
+        "ki_um": null,
+        "clinical_effect": "Tanna 2024: itraconazole ↑ mitragynine AUC ~3× and reduces 7-OH-MG (less bioactivation).",
+        "reference": "doi:10.1021/acsptsci.3c00335"
+      },
+      {
+        "with": "CYP2D6 substrates (dextromethorphan, codeine)",
+        "mechanism": "CYP2D6 inhibition by mitragynine",
+        "ki_um": 1.1,
+        "clinical_effect": "Mitragynine is a potent competitive CYP2D6 inhibitor in human liver microsomes (IC50 2.2 uM, Ki 1.1 uM); may cause clinically significant interactions with CYP2D6 substrates.",
+        "reference": "pmid:31707106"
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP3A4/5",
+        "OPRM1"
+      ],
+      "phenotype_effects": "CYP3A inhibition reduces 7-OH-MG formation and may reduce kratom's opioid effects; OPRM1 sensitivity applies to the MOR component.",
+      "reference": "doi:10.1021/acsptsci.3c00335"
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "morphine (partial)",
+        "7-OH-mitragynine"
+      ],
+      "withdrawal_syndrome": "Mild-moderate opioid withdrawal — rhinorrhoea, myalgia, anxiety, restlessness, insomnia; usually milder and shorter than full agonists but well-documented (10-15% of chronic users meet DSM criteria).",
+      "reference": "doi:10.1038/s41386-020-0664-5"
+    },
+    "off_targets": [
+      {
+        "target": "hERG",
+        "ki_or_ic50_nm": null,
+        "concern_level": "low",
+        "clinical_consequence": "Some in vitro hERG block at supratherapeutic concentrations; rare QT signal in case reports.",
+        "reference": null
+      }
+    ],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "MOR-partial-agonist",
+      "G-protein-biased",
+      "KOR-antagonist",
+      "CYP3A4-bioactivation",
+      "kratom-alkaloid"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "definitive biased-agonism quantification in matched-lab conditions"
+    ],
+    "references_consulted": [
+      "doi:10.1021/jacs.6b00360",
+      "doi:10.1021/acscentsci.9b00141",
+      "pmid:25995615",
+      "doi:10.3390/molecules29050984",
+      "doi:10.1021/acsptsci.3c00335"
+    ]
+  },
+  {
+    "name": "7-Hydroxymitragynine",
+    "aliases_added": [
+      "7-OH-MG",
+      "7OH"
+    ],
+    "iupac_name": "methyl (E)-2-[(2S,3S,7aS,12bS)-3-ethyl-7a-hydroxy-8-methoxy-1,2,3,4,6,7,7a,12b-octahydroindolo[2,3-a]quinolizin-2-yl]-3-methoxyacrylate",
+    "smiles": null,
+    "inchikey": "RYENLSMHLCNXJT-CYXFISRXSA-N",
+    "cas": "174418-82-7",
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "MOR (near-full agonist)",
+        "KOR (weak partial)",
+        "DOR (antagonist)"
+      ],
+      "binding": [
+        {
+          "target": "MOR",
+          "ki_nm": 47,
+          "action": "partialAgonist",
+          "species": "human",
+          "tissue_or_cell": "CHO-K1 hMOR",
+          "radioligand_or_probe": "[3H]DAMGO",
+          "reference": "doi:10.1021/jacs.6b00360",
+          "ec50_nm": 34.5,
+          "intrinsic_activity_pct": 47,
+          "comparable_set": "kruegel-2016-human-mor-bret-emax",
+          "reference_agonist": "DAMGO",
+          "confidence": "MEDIUM"
+        },
+        {
+          "target": "KOR",
+          "ki_nm": 188,
+          "action": "partialAgonist",
+          "species": "human",
+          "tissue_or_cell": "CHO-K1 hKOR",
+          "radioligand_or_probe": "[3H]U69593",
+          "reference": "doi:10.1021/jacs.6b00360"
+        },
+        {
+          "target": "DOR",
+          "ki_nm": 219,
+          "action": "antagonist",
+          "species": "human",
+          "tissue_or_cell": "CHO-K1 hDOR",
+          "radioligand_or_probe": "[3H]DPDPE",
+          "reference": "doi:10.1021/jacs.6b00360"
+        }
+      ],
+      "functional": [
+        {
+          "target": "MOR",
+          "readout": "[35S]GTPγS / cAMP",
+          "ec50_nm": null,
+          "emax_pct": 90,
+          "reference_agonist": "DAMGO (100%)",
+          "species": "human",
+          "cell_system": "CHO",
+          "reference": "doi:10.1021/jacs.6b00360"
+        },
+        {
+          "target": "MOR",
+          "readout": "β-arrestin-2 recruitment",
+          "ec50_nm": null,
+          "emax_pct": 10,
+          "reference_agonist": "DAMGO (100%)",
+          "species": "human",
+          "cell_system": "U2OS",
+          "reference": "doi:10.1021/jacs.6b00360"
+        }
+      ],
+      "biased_agonism": [
+        {
+          "target": "MOR",
+          "pathways_compared": [
+            "G-protein",
+            "β-arrestin-2"
+          ],
+          "bias_factor_log": null,
+          "bias_reference_compound": "DAMGO",
+          "interpretation": "Strongly G-protein biased; in mice, 7-OH-MG produces analgesia with reduced respiratory depression and constipation vs morphine at equianalgesic doses (Chakraborty 2019/2021). However, abuse liability is real: case reports of physical dependence and overdose are accumulating as concentrated 7-OH products proliferate on the market.",
+          "reference": "doi:10.1021/acscentsci.9b00141"
+        }
+      ],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Near-full Gαi cascade at MOR with minimal β-arrestin-2 recruitment.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "tmax_min": 90,
+          "half_life_min": 150,
+          "reference": "doi:10.3390/molecules29050984"
+        }
+      ],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "UGT / further oxidation",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "mitragynine pseudoindoxyl",
+        "metabolite_active": true,
+        "metabolite_potency_vs_parent_pct": null,
+        "reference": "pmid:27556704"
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "OPRM1"
+      ],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "mitragynine",
+        "morphine"
+      ],
+      "withdrawal_syndrome": "Opioid-type withdrawal; concentrated 7-OH products produce rapid tolerance and dependence resembling full agonists.",
+      "reference": "doi:10.1038/s41386-020-0664-5"
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "MOR-near-full-agonist",
+      "G-protein-biased",
+      "kratom-metabolite",
+      "high-abuse-liability"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "human PK after direct (non-kratom) 7-OH dosing"
+    ],
+    "references_consulted": [
+      "doi:10.1021/jacs.6b00360",
+      "doi:10.1021/acscentsci.9b00141",
+      "doi:10.3390/molecules29050984"
+    ]
+  },
+  {
+    "name": "Kratom",
+    "aliases_added": [
+      "Mitragyna speciosa",
+      "ketum",
+      "biak"
+    ],
+    "iupac_name": null,
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "MOR (via mitragynine + 7-OH-MG)",
+        "α2-adrenergic",
+        "weak 5-HT2A/2C"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Multi-alkaloid mixture; major constituents are mitragynine (60-66% of alkaloid mass), paynantheine (8-9%), speciogynine (6-7%), 7-hydroxymitragynine (≤2%), speciociliatine, mitraphylline. Pharmacology is dominated by mitragynine and its CYP3A4-derived 7-OH-MG metabolite (Kruegel 2019).",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "tmax_min": 50,
+          "half_life_min": 1390,
+          "reference": "pmid:25995615"
+        }
+      ],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP3A4 (mitragynine→7-OH-MG bioactivation)",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "7-hydroxymitragynine",
+        "metabolite_active": true,
+        "reference": "doi:10.1021/acscentsci.9b00141"
+      }
+    ],
+    "drug_interactions_pk": [
+      {
+        "with": "CYP3A4 inhibitors / inducers",
+        "mechanism": "alters 7-OH-MG formation",
+        "clinical_effect": "Modulates kratom opioid effect",
+        "reference": "doi:10.1021/acsptsci.3c00335"
+      },
+      {
+        "with": "serotonergics, tramadol, fentanyl, alcohol, benzodiazepines",
+        "mechanism": "pharmacodynamic: additive CNS depression / serotonergic",
+        "clinical_effect": "Most kratom-related fatalities involve polypharmacy.",
+        "reference": "pmid:31429622"
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP3A4/5",
+        "OPRM1"
+      ],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "morphine (partial)",
+        "all MOR agonists"
+      ],
+      "withdrawal_syndrome": "Mild to moderate opioid withdrawal in regular users; well-characterised but generally less severe than morphine/heroin withdrawal.",
+      "reference": "doi:10.1038/s41386-020-0664-5"
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "plant-mixture",
+      "MOR-via-7-OH-MG"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [],
+    "references_consulted": [
+      "pmid:25995615",
+      "doi:10.1021/acscentsci.9b00141",
+      "doi:10.1021/acsptsci.3c00335",
+      "doi:10.1038/s41386-020-0664-5"
+    ]
+  },
+  {
+    "name": "Tapentadol",
+    "aliases_added": [
+      "Nucynta",
+      "Palexia"
+    ],
+    "iupac_name": "3-[(1R,2R)-3-(dimethylamino)-1-ethyl-2-methylpropyl]phenol",
+    "smiles": "CC[C@H](c1cccc(O)c1)[C@@H](C)CN(C)C",
+    "inchikey": "KWTWDQCKEHXFFR-FZMZJTMJSA-N",
+    "cas": "175591-23-8",
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "MOR",
+        "NET"
+      ],
+      "binding": [
+        {
+          "target": "MOR",
+          "ki_nm": 96,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "recombinant hMOR",
+          "radioligand_or_probe": "[3H]DAMGO",
+          "reference": "pmid:17656655"
+        },
+        {
+          "target": "NET",
+          "ki_nm": 480,
+          "action": "reuptakeInhibitor",
+          "species": "human",
+          "tissue_or_cell": "synaptosomes",
+          "radioligand_or_probe": "[3H]NE uptake",
+          "reference": "pmid:17656655"
+        },
+        {
+          "target": "SERT",
+          "ki_nm": null,
+          "action": "reuptakeInhibitor",
+          "species": "human",
+          "tissue_or_cell": "synaptosomes",
+          "reference": "pmid:17656655"
+        },
+        {
+          "target": "MOR",
+          "action": "agonist",
+          "relative_tau": 0.05,
+          "comparable_set": "manandhar-2022-human-mor-tau",
+          "reference_agonist": "DAMGO",
+          "species": "human",
+          "tissue_or_cell": "human µ receptor (WT), recombinant in AtT20",
+          "reference": "doi:10.1002/prp2.921",
+          "confidence": "HIGH"
+        }
+      ],
+      "functional": [
+        {
+          "target": "MOR",
+          "readout": "[35S]GTPγS",
+          "ec50_nm": null,
+          "emax_pct": 70,
+          "reference_agonist": "DAMGO (100%)",
+          "species": "human",
+          "cell_system": "CHO",
+          "reference": "doi:10.1002/prp2.921"
+        }
+      ],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "MOR Gαi + central noradrenergic inhibition → synergistic analgesia. NET-mediated descending pain modulation contributes most of analgesia at typical doses.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "bioavailability_pct": 32,
+          "tmax_min": 75,
+          "half_life_min": 240,
+          "vd_l_per_kg": 7.4,
+          "protein_binding_pct": 20,
+          "reference": "pmid:18062408"
+        }
+      ],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "UGT1A6/1A9/2B7 (glucuronidation)",
+        "fraction_of_clearance_pct": 70,
+        "metabolite_name": "tapentadol-O-glucuronide",
+        "metabolite_active": false,
+        "reference": "pmid:18062408"
+      },
+      {
+        "enzyme": "CYP2C9/2C19",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "hydroxytapentadol",
+        "metabolite_active": false,
+        "reference": "pmid:37631302"
+      }
+    ],
+    "drug_interactions_pk": [
+      {
+        "with": "MAOIs / strong serotonergics",
+        "mechanism": "pharmacodynamic: NE excess",
+        "clinical_effect": "Hypertensive crisis with MAOIs (contraindicated). Serotonin syndrome risk lower than tramadol because SERT activity minimal.",
+        "reference": null
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "UGT2B7"
+      ],
+      "phenotype_effects": "Unlike tramadol/codeine, tapentadol does NOT depend on CYP2D6 bioactivation: no PM/UM dichotomy. UGT2B7 polymorphisms produce modest exposure differences.",
+      "reference": "pmid:27580162"
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "morphine",
+        "tramadol"
+      ],
+      "withdrawal_syndrome": "Mixed opioid + adrenergic discontinuation; generally milder than morphine.",
+      "reference": null
+    },
+    "off_targets": [
+      {
+        "target": "seizure threshold",
+        "ki_or_ic50_nm": null,
+        "concern_level": "low",
+        "clinical_consequence": "Less seizure risk than tramadol; lacks SERT activity.",
+        "reference": null
+      }
+    ],
+    "demographic_differences": {
+      "sex": null,
+      "age": "Elderly: small reduction in clearance, no dose adjustment usually needed.",
+      "weight": null,
+      "renal_or_hepatic": "Hepatic: avoid in severe impairment (>3× AUC). Renal: avoid in severe CKD."
+    },
+    "tags_to_add": [
+      "MOR-agonist",
+      "NRI",
+      "UGT-substrate",
+      "no-CYP2D6-dependence",
+      "low-serotonin-risk"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [],
+    "references_consulted": [
+      "pmid:17656655",
+      "doi:10.1002/prp2.921"
+    ]
+  },
+  {
+    "name": "Pentazocine",
+    "aliases_added": [
+      "Talwin"
+    ],
+    "iupac_name": "(2R,6R,11R)-6,11-dimethyl-3-(3-methylbut-2-en-1-yl)-1,2,3,4,5,6-hexahydro-2,6-methano-3-benzazocin-8-ol",
+    "smiles": "CC(C)=CCN1CC[C@@]2(c3ccc(O)cc23)[C@H](C)C1",
+    "inchikey": "SRLVSKVJGDARAB-DYVFJYSZSA-N",
+    "cas": "359-83-1",
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "KOR (agonist)",
+        "MOR (partial / antagonist)",
+        "σ1"
+      ],
+      "binding": [
+        {
+          "target": "KOR (-)",
+          "ki_nm": null,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "membrane",
+          "radioligand_or_probe": "[3H]U69593",
+          "reference": null
+        },
+        {
+          "target": "σ1 (+)",
+          "ki_nm": 2.9,
+          "action": "agonist",
+          "species": "guinea pig",
+          "tissue_or_cell": "brain",
+          "radioligand_or_probe": "[3H](+)-pentazocine",
+          "reference": "pmid:1359973"
+        },
+        {
+          "target": "MOR",
+          "ki_nm": null,
+          "action": "partialAgonist",
+          "species": "human",
+          "tissue_or_cell": null,
+          "radioligand_or_probe": "[3H]DAMGO",
+          "reference": null
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "KOR Gαi (analgesia + dysphoria/dysphoric hallucinations); σ1 modulation (psychotomimesis); MOR partial agonism.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "bioavailability_pct": 18.4,
+          "tmax_min": 90,
+          "half_life_min": 177,
+          "protein_binding_pct": 60,
+          "reference": "pmid:923183"
+        }
+      ],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP-mediated oxidation + glucuronidation",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "various",
+        "metabolite_active": false,
+        "reference": null
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "OPRM1"
+      ],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "other κ-agonists"
+      ],
+      "withdrawal_syndrome": "Atypical — opioid + dysphoria; can precipitate acute withdrawal in MOR-dependent patients.",
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": "Hepatic impairment: ↓ clearance."
+    },
+    "tags_to_add": [
+      "KOR-agonist",
+      "MOR-partial-agonist",
+      "sigma-1-agonist",
+      "dysphoric"
+    ],
+    "tags_to_remove": [],
+    "confidence": "medium",
+    "data_gaps_remaining": [
+      "quantitative Ki values from a single paper"
+    ],
+    "references_consulted": [
+      "doi:10.1016/0024-3205(93)90152-S"
+    ]
+  },
+  {
+    "name": "Butorphanol",
+    "aliases_added": [
+      "Stadol"
+    ],
+    "iupac_name": "(−)-17-(cyclobutylmethyl)morphinan-3,14-diol",
+    "smiles": "OC1CCC[C@@H]2[C@H]1[C@@]1(O)CCN(CC3CCC3)[C@H]2C1=CC=C2",
+    "inchikey": "IFKLAQQSCNILHL-QHAWAJNXSA-N",
+    "cas": "42408-82-2",
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "KOR (high-affinity partial agonist)",
+        "MOR (partial agonist / antagonist)"
+      ],
+      "binding": [
+        {
+          "target": "KOR",
+          "ki_nm": 1.7,
+          "action": "partialAgonist",
+          "species": "guinea pig",
+          "tissue_or_cell": "brain membranes",
+          "radioligand_or_probe": "[3H]U69593",
+          "reference": "doi:10.1016/0024-3205(93)90152-S"
+        },
+        {
+          "target": "MOR",
+          "ki_nm": 2.5,
+          "action": "partialAgonist",
+          "species": "guinea pig",
+          "tissue_or_cell": "brain membranes",
+          "radioligand_or_probe": "[3H]DAMGO",
+          "reference": "doi:10.1016/0024-3205(93)90152-S"
+        },
+        {
+          "target": "DOR",
+          "ki_nm": 14,
+          "action": "antagonist",
+          "species": "guinea pig",
+          "tissue_or_cell": "brain membranes",
+          "radioligand_or_probe": "[3H]DPDPE",
+          "reference": "doi:10.1016/0024-3205(93)90152-S"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "KOR-dominant analgesia + MOR partial agonism. Ceiling for respiratory depression.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "intranasal",
+          "bioavailability_pct": 65,
+          "tmax_min": 60,
+          "half_life_min": 282,
+          "protein_binding_pct": 80,
+          "reference": "Butorphanol Tartrate Nasal Spray (butorphanol tartrate) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b8e48063-0b40-ee43-85c1-4ef2de80c404"
+        },
+        {
+          "route": "intravenous",
+          "bioavailability_pct": 100,
+          "half_life_min": 274,
+          "protein_binding_pct": 80,
+          "reference": "Butorphanol Tartrate Injection (butorphanol tartrate) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9822ca3f-aee2-46e5-8a96-495400e65d10"
+        }
+      ],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP-mediated hydroxylation + glucuronidation",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "hydroxybutorphanol",
+        "metabolite_active": false,
+        "reference": "Butorphanol Tartrate Injection (butorphanol tartrate) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9822ca3f-aee2-46e5-8a96-495400e65d10"
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "OPRM1",
+        "OPRK1"
+      ],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "KOR agonists"
+      ],
+      "withdrawal_syndrome": "Mixed opioid/dysphoric; less severe than morphine.",
+      "reference": null
+    },
+    "off_targets": [
+      {
+        "target": "σ",
+        "ki_or_ic50_nm": 1000,
+        "concern_level": "low",
+        "clinical_consequence": "Weak σ binding (Ki > 1 μM); minimal contribution to clinical effects.",
+        "reference": "pmid:8093631"
+      }
+    ],
+    "demographic_differences": {
+      "sex": "Women show greater KOR-mediated analgesia.",
+      "age": "Elderly: ~25% reduced clearance.",
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "KOR-partial-agonist",
+      "MOR-partial-agonist",
+      "ceiling-effect"
+    ],
+    "tags_to_remove": [],
+    "confidence": "medium",
+    "data_gaps_remaining": [],
+    "references_consulted": [
+      "doi:10.1016/0024-3205(93)90152-S",
+      "Butorphanol Tartrate Nasal Spray (butorphanol tartrate) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b8e48063-0b40-ee43-85c1-4ef2de80c404"
+    ]
+  },
+  {
+    "name": "Demerol",
+    "aliases_added": [
+      "meperidine",
+      "pethidine"
+    ],
+    "iupac_name": "ethyl 1-methyl-4-phenylpiperidine-4-carboxylate",
+    "smiles": "CCOC(=O)C1(c2ccccc2)CCN(C)CC1",
+    "inchikey": "XADCESSVHJOZHK-UHFFFAOYSA-N",
+    "cas": "57-42-1",
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "MOR",
+        "SERT (weak)",
+        "muscarinic AChR (weak)"
+      ],
+      "binding": [
+        {
+          "target": "MOR",
+          "ki_nm": 450,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "recombinant hMOR",
+          "radioligand_or_probe": "[3H]DAMGO",
+          "reference": "doi:10.1016/j.yrtph.2010.12.007"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "MOR Gαi; weak SERT block (serotonin syndrome with MAOIs is classic); normeperidine has CNS-stimulant/proconvulsant activity (non-opioid, possibly NMDA-related).",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "bioavailability_pct": 50,
+          "tmax_min": 60,
+          "half_life_min": 210,
+          "vd_l_per_kg": 4,
+          "protein_binding_pct": 65,
+          "reference": "pmid:7297021"
+        },
+        {
+          "route": "intramuscular",
+          "bioavailability_pct": 100,
+          "tmax_min": 10,
+          "reference": "pmid:7297021"
+        }
+      ],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP2B6 / CYP3A4 / CYP2C19 (N-demethylation; 57/28/15% of intrinsic clearance)",
+        "fraction_of_clearance_pct": 60,
+        "metabolite_name": "normeperidine (norpethidine)",
+        "metabolite_active": true,
+        "reference": "pmid:15319333",
+        "notes": "Potency, target, basis and mechanism stripped 2026-08-28: pmid:15319333 is an in vitro human-liver-microsome study of which CYP enzymes N-demethylate meperidine. It supports the enzyme split and the clearance fraction kept here and says nothing about MOR affinity, so the '50% at MOR, receptor_affinity, scaled' it carried was attached to a source that does not make the claim. Normeperidine's classification lives on the metabolites-active row, which cites a review that does: divergent, because its dominant action is non-opioid CNS excitation. Do not re-add a scaled classification here."
+      }
+    ],
+    "drug_interactions_pk": [
+      {
+        "with": "MAOIs (linezolid, phenelzine)",
+        "mechanism": "SERT block + MAO inhibition",
+        "clinical_effect": "Severe serotonin syndrome, hyperpyrexia, death: ABSOLUTE contraindication.",
+        "reference": "pmid:16051647"
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2B6"
+      ],
+      "phenotype_effects": "CYP2B6 slow metabolisers accumulate parent, less normeperidine, fewer seizures.",
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "morphine"
+      ],
+      "withdrawal_syndrome": "Morphine-type plus possible serotonergic withdrawal.",
+      "reference": null
+    },
+    "off_targets": [
+      {
+        "target": "muscarinic",
+        "ki_or_ic50_nm": null,
+        "concern_level": "low",
+        "clinical_consequence": "Mild anticholinergic effects.",
+        "reference": null
+      },
+      {
+        "target": "Na+ channel (LA-like)",
+        "ki_or_ic50_nm": null,
+        "concern_level": "low",
+        "clinical_consequence": "Local anaesthetic activity (relevant to spinal/epidural use).",
+        "reference": null
+      },
+      {
+        "target": "seizure threshold (normeperidine)",
+        "ki_or_ic50_nm": null,
+        "concern_level": "high",
+        "clinical_consequence": "Repeated dosing → normeperidine accumulation → tremor, myoclonus, generalised seizures: naloxone does NOT reverse.",
+        "reference": "pmid:6187275"
+      }
+    ],
+    "demographic_differences": {
+      "sex": null,
+      "age": "Avoid in elderly (delirium, falls).",
+      "weight": null,
+      "renal_or_hepatic": "Renal failure: normeperidine accumulates dramatically — avoid."
+    },
+    "tags_to_add": [
+      "MOR-agonist",
+      "SERT-weak",
+      "MAOI-contraindicated",
+      "seizure-risk-normeperidine",
+      "avoid-in-renal-failure"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [],
+    "references_consulted": [
+      "doi:10.1016/j.yrtph.2010.12.007"
+    ]
+  },
+  {
+    "name": "Dihydrocodeine",
+    "aliases_added": [
+      "DHC",
+      "DF118"
+    ],
+    "iupac_name": "(5α,6α)-4,5-epoxy-3-methoxy-17-methylmorphinan-6-ol",
+    "smiles": null,
+    "inchikey": "RBOXVHNMENFORY-DNJOTXNNSA-N",
+    "cas": "125-28-0",
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "MOR (parent has direct activity unlike codeine)"
+      ],
+      "binding": [
+        {
+          "target": "MOR",
+          "ki_nm": 14000,
+          "action": "agonist",
+          "species": "rat",
+          "tissue_or_cell": "rat brain",
+          "radioligand_or_probe": "[3H]DAMGO",
+          "reference": "pmid:12420793"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Hybrid of direct (low) MOR activation + CYP2D6→dihydromorphine bioactivation.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "bioavailability_pct": 20,
+          "tmax_min": 90,
+          "half_life_min": 240,
+          "vd_l_per_kg": null,
+          "protein_binding_pct": null,
+          "reference": "pmid:8521670"
+        }
+      ],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "dihydromorphine",
+        "metabolite_active": true,
+        "metabolite_potency_vs_parent_pct": 6000,
+        "reference": "pmid:7586928",
+        "metabolite_potency_target": "MOR",
+        "metabolite_potency_basis": "receptor_affinity",
+        "metabolite_mechanism_vs_parent": "scaled"
+      },
+      {
+        "enzyme": "UGT2B7",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "dihydrocodeine-6-glucuronide",
+        "metabolite_active": true,
+        "reference": "pmid:8521670"
+      }
+    ],
+    "drug_interactions_pk": [
+      {
+        "with": "CYP2D6 inhibitors (paroxetine, quinidine)",
+        "mechanism": "CYP2D6 inhibition",
+        "clinical_effect": "↓ dihydromorphine formation; some loss of analgesia (less dramatic than codeine).",
+        "reference": "pmid:7586928"
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2D6"
+      ],
+      "phenotype_effects": "CYP2D6 polymorphism alters dihydromorphine exposure but parent compound contributes meaningfully to analgesia.",
+      "reference": "pmid:7586928"
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "morphine",
+        "codeine"
+      ],
+      "withdrawal_syndrome": "Morphine-type, mild-moderate.",
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "MOR-agonist",
+      "CYP2D6-bioactivation"
+    ],
+    "tags_to_remove": [],
+    "confidence": "medium",
+    "data_gaps_remaining": [],
+    "references_consulted": [
+      "pmid:12420793",
+      "pmid:7586928",
+      "pmid:8521670"
+    ]
+  },
+  {
+    "name": "Desomorphine",
+    "aliases_added": [
+      "Permonid",
+      "Krokodil"
+    ],
+    "iupac_name": "(5α)-4,5-epoxy-17-methylmorphinan-3-ol",
+    "smiles": null,
+    "inchikey": "LNNWVNGFPYWNQE-GMIGKAJZSA-N",
+    "cas": "427-00-9",
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "MOR"
+      ],
+      "binding": [
+        {
+          "target": "MOR",
+          "ki_nm": null,
+          "action": "agonist",
+          "species": "rat",
+          "tissue_or_cell": "rat brain",
+          "radioligand_or_probe": "[3H]DAMGO",
+          "reference": null
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "MOR Gαi.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "intravenous",
+          "bioavailability_pct": null,
+          "half_life_min": null,
+          "reference": null
+        }
+      ],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "UGT2B7",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "desomorphine-3-glucuronide",
+        "metabolite_active": false,
+        "reference": null
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "OPRM1"
+      ],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "morphine",
+        "all MOR full agonists"
+      ],
+      "withdrawal_syndrome": "Severe and rapid morphine-type withdrawal owing to short half-life.",
+      "reference": null
+    },
+    "off_targets": [
+      {
+        "target": "tissue toxicity (illicit krokodil preparation)",
+        "ki_or_ic50_nm": null,
+        "concern_level": "high",
+        "clinical_consequence": "Devastating necrotising soft-tissue lesions in krokodil users are caused by reactive impurities (phosphorus, iodine, hydrochloric acid) from clandestine codeine→desomorphine synthesis: NOT desomorphine itself.",
+        "reference": null
+      }
+    ],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "MOR-full-agonist",
+      "high-potency",
+      "short-duration"
+    ],
+    "tags_to_remove": [],
+    "confidence": "medium",
+    "data_gaps_remaining": [
+      "modern recombinant hMOR Ki"
+    ],
+    "references_consulted": [
+      "doi:10.1016/j.forsciint.2017.01.003"
+    ]
+  },
+  {
+    "name": "Dextropropoxyphene",
+    "aliases_added": [
+      "propoxyphene",
+      "Darvon",
+      "Co-proxamol"
+    ],
+    "iupac_name": "(2S,3R)-4-(dimethylamino)-3-methyl-1,2-diphenylbutan-2-yl propionate",
+    "smiles": null,
+    "inchikey": "XLMALTXPSGQGBX-GCJKJVERSA-N",
+    "cas": "469-62-5",
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "MOR (weak)",
+        "cardiac Na+ channel (norpropoxyphene)"
+      ],
+      "binding": [
+        {
+          "target": "MOR",
+          "ki_nm": 1000,
+          "action": "agonist",
+          "species": "rat",
+          "tissue_or_cell": "rat brain",
+          "radioligand_or_probe": "[3H]DAMGO",
+          "reference": "pmid:1851921"
+        },
+        {
+          "target": "hERG (norpropoxyphene)",
+          "ki_nm": null,
+          "ic50_nm": null,
+          "action": "channelBlocker",
+          "species": "human",
+          "tissue_or_cell": "Xenopus oocytes / HEK293-hERG",
+          "reference": "pmid:10690289"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Weak MOR Gαi + dose-related cardiac Na+ and K+ channel block driving the proarrhythmia that led to worldwide withdrawal (2009-2010).",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "bioavailability_pct": 40,
+          "tmax_min": 150,
+          "half_life_min": 900,
+          "protein_binding_pct": 80,
+          "reference": "pmid:2590604"
+        }
+      ],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP3A4 (N-demethylation)",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "norpropoxyphene",
+        "metabolite_active": true,
+        "metabolite_potency_vs_parent_pct": 100,
+        "reference": "pmid:10690289",
+        "metabolite_potency_target": "MOR",
+        "metabolite_potency_basis": "receptor_affinity",
+        "metabolite_mechanism_vs_parent": "scaled"
+      }
+    ],
+    "drug_interactions_pk": [
+      {
+        "with": "QT-prolonging drugs / class IA antiarrhythmics",
+        "mechanism": "additive Na+/K+ channel block",
+        "clinical_effect": "Wide QRS, TdP, asystole.",
+        "reference": "pmid:10690289"
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP3A4",
+        "OPRM1"
+      ],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "codeine",
+        "weak MOR agonists"
+      ],
+      "withdrawal_syndrome": "Mild morphine-type.",
+      "reference": null
+    },
+    "off_targets": [
+      {
+        "target": "cardiac Na+ channel",
+        "ki_or_ic50_nm": null,
+        "concern_level": "high",
+        "clinical_consequence": "Norpropoxyphene blocks cardiac Na+ channels more potently than lidocaine, quinidine, procainamide → QRS widening, arrhythmias.",
+        "reference": "pmid:10690289"
+      },
+      {
+        "target": "hERG",
+        "ki_or_ic50_nm": null,
+        "concern_level": "high",
+        "clinical_consequence": "QT prolongation, TdP. Drug withdrawn from US (2010), EU (2009), UK (2005) primarily for this reason.",
+        "reference": "pmid:10690289"
+      }
+    ],
+    "demographic_differences": {
+      "sex": null,
+      "age": "Elderly: high overdose mortality.",
+      "weight": null,
+      "renal_or_hepatic": "Renal/hepatic impairment: norpropoxyphene accumulates."
+    },
+    "tags_to_add": [
+      "MOR-weak",
+      "cardiotoxic",
+      "hERG-strong",
+      "withdrawn-multiple-markets"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [],
+    "references_consulted": [
+      "pmid:1851921",
+      "pmid:10690289"
+    ]
+  },
+  {
+    "name": "Propoxyphene",
+    "aliases_added": [
+      "Darvon"
+    ],
+    "iupac_name": "4-(dimethylamino)-3-methyl-1,2-diphenylbutan-2-yl propanoate",
+    "smiles": null,
+    "inchikey": "QMQBBUPJKANITL-MYXGOWFTSA-N",
+    "cas": "1639-60-7",
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "MOR (weak; D-isomer is active)"
+      ],
+      "binding": [
+        {
+          "target": "MOR",
+          "ki_nm": 1000,
+          "action": "agonist",
+          "species": "rat",
+          "tissue_or_cell": "rat brain",
+          "radioligand_or_probe": "[3H]DAMGO",
+          "reference": "pmid:1851921"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Same as dextropropoxyphene.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "bioavailability_pct": 40,
+          "half_life_min": 900,
+          "reference": "pmid:2590604"
+        }
+      ],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP3A4",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "norpropoxyphene",
+        "metabolite_active": true,
+        "metabolite_potency_vs_parent_pct": 100,
+        "reference": "pmid:10690289",
+        "metabolite_potency_target": "MOR",
+        "metabolite_potency_basis": "receptor_affinity",
+        "metabolite_mechanism_vs_parent": "scaled"
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP3A4"
+      ],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "codeine"
+      ],
+      "withdrawal_syndrome": "Mild.",
+      "reference": null
+    },
+    "off_targets": [
+      {
+        "target": "hERG / Na+ channel",
+        "ki_or_ic50_nm": null,
+        "concern_level": "high",
+        "clinical_consequence": "Same cardiotoxicity profile as dextropropoxyphene: withdrawn from market.",
+        "reference": "pmid:10690289"
+      }
+    ],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "MOR-weak",
+      "cardiotoxic",
+      "withdrawn"
+    ],
+    "tags_to_remove": [],
+    "confidence": "medium",
+    "data_gaps_remaining": [],
+    "references_consulted": [
+      "pmid:1851921",
+      "pmid:10690289"
+    ]
+  },
+  {
+    "name": "Tilidine",
+    "aliases_added": [
+      "Valoron",
+      "Valtran"
+    ],
+    "iupac_name": "ethyl (1S,2R)-2-(dimethylamino)-1-phenylcyclohex-3-ene-1-carboxylate",
+    "smiles": "CCOC(=O)[C@@]1(c2ccccc2)CC=CC[C@@H]1N(C)C",
+    "inchikey": "GYKRCRIODJRVTI-DOTOQJQBSA-N",
+    "cas": "20380-58-9",
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "MOR (only via nortilidine metabolite)"
+      ],
+      "binding": [
+        {
+          "target": "MOR (parent tilidine)",
+          "ki_nm": null,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "CHO recombinant",
+          "radioligand_or_probe": "[3H]DAMGO",
+          "reference": "pmid:15627429"
+        },
+        {
+          "target": "MOR (nortilidine)",
+          "ki_nm": null,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "CHO recombinant",
+          "radioligand_or_probe": "[3H]DAMGO",
+          "reference": "pmid:15627429"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Prodrug → nortilidine (active) → bisnortilidine (inactive). Naloxone co-formulation prevents IV abuse (oral naloxone has near-zero F% but blocks parenteral activity).",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "bioavailability_pct": 6,
+          "tmax_min": 60,
+          "half_life_min": 240,
+          "reference": "pmid:22381043"
+        }
+      ],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP3A4 / CYP2C19 / CYP2B6",
+        "fraction_of_clearance_pct": 80,
+        "metabolite_name": "nortilidine",
+        "metabolite_active": true,
+        "metabolite_potency_vs_parent_pct": 1000,
+        "reference": "pmid:22381043",
+        "metabolite_potency_target": "MOR",
+        "metabolite_potency_basis": "receptor_affinity",
+        "metabolite_mechanism_vs_parent": "scaled"
+      },
+      {
+        "enzyme": "CYP3A4 / CYP2C19 / CYP2B6",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "bisnortilidine",
+        "metabolite_active": false,
+        "reference": "pmid:22349139"
+      }
+    ],
+    "drug_interactions_pk": [
+      {
+        "with": "CYP3A4 inhibitors",
+        "mechanism": "blocks bioactivation",
+        "clinical_effect": "Reduced analgesia",
+        "reference": "pmid:22381043"
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2C19",
+        "CYP2B6"
+      ],
+      "phenotype_effects": "CYP2C19/2B6 polymorphisms alter nortilidine exposure.",
+      "reference": "pmid:18516595"
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "morphine"
+      ],
+      "withdrawal_syndrome": "Morphine-type.",
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "MOR-prodrug",
+      "CYP3A4-bioactivation",
+      "naloxone-combined"
+    ],
+    "tags_to_remove": [],
+    "confidence": "medium",
+    "data_gaps_remaining": [
+      "specific Ki values for parent/metabolite"
+    ],
+    "references_consulted": [
+      "pmid:15627429",
+      "pmid:22381043",
+      "pmid:22349139",
+      "pmid:18516595"
+    ]
+  },
+  {
+    "name": "Levomethorphan",
+    "aliases_added": [
+      "L-methorphan"
+    ],
+    "iupac_name": "(9S,13S,14S)-3-methoxy-17-methylmorphinan",
+    "smiles": null,
+    "inchikey": "MKXZASYAUGDDCJ-CGTJXYLNSA-N",
+    "cas": "125-70-2",
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "MOR (via levorphanol)",
+        "NMDA antagonist",
+        "SERT/NET"
+      ],
+      "binding": [
+        {
+          "target": "MOR (levorphanol active metabolite)",
+          "ki_nm": 1.4,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "CHO recombinant",
+          "radioligand_or_probe": "[3H]DAMGO",
+          "reference": "doi:10.1093/bja/87.1.27",
+          "comparable_set": "power-2001-human-mor"
+        },
+        {
+          "target": "NMDA receptor (levorphanol)",
+          "ki_nm": null,
+          "ic50_nm": null,
+          "action": "channelBlocker",
+          "species": "rat",
+          "tissue_or_cell": "rat cortex",
+          "radioligand_or_probe": "[3H]MK-801",
+          "reference": "doi:10.1093/bja/87.1.27",
+          "comparable_set": "power-2001-rat-nmda"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Demethylated to levorphanol by hepatic CYP enzymes; levorphanol provides the actual pharmacology (MOR full agonism + NMDA antagonism + SNRI activity).",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "bioavailability_pct": null,
+          "half_life_min": 720,
+          "reference": "doi:10.1093/bja/87.1.27"
+        }
+      ],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP-mediated O-demethylation",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "levorphanol",
+        "metabolite_active": true,
+        "metabolite_potency_vs_parent_pct": null,
+        "reference": "doi:10.1093/bja/87.1.27"
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2D6"
+      ],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "morphine"
+      ],
+      "withdrawal_syndrome": "Morphine-type, delayed onset due to long half-life.",
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "MOR-prodrug",
+      "NMDA-antagonist",
+      "SNRI",
+      "long-half-life"
+    ],
+    "tags_to_remove": [],
+    "confidence": "medium",
+    "data_gaps_remaining": [],
+    "references_consulted": [
+      "doi:10.1093/bja/87.1.27"
+    ]
+  },
+  {
+    "name": "Ethylmorphine",
+    "aliases_added": [
+      "codethyline",
+      "Dionine"
+    ],
+    "iupac_name": "(5α,6α)-7,8-didehydro-4,5-epoxy-3-ethoxy-17-methylmorphinan-6-ol",
+    "smiles": null,
+    "inchikey": "OGDVEMNWJVYAJL-LEPYJNQMSA-N",
+    "cas": "76-58-4",
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "MOR (via morphine metabolite)"
+      ],
+      "binding": [
+        {
+          "target": "MOR (parent)",
+          "ki_nm": null,
+          "action": "agonist",
+          "species": "rat",
+          "tissue_or_cell": "rat brain",
+          "radioligand_or_probe": "[3H]DAMGO",
+          "reference": "pmid:1851921"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "CYP2D6 O-deethylation to morphine; CYP3A4 N-demethylation to norethylmorphine. Same pharmacogenetics as codeine.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "morphine",
+        "metabolite_active": true,
+        "metabolite_potency_vs_parent_pct": null,
+        "reference": "pmid:7756104"
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2D6"
+      ],
+      "phenotype_effects": "Same PM/UM caveats as codeine.",
+      "reference": "pmid:7654478"
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "codeine"
+      ],
+      "withdrawal_syndrome": "Mild.",
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "MOR-prodrug",
+      "CYP2D6-bioactivation",
+      "codeine-analog"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "quantitative Ki and PK data"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "Nicomorphine",
+    "aliases_added": [
+      "Vilan",
+      "morphine-3,6-dinicotinate"
+    ],
+    "iupac_name": null,
+    "smiles": null,
+    "inchikey": "HNDXBGYRMHRUFN-CIVUWBIHSA-N",
+    "cas": "639-48-5",
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "MOR (via 6-monoacetylmorphine analogues + morphine)"
+      ],
+      "binding": [
+        {
+          "target": "MOR",
+          "ki_nm": null,
+          "action": "agonist",
+          "species": "rat",
+          "tissue_or_cell": "rat brain",
+          "radioligand_or_probe": "[3H]DAMGO",
+          "reference": "doi:10.1007/BF02178565"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Esterase hydrolysis to nicotinic acid + morphine; analogous to heroin's diester strategy for faster BBB entry.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "rectal",
+          "bioavailability_pct": 88,
+          "tmax_min": 30,
+          "reference": "doi:10.1007/BF02178565"
+        }
+      ],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "esterase",
+        "fraction_of_clearance_pct": 100,
+        "metabolite_name": "morphine",
+        "metabolite_active": true,
+        "metabolite_potency_vs_parent_pct": null,
+        "reference": "doi:10.1007/BF02178565"
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "UGT2B7",
+        "OPRM1"
+      ],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "morphine"
+      ],
+      "withdrawal_syndrome": "Morphine-type.",
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "MOR-prodrug",
+      "morphine-ester"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [],
+    "references_consulted": [
+      "doi:10.1007/BF02178565"
+    ]
+  },
+  {
+    "name": "Opium",
+    "aliases_added": [
+      "Papaver somniferum latex"
+    ],
+    "iupac_name": null,
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "MOR (morphine + codeine)",
+        "smooth muscle (papaverine, noscapine)"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Crude raw opium contains morphine 10-12% by weight (dominant analgesic alkaloid), codeine 0.5-3%, thebaine 0.5-2%, plus the smooth-muscle alkaloids papaverine and noscapine. CNS pharmacology dominated by morphine.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "bioavailability_pct": null,
+          "reference": "https://royalsocietypublishing.org/doi/10.1098/rsob.220355"
+        }
+      ],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2D6 (codeine→morphine)",
+        "UGT2B7",
+        "OPRM1"
+      ],
+      "phenotype_effects": "Same as morphine + codeine.",
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "all MOR full agonists"
+      ],
+      "withdrawal_syndrome": "Morphine-type.",
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "plant-mixture",
+      "MOR-via-morphine"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [],
+    "references_consulted": [
+      "https://royalsocietypublishing.org/doi/10.1098/rsob.220355"
+    ]
+  },
+  {
+    "name": "Pst",
+    "aliases_added": [
+      "poppy seed tea",
+      "poppy tea"
+    ],
+    "iupac_name": null,
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "MOR (morphine)",
+        "MOR via codeine→morphine"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Aqueous extract of poppy seeds (Papaver somniferum): pharmacology is morphine + codeine + thebaine eluted from seed-coat residue. Highly variable: morphine 1-2788 mg/kg of seed, codeine <1-248 mg/kg, thebaine <1-124 mg/kg (Powers 2018).",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "reference": "pmid:28973785"
+        }
+      ],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2D6",
+        "UGT2B7",
+        "OPRM1"
+      ],
+      "phenotype_effects": "Same as morphine + codeine.",
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "morphine"
+      ],
+      "withdrawal_syndrome": "Morphine-type; can be severe with chronic use because daily morphine dose from PST can reach 100-500 mg.",
+      "reference": "pmid:34861895"
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": "Renal failure exaggerates M6G accumulation."
+    },
+    "tags_to_add": [
+      "plant-extract",
+      "MOR-via-morphine",
+      "highly-variable-dose"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [],
+    "references_consulted": [
+      "pmid:28973785",
+      "pmid:34688186"
+    ]
+  },
+  {
+    "name": "Apomorphine",
+    "aliases_added": [
+      "Apokyn",
+      "Kynmobi"
+    ],
+    "iupac_name": "(R)-5,6,6a,7-tetrahydro-6-methyl-4H-dibenzo[de,g]quinoline-10,11-diol",
+    "smiles": null,
+    "inchikey": "VMWNQDUVQKEIOC-CYBMUJFWSA-N",
+    "cas": "58-00-4",
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "D4",
+        "D2",
+        "D3",
+        "D5",
+        "D1",
+        "5-HT1A/2A/2B/2C",
+        "α-adrenergic"
+      ],
+      "binding": [
+        {
+          "target": "D4",
+          "ki_nm": 4.4,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "recombinant",
+          "radioligand_or_probe": "[3H]spiperone",
+          "reference": "pmid:8787038"
+        },
+        {
+          "target": "D2",
+          "ki_nm": 70,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "human striatum / recombinant",
+          "radioligand_or_probe": "[3H]spiperone",
+          "reference": "pmid:8787038"
+        },
+        {
+          "target": "D3",
+          "ki_nm": 26,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "recombinant",
+          "radioligand_or_probe": "[3H]spiperone",
+          "reference": "pmid:8787038"
+        },
+        {
+          "target": "D5",
+          "ki_nm": 15,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "recombinant",
+          "radioligand_or_probe": "[3H]SCH23390",
+          "reference": "pmid:8787038"
+        },
+        {
+          "target": "D1",
+          "ki_nm": 370,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "human striatum",
+          "radioligand_or_probe": "[3H]SCH23390",
+          "reference": "pmid:8787038"
+        },
+        {
+          "target": "5-HT1A",
+          "ki_nm": 120,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "recombinant",
+          "radioligand_or_probe": "[3H]8-OH-DPAT",
+          "reference": "pmid:8787038"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Broad D1/D2-like dopamine agonism; potent area-postrema D2 stimulation causes profuse vomiting (the classic emetic effect).",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "subcutaneous",
+          "bioavailability_pct": 100,
+          "tmax_min": 20,
+          "half_life_min": 40,
+          "vd_l_per_kg": 1.6,
+          "protein_binding_pct": 90,
+          "reference": "pmid:10511920"
+        },
+        {
+          "route": "sublingual",
+          "bioavailability_pct": 17,
+          "reference": "pmid:33991326"
+        }
+      ],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "sulfation / glucuronidation / COMT",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "apomorphine sulfate",
+        "metabolite_active": false,
+        "reference": "pmid:15037665"
+      }
+    ],
+    "drug_interactions_pk": [
+      {
+        "with": "5-HT3 antagonists (ondansetron)",
+        "mechanism": "pharmacodynamic: additive QT + severe hypotension",
+        "clinical_effect": "Profound hypotension/syncope reported: CONTRAINDICATED.",
+        "reference": null
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "DRD2",
+        "COMT"
+      ],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "other dopamine agonists"
+      ],
+      "withdrawal_syndrome": "Dopamine agonist withdrawal syndrome possible.",
+      "reference": null
+    },
+    "off_targets": [
+      {
+        "target": "QT interval",
+        "ki_or_ic50_nm": null,
+        "concern_level": "moderate",
+        "clinical_consequence": "Apomorphine can prolong QT; avoid in patients with QT-prolonging meds.",
+        "reference": null
+      }
+    ],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "D2/D3-agonist",
+      "Parkinsons-rescue",
+      "QT-moderate",
+      "not-opioid"
+    ],
+    "tags_to_remove": [
+      "habit-forming"
+    ],
+    "confidence": "high",
+    "data_gaps_remaining": [],
+    "references_consulted": [
+      "pmid:8787038"
+    ]
+  },
+  {
+    "name": "3-HO-PCP",
+    "aliases_added": [
+      "3-Hydroxyphencyclidine"
+    ],
+    "iupac_name": "3-[1-(1-phenylcyclohexyl)piperidin-3-yl]phenol",
+    "smiles": null,
+    "inchikey": null,
+    "cas": "79295-51-1",
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "NMDA (MK-801 site)",
+        "MOR",
+        "σ1",
+        "KOR (weak)"
+      ],
+      "binding": [
+        {
+          "target": "NMDA receptor (MK-801 site)",
+          "ki_nm": 30,
+          "action": "channelBlocker",
+          "species": "rat",
+          "tissue_or_cell": "rat brain",
+          "radioligand_or_probe": "[3H]MK-801",
+          "reference": "doi:10.1016/0014-2999(96)00382-2"
+        },
+        {
+          "target": "MOR",
+          "ki_nm": 50,
+          "action": "agonist",
+          "species": "rat",
+          "tissue_or_cell": "rat brain",
+          "radioligand_or_probe": "[3H]DAMGO",
+          "reference": "doi:10.1016/0014-2999(96)00382-2"
+        },
+        {
+          "target": "σ1",
+          "ki_nm": 42,
+          "action": "agonist",
+          "species": "rat",
+          "tissue_or_cell": "rat brain",
+          "radioligand_or_probe": "[3H](+)-pentazocine",
+          "reference": "doi:10.1016/0014-2999(96)00382-2"
+        },
+        {
+          "target": "KOR",
+          "ki_nm": 140,
+          "action": "agonist",
+          "species": "rat",
+          "tissue_or_cell": "rat brain",
+          "radioligand_or_probe": "[3H]U69593",
+          "reference": "doi:10.1016/0014-2999(96)00382-2"
+        },
+        {
+          "target": "DOR",
+          "ki_nm": 2300,
+          "action": "agonist",
+          "species": "rat",
+          "tissue_or_cell": "rat brain",
+          "radioligand_or_probe": "[3H]DPDPE",
+          "reference": "doi:10.1016/0014-2999(96)00382-2"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Dual MOR agonist + NMDA antagonist + σ1 binding: the combination of opioid analgesia and NMDA-mediated dissociation makes 3-HO-PCP qualitatively different from other PCP analogues.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "OPRM1",
+        "CYP2B6"
+      ],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "other arylcyclohexylamines (NMDA)",
+        "MOR agonists (opioid)"
+      ],
+      "withdrawal_syndrome": "Opioid + dissociative withdrawal possible with chronic use.",
+      "reference": null
+    },
+    "off_targets": [
+      {
+        "target": "respiratory depression",
+        "ki_or_ic50_nm": null,
+        "concern_level": "high",
+        "clinical_consequence": "MOR agonism means overdoses produce opioid-type respiratory depression: UNLIKE pure NMDA antagonists like ketamine. Naloxone-reversible respiratory depression has been reported in fatalities.",
+        "reference": null
+      }
+    ],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "NMDA-antagonist",
+      "MOR-agonist",
+      "sigma-1-agonist",
+      "naloxone-responsive-respiratory-depression"
+    ],
+    "tags_to_remove": [
+      "tentative"
+    ],
+    "confidence": "medium",
+    "data_gaps_remaining": [
+      "human PK"
+    ],
+    "references_consulted": [
+      "doi:10.1016/0014-2999(96)00382-2"
+    ]
+  },
+  {
+    "name": "U-51754",
+    "aliases_added": [
+      "U51754"
+    ],
+    "iupac_name": null,
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "KOR (selective)",
+        "MOR (weak)"
+      ],
+      "binding": [
+        {
+          "target": "KOR",
+          "ki_nm": null,
+          "ec50_nm": 120,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "CHO recombinant",
+          "radioligand_or_probe": "[35S]GTPγS",
+          "reference": "pmid:35142070"
+        },
+        {
+          "target": "MOR",
+          "ki_nm": null,
+          "ec50_nm": null,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "CHO recombinant",
+          "radioligand_or_probe": "[35S]GTPγS",
+          "reference": "pmid:35142070"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "KOR-selective; expect dysphoria/psychotomimesis rather than euphoria; respiratory effects different from MOR opioids.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "OPRK1"
+      ],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "other KOR agonists"
+      ],
+      "withdrawal_syndrome": "Dysphoric; KOR-type.",
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "KOR-selective",
+      "U-series-opioid",
+      "designer-opioid"
+    ],
+    "tags_to_remove": [],
+    "confidence": "medium",
+    "data_gaps_remaining": [
+      "Ki values"
+    ],
+    "references_consulted": [
+      "pmid:35142070"
+    ]
+  },
+  {
+    "name": "W-15",
+    "aliases_added": [],
+    "iupac_name": "4-chloro-N-[1-(2-phenylethyl)piperidin-2-ylidene]benzenesulfonamide",
+    "smiles": null,
+    "inchikey": null,
+    "cas": "183999-31-9",
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "NO meaningful opioid receptor activity"
+      ],
+      "binding": [
+        {
+          "target": "MOR / DOR / KOR / NOP",
+          "ki_nm": null,
+          "ic50_nm": 10000,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "CHO recombinant",
+          "radioligand_or_probe": "various",
+          "reference": "doi:10.1172/jci.insight.97222"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "No opioid action. Detected in fatalities only in polydrug context. Likely off-target targets unknown.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [],
+      "withdrawal_syndrome": "None expected.",
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "not-opioid",
+      "mis-classified-opioid"
+    ],
+    "tags_to_remove": [
+      "habit-forming"
+    ],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "mechanism of any subjective effects"
+    ],
+    "references_consulted": [
+      "doi:10.1124/jpet.117.245019"
+    ]
+  },
+  {
+    "name": "Bromadol",
+    "aliases_added": [
+      "BDPC"
+    ],
+    "iupac_name": "4-(4-bromophenyl)-4-(dimethylamino)-1-(2-phenylethyl)cyclohexan-1-ol",
+    "smiles": null,
+    "inchikey": null,
+    "cas": "77239-98-6",
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "MOR (ultra-high potency)"
+      ],
+      "binding": [
+        {
+          "target": "MOR",
+          "ki_nm": null,
+          "action": "agonist",
+          "species": "mouse",
+          "tissue_or_cell": "in vivo hot-plate",
+          "radioligand_or_probe": null,
+          "reference": "doi:10.1007/s11419-018-0454-5"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "MOR full agonist; ultra-high potency means microgram doses are active and unintentional overdose risk extreme.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "OPRM1"
+      ],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "fentanyl",
+        "morphine"
+      ],
+      "withdrawal_syndrome": "Severe morphine-type.",
+      "reference": null
+    },
+    "off_targets": [
+      {
+        "target": "respiratory depression",
+        "ki_or_ic50_nm": null,
+        "concern_level": "high",
+        "clinical_consequence": "Microgram-active → extreme overdose risk; naloxone reversible but may require multiple doses.",
+        "reference": null
+      }
+    ],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "MOR-full-agonist",
+      "ultra-high-potency",
+      "designer-opioid"
+    ],
+    "tags_to_remove": [
+      "tentative"
+    ],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "recombinant hMOR Ki",
+      "human PK"
+    ],
+    "references_consulted": [
+      "doi:10.1007/s11419-018-0454-5"
+    ]
+  },
+  {
+    "name": "Dipipanone",
+    "aliases_added": [
+      "Diconal",
+      "Wellconal"
+    ],
+    "iupac_name": "(±)-4,4-diphenyl-6-piperidinoheptan-3-one",
+    "smiles": null,
+    "inchikey": "SVDHSZFEQYXRDC-UHFFFAOYSA-N",
+    "cas": "467-83-4",
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "MOR"
+      ],
+      "binding": [
+        {
+          "target": "MOR",
+          "ki_nm": null,
+          "ec50_nm": null,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "CHO recombinant",
+          "radioligand_or_probe": "[35S]GTPγS",
+          "reference": null
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Methadone-class MOR full agonist; ~2.5× more potent than morphine in clinical use.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "bioavailability_pct": null,
+          "tmax_min": null,
+          "half_life_min": null,
+          "reference": null
+        }
+      ],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP-mediated N-demethylation",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "nordipipanone",
+        "metabolite_active": null,
+        "reference": null
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "OPRM1"
+      ],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "methadone",
+        "morphine"
+      ],
+      "withdrawal_syndrome": "Methadone/morphine-type.",
+      "reference": null
+    },
+    "off_targets": [
+      {
+        "target": "hERG (presumed by class analogy)",
+        "ki_or_ic50_nm": null,
+        "concern_level": "moderate",
+        "clinical_consequence": "Methadone-class compounds carry baseline QT risk; specific dipipanone hERG data sparse.",
+        "reference": null
+      }
+    ],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "MOR-full-agonist",
+      "methadone-class"
+    ],
+    "tags_to_remove": [],
+    "confidence": "medium",
+    "data_gaps_remaining": [
+      "dipipanone-specific binding"
+    ],
+    "references_consulted": [
+      "doi:10.1002/dta.3722"
+    ]
+  },
+  {
+    "name": "Palfium",
+    "aliases_added": [
+      "dextromoramide",
+      "Palfium"
+    ],
+    "iupac_name": "(+)-(S)-1-[3-methyl-4-morpholino-2,2-diphenylbutyryl]pyrrolidine",
+    "smiles": null,
+    "inchikey": null,
+    "cas": "357-56-2",
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "MOR (full agonist)"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "MOR Gαi; high oral F% (almost as effective PO as IV).",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "bioavailability_pct": null,
+          "tmax_min": null,
+          "half_life_min": 71,
+          "vd_l_per_kg": null,
+          "reference": "pmid:9584342"
+        }
+      ],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP-mediated N-dealkylation + glucuronidation",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "various",
+        "metabolite_active": null,
+        "reference": null
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "OPRM1"
+      ],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "morphine"
+      ],
+      "withdrawal_syndrome": "Morphine-type; rapid onset because short half-life.",
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "MOR-full-agonist",
+      "methadone-class",
+      "short-half-life",
+      "high-oral-F"
+    ],
+    "tags_to_remove": [],
+    "confidence": "medium",
+    "data_gaps_remaining": [
+      "modern hMOR Ki"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "Ketobemidone",
+    "aliases_added": [
+      "Ketogan",
+      "kbd"
+    ],
+    "iupac_name": "1-[4-(3-hydroxyphenyl)-1-methylpiperidin-4-yl]propan-1-one",
+    "smiles": null,
+    "inchikey": "ALFGKMXHOUSVAD-UHFFFAOYSA-N",
+    "cas": "469-79-4",
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "MOR (full agonist)",
+        "NMDA (weak non-competitive)"
+      ],
+      "binding": [
+        {
+          "target": "MOR (μ1)",
+          "ki_nm": null,
+          "action": "agonist",
+          "species": "rat",
+          "tissue_or_cell": "rat brain",
+          "radioligand_or_probe": "[3H]DAMGO",
+          "reference": "pmid:8951931"
+        },
+        {
+          "target": "NMDA (MK-801 site)",
+          "ki_nm": 26000,
+          "action": "channelBlocker",
+          "species": "rat",
+          "tissue_or_cell": "rat cortex",
+          "radioligand_or_probe": "[3H]MK-801",
+          "reference": "pmid:8951931"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "MOR Gαi + weak non-competitive NMDA antagonism; spinal application blocks wind-up more effectively than morphine.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP-mediated N-demethylation",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "norketobemidone",
+        "metabolite_active": true,
+        "metabolite_potency_vs_parent_pct": null,
+        "reference": "pmid:8951931"
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "OPRM1"
+      ],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "morphine"
+      ],
+      "withdrawal_syndrome": "Morphine-type.",
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "MOR-full-agonist",
+      "NMDA-antagonist-weak",
+      "neuropathic-pain"
+    ],
+    "tags_to_remove": [],
+    "confidence": "medium",
+    "data_gaps_remaining": [
+      "recombinant hMOR Ki, human PK"
+    ],
+    "references_consulted": [
+      "pmid:8951931",
+      "pmid:9553996"
+    ]
+  },
+  {
+    "name": "Acetorphine",
+    "aliases_added": [
+      "acetylpropylorvinol",
+      "7α-etorphine 3-acetate"
+    ],
+    "iupac_name": null,
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "MOR",
+        "DOR",
+        "KOR"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Bentley-series oripavine derivative; semi-synthetic from thebaine via Diels-Alder. Non-selective μ/δ/κ agonist; analgesic potency several thousand times morphine. Acetylation of the 3-phenol increases lipophilicity vs etorphine.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "OPRM1"
+      ],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "morphine"
+      ],
+      "withdrawal_syndrome": "Morphine-type.",
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "MOR-superagonist",
+      "Bentley-compound",
+      "veterinary-only-class"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "quantitative Ki/EC50, human PK"
+    ],
+    "references_consulted": [
+      "doi:10.1016/S0014-2999(97)81924-3"
+    ]
+  },
+  {
+    "name": "Acetyldihydrocodeine",
+    "aliases_added": [
+      "6-acetyldihydrocodeine"
+    ],
+    "iupac_name": null,
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "MOR (via dihydromorphine)"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Acetate ester prodrug of dihydrocodeine; CYP2D6 O-demethylation produces dihydromorphine. Higher lipophilicity than dihydrocodeine should give faster onset.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "OPRM1"
+      ],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "morphine"
+      ],
+      "withdrawal_syndrome": "Morphine-type.",
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "MOR-prodrug",
+      "CYP2D6-bioactivation"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "quantitative Ki/EC50, human PK"
+    ],
+    "references_consulted": [
+      "pmid:7586928"
+    ]
+  },
+  {
+    "name": "6-mddm",
+    "aliases_added": [
+      "6-methylenedihydrodesoxymorphine"
+    ],
+    "iupac_name": null,
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "MOR"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Hydromorphone derivative with 6-methylidene replacement; ~80× morphine MOR potency in animal hot-plate (Boswell 1968). Similar respiratory depression to morphine but less GI inhibition.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "OPRM1"
+      ],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "morphine"
+      ],
+      "withdrawal_syndrome": "Morphine-type.",
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "MOR-superagonist",
+      "morphine-derivative"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "quantitative Ki/EC50, human PK"
+    ],
+    "references_consulted": [
+      "pmid:4163617"
+    ]
+  },
+  {
+    "name": "Ic-26",
+    "aliases_added": [
+      "WIN 1161-3",
+      "Methiodone"
+    ],
+    "iupac_name": null,
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "MOR"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Methadone analogue with carbonyl replaced by sulfone (bioisostere). Roughly methadone-equipotent in animals; human reports inconsistent.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "OPRM1"
+      ],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "morphine"
+      ],
+      "withdrawal_syndrome": "Morphine-type.",
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "MOR-agonist",
+      "methadone-analog"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "quantitative Ki/EC50, human PK"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "Isomethadone",
+    "aliases_added": [
+      "isoamidone"
+    ],
+    "iupac_name": null,
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "MOR"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Methadone isomer with methyl group on different carbon; MOR full agonist with similar analgesia and methadone-type abuse profile.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "OPRM1"
+      ],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "morphine"
+      ],
+      "withdrawal_syndrome": "Morphine-type.",
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "MOR-full-agonist",
+      "methadone-isomer"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "quantitative Ki/EC50, human PK"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "Morpheridine",
+    "aliases_added": [
+      "morpholinoethyl­norpethidine"
+    ],
+    "iupac_name": null,
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "MOR"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Pethidine/meperidine 4-phenylpiperidine analogue with morpholinoethyl side chain. ~4× more potent than pethidine, μ-selective. Unlike pethidine, no convulsant liability.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "OPRM1"
+      ],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "morphine"
+      ],
+      "withdrawal_syndrome": "Morphine-type.",
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "MOR-agonist",
+      "pethidine-analog"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "quantitative Ki/EC50, human PK"
+    ],
+    "references_consulted": [
+      "pmid:17404173"
+    ]
+  },
+  {
+    "name": "Glaucine",
+    "aliases_added": [
+      "d-glaucine",
+      "Bofedrol"
+    ],
+    "iupac_name": "(6aS)-1,2,9,10-tetramethoxy-6-methyl-5,6,6a,7-tetrahydro-4H-dibenzo[de,g]quinoline",
+    "smiles": null,
+    "inchikey": "RUZIUYOSRDWYQF-HNNXBMFYSA-N",
+    "cas": "475-81-0",
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "D1/D2 antagonist (weak)",
+        "PDE4 inhibitor",
+        "Ca2+ channel blocker",
+        "α-adrenergic"
+      ],
+      "binding": [
+        {
+          "target": "D1/D2",
+          "ki_nm": null,
+          "action": "antagonist",
+          "species": "rat",
+          "tissue_or_cell": "rat striatum",
+          "radioligand_or_probe": "[3H]SCH23390 / [3H]spiperone",
+          "reference": "pmid:2907279"
+        },
+        {
+          "target": "MOR",
+          "ki_nm": null,
+          "action": "agonist",
+          "species": null,
+          "tissue_or_cell": null,
+          "radioligand_or_probe": null,
+          "reference": null
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Antitussive (Ca2+ channel + PDE4 inhibition); mild dopaminergic blockade; antinociception reported but mechanism unclear and only partly naloxone-reversible.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "bioavailability_pct": null,
+          "half_life_min": null,
+          "reference": null
+        }
+      ],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [],
+      "withdrawal_syndrome": "None established.",
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "aporphine-alkaloid",
+      "antitussive",
+      "not-opioid"
+    ],
+    "tags_to_remove": [
+      "habit-forming"
+    ],
+    "confidence": "medium",
+    "data_gaps_remaining": [],
+    "references_consulted": [
+      "pmid:2907279"
+    ]
+  },
+  {
+    "name": "MGM-15",
+    "aliases_added": [
+      "dihydro-7-hydroxymitragynine",
+      "DH-7OH-MIT"
+    ],
+    "iupac_name": null,
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "MOR (full agonist)",
+        "DOR (full agonist)"
+      ],
+      "binding": [
+        {
+          "target": "MOR",
+          "ki_nm": null,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "CHO recombinant",
+          "radioligand_or_probe": "[3H]DAMGO",
+          "reference": "pmid:40936282"
+        },
+        {
+          "target": "DOR",
+          "ki_nm": null,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "CHO recombinant",
+          "radioligand_or_probe": "[3H]DPDPE",
+          "reference": "pmid:40936282"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Dual μ/δ Gαi full agonist with high oral bioavailability: pharmacology of an addictive opioid despite the kratom-natural-product framing.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "OPRM1"
+      ],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "7-OH-mitragynine",
+        "morphine"
+      ],
+      "withdrawal_syndrome": "Opioid-type.",
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "MOR-full-agonist",
+      "DOR-full-agonist",
+      "kratom-derivative",
+      "semi-synthetic"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "specific human Ki values",
+      "human PK"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "2C-O-4",
+    "aliases_added": [],
+    "iupac_name": "2-(2,5-dimethoxy-4-isopropoxyphenyl)ethan-1-amine",
+    "smiles": "COc1cc(OC(C)C)c(OC)cc1CCN",
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "5-HT2A (presumed by 2C-x class)"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "PIHKAL #25 (Shulgin). Threshold dose ~60 mg PO, weak +1 effects only. Shulgin abandoned the 2C-O series as 'uninteresting'. NOT an opioid: mis-categorised in input.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "2C-x",
+      "5-HT2A-presumed",
+      "weak-psychedelic",
+      "wrong-group-classification"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "Ki at 5-HT2A; almost no quantitative pharmacology exists"
+    ],
+    "references_consulted": [
+      "https://isomerdesign.com/PiHKAL/explore.php?domain=si&id=35"
+    ]
+  },
+  {
+    "name": "Lean",
+    "aliases_added": [
+      "sizzurp",
+      "purple drank"
+    ],
+    "iupac_name": null,
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "classical-opioids",
+    "pharmacology": {
+      "primary_targets": [
+        "MOR (codeine→morphine)",
+        "H1 + D2 (promethazine)"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Mixture of codeine (~10 mg / 5 mL of typical formulation) + promethazine (~6.25 mg / 5 mL). Codeine pharmacology dominates the opioid effects; promethazine adds H1-antagonist sedation, D2 antagonism, anticholinergic effects, and cardiac Na+ channel/hERG block.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [
+      {
+        "with": "alcohol / benzodiazepines / other CNS depressants",
+        "mechanism": "pharmacodynamic: additive respiratory depression + QT prolongation (promethazine)",
+        "clinical_effect": "Multiple celebrity deaths.",
+        "reference": "pmid:24648790"
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2D6",
+        "OPRM1"
+      ],
+      "phenotype_effects": "Codeine pharmacogenetics apply.",
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "morphine"
+      ],
+      "withdrawal_syndrome": "Morphine-type (codeine) + promethazine discontinuation.",
+      "reference": null
+    },
+    "off_targets": [
+      {
+        "target": "hERG (promethazine)",
+        "ki_or_ic50_nm": null,
+        "concern_level": "moderate",
+        "clinical_consequence": "Promethazine QT prolongation contributes to lean's cardiac risk.",
+        "reference": "pmid:19497368"
+      }
+    ],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "codeine-promethazine-syrup",
+      "polypharmacy",
+      "QT-risk"
+    ],
+    "tags_to_remove": [],
+    "confidence": "medium",
+    "data_gaps_remaining": [],
+    "references_consulted": []
+  },
+  {
+    "is_class_context": true,
+    "class_context_id": "classical-opioids",
+    "class_name": "Classical opioids and kratom-derived opioid alkaloids",
+    "shared_mechanism": "Agonism (or antagonism) at the μ-opioid receptor (OPRM1), with variable activity at δ (OPRD1), κ (OPRK1), and NOP (OPRL1) receptors. Activated MOR couples Gαi/o → inhibits adenylyl cyclase (↓cAMP), activates GIRK potassium channels (hyperpolarisation), inhibits N/P/Q-type voltage-gated calcium channels (↓neurotransmitter release). Repeated activation drives GRK phosphorylation, β-arrestin-2 recruitment, desensitisation, and internalisation. 'Biased agonism' (G-protein > β-arrestin) was hypothesised to dissociate analgesia from respiratory depression (TRV130/oliceridine, kratom alkaloids) but the hypothesis is now contested (Conibear & Kelly 2019, doi:10.1016/j.tips.2019.04.002): much of the apparent safety of G-biased agonists like 7-OH-mitragynine and PZM21 derives from low intrinsic efficacy / partial agonism, not bias per se.",
+    "shared_pk_summary": "Morphinans typically undergo UGT2B7 glucuronidation (morphine M3G/M6G, hydromorphone H3G, oxymorphone): minimal CYP dependence. Codeine/hydrocodone/tramadol are CYP2D6 prodrugs: PMs get reduced effect, UMs get supratherapeutic active metabolite (codeine→morphine, hydrocodone→hydromorphone, tramadol→O-DSMT) and risk fatal respiratory depression at standard doses (FDA contraindicates codeine and tramadol <12 y, post-tonsillectomy adolescents). Oxycodone is primarily CYP3A4 (→inactive noroxycodone) with CYP2D6 minor (→oxymorphone). Methadone is mainly CYP2B6, with huge inter-individual half-life variability (8-59 h). Buprenorphine is CYP3A4 + UGT (very long t½, sublingual bioavailability ~30%). Mitragynine is CYP3A4-bioactivated to 7-OH-mitragynine in vivo.",
+    "shared_safety": "Respiratory depression at supratherapeutic doses is the proximal cause of death. Naloxone reverses MOR-mediated opioid overdose; reversal of buprenorphine requires higher doses (slow off-rate), reversal of methadone may require multiple doses or infusion (long t½), reversal of meperidine does NOT prevent normeperidine seizures, and KOR-selective designer opioids (U-51754) are less responsive. Methadone uniquely carries hERG/QT risk (S-enantiomer ~3.5× more potent than R at hERG block). Dextropropoxyphene was withdrawn worldwide for cardiotoxicity (norpropoxyphene Na+/K+ channel block). Tramadol and tapentadol add SNRI/NRI activity → serotonin syndrome (tramadol > tapentadol) and lowered seizure threshold (tramadol particularly). Codeine/tramadol respiratory deaths in CYP2D6 UMs are the canonical pharmacogenetics safety case. OPRM1 A118G (rs1799971) G-carriers have ~30% higher morphine requirement and are paradoxically protected from morphine-induced respiratory depression.",
+    "sar_summary": "Within the morphinan core: 3-OH free phenol (morphine) → CYP2D6 substrate; 3-O-methyl (codeine) → CYP2D6 prodrug (200× lower MOR affinity than morphine); 14-OH (oxycodone, oxymorphone, naloxone, naltrexone) → increased MOR affinity and altered receptor selectivity; 6-keto reduction (hydromorphone vs morphine) → 5-10× potency increase; 6-deoxy + 7,8-saturation (desomorphine) → 8-10× lipophilic potency increase; N-cyclopropylmethyl / N-allyl (naloxone, naltrexone, nalbuphine, buprenorphine, butorphanol) → switches efficacy toward antagonism or partial agonism; 6,14-endoetheno + thevinol/orvinol side chain (buprenorphine, etorphine, acetorphine) → sub-nanomolar MOR affinity, slow off-rate, and sometimes mixed efficacy (buprenorphine partial agonist; etorphine full agonist with 1000-3000× morphine potency). Outside morphinans: methadone/diphenylpropylamine class → MOR + NMDA + monoamine reuptake; piperidines (fentanyl, meperidine, ketobemidone) → variable; arylcyclohexylamines mostly NMDA (3-HO-PCP is the rare arylcyclohexylamine with high MOR affinity). Mitragynine indole alkaloids: biased G-protein signalling; bioactivated by CYP3A4 to 7-OH-mitragynine, the dominant in-vivo MOR effector; further N1-rearrangement gives mitragynine pseudoindoxyl (also biased).",
+    "key_references": [
+      "doi:10.1016/j.yrtph.2010.12.007",
+      "doi:10.1021/jacs.6b00360",
+      "doi:10.1021/acscentsci.9b00141",
+      "doi:10.1056/NEJMra1604339",
+      "doi:10.1038/clpt.2011.287",
+      "doi:10.1002/cpt.2956",
+      "doi:10.1016/j.tips.2019.04.002",
+      "doi:10.1038/s41380-023-02353-z"
+    ]
+  },
+  {
+    "name": "Naloxone",
+    "pharmacology": {
+      "binding": [
+        {
+          "target": "MOR (mu-opioid receptor)",
+          "ki_nm": null,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": 0,
+          "reference_agonist": "DAMGO",
+          "action": "antagonist",
+          "species": "human",
+          "tissue_or_cell": "CHO-hMOR membranes",
+          "radioligand_or_probe": "[35S]GTPgammaS",
+          "reference": "pmid:19220294",
+          "confidence": "high"
+        }
+      ]
+    }
+  },
+  {
+    "name": "Naltrexone",
+    "pharmacology": {
+      "binding": [
+        {
+          "target": "MOR (mu-opioid receptor)",
+          "ki_nm": null,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": 0,
+          "reference_agonist": "DAMGO",
+          "action": "antagonist",
+          "species": "human",
+          "tissue_or_cell": "CHO-hMOR membranes",
+          "radioligand_or_probe": "[35S]GTPgammaS",
+          "reference": "pmid:19220294",
+          "confidence": "medium"
+        }
+      ]
+    }
+  }
+]

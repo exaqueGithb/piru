@@ -1,0 +1,54 @@
+{
+  "name": "Droperidol",
+  "aliases": [
+    "Inapsine"
+  ],
+  "category": "Gastrointestinal",
+  "defaultRoute": "intravenous",
+  "routes": [
+    {
+      "route": "intravenous",
+      "unit": "mg",
+      "duration": {
+        "onset": {
+          "min": 3,
+          "max": 10
+        },
+        "peak": {
+          "min": 10,
+          "max": 20
+        },
+        "offset": {
+          "min": 120,
+          "max": 360
+        },
+        "total": {
+          "min": 120,
+          "max": 480
+        }
+      }
+    }
+  ],
+  "effects": [
+    "Butyrophenone D2 antagonist — potent sedation and antiemetic",
+    "Used for PONV, procedural sedation, refractory migraine, acute agitation",
+    "Profound sedation, QT prolongation (FDA black box warning)",
+    "EPS including akathisia; neuroleptic malignant syndrome possible",
+    "Dysphoria — described by some patients as deeply unpleasant dissociative state"
+  ],
+  "halfLifeMinutes": 120,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Droperidol",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/3168"
+  ],
+  "tags": [
+    "antiemetic",
+    "dopamine-antagonist",
+    "D2-antagonist",
+    "butyrophenone",
+    "sedating",
+    "QT-prolonging",
+    "EPS-risk",
+    "prescription-only"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Nadolol",
+  "aliases": [
+    "Corgard"
+  ],
+  "category": "Cardiovascular",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Non-selective beta-blocker with very long duration",
+    "Slows heart rate and lowers blood pressure",
+    "Minimal CNS penetration (hydrophilic) — less CNS side effects than propranolol",
+    "Reduces tremor and anxiety symptoms"
+  ],
+  "halfLifeMinutes": 1200,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Nadolol",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/39147"
+  ],
+  "tags": [
+    "beta-blocker",
+    "non-selective",
+    "antihypertensive",
+    "prescription-only"
+  ]
+}

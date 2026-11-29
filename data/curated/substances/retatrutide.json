@@ -1,0 +1,95 @@
+{
+  "name": "Retatrutide",
+  "aliases": [
+    "LY3437943"
+  ],
+  "category": "Peptide",
+  "defaultRoute": "subcutaneous",
+  "routes": [
+    {
+      "route": "subcutaneous",
+      "unit": "mg",
+      "doses": {
+        "threshold": 0.5,
+        "light": {
+          "lower": 1.0,
+          "upper": 2.0
+        },
+        "common": {
+          "lower": 4.0,
+          "upper": 8.0
+        },
+        "strong": {
+          "lower": 8.0,
+          "upper": 12.0
+        },
+        "heavy": 12.0
+      },
+      "durationOfAction": {
+        "min": 7,
+        "max": 14,
+        "unit": "days"
+      }
+    },
+    {
+      "route": "subcutaneous",
+      "unit": "mg",
+      "doses": {},
+      "protocolDosing": {
+        "lowAmount": 1,
+        "highAmount": 12,
+        "frequency": "once weekly",
+        "notes": "investigational triple GIP+GLP-1+glucagon agonist (LY3437943); t½ ~6 days; trial titration up to 12 mg weekly"
+      },
+      "durationOfAction": {
+        "min": 7,
+        "max": 14,
+        "unit": "days"
+      }
+    }
+  ],
+  "effects": [
+    "Triple agonist: GLP-1 + GIP + glucagon receptors — investigational, not FDA approved",
+    "Phase 2 trial: ~24% body weight reduction at 12 mg over 48 weeks — highest reported for any obesity drug",
+    "Glucagon component increases energy expenditure beyond appetite suppression alone",
+    "GI side effects (nausea, vomiting, diarrhea) similar to or slightly greater than tirzepatide",
+    "Long half-life ~6 days enables once-weekly dosing",
+    "Currently in Phase 3 trials (TRIUMPH program); not available outside trials"
+  ],
+  "halfLifeMinutes": 8640,
+  "halfLifeSource": "pmid:39724554",
+  "halfLifeEvidence": {
+    "quote": "its mean half-life of approximately 6 days supported a once-weekly dosing",
+    "section": "Abstract",
+    "identity": "title/abstract names the substance ('retatrutide')",
+    "value": "6 days",
+    "accessed": "2026-10-30",
+    "via": "haiku-assisted 2026-10-30"
+  },
+  "sources": [
+    "https://www.nejm.org/doi/10.1056/NEJMoa2301972",
+    "https://en.wikipedia.org/wiki/Retatrutide",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/2723944"
+  ],
+  "tags": [
+    "peptide",
+    "GLP-1-agonist",
+    "GIP-agonist",
+    "research-chemical",
+    "anti-obesity",
+    "weight-loss"
+  ],
+  "molarMass": 4731,
+  "peptideProfile": {
+    "sequence": null,
+    "suppliedForm": "solution",
+    "typicalVialMg": null,
+    "reconstitutionSolvent": null,
+    "storage": {
+      "temperature": "refrigerate",
+      "lightSensitive": true,
+      "reconstitutedStabilityDays": null
+    },
+    "iuPerMg": null
+  }
+}

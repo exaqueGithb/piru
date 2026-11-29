@@ -1,0 +1,152 @@
+import Foundation
+
+/// What to call a logged dose.
+///
+/// The one place the title precedence lives.
+/// Every in-app surface that renders a dose's name resolves here, so the
+/// journal, session detail, entry detail, the Live Activity, and the PDF all
+/// answer the same question the same way.
+///
+/// ```
+/// 1. User relabel        — explicit standing intent, always wins
+/// 2. Product name        — the user's word at capture ("Concerta", "Vyvanse")
+/// 3. Composed form title — the catalog's, for the form the dose recorded
+/// 4. displayNameSnapshot — locale-stable anchor, for catalog misses
+/// 5. Raw substance       — never dropped
+/// ```
+///
+/// **Not for identity-poor surfaces.** The widgets can't reach the catalog, so
+/// they read ``DoseEntry/displayNameSnapshot`` directly instead of resolving
+/// here — see `RecentDoseWidget`. In-app the snapshot is a *fallback*, never the
+/// source: it is deliberately canonical, region-unresolved, and un-relabeled, so
+/// rendering it directly would show "Acetaminophen" to a Paracetamol region and
+/// drop the user's relabel.
+enum DoseTitle {
+    /// The dose's title, resolved live.
+    ///
+    /// Resolves through ``SubstanceLibrary/lookup(_:)`` — a dict hit over
+    /// the warm batch cache — never `lookupByNameOrAlias`, which is ~21 SQL per
+    /// substance on a cold cache. Cheap enough for a memoized derive layer;
+    /// **not** cheap enough for a row `body`. Call it from `JournalModel.derived`
+    /// or a `DayEntryCore` builder, not from a view.
+    @MainActor
+    static func resolve(for entry: DoseEntry) -> String {
+        resolve(
+            substance: entry.substance, productName: entry.productName,
+            namesForm: entry.namesAForm, isomer: entry.isomer, releaseForm: entry.releaseForm,
+            saltForm: entry.saltForm, snapshot: entry.displayNameSnapshot,
+        )
+    }
+
+    /// The same title from a dose's plain fields, for a dose that is not a
+    /// ``DoseEntry`` — a quick-log card, say.
+    ///
+    /// - Parameters:
+    ///   - name: The name or alias the dose was logged under.
+    ///   - namesForm: Whether the dose records a form distinct from the default
+    ///     (``DoseEntry/namesAForm``); only then does the title compose.
+    ///   - esterParentUID: The parent UID the ester check runs against, when the
+    ///     caller holds a better one than the catalog lookup's.
+    @MainActor
+    static func resolve(
+        substance name: String,
+        productName: String?,
+        namesForm: Bool,
+        isomer: String?,
+        releaseForm: String?,
+        saltForm: String?,
+        snapshot: String? = nil,
+        esterParentUID: String? = nil,
+    ) -> String {
+        let substance = SubstanceLibrary.lookup(name)
+        // Resolve to the canonical name *first*, then ask about a relabel. The
+        // relabel table is canonical-name-keyed while the catalog resolves names
+        // or aliases, so looking up the raw string would miss the relabel on any
+        // dose logged under an alias.
+        let canonical = substance?.name ?? name
+
+        // 1. A relabel is a standing "always call this X" and outranks everything,
+        //    including regionalization. `displayTitle` resolves the regional
+        //    variant ahead of the relabel the overlay injects into `displayName`,
+        //    so the order is enforced here, for dose titles only; the library and
+        //    inventory keep `displayTitle`'s order (a known tension, spec §Non-goals).
+        if let relabel = CustomSubstanceStore.shared.relabel(forCanonicalName: canonical) {
+            return relabel
+        }
+
+        // 2. The user's own word. Outranked only by a relabel, because "this dose
+        //    was Concerta" is a weaker claim than "always call this X".
+        if let product = productName?.trimmingCharacters(in: .whitespaces), !product.isEmpty {
+            return product
+        }
+
+        // 3. The catalog's title for the form this dose recorded — "Esketamine"
+        //    for a picked isomer, "Methylphenidate XR" for a recovered brand.
+        //    Safe to render only because an unmodeled form draws no
+        //    contradicting curve.
+        let base: String = if namesForm, let composed = SubstanceLibrary.formTitle(
+            for: canonical, isomer: isomer, release: releaseForm,
+        ) {
+            composed
+        } else if let substance {
+            // 4/5. No facets: the catalog's plain (regionalized) title, else the
+            //      snapshot for a substance the catalog no longer knows, else the
+            //      string the dose was logged under — which is never dropped.
+            substance.displayTitle
+        } else if let snapshot = snapshot?.trimmingCharacters(in: .whitespaces), !snapshot.isEmpty {
+            snapshot
+        } else {
+            name
+        }
+
+        // Fold an injectable ester into the name — "Estradiol Valerate". Only an
+        // ester on `saltForm`, not a mineral salt (which stays a chip), and never
+        // over a relabel/product name above.
+        if SubstanceStore.shared.isEster(saltForm, forParentUID: esterParentUID ?? substance?.substanceUID),
+           let ester = saltForm, !base.localizedCaseInsensitiveContains(ester) {
+            return "\(base) \(ester)"
+        }
+        return base
+    }
+
+    /// The locale-stable identity anchor to persist on a dose —
+    /// ``DoseEntry/displayNameSnapshot``.
+    ///
+    /// Deliberately **canonical**: never region-resolved (Acetaminophen, not
+    /// Paracetamol) and never relabeled. It is what the identity-poor surfaces
+    /// read (widgets, which can't reach the catalog) and what in-app rendering
+    /// falls back to when the catalog no longer knows a substance. Regionalizing
+    /// it would also be impossible to undo later — `RegionalSubstanceName` keys on
+    /// a canonical substance name, and "Methylphenidate XR" is not one.
+    ///
+    /// Every write site must call this: composing the answer independently per
+    /// call site risks inconsistent snapshots for the same substance — e.g. one
+    /// path capturing only the isomer's name while another captures the full
+    /// composed title for the same Concerta dose.
+    @MainActor
+    static func snapshot(canonicalName: String, isomer: String?, releaseForm: String?) -> String? {
+        SubstanceLibrary.formTitle(for: canonicalName, isomer: isomer, release: releaseForm)
+            ?? SubstanceLibrary.lookup(canonicalName)?.name
+    }
+}
+
+extension DoseEntry {
+    /// A dose of the med `item`, logged in the app: its full identity plus the
+    /// ``DoseTitle/snapshot(canonicalName:isomer:releaseForm:)`` every write site
+    /// records. `slotMinutes` is the reminder slot it was checked off for.
+    @MainActor
+    static func medication(_ item: DailyDoseItem, at timestamp: Date, slotMinutes: Int? = nil) -> DoseEntry {
+        DoseEntry(
+            medication: item, timestamp: timestamp, slotMinutes: slotMinutes,
+            displayNameSnapshot: DoseTitle.snapshot(canonicalName: item.substance, isomer: item.isomer, releaseForm: item.releaseForm),
+        )
+    }
+
+    /// Whether this dose records a form distinct from the substance's default —
+    /// a picked isomer or a named release form. Drives whether a title composes
+    /// (``DoseTitle``) rather than reading the plain catalog title.
+    nonisolated var namesAForm: Bool {
+        let namesIsomer = (isomer?.isEmpty == false) && isomer != "0"
+        return namesIsomer || namesUnmodeledForm
+    }
+}

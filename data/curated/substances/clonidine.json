@@ -1,0 +1,33 @@
+{
+  "name": "Clonidine",
+  "aliases": [
+    "Catapres",
+    "Catapres-TTS",
+    "Kapvay",
+    "Duraclon",
+    "Nexiclon XR"
+  ],
+  "category": "Depressant",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Central alpha-2 adrenergic and imidazoline (I1) receptor agonist — reduces sympathetic outflow from the CNS",
+    "Sedation and drowsiness",
+    "Lowered blood pressure and heart rate (hypotension, bradycardia)",
+    "Dry mouth",
+    "Abrupt discontinuation can cause rebound hypertension"
+  ],
+  "halfLifeMinutes": 720,
+  "sources": [
+    "https://www.ncbi.nlm.nih.gov/books/NBK459124/",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/2803"
+  ],
+  "tags": [
+    "antihypertensive",
+    "alpha2-agonist",
+    "sedating",
+    "adhd",
+    "opioid-withdrawal",
+    "prescription-only"
+  ]
+}

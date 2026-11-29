@@ -1,0 +1,977 @@
+import Foundation
+import os
+
+// MARK: - Interaction Severity
+
+/// `CaseIterable` so the contrast gate in `ColorContrastTests` covers every
+/// severity automatically — a new case must clear its legibility floor rather
+/// than silently escaping a hardcoded list.
+nonisolated enum InteractionSeverity: Int, Comparable, Codable, CaseIterable {
+    case caution = 0
+    case unsafe = 1
+    case dangerous = 2
+
+    /// The bundled DB stores severity as a lowercase name.
+    init?(bundledName: String) {
+        switch bundledName.lowercased() {
+        case "dangerous": self = .dangerous
+        case "unsafe": self = .unsafe
+        case "caution": self = .caution
+        default: return nil
+        }
+    }
+
+    static func < (lhs: InteractionSeverity, rhs: InteractionSeverity) -> Bool {
+        lhs.rawValue < rhs.rawValue
+    }
+
+    var label: LocalizedStringResource {
+        switch self {
+        case .dangerous: "Dangerous"
+        case .unsafe: "Unsafe"
+        case .caution: "Caution"
+        }
+    }
+}
+
+// MARK: - Interaction Source
+
+/// Origin of an interaction warning.
+///
+/// ``pharmacokinetic`` is a different *kind* of claim from ``classRule``, not a
+/// second opinion about the same one. A class rule says two mechanisms stack; a
+/// PK row says a measured exposure changed, by a named enzyme, in a cited study.
+/// They are surfaced together but never merged, and a PK row never sets a
+/// severity — see ``PKInteractionFinding``.
+enum InteractionSource {
+    case pharmacokinetic
+}
+
+// MARK: - Pharmacokinetic Interaction Finding
+
+/// A `drug_interactions_pk` row matched against something the person actually
+/// logged: one drug measurably changing another's exposure, with the enzyme
+/// mechanism and the study behind it.
+///
+/// **Deliberately carries no ``InteractionSeverity``.** The table has no severity
+/// column because its sources assign none, and the app's three-step ladder is a
+/// judgment about danger that "AUC increased ~2.6×" does not make. Rendering one
+/// here would manufacture the single thing a reader leans on hardest. Views show
+/// these as a measurement beside the severity-ranked warnings, never inside them.
+struct PKInteractionFinding: Identifiable, Hashable {
+    var id: Int64 {
+        hit.id
+    }
+    let hit: SubstanceStore.PKInteractionHit
+
+    var source: InteractionSource {
+        .pharmacokinetic
+    }
+}
+
+// MARK: - Drug Class (for interaction matching)
+
+/// `CaseIterable` so the coverage gates enumerate the classes themselves — a new
+/// case joins the unruled set, or gets a representative substance, by failing a
+/// test rather than by being missed off a hand-written list.
+nonisolated enum DrugClass: String, Codable, CaseIterable {
+    case opioid
+    case benzodiazepine
+    /// Barbiturates (phenobarbital, pentobarbital, secobarbital, thiopental, …) and
+    /// primidone, which is metabolized to phenobarbital. Separate from
+    /// ``benzodiazepine`` because the mechanism differs where it matters most: a
+    /// benzodiazepine only *modulates* GABA-A and its depression therefore plateaus,
+    /// while a barbiturate opens the chloride channel directly and keeps going. That
+    /// missing ceiling is why barbiturate + benzodiazepine is `dangerous` here where
+    /// benzodiazepine × benzodiazepine is `unsafe`, and why the therapeutic-to-fatal
+    /// margin is narrow enough that these were displaced clinically.
+    case barbiturate
+    case stimulant
+    case psychedelic
+    case dissociative
+    case empathogen
+    case cannabinoid
+    case gabapentinoid
+    case alcohol
+    case ghb
+    /// Dual orexin receptor antagonists (suvorexant, lemborexant, daridorexant — the
+    /// modern DORA sleep meds). They block OX1R/OX2R rather than enhancing GABA, so they
+    /// carry additive next-day sedation / psychomotor / fall risk with other CNS
+    /// depressants but — critically — do NOT add brainstem respiratory depression. Hence
+    /// only `.caution` rules, never the benzo/opioid respiratory-synergy danger tier.
+    case orexinAntagonist
+    case antihistamine
+    case maoi
+    case ssri
+    case snri
+    case tca
+    /// Serotonin-*adding* agents with a genuine additive serotonin-toxicity risk — releasers or
+    /// reuptake inhibitors that are NOT therapeutic antidepressant SERT blockers (which blunt
+    /// empathogens). Tramadol, meperidine/pethidine, and dextromethorphan: they *stack* serotonergic
+    /// load rather than competing it away, so they get danger rules, not the antidepressant blunting
+    /// readout.
+    case serotonergic
+    case lithium
+    case antipsychotic
+    /// Centrally-acting alpha-2 adrenergic agonists (clonidine, guanfacine, tizanidine, dexmedetomidine,
+    /// lofexidine; the xylazine/medetomidine "tranq" adulterants). Additive sedation/bradycardia/
+    /// hypotension; the alpha-2 component is NOT reversed by naloxone.
+    case alpha2Agonist
+    /// Beta-adrenergic antagonists (propranolol, metoprolol, atenolol, carvedilol, …). The documented
+    /// "unopposed alpha" edge is alpha-2-agonist *withdrawal* while beta-blocked, NOT routine
+    /// beta-blocker + stimulant (that contraindication is contested dogma — see the evidence run).
+    case betaBlocker
+    /// Vitamins, minerals, amino acids, herbal preparations. Like ``other`` it
+    /// currently appears in **no rule**, so every substance routed here is
+    /// interaction-invisible. Kept as its own case rather than folded into
+    /// `other` because the rules it is missing are real and specific (5-HTP with
+    /// a serotonergic; St John's Wort inducing CYP3A4; grapefruit inhibiting it)
+    /// — this is where they go when they are sourced.
+    case supplement
+    case other
+
+    /// The classes no rule mentions. Everything routed to one of these returns
+    /// nothing for every pairing; `InteractionRuleTests` pins the set so a new
+    /// class cannot join it unnoticed.
+    static let unruled: Set<DrugClass> = [.other, .supplement]
+}
+
+// MARK: - Interaction Result
+
+/// The pharmacological mechanism category behind an interaction warning — drives
+/// the icon shown beside it so the reader can tell respiratory depression apart
+/// from serotonin toxicity at a glance.
+nonisolated enum InteractionMechanism {
+    case respiratoryDepression
+    case serotoninToxicity
+    case cardiovascular
+    case seizure
+    case enzymeMetabolic
+    case sedation
+    case generic
+
+    var iconName: String {
+        switch self {
+        case .respiratoryDepression: "lungs.fill"
+        case .serotoninToxicity: "brain.head.profile"
+        case .cardiovascular: "heart.fill"
+        case .seizure: "bolt.fill"
+        case .enzymeMetabolic: "arrow.triangle.2.circlepath"
+        case .sedation: "moon.fill"
+        case .generic: "exclamationmark.triangle"
+        }
+    }
+
+    var filledIconName: String {
+        switch self {
+        case .respiratoryDepression: "lungs.fill"
+        case .serotoninToxicity: "brain.head.profile.fill"
+        case .cardiovascular: "heart.fill"
+        case .seizure: "bolt.fill"
+        case .enzymeMetabolic: "arrow.triangle.2.circlepath"
+        case .sedation: "moon.fill"
+        case .generic: "exclamationmark.triangle.fill"
+        }
+    }
+}
+
+struct InteractionResult: Equatable {
+    let severity: InteractionSeverity
+    let substanceA: String
+    let substanceB: String
+    let description: String
+
+    /// The class pair whose rule produced this warning — the identity a
+    /// display surface groups on. Empty when the result was made by hand
+    /// (tests, previews) rather than by a rule firing.
+    let ruleKey: String
+
+    /// Temporal effect-curve overlap of the two doses, `[0, 1]`. The peak of
+    /// the product of both doses' subjective-effect curves over wall-clock
+    /// time. `1` when no timestamps were available (the manual picker / report)
+    /// — i.e. "unknown, treat as concurrent". A low value means the two effect
+    /// curves barely co-occur (kratom in the morning vs a benzo at night).
+    let overlapFactor: Double
+
+    /// Combined dose-presence weight, `[0, 1]`. The product of each
+    /// participant's presence (≈1 at a meaningful dose, →0 for a clearly
+    /// sub-threshold one). `1` when the amounts are unknown.
+    let doseFactor: Double
+
+    /// The logged dose `substanceB` stands for when this pair was found
+    /// against an active ``DoseEntry``. `nil` for a pair of names — two doses
+    /// checked together, an enzyme finding, the explorer's picker.
+    let counterpart: InteractionCounterpart?
+
+    init(
+        severity: InteractionSeverity,
+        substanceA: String,
+        substanceB: String,
+        description: String,
+        ruleKey: String = "",
+        overlapFactor: Double = 1,
+        doseFactor: Double = 1,
+        counterpart: InteractionCounterpart? = nil,
+    ) {
+        self.severity = severity
+        self.substanceA = substanceA
+        self.substanceB = substanceB
+        self.description = description
+        self.ruleKey = ruleKey
+        self.overlapFactor = overlapFactor
+        self.doseFactor = doseFactor
+        self.counterpart = counterpart
+    }
+
+    /// Relevance-weighted score used to order warnings and, on warn surfaces,
+    /// to decide what to hide. Reserves the top of the list — and the red
+    /// treatment — for genuinely concurrent, meaningful-dose, dangerous pairs.
+    /// With no temporal/dose data both factors are `1`, so this equals the base
+    /// severity rank.
+    var displayScore: Double {
+        (Double(severity.rawValue) + 1) * relevance
+    }
+
+    /// `overlapFactor · doseFactor` — how much this pair actually matters here,
+    /// independent of its base severity. `1` when nothing is known.
+    var relevance: Double {
+        overlapFactor * doseFactor
+    }
+
+    /// `true` when good data shows the pair is unlikely to matter at these
+    /// doses/timing. Demotes the finding one prominence step; the explorer
+    /// still lists it.
+    var isLowRelevance: Bool {
+        relevance < InteractionChecker.lowRelevanceThreshold
+    }
+
+    /// The mechanism in the fewest words that still say what happens: the
+    /// first sentence, or everything before a spaced em dash in prose from
+    /// another source.
+    ///
+    /// Every curated rule's description is written the same way: the effect as
+    /// one short sentence, then the elaboration ("Combined respiratory
+    /// depression. The leading cause of overdose death."). Compact surfaces
+    /// show the first sentence, which is the part that is not already implied
+    /// by a red dot.
+    var mechanism: InteractionMechanism {
+        if ruleKey.hasPrefix("enzyme:") { return .enzymeMetabolic }
+        let key = ruleKey.lowercased()
+        if key.contains("opioid") && (key.contains("benzo") || key.contains("barbiturate")
+            || key.contains("alcohol") || key.contains("ghb") || key.contains("gabapentinoid")) {
+            return .respiratoryDepression
+        }
+        if key.contains("maoi") || key.contains("serotonergic") || key.contains("ssri")
+            || key.contains("snri") || key.contains("tca") || key.contains("lithium") {
+            return .serotoninToxicity
+        }
+        if key.contains("stimulant") && (key.contains("stimulant") || key.contains("beta")) {
+            return .cardiovascular
+        }
+        if key.contains("antihistamine") || key.contains("orexin")
+            || (key.contains("alpha2") && !key.contains("stimulant")) {
+            return .sedation
+        }
+        return .generic
+    }
+
+    var leadClause: String {
+        if let dash = description.range(of: " — ") {
+            String(description[description.startIndex ..< dash.lowerBound])
+        } else if let stop = description.firstIndex(of: ".") {
+            String(description[description.startIndex ..< stop])
+        } else {
+            description
+        }
+    }
+
+    /// How loudly this finding has earned the right to arrive.
+    ///
+    /// Severity says how bad a pairing is. Prominence says whether it may
+    /// interrupt. Two stimulants is a real `caution` — combined cardiovascular
+    /// strain, worth knowing — but arriving in the same red, at the same size,
+    /// at the moment someone logs a coffee is how a person learns to dismiss
+    /// the row that says opioid + benzodiazepine. Every surface takes a floor;
+    /// what falls below it becomes a count, not a sentence.
+    var prominence: InteractionProminence {
+        let base: InteractionProminence = switch severity {
+        case .dangerous: .blocking
+        case .unsafe: .notable
+        case .caution: .background
+        }
+        return isLowRelevance ? base.demoted : base
+    }
+}
+
+/// The already-logged dose one side of an interaction was found against, in
+/// the terms the journal shows it — so a surface that cannot show the journal
+/// (the quick-log tray) can still say which dose it means.
+struct InteractionCounterpart: Equatable {
+    let entryID: UUID
+    /// The dose's title as its journal row reads (``DoseTitle``).
+    let title: String
+    let amount: Double
+    let unit: String
+    let isUnknownAmount: Bool
+    let timestamp: Date
+
+    init(entryID: UUID, title: String, amount: Double, unit: String, isUnknownAmount: Bool, timestamp: Date) {
+        self.entryID = entryID
+        self.title = title
+        self.amount = amount
+        self.unit = unit
+        self.isUnknownAmount = isUnknownAmount
+        self.timestamp = timestamp
+    }
+
+    init(_ entry: DoseEntry) {
+        self.init(
+            entryID: entry.id,
+            title: DoseTitle.resolve(for: entry),
+            amount: entry.amount,
+            unit: entry.unit,
+            isUnknownAmount: entry.isUnknownDose,
+            timestamp: entry.timestamp,
+        )
+    }
+}
+
+/// Where a finding is allowed to appear. Ordered, so a surface can take a floor.
+enum InteractionProminence: Int, Comparable, CaseIterable {
+    /// True, and low-stakes here. Belongs in the explorer and in a count.
+    case background = 0
+    /// Worth reading before continuing.
+    case notable = 1
+    /// Worth stopping for.
+    case blocking = 2
+
+    var demoted: InteractionProminence {
+        InteractionProminence(rawValue: rawValue - 1) ?? .background
+    }
+
+    static func < (lhs: Self, rhs: Self) -> Bool {
+        lhs.rawValue < rhs.rawValue
+    }
+}
+
+extension [InteractionResult] {
+    /// The findings this surface admits, most prominent first.
+    func admitted(_ floor: InteractionProminence) -> [InteractionResult] {
+        filter { $0.prominence >= floor }
+    }
+
+    /// How many fall below the floor — the number behind "N more".
+    func belowFloor(_ floor: InteractionProminence) -> Int {
+        count { $0.prominence < floor }
+    }
+
+    /// The split between what a review surface shows and what it folds.
+    ///
+    /// Folding buys nothing when there is almost nothing to fold: one or two
+    /// findings fit, whatever they are, and hiding one behind a disclosure that
+    /// says "1 more" costs a tap and reads as an error. Past that, the quiet
+    /// ones move out of the way so the loud ones are visible — and when *all* of
+    /// them are quiet the whole set folds, because then the count is the honest
+    /// summary and no single row deserves the space.
+    func partitionedForReview() -> (shown: [InteractionResult], folded: [InteractionResult]) {
+        guard count > 2 else { return (self, []) }
+        return (admitted(.notable), filter { $0.prominence < .notable })
+    }
+}
+
+// MARK: - Interaction Policy
+
+/// How aggressively the checker gates warnings, set per surface.
+enum InteractionPolicy {
+    /// Log-time warnings (dose entry, daily-dose batch). Hide a pair when good
+    /// data — real effect curves or dose amounts — shows it is confidently
+    /// irrelevant (a clearly sub-threshold dose, or two doses whose effect
+    /// curves never overlap). Everything uncertain is still shown, ranked by
+    /// relevance.
+    case warn
+
+    /// The Tools ▸ Interactions explorer. Never hide a matched rule — surface
+    /// every possible interaction unconditionally, marking low-relevance ones
+    /// via ``InteractionResult/isLowRelevance`` instead of suppressing them.
+    case explore
+}
+
+// MARK: - Interaction Rule
+
+private struct InteractionRule {
+    let classA: DrugClass
+    let classB: DrugClass
+    let severity: InteractionSeverity
+    /// Piru's own localized sentence for the pair where it has one, and the
+    /// database row's English note where it does not — see ``InteractionRuleCopy``.
+    let description: String
+
+    /// The class pair this rule is written against, order-independent. This is
+    /// the rule's identity: two pairs firing the same rule share a cause, which
+    /// two pairs merely sharing boilerplate prose do not.
+    var key: String {
+        InteractionRuleCopy.key(classA, classB)
+    }
+
+    /// A hard pharmacological edge whose danger **outlasts the subjective
+    /// effect curve** — irreversible MAO inhibition (lethal days after the
+    /// felt effects fade), lithium, or a chronic serotonergic at steady state
+    /// (an SSRI taken today is effectively present for weeks). These are *not*
+    /// gated on effect-curve overlap and are never suppressed on dose; they
+    /// keep firing on co-presence within the existing long pharmacological
+    /// window. The additive depressant/cardio pile (where the false reds and
+    /// the wall-of-red live) is everything else, and gets the full gate.
+    var isPersistent: Bool {
+        InteractionChecker.persistentClasses.contains(classA)
+            || InteractionChecker.persistentClasses.contains(classB)
+    }
+}
+
+// MARK: - Interaction Checker
+
+/// The drug-interaction engine. Resolves substance pairs into severity-ranked
+/// warnings using hand-curated pharmacological class rules and returns the
+/// worst-case match per pair.
+///
+/// ## Source layers
+///
+/// Every rule comes from the bundled database's `interaction_rules`: Piru's own
+/// adjudicated verdicts, and TripSit's combination matrix for the pairs those do
+/// not cover. Which pair interacts and how badly is data; the *sentence* shown
+/// for a pair Piru has adjudicated is localized copy and lives in
+/// ``InteractionRuleCopy``, keyed by the same class pair.
+///
+/// ## Severity ordering
+///
+/// ``InteractionSeverity`` orders `dangerous > unsafe > caution`. Batch
+/// deduplication keeps the highest-severity result for each substance pair so
+/// users always see the worst-case warning.
+///
+/// ## Caveats
+///
+/// ``DrugClass/other`` participates in **zero** rules. Any substance whose
+/// category resolves to `.other` (analgesics, cardiovascular, antimicrobials,
+/// GI, respiratory, endocrine, immunological, depressants not otherwise
+/// classified, etc.) is interaction-invisible: it returns nothing for every
+/// pairing. The fix is a row in `substance_interaction_classes` lifting the
+/// substance into a real class — that is how barbiturates and methylene blue
+/// were recovered.
+enum InteractionChecker {
+    // MARK: - Public API
+
+    /// Check a prospective substance against a list of active dose entries.
+    ///
+    /// On the ``InteractionPolicy/warn`` surfaces this reads the same effect
+    /// curves the timeline draws: a pair only warns where the two doses'
+    /// effects genuinely co-occur and both are at a meaningful dose. A pair the
+    /// data confidently shows to be irrelevant — non-concurrent, or with a
+    /// clearly sub-threshold participant — is dropped, not reddened. Hard
+    /// pharmacological edges (MAOI, lithium, chronic serotonergics) bypass the
+    /// effect-overlap gate; see ``InteractionRule/isPersistent``.
+    ///
+    /// On ``InteractionPolicy/explore`` nothing is hidden — every matched rule
+    /// is returned, ranked by relevance.
+    ///
+    /// `time` is when the prospective dose is taken: a dose filed in the past
+    /// is gated against the curves that were running then.
+    static func check(
+        _ substanceName: String,
+        against activeEntries: [DoseEntry],
+        policy: InteractionPolicy = .warn,
+        at time: Date = .now,
+    ) -> [InteractionResult] {
+        let newClasses = drugClasses(for: substanceName)
+        guard !newClasses.isEmpty else { return [] }
+
+        // The prospective dose's effect track (it starts "now"). Only built for
+        // temporal gating on warn surfaces; nil when the substance has no curve
+        // data, in which case the temporal gate degrades to "unknown" and the
+        // pair is shown.
+        let prospective = policy == .warn ? prospectiveTrack(for: substanceName, at: time) : nil
+
+        var byPair: [String: InteractionResult] = [:]
+        for entry in activeEntries {
+            guard entry.substance.lowercased() != substanceName.lowercased() else { continue }
+
+            guard let rule = worstRule(newClasses, drugClasses(for: entry.substance)) else { continue }
+
+            var overlapFactor = 1.0
+            var doseFactor = 1.0
+            if policy == .warn {
+                let gate = gatePair(prospective: prospective, active: track(for: entry), persistent: rule.isPersistent)
+                if gate.suppress { continue }
+                overlapFactor = gate.overlapFactor
+                doseFactor = gate.doseFactor
+            }
+
+            let result = InteractionResult(
+                severity: rule.severity,
+                substanceA: substanceName,
+                substanceB: entry.substance,
+                description: rule.description,
+                ruleKey: rule.key,
+                overlapFactor: overlapFactor,
+                doseFactor: doseFactor,
+                counterpart: InteractionCounterpart(entry),
+            )
+            merge(result, into: &byPair)
+        }
+
+        // Enzyme interactions for this substance against active entries.
+        let allNames = [substanceName] + activeEntries.map(\.substance)
+        let enzymeEffects = MetabolicModulation.checkerEffects(among: allNames)
+        for effect in enzymeEffects {
+            let key = pairKey(effect.modulatorName, effect.substrate)
+            // The enzyme interaction replaces a class rule of equal or lower
+            // severity — but never a `dangerous` one: the enzyme result is
+            // capped at `unsafe`, and MDMA + tramadol's serotonergic pairing
+            // must not arrive downgraded because the pair also shares CYP2D6.
+            if let classRule = byPair[key], classRule.severity < .dangerous {
+                byPair.removeValue(forKey: key)
+            }
+            byPair["enzyme:" + key] = InteractionResult(
+                severity: .unsafe,
+                substanceA: effect.modulatorName,
+                substanceB: effect.substrate,
+                description: effect.userNote,
+                ruleKey: "enzyme:\(effect.modulatorID)|\(effect.enzyme.rawValue)",
+            )
+        }
+
+        return byPair.values.sorted { $0.displayScore > $1.displayScore }
+    }
+
+    /// Check all substances in a batch against each other and against active entries.
+    ///
+    /// Returns a **unified** ranked list: drug-specific enzyme interactions at the
+    /// top, generic class-pair rules demoted when a more specific interaction
+    /// exists for the same pair.
+    static func checkBatch(
+        _ substances: [String],
+        against activeEntries: [DoseEntry],
+        policy: InteractionPolicy = .warn,
+        at time: Date = .now,
+    ) -> [InteractionResult] {
+        var byPair: [String: InteractionResult] = [:]
+
+        // Each substance (logged at `time`) against the already-active entries.
+        if !activeEntries.isEmpty {
+            for substance in substances {
+                for result in check(substance, against: activeEntries, policy: policy, at: time) {
+                    merge(result, into: &byPair)
+                }
+            }
+        }
+
+        // Within the batch the substances are co-administered, so they are
+        // concurrent by construction (overlap = 1) and carry no amounts here
+        // (dose = 1) — the rule fires at its base severity.
+        for i in 0 ..< substances.count {
+            for j in (i + 1) ..< substances.count {
+                guard let rule = worstRule(drugClasses(for: substances[i]), drugClasses(for: substances[j])) else { continue }
+                merge(InteractionResult(
+                    severity: rule.severity,
+                    substanceA: substances[i],
+                    substanceB: substances[j],
+                    description: rule.description,
+                    ruleKey: rule.key,
+                ), into: &byPair)
+            }
+        }
+
+        // Layer 2: enzyme interactions (curated modulators + tag-derived).
+        // More specific than class rules — when both exist for a pair, the enzyme
+        // interaction replaces the class rule entirely.
+        let allSubstances = substances + activeEntries.map(\.substance)
+        let enzymeEffects = MetabolicModulation.checkerEffects(among: allSubstances)
+        for effect in enzymeEffects {
+            let key = pairKey(effect.modulatorName, effect.substrate)
+            // Remove the generic class rule for this pair — the enzyme interaction
+            // is strictly more informative and the class rule is often misleading
+            // (e.g. "stimulant + opioid seizure risk" when the interaction is
+            // CYP2D6). A `dangerous` class rule stays: the enzyme result is
+            // capped at `unsafe`, and replacing one would downgrade the worst
+            // severity the pair shows.
+            if let classRule = byPair[key], classRule.severity < .dangerous {
+                byPair.removeValue(forKey: key)
+            }
+            byPair["enzyme:" + key] = InteractionResult(
+                severity: .unsafe,
+                substanceA: effect.modulatorName,
+                substanceB: effect.substrate,
+                description: effect.userNote,
+                ruleKey: "enzyme:\(effect.modulatorID)|\(effect.enzyme.rawValue)",
+            )
+        }
+
+        return byPair.values.sorted { $0.displayScore > $1.displayScore }
+    }
+
+    /// The highest-severity rule across every class-pair combination of two
+    /// substances, or `nil` if none interact.
+    private static func worstRule(_ classesA: [DrugClass], _ classesB: [DrugClass]) -> InteractionRule? {
+        var best: InteractionRule?
+        for a in classesA {
+            for b in classesB {
+                if let rule = findRule(a, b), best.map({ rule.severity > $0.severity }) ?? true {
+                    best = rule
+                }
+            }
+        }
+        return best
+    }
+
+    /// Keep the highest-scoring result per substance pair.
+    private static func merge(_ result: InteractionResult, into byPair: inout [String: InteractionResult]) {
+        let key = pairKey(result.substanceA, result.substanceB)
+        if let existing = byPair[key], existing.displayScore >= result.displayScore { return }
+        byPair[key] = result
+    }
+
+    private static func pairKey(_ a: String, _ b: String) -> String {
+        [a.lowercased(), b.lowercased()].sorted().joined(separator: "|")
+    }
+
+    // MARK: - Pharmacokinetic Interactions
+
+    /// The `drug_interactions_pk` rows that name something in `activeEntries`.
+    ///
+    /// Read in both directions: a row lives on one substance's record and names
+    /// the other in free text, and which side got the row is an artifact of which
+    /// paper was read, not of which drug is affected. Ketamine's record carries
+    /// "clarithromycin"; clarithromycin's record carries nothing.
+    ///
+    /// Matching resolves each counterpart name through ``SubstanceLibrary`` and
+    /// compares canonical names, so an alias on either side still connects. About
+    /// a third of the table names a real drug this way; the rest names a *class*
+    /// ("CYP3A4 inhibitors", "MAOIs") and matches nothing here by design — an
+    /// unresolved name is skipped rather than string-matched, because "SSRIs"
+    /// substring-matching a logged SSRI would be the checker inferring a claim the
+    /// row does not make. Those rows still render in full on the substance's own
+    /// Metabolism Interactions card, which is where a class-named row belongs.
+    static func pharmacokineticInteractions(
+        _ substanceName: String,
+        against activeEntries: [DoseEntry],
+    ) -> [PKInteractionFinding] {
+        let logged = Dictionary(
+            activeEntries.compactMap { entry -> (String, String)? in
+                guard let canonical = canonicalName(for: entry.substance) else { return nil }
+                return (canonical, entry.substance)
+            },
+            uniquingKeysWith: { first, _ in first },
+        )
+        guard !logged.isEmpty, let subject = canonicalName(for: substanceName) else { return [] }
+
+        var findings: [PKInteractionFinding] = []
+        var seen: Set<Int64> = []
+
+        func collect(rowsFor owner: String, matching candidates: [String: String]) {
+            for hit in SubstanceStore.shared.pkInteractions(forSubstanceName: owner) {
+                guard !seen.contains(hit.id) else { continue }
+                for name in hit.counterpartNames {
+                    guard let resolved = canonicalName(for: name), candidates[resolved] != nil else { continue }
+                    seen.insert(hit.id)
+                    findings.append(PKInteractionFinding(hit: hit))
+                    break
+                }
+            }
+        }
+
+        // The prospective substance's own rows, against everything logged…
+        collect(rowsFor: substanceName, matching: logged)
+        // …then each logged substance's rows, against the prospective one.
+        for entry in activeEntries where entry.substance.lowercased() != substanceName.lowercased() {
+            collect(rowsFor: entry.substance, matching: [subject: substanceName])
+        }
+        return findings
+    }
+
+    /// A name resolved to the catalog's canonical spelling, lowercased for
+    /// comparison. Nil when the catalog does not carry it — which is the signal to
+    /// skip, never to fall back to raw string comparison.
+    private static func canonicalName(for name: String) -> String? {
+        SubstanceLibrary.lookup(name)?.name.lowercased()
+    }
+
+    // MARK: - Drug Class Mapping
+
+    /// Memoized drug-class lookups, keyed by the lowercased typed name. Filled on
+    /// first lookup via ``SubstanceLibrary``, which applies the user's relabels and
+    /// custom substances, so ``CustomSubstanceStore`` clears it on every reload
+    /// through ``invalidateClassCache()``. `OSAllocatedUnfairLock` owns the dictionary,
+    /// so it can only be touched inside `withLock` — safe from the parallel
+    /// contexts this `nonisolated` static is called from (notably Swift Testing's
+    /// concurrent tasks, where an unsynchronized static `Dictionary` mutation
+    /// crashes with a spurious "index out of range").
+    private static let drugClassCache = OSAllocatedUnfairLock<[String: [DrugClass]]>(initialState: [:])
+
+    /// Drop every memoized class. Called whenever the custom-substance overlay
+    /// changes, since a relabel or custom entry can change what a name resolves to.
+    static func invalidateClassCache() {
+        drugClassCache.withLock { $0.removeAll() }
+    }
+
+    /// Get drug classes for a substance name. Falls back to a `SubstanceLibrary`
+    /// lookup (canonical name or alias) when no override names it; the result is
+    /// memoized for subsequent calls. Misses are deliberately NOT memoized: a
+    /// transient lookup failure (store not yet warm, or a startup race) must not
+    /// permanently poison a substance's interactions.
+    static func drugClasses(for substanceName: String) -> [DrugClass] {
+        let lower = substanceName.lowercased()
+        let overrides = SubstanceStore.shared.interactionClasses()
+
+        if let override = overrides[lower] {
+            return override
+        }
+
+        if let cached = drugClassCache.withLock({ $0[lower] }) {
+            return cached
+        }
+
+        guard let substance = SubstanceLibrary.lookup(substanceName) else {
+            return []
+        }
+        // Re-check under the canonical name. The overrides already cover every
+        // catalog alias, but `SubstanceLibrary` also resolves a user's own
+        // relabel — someone who renames Alprazolam to "my anxiety pill" would
+        // otherwise fall through to the category.
+        let resolved = overrides[substance.name.lowercased()]
+            ?? [categoryToDrugClass(substance.category)]
+        drugClassCache.withLock { $0[lower] = resolved }
+        return resolved
+    }
+
+    /// The interaction class a substance's category falls back to.
+    ///
+    /// `.other` is the default for a category `category_interaction_classes`
+    /// does not name, and it participates in no rule — so an unmapped category
+    /// makes every substance under it interaction-invisible. That default is in
+    /// code because it is what "unmapped" *means*, not a judgment someone made.
+    private static func categoryToDrugClass(_ category: SubstanceCategory) -> DrugClass {
+        SubstanceStore.shared.categoryInteractionClasses()[category.rawValue] ?? .other
+    }
+
+    // MARK: - Interaction Rules
+
+    /// Whether any rule mentions `drugClass`. A class no rule mentions makes
+    /// every substance routed to it interaction-invisible.
+    static func hasAnyRule(_ drugClass: DrugClass) -> Bool {
+        ruleLookup.values.contains { $0.classA == drugClass || $0.classB == drugClass }
+    }
+
+    /// Class pairs the database declares more than once. `UNIQUE (class_a,
+    /// class_b)` is on the **ordered** tuple, so the same pair written
+    /// back-to-front by two ingesters satisfies it and then silently decides by
+    /// row order here — harmless while both say the same thing, invisible when
+    /// they stop.
+    static var duplicateRuleKeys: [String] {
+        var seen: Set<String> = []
+        var duplicates: [String] = []
+        for bundled in SubstanceStore.shared.classInteractionRules() {
+            guard let classA = DrugClass(rawValue: bundled.classA),
+                  let classB = DrugClass(rawValue: bundled.classB) else { continue }
+            let key = InteractionRuleCopy.key(classA, classB)
+            if !seen.insert(key).inserted { duplicates.append(key) }
+        }
+        return duplicates
+    }
+
+    private static let ruleLookupCache = OSAllocatedUnfairLock<[String: InteractionRule]?>(
+        initialState: nil,
+    )
+
+    /// Drop the rule table, whose sentences are localized, after a language switch.
+    static func invalidateRuleCopy() {
+        ruleLookupCache.withLock { $0 = nil }
+    }
+
+    /// Every `interaction_rules` row, keyed by its sorted class pair for O(1)
+    /// lookup. A pair Piru has adjudicated shows its localized sentence; the rest
+    /// show the row's own note, which is TripSit's prose in English.
+    ///
+    /// Never memoize an empty result. Every rule the app has comes from one
+    /// read, so caching a failed one would leave the process with no
+    /// interaction warnings at all, and nothing on screen would say so.
+    private static var ruleLookup: [String: InteractionRule] {
+        if let cached = ruleLookupCache.withLock({ $0 }) { return cached }
+        var dict: [String: InteractionRule] = [:]
+        for bundled in SubstanceStore.shared.classInteractionRules() {
+            guard let classA = DrugClass(rawValue: bundled.classA),
+                  let classB = DrugClass(rawValue: bundled.classB),
+                  let severity = InteractionSeverity(bundledName: bundled.severity)
+            else { continue }
+            let copy = InteractionRuleCopy.note(classA, classB)
+            dict[InteractionRuleCopy.key(classA, classB)] = InteractionRule(
+                classA: classA,
+                classB: classB,
+                severity: severity,
+                description: copy.map { String(localized: $0) } ?? bundled.note,
+            )
+        }
+        let loaded = dict
+        if !loaded.isEmpty { ruleLookupCache.withLock { $0 = loaded } }
+        return loaded
+    }
+
+    private static func findRule(_ a: DrugClass, _ b: DrugClass) -> InteractionRule? {
+        ruleLookup[InteractionRuleCopy.key(a, b)]
+    }
+
+    // MARK: - Relevance Gating
+
+    /// Drug classes whose interactions outlast the subjective effect curve, so
+    /// they bypass the effect-overlap gate and are never suppressed on dose.
+    /// See ``InteractionRule/isPersistent``.
+    static let persistentClasses: Set<DrugClass> = [.maoi, .lithium, .ssri, .snri, .tca]
+
+    /// Below this relevance (`overlap · dose`) the explorer marks a pair as
+    /// low-likelihood; warn surfaces suppress earlier, on the confident-low
+    /// signals in ``gatePair(prospective:active:persistent:)``.
+    static let lowRelevanceThreshold = 0.25
+
+    /// Effect-overlap peak below which two doses are treated as not concurrent.
+    private static let overlapSuppressThreshold = 0.05
+
+    /// Dose magnitude (`amount / heavy`) at or below which a participant is
+    /// treated as confidently sub-threshold — its presence in the pair is
+    /// negligible, so the *interaction* (not the drug itself) is irrelevant.
+    ///
+    /// This equals ``ActiveSubstanceState/minimumIntensity``, the floor
+    /// `computeDoseMagnitude` clamps to: a substance *with* dose-range data
+    /// whose magnitude bottoms out here is ≤5 % of a heavy dose. Substances
+    /// with no dose data resolve to ``ActiveSubstanceState/unknownIntensity``
+    /// (0.60) instead, so they are never mistaken for trivial: suppression
+    /// needs good data.
+    private static let trivialMagnitude = ActiveSubstanceState.minimumIntensity
+
+    /// Magnitude window over which dose presence ramps `0 → 1` (smoothstep). At
+    /// or above ``presenceFull`` a dose counts fully; below ``presenceLow`` it
+    /// barely registers.
+    private static let presenceLow = 0.04
+    private static let presenceFull = 0.25
+
+    /// One dose's subjective-effect track on the wall clock: when it was taken
+    /// and the state whose ``TimelineCurveModel/effectShape(at:for:)`` gives its
+    /// strength over time.
+    private struct EffectTrack {
+        let state: ActiveSubstanceState
+        let start: Date
+        /// `false` when the amount is unknown (a prospective / name-only dose),
+        /// so dose presence is treated as neutral rather than confident.
+        let amountKnown: Bool
+
+        var magnitude: Double {
+            state.doseMagnitude
+        }
+        var effectEndMinutes: Double {
+            max(state.offsetEndMinutes, state.totalMinutes)
+        }
+    }
+
+    private struct GateResult {
+        let overlapFactor: Double
+        let doseFactor: Double
+        let suppress: Bool
+    }
+
+    /// Grade a single pair: its temporal overlap, combined dose presence, and
+    /// whether good data makes it confidently irrelevant (and so suppressible
+    /// on a warn surface). `persistent` rules skip both the effect-overlap and
+    /// dose suppression — they fire whenever co-present in the long window.
+    private static func gatePair(prospective: EffectTrack?, active: EffectTrack?, persistent: Bool) -> GateResult {
+        let presenceProspective = prospective.map { $0.amountKnown ? presence($0.magnitude) : 1.0 } ?? 1.0
+        let presenceActive = active.map { $0.amountKnown ? presence($0.magnitude) : 1.0 } ?? 1.0
+        let doseFactor = presenceProspective * presenceActive
+
+        func confidentlyTrivial(_ track: EffectTrack?) -> Bool {
+            guard let track, track.amountKnown else { return false }
+            return track.magnitude <= trivialMagnitude
+        }
+        let doseConfidentLow = !persistent && (confidentlyTrivial(active) || confidentlyTrivial(prospective))
+
+        var overlapFactor = 1.0
+        var overlapConfidentLow = false
+        if !persistent, let p = prospective, let a = active {
+            overlapFactor = effectOverlap(p, a)
+            overlapConfidentLow = overlapFactor < overlapSuppressThreshold
+        }
+
+        return GateResult(
+            overlapFactor: overlapFactor,
+            doseFactor: doseFactor,
+            suppress: overlapConfidentLow || doseConfidentLow,
+        )
+    }
+
+    /// Peak of the product of two doses' effect curves over the window where
+    /// they could co-occur. `0` when the curves never overlap in wall-clock
+    /// time (a morning dose long faded by an evening one).
+    private static func effectOverlap(_ a: EffectTrack, _ b: EffectTrack) -> Double {
+        let laterStart = max(a.start, b.start)
+        let endA = a.start.addingTimeInterval(a.effectEndMinutes * 60)
+        let endB = b.start.addingTimeInterval(b.effectEndMinutes * 60)
+        let windowEnd = min(endA, endB)
+        guard windowEnd > laterStart else { return 0 }
+
+        let steps = 64
+        let span = windowEnd.timeIntervalSince(laterStart)
+        var peak = 0.0
+        for i in 0 ... steps {
+            let t = laterStart.addingTimeInterval(span * Double(i) / Double(steps))
+            let shapeA = TimelineCurveModel.effectShape(at: t.timeIntervalSince(a.start) / 60, for: a.state)
+            let shapeB = TimelineCurveModel.effectShape(at: t.timeIntervalSince(b.start) / 60, for: b.state)
+            peak = max(peak, shapeA * shapeB)
+        }
+        return peak
+    }
+
+    /// Dose-presence weight in `[0, 1]`: ≈1 at a meaningful dose, →0 for a
+    /// clearly sub-threshold one. Smoothstep over `[presenceLow, presenceFull]`.
+    private static func presence(_ magnitude: Double) -> Double {
+        let t = min(1, max(0, (magnitude - presenceLow) / (presenceFull - presenceLow)))
+        return t * t * (3 - 2 * t)
+    }
+
+    /// Build the effect track for an already-logged entry (amount known).
+    private static func track(for entry: DoseEntry) -> EffectTrack? {
+        guard let state = ActiveSubstanceState.from(entry: entry, tint: .neutral) else { return nil }
+        return EffectTrack(state: state, start: entry.timestamp, amountKnown: true)
+    }
+
+    /// Build the effect track for a prospective dose from its name alone — it
+    /// starts at `time` on its default route, and its amount is treated as
+    /// unknown (only the *shape* of the curve, which is dose-independent, is used).
+    private static func prospectiveTrack(for substanceName: String, at time: Date) -> EffectTrack? {
+        guard let substance = SubstanceLibrary.lookup(substanceName) else { return nil }
+        let entry = DoseEntry(substance: substanceName, amount: 1, route: substance.defaultRoute, timestamp: time)
+        guard let state = ActiveSubstanceState.from(entry: entry, tint: .neutral) else { return nil }
+        return EffectTrack(state: state, start: entry.timestamp, amountKnown: false)
+    }
+
+    // MARK: - Active Entry Detection
+
+    /// Filter entries to those still pharmacologically active at `time` —
+    /// now, or the moment a backdated dose is being filed at. An entry logged
+    /// after `time` passes too: its effects run alongside the backdated dose's,
+    /// and the effect-overlap gate decides whether that matters.
+    static func activeEntries(from entries: [DoseEntry], at time: Date = .now) -> [DoseEntry] {
+        entries.filter { entry in
+            // The batch projection carries the durations and half-life this
+            // filter reads — several callers pass the whole dose log, so the
+            // full `resolveFull` here would be ~21 SQL per uncached substance.
+            guard let substance = SubstanceLibrary.lookup(entry.substance) else {
+                // Unknown substance — assume active for 24h as safety fallback
+                return entry.timestamp.addingTimeInterval(86_400) > time
+            }
+            if let duration = substance.duration(for: entry.route) {
+                return entry.timestamp.addingTimeInterval(duration.estimatedTotalMinutes * 60) > time
+            }
+            if let halfLife = substance.halfLifeMinutes {
+                // 5 half-lives ≈ 97% eliminated
+                return entry.timestamp.addingTimeInterval(halfLife * 5 * 60) > time
+            }
+            // No duration or half-life data — assume active for 24h
+            return entry.timestamp.addingTimeInterval(86_400) > time
+        }
+    }
+}

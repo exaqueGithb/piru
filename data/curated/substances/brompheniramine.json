@@ -1,0 +1,30 @@
+{
+  "name": "Brompheniramine",
+  "aliases": [
+    "Dimetapp",
+    "Bromfed",
+    "J-Tan"
+  ],
+  "category": "Antihistamine",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Sedation",
+    "Allergic rhinitis relief",
+    "Anticholinergic: dry mouth, urinary hesitancy",
+    "Commonly combined with pseudoephedrine in multi-symptom formulations"
+  ],
+  "halfLifeMinutes": 1500,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Brompheniramine",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/2725"
+  ],
+  "tags": [
+    "antihistamine",
+    "H1-antagonist",
+    "first-gen-antihistamine",
+    "sedating",
+    "anticholinergic",
+    "OTC"
+  ]
+}

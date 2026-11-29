@@ -1,0 +1,254 @@
+import SwiftUI
+
+/// The Pharmacology card: one progressive surface for a substance's mechanism and monoamine profile.
+/// Order: a one-line headline, the prose description, a class hero (the dopamine↔serotonin slider for
+/// monoamine drugs, a receptor panel for opioids, benzodiazepines and dissociatives), the
+/// target/strength grid, and any warning flag. Receptor evidence, pharmacokinetics, and metabolism stay
+/// in their own sections.
+struct PharmacologyCard: View {
+    let moa: MechanismOfAction
+    let monoamine: MonoamineProfile?
+    let category: SubstanceCategory
+    /// Class-specific receptor-panel hero (opioid/benzo/dissociative). When present it replaces the
+    /// monoamine slider + target grid, and the separate Receptor Literature section is suppressed.
+    var hero: PharmacologyHero?
+    /// The gated class signature (efficacy axis / 5-HT balance / transporter ternary, or the stated
+    /// absence). Independent of the hero: the hero is *this* compound's receptor panel, the signature
+    /// is where it sits among the compounds it can legitimately be compared with.
+    var signature: ClassSignature?
+    var onMonoamineInfo: (() -> Void)?
+
+    private var accent: Color {
+        category.color
+    }
+
+    /// Every signature is the card's headline claim and leads.
+    private var signatureLeads: Bool {
+        signature != nil
+    }
+
+    /// The efficacy axis states the agonist class itself ("Partial μ-opioid agonist"), so the hero's
+    /// own character chip would say it twice.
+    private var signatureSuppliesCharacter: Bool {
+        guard case let .efficacy(model)? = signature else { return false }
+        return model.headline != nil
+    }
+
+    @ViewBuilder private var signatureView: some View {
+        if let signature {
+            ClassSignatureView(signature: signature, accent: accent)
+        }
+    }
+
+    /// The summary is a short *title* ("Monoamine-Releasing Stimulant") — set it as a headline, in
+    /// the label color: color on this page means "you can act on this". Some substances carry a
+    /// multi-sentence essay in the summary field; render that as calm body text.
+    private var summaryIsHeadline: Bool {
+        !moa.summary.isEmpty && moa.summary.count <= 90 && !moa.summary.contains(". ")
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Spacing.xl) {
+            if let hero {
+                // Class-panel path (opioid/benzo/dissociative): headline, prose, signature, hero.
+                summaryText
+                descriptionText
+                if signatureLeads { signatureView }
+                heroSection(hero)
+                if !signatureLeads { signatureView }
+            } else if let monoamine {
+                // Monoamine path — the class name, then the triangle, then the S↔D
+                // bar. The headline is what the whole card is an argument for, so it
+                // leads. Do not move the bar above the triangle: the bar is the same
+                // fact collapsed onto one axis, and a summary of a picture must not
+                // precede the picture.
+                summaryText
+                signatureView
+                monoamineHero(monoamine)
+                receptorTargets
+                descriptionText
+                flags(monoamine)
+            } else {
+                // No monoamine profile, no class hero: headline, prose, signature, targets.
+                summaryText
+                descriptionText
+                signatureView
+                receptorTargets
+            }
+        }
+        .padding(.vertical, Spacing.xxs)
+    }
+
+    @ViewBuilder private var summaryText: some View {
+        if !moa.summary.isEmpty {
+            Text(moa.summary)
+                .font(summaryIsHeadline ? .subheadline.weight(.semibold) : .subheadline)
+                .foregroundStyle(summaryIsHeadline ? Color.primary : Theme.secondaryLabel)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    @ViewBuilder private var descriptionText: some View {
+        if !moa.description.isEmpty {
+            Text(moa.description)
+                .font(.subheadline)
+                .foregroundStyle(Theme.secondaryLabel)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    /// The receptor targets as full-width pills, or the plain primary-targets
+    /// line when there are no graded bindings.
+    @ViewBuilder private var receptorTargets: some View {
+        if !moa.bindings.isEmpty {
+            receptorPills
+        } else if !moa.primaryTargets.isEmpty {
+            HStack(spacing: 0) {
+                Text("Primary Targets: ").font(.caption.weight(.medium))
+                Text(moa.primaryTargets.joined(separator: " · ")).font(.caption)
+            }
+            .foregroundStyle(Theme.secondaryLabel)
+        }
+    }
+
+    // MARK: - Class-specific receptor-panel hero (opioid / benzo / dissociative)
+
+    private func heroSection(_ hero: PharmacologyHero) -> some View {
+        VStack(alignment: .leading, spacing: Spacing.xl) {
+            if let character = hero.character, !signatureSuppliesCharacter {
+                Text(character)
+                    .sectionLabel()
+                    .foregroundStyle(accent)
+                    .padding(.horizontal, Spacing.lg).padding(.vertical, Spacing.xs)
+                    .background(Capsule().fill(accent.opacity(Theme.Opacity.tint)))
+            }
+            switch hero.kind {
+            case .opioid, .benzo: ReceptorPanel(rows: hero.rows, accent: accent)
+            case .dissociative: PotencyBars(bars: hero.bars, accent: accent)
+            }
+            if let note = hero.note {
+                Text(note)
+                    .captionSecondary()
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if let minor = hero.minor {
+                VStack(alignment: .leading, spacing: Spacing.xxs) {
+                    Text("Minor / off-targets")
+                        .font(.caption.weight(.semibold)).foregroundStyle(Theme.secondaryLabel)
+                        .accessibilityAddTraits(.isHeader)
+                    Text(minor).captionSecondary()
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(Spacing.lg)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Theme.secondaryLabel.opacity(Theme.Opacity.hairline), in: RoundedRectangle(cornerRadius: Theme.CornerRadius.inner))
+            }
+        }
+        .padding(.top, Spacing.xxs)
+    }
+
+    // MARK: - Receptor target pills (full-width)
+
+    /// Each target as a plain full-width row between hairlines — target · action
+    /// on the left, the graded ``StrengthMeter`` pinned right (the same segmented
+    /// glyph the share card uses). The meter carries the class tint; the rows
+    /// carry no fill and no group header.
+    private var receptorPills: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            ForEach(Array(moa.bindings.enumerated()), id: \.element.id) { index, binding in
+                if index > 0 { Divider() }
+                HStack(spacing: Spacing.lg) {
+                    Text(binding.target)
+                        .sectionLabel()
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                    Text(binding.action.displayName)
+                        .captionSecondary()
+                        .lineLimit(1)
+                    Spacer(minLength: 8)
+                    StrengthMeter(filled: binding.affinity.rawValue, tint: accent)
+                }
+                .padding(.vertical, Spacing.lg)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityElement(children: .combine)
+            }
+        }
+    }
+
+    // MARK: - Monoamine slider hero
+
+    private func monoamineHero(_ profile: MonoamineProfile) -> some View {
+        // No mechanism-label pill here. The ratio line below says
+        // `DAT : SERT release ≈ 30 : 1`, the signature caption says
+        // `release EC₅₀`, and every target row says "Releasing Agent" — a pill
+        // would be a fourth statement of the same word with the most visual
+        // weight of the four.
+        VStack(alignment: .leading, spacing: Spacing.lg) {
+            if profile.leanPosition != nil {
+                spectrum(profile)
+            }
+        }
+    }
+
+    private func spectrum(_ profile: MonoamineProfile) -> some View {
+        // The bar already encodes the lean and the ratio line quantifies it, so the
+        // restated "Serotonin-leaning (entactogenic)" words are dropped to the a11y
+        // value (design review §3.3): show a clean "SERT : DAT release ≈ 13 : 1".
+        DopamineSerotoninLeanBar(
+            leanPosition: profile.leanPosition,
+            leanLabel: profile.leanLabel,
+            ratioText: nil,
+            showsLeanLabel: false,
+            ratioLine: transporterRatioLine(profile),
+            onInfo: onMonoamineInfo,
+        )
+    }
+
+    /// A transporter-selectivity line — "SERT : DAT release ≈ 1 : 30".
+    ///
+    /// **SERT is always named first, because it is always the left end of the bar
+    /// this line labels.** Ordering by which target is more potent instead meant a
+    /// dopamine-dominant compound printed "DAT : SERT ≈ 30 : 1" above a track
+    /// running serotonin→dopamine, so the first term named the right-hand end.
+    /// Reading order follows the axis; the numbers say which side wins.
+    /// `nil` when the ratio is missing.
+    private func transporterRatioLine(_ profile: MonoamineProfile) -> String? {
+        guard let ratio = profile.datSertRatio, ratio > 0 else { return nil }
+        let basis = profile.basis == .release
+            ? String(localized: "release", comment: "Transporter ratio basis")
+            : String(localized: "reuptake", comment: "Transporter ratio basis")
+        /// `datSertRatio` = SERT concentration ÷ DAT concentration. Potency is the
+        /// inverse of concentration, so ratio > 1 means DAT is the more potent target.
+        func clamp(_ v: Double) -> String {
+            v >= 100 ? ">100" : String(Int(v.rounded()))
+        }
+        if ratio >= 1 {
+            return "SERT : DAT \(basis) ≈ 1 : \(clamp(ratio))"
+        }
+        return "SERT : DAT \(basis) ≈ \(clamp(1 / ratio)) : 1"
+    }
+
+    @ViewBuilder
+    private func flags(_ profile: MonoamineProfile) -> some View {
+        // No 5-HT2B flag here: that is the page-level ``ValvularWarning``, which
+        // has to show on substances this card is never built for.
+        if profile.misSoldAsMDMA {
+            flag(
+                icon: "exclamationmark.triangle.fill",
+                tint: .dangerText,
+                text: "Often mis-sold as MDMA / \u{201C}molly,\u{201D} but it is pharmacologically a reuptake blocker: longer, more stimulant and anxiogenic, and more dangerous on an empathogen-style redose.",
+            )
+        }
+    }
+
+    private func flag(icon: String, tint: Color, text: LocalizedStringResource) -> some View {
+        HStack(alignment: .top, spacing: Spacing.md) {
+            Image(systemName: icon).font(.caption).foregroundStyle(tint).accessibilityHidden(true)
+            Text(text).captionSecondary()
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(Spacing.lg)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(tint.opacity(Theme.Opacity.hairline), in: RoundedRectangle(cornerRadius: Theme.CornerRadius.inner))
+    }
+}

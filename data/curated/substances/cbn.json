@@ -1,0 +1,51 @@
+{
+  "name": "CBN",
+  "aliases": [
+    "Cannabinol",
+    "6,6,9-trimethyl-3-pentyl-6H-benzo[c]chromen-1-ol"
+  ],
+  "category": "Cannabinoid",
+  "defaultRoute": "oral",
+  "routes": [
+    {
+      "route": "inhalation",
+      "unit": "mg",
+      "doses": {
+        "threshold": 2,
+        "light": {
+          "lower": 3,
+          "upper": 7
+        },
+        "common": {
+          "lower": 7,
+          "upper": 15
+        },
+        "strong": {
+          "lower": 15,
+          "upper": 30
+        },
+        "heavy": 30
+      }
+    }
+  ],
+  "effects": [
+    "Mild sedation (often marketed as a sleep aid, though evidence is limited)",
+    "Weak CB1 partial agonism — mildly psychoactive at high doses",
+    "Analgesic",
+    "Antibacterial",
+    "Degradation product of THC via oxidation/UV exposure"
+  ],
+  "halfLifeMinutes": 1440,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Cannabinol",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/2543"
+  ],
+  "tags": [
+    "cannabinoid",
+    "phytocannabinoid",
+    "CB1-partial-agonist",
+    "CB2-agonist",
+    "mildly-psychoactive",
+    "sedative"
+  ]
+}

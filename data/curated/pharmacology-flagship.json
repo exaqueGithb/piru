@@ -1,0 +1,1253 @@
+[
+  {
+    "name": "Ethanol",
+    "pk_routes": [
+      {
+        "route": "oral",
+        "bioavailability_pct": 90,
+        "vd_l_per_kg": 0.7,
+        "confidence": "MEDIUM",
+        "reference": "doi:10.1186/1472-6904-2-4",
+        "notes": "One row on purpose: the resolver takes F, Vd and t1/2 from a single coherent row, so splitting the two numbers across rows loses whichever the winning row lacks. The citation is the F's, because F is the number the timeline and the ceiling tool both read. There is no single oral F for ethanol; 90% is a stated PBPK model output for a typical drinking dose with food, not a midpoint — Levitt 2002 re-analyses the classic first-pass data and finds the AUC method behind the low figures overstates first-pass metabolism about twofold (73% vs 38% at 0.15 g/kg, 44% vs 7% at 0.3 g/kg), and that “FPM is close to zero for the fasting subjects”. Across the literature F runs ~0.62 fed at a small dose to ~1.0 fasted, and sex is a first-order covariate: women's first-pass metabolism measured ~23% of men's (Frezza 1990). A logged drink carries none of that. The Vd 0.7 L/kg is Maskell 2018's Widmark value (doi:10.1016/j.forsciint.2018.10.033) — that paper is a volume-of-distribution survey, and the 88% F this row used to carry was never in it: it says the opposite, that bioavailability under those conditions is “close to 100%”."
+      }
+    ]
+  },
+  {
+    "name": "THC",
+    "pk_routes": [
+      {
+        "route": "oral",
+        "bioavailability_pct": 6,
+        "half_life_min": 1320,
+        "confidence": "HIGH",
+        "reference": "PMID 30001569",
+        "notes": "Terminal t½ 22 h, from the population model the cited review describes; its fast initial phase is ~6 min. The Vd 3.4 L/kg the same review reports is Vdss measured after INHALED dosing, so it does not belong on an oral row."
+      }
+    ]
+  },
+  {
+    "name": "Caffeine",
+    "pk_routes": [
+      {
+        "route": "oral",
+        "vd_l_per_kg": 0.69,
+        "bioavailability_pct": 100,
+        "half_life_min": 300,
+        "confidence": "HIGH",
+        "reference": "10.1111/j.1365-2125.1985.tb02799.x"
+      }
+    ],
+    "bindings": [
+      {
+        "target": "Adenosine A1",
+        "action": "antagonist",
+        "ki_nm": 10700,
+        "confidence": "MEDIUM",
+        "reference": "10.1016/j.neulet.2010.10.068"
+      },
+      {
+        "target": "Adenosine A2A",
+        "action": "antagonist",
+        "ki_nm": 9560,
+        "confidence": "MEDIUM",
+        "reference": "10.1111/bph.15103"
+      }
+    ]
+  },
+  {
+    "name": "Nicotine",
+    "pk_routes": [
+      {
+        "route": "oral",
+        "vd_l_per_kg": 2.6,
+        "bioavailability_pct": 40,
+        "half_life_min": 120,
+        "confidence": "HIGH",
+        "reference": "10.1007/978-3-540-69248-5_2"
+      }
+    ],
+    "bindings": [
+      {
+        "target": "nAChR α4β2",
+        "action": "agonist",
+        "ec50_nm": 2400,
+        "confidence": "MEDIUM",
+        "reference": "PMID 14555718"
+      }
+    ]
+  },
+  {
+    "names": [
+      "Dextroamphetamine",
+      "Amphetamine"
+    ],
+    "pk_routes": [
+      {
+        "route": "oral",
+        "vd_l_per_kg": 4.0,
+        "bioavailability_pct": 75,
+        "half_life_min": 600,
+        "confidence": "HIGH",
+        "reference": "PMID 26329917"
+      }
+    ],
+    "bindings": [
+      {
+        "target": "DAT",
+        "action": "releasingAgent",
+        "ec50_nm": 24.8,
+        "confidence": "MEDIUM",
+        "reference": "10.1037/a0036595"
+      },
+      {
+        "target": "NET",
+        "action": "releasingAgent",
+        "ec50_nm": 7.2,
+        "confidence": "MEDIUM",
+        "reference": "10.1037/a0036595"
+      },
+      {
+        "target": "SERT",
+        "action": "releasingAgent",
+        "ec50_nm": 1765,
+        "confidence": "MEDIUM",
+        "reference": "10.1037/a0036595"
+      }
+    ]
+  },
+  {
+    "name": "Methylphenidate",
+    "pk_routes": [
+      {
+        "route": "oral",
+        "vd_l_per_kg": 2.23,
+        "bioavailability_pct": 22,
+        "half_life_min": 150,
+        "confidence": "HIGH",
+        "reference": "10.1186/1471-2210-6-6"
+      }
+    ],
+    "bindings": [
+      {
+        "target": "DAT",
+        "action": "reuptakeInhibitor",
+        "ic50_nm": 80,
+        "confidence": "HIGH",
+        "reference": "10.1186/1471-2210-6-6"
+      },
+      {
+        "target": "NET",
+        "action": "reuptakeInhibitor",
+        "ic50_nm": 100,
+        "confidence": "HIGH",
+        "reference": "10.1186/1471-2210-6-6"
+      },
+      {
+        "target": "SERT",
+        "action": "reuptakeInhibitor",
+        "ic50_nm": 100000,
+        "confidence": "HIGH",
+        "reference": "10.1186/1471-2210-6-6"
+      }
+    ]
+  },
+  {
+    "name": "Psilocin",
+    "pk_routes": [
+      {
+        "route": "oral",
+        "vd_l_per_kg": 3.97,
+        "bioavailability_pct": 52.7,
+        "half_life_min": 120,
+        "confidence": "MEDIUM",
+        "reference": "10.1007/s40262-024-01454-4"
+      }
+    ],
+    "bindings": [
+      {
+        "target": "5-HT2A",
+        "action": "agonist",
+        "ki_nm": 41.1,
+        "ec50_nm": 74.5,
+        "confidence": "HIGH",
+        "reference": "10.1016/j.euroneuro.2016.05.001"
+      }
+    ]
+  },
+  {
+    "name": "Lysergic Acid Diethylamide",
+    "pk_routes": [
+      {
+        "route": "oral",
+        "half_life_min": 228,
+        "confidence": "HIGH",
+        "reference": "10.1111/bcp.13918"
+      }
+    ],
+    "bindings": [
+      {
+        "target": "5-HT2A",
+        "action": "partialAgonist",
+        "ki_nm": 4,
+        "ec50_nm": 261,
+        "confidence": "HIGH",
+        "reference": "10.1016/j.cell.2016.12.033"
+      }
+    ]
+  },
+  {
+    "name": "Morphine",
+    "pk_routes": [
+      {
+        "route": "oral",
+        "vd_l_per_kg": 3.5,
+        "bioavailability_pct": 23,
+        "half_life_min": 120,
+        "confidence": "HIGH",
+        "reference": "PMID 2719903"
+      }
+    ],
+    "bindings": [
+      {
+        "target": "MOR",
+        "action": "agonist",
+        "ki_nm": 37,
+        "confidence": "HIGH",
+        "reference": "10.1016/j.yrtph.2010.12.007"
+      }
+    ]
+  },
+  {
+    "name": "Oxycodone",
+    "pk_routes": [
+      {
+        "route": "oral",
+        "vd_l_per_kg": 2.6,
+        "bioavailability_pct": 75,
+        "half_life_min": 210,
+        "confidence": "HIGH",
+        "reference": "10.1016/j.yrtph.2010.12.007"
+      }
+    ],
+    "bindings": [
+      {
+        "target": "MOR",
+        "action": "agonist",
+        "ki_nm": 400,
+        "confidence": "HIGH",
+        "reference": "10.1016/j.yrtph.2010.12.007"
+      }
+    ]
+  },
+  {
+    "name": "Diazepam",
+    "pk_routes": [
+      {
+        "route": "oral",
+        "vd_l_per_kg": 1.1,
+        "bioavailability_pct": 94,
+        "half_life_min": 2760,
+        "confidence": "HIGH",
+        "reference": "PMID 6849499"
+      }
+    ],
+    "bindings": [
+      {
+        "target": "GABA-A α1β2γ2",
+        "action": "positiveAllostericModulator",
+        "ki_nm": 3,
+        "confidence": "HIGH",
+        "reference": "10.1073/pnas.74.9.3805"
+      }
+    ]
+  },
+  {
+    "name": "Alprazolam",
+    "pk_routes": [
+      {
+        "route": "oral",
+        "vd_l_per_kg": 0.8,
+        "bioavailability_pct": 90,
+        "half_life_min": 672,
+        "confidence": "HIGH",
+        "reference": "PMID 1964224"
+      }
+    ],
+    "bindings": [
+      {
+        "target": "GABA-A α1β2γ2",
+        "action": "positiveAllostericModulator",
+        "ki_nm": 4.6,
+        "confidence": "HIGH",
+        "reference": "PMID 1964224"
+      }
+    ]
+  },
+  {
+    "name": "MDMA",
+    "pk_routes": [
+      {
+        "route": "oral",
+        "vd_l_per_kg": 6.5,
+        "tmax_min": 120,
+        "half_life_min": 522,
+        "confidence": "MEDIUM",
+        "reference": "10.1097/00007691-200404000-00009"
+      }
+    ],
+    "bindings": [
+      {
+        "target": "SERT",
+        "action": "releasingAgent",
+        "ec50_nm": 1690,
+        "confidence": "MEDIUM",
+        "reference": "10.1371/journal.pone.0036476"
+      },
+      {
+        "target": "NET",
+        "action": "releasingAgent",
+        "ec50_nm": 77.4,
+        "confidence": "MEDIUM",
+        "reference": "10.1021/acschemneuro.8b00155"
+      },
+      {
+        "target": "5-HT2A",
+        "action": "agonist",
+        "ki_nm": 7800,
+        "confidence": "MEDIUM",
+        "reference": "10.1371/journal.pone.0036476"
+      }
+    ]
+  },
+  {
+    "name": "Mephedrone",
+    "aliases": [
+      "4-MMC"
+    ],
+    "pk_routes": [
+      {
+        "route": "oral",
+        "tmax_min": 75,
+        "half_life_min": 129,
+        "species": "human",
+        "confidence": "HIGH",
+        "reference": "PMID 27206266"
+      },
+      {
+        "route": "oral",
+        "vd_l_per_kg": 2.6,
+        "bioavailability_pct": 10,
+        "protein_binding_pct": 21.59,
+        "species": "rat",
+        "confidence": "LOW",
+        "reference": "10.1007/s00213-013-3108-7"
+      }
+    ],
+    "bindings": [
+      {
+        "target": "DAT",
+        "action": "releasingAgent",
+        "ec50_nm": 49.1,
+        "confidence": "HIGH",
+        "reference": "PMID 22169943"
+      },
+      {
+        "target": "NET",
+        "action": "releasingAgent",
+        "ec50_nm": 62.7,
+        "confidence": "HIGH",
+        "reference": "PMID 22169943"
+      },
+      {
+        "target": "SERT",
+        "action": "releasingAgent",
+        "ec50_nm": 118.3,
+        "confidence": "HIGH",
+        "reference": "PMID 22169943"
+      }
+    ]
+  },
+  {
+    "name": "Methylone",
+    "aliases": [
+      "bk-MDMA"
+    ],
+    "pk_routes": [
+      {
+        "route": "oral",
+        "half_life_min": 384,
+        "confidence": "HIGH",
+        "reference": "PMID 36873994"
+      }
+    ],
+    "bindings": [
+      {
+        "target": "DAT",
+        "action": "releasingAgent",
+        "ec50_nm": 133,
+        "confidence": "HIGH",
+        "reference": "PMID 22169943"
+      },
+      {
+        "target": "NET",
+        "action": "releasingAgent",
+        "ec50_nm": 152.3,
+        "confidence": "HIGH",
+        "reference": "PMID 22169943"
+      },
+      {
+        "target": "SERT",
+        "action": "releasingAgent",
+        "ec50_nm": 242.1,
+        "confidence": "HIGH",
+        "reference": "PMID 22169943"
+      }
+    ]
+  },
+  {
+    "name": "4-CMC",
+    "aliases": [
+      "Clephedrone",
+      "4-chloromethcathinone"
+    ],
+    "bindings": [
+      {
+        "target": "DAT",
+        "action": "releasingAgent",
+        "ec50_nm": 91,
+        "confidence": "MEDIUM",
+        "reference": "PMID 36669877"
+      },
+      {
+        "target": "NET",
+        "action": "releasingAgent",
+        "ec50_nm": 99,
+        "confidence": "MEDIUM",
+        "reference": "PMID 36669877"
+      },
+      {
+        "target": "SERT",
+        "action": "releasingAgent",
+        "ec50_nm": 169,
+        "confidence": "MEDIUM",
+        "reference": "PMID 36669877"
+      }
+    ]
+  },
+  {
+    "name": "3-MMC",
+    "aliases": [
+      "Metaphedrone",
+      "3-methylmethcathinone"
+    ],
+    "pk_routes": [
+      {
+        "route": "oral",
+        "vd_l_per_kg": 5.0,
+        "tmax_min": 90,
+        "half_life_min": 180,
+        "clearance_ml_per_min_per_kg": 21.4,
+        "cmax_ng_per_ml": 104.2,
+        "dose_in_study_mg": 50,
+        "subject_n": 14,
+        "species": "human",
+        "confidence": "MEDIUM",
+        "reference": "10.1038/s41386-024-02042-7"
+      }
+    ],
+    "bindings": [
+      {
+        "target": "DAT",
+        "action": "releasingAgent",
+        "ec50_nm": 28,
+        "confidence": "MEDIUM",
+        "reference": "PMID 30354055"
+      },
+      {
+        "target": "NET",
+        "action": "releasingAgent",
+        "ec50_nm": 27,
+        "confidence": "MEDIUM",
+        "reference": "PMID 30354055"
+      },
+      {
+        "target": "SERT",
+        "action": "releasingAgent",
+        "ec50_nm": 268,
+        "confidence": "MEDIUM",
+        "reference": "PMID 30354055"
+      }
+    ]
+  },
+  {
+    "name": "2-MMC",
+    "aliases": [
+      "2-methylmethcathinone"
+    ],
+    "bindings": [
+      {
+        "target": "DAT",
+        "action": "releasingAgent",
+        "ec50_nm": 81,
+        "confidence": "HIGH",
+        "reference": "10.1021/acschemneuro.8b00524"
+      },
+      {
+        "target": "NET",
+        "action": "releasingAgent",
+        "ec50_nm": 53,
+        "confidence": "HIGH",
+        "reference": "10.1021/acschemneuro.8b00524"
+      },
+      {
+        "target": "SERT",
+        "action": "releasingAgent",
+        "ec50_nm": 490,
+        "confidence": "HIGH",
+        "reference": "10.1021/acschemneuro.8b00524"
+      }
+    ],
+    "pk_reference": {
+      "name": "Mephedrone",
+      "fields": [
+        "vd",
+        "bioavailability",
+        "tmax",
+        "half_life"
+      ],
+      "confidence": "LOW"
+    }
+  },
+  {
+    "name": "MDPV",
+    "bindings": [
+      {
+        "target": "DAT",
+        "action": "reuptakeInhibitor",
+        "ic50_nm": 4.1,
+        "confidence": "HIGH",
+        "reference": "PMID 23072836"
+      },
+      {
+        "target": "NET",
+        "action": "reuptakeInhibitor",
+        "ic50_nm": 26,
+        "confidence": "HIGH",
+        "reference": "PMID 23072836"
+      },
+      {
+        "target": "SERT",
+        "action": "reuptakeInhibitor",
+        "ic50_nm": 3349,
+        "confidence": "HIGH",
+        "reference": "PMID 23072836"
+      }
+    ]
+  },
+  {
+    "name": "Alpha-PVP",
+    "aliases": [
+      "α-PVP",
+      "a-PVP",
+      "Flakka"
+    ],
+    "bindings": [
+      {
+        "target": "DAT",
+        "action": "reuptakeInhibitor",
+        "ic50_nm": 12.8,
+        "confidence": "HIGH",
+        "reference": "PMID 24594476"
+      },
+      {
+        "target": "NET",
+        "action": "reuptakeInhibitor",
+        "ic50_nm": 14.2,
+        "confidence": "HIGH",
+        "reference": "PMID 24594476"
+      },
+      {
+        "target": "SERT",
+        "action": "reuptakeInhibitor",
+        "confidence": "HIGH",
+        "reference": "PMID 26217965"
+      }
+    ]
+  },
+  {
+    "name": "Alpha-PHP",
+    "aliases": [
+      "α-PHP"
+    ],
+    "bindings": [
+      {
+        "target": "DAT",
+        "action": "reuptakeInhibitor",
+        "ic50_nm": 60,
+        "confidence": "MEDIUM",
+        "reference": "PMID 34361040"
+      },
+      {
+        "target": "NET",
+        "action": "reuptakeInhibitor",
+        "ic50_nm": 60,
+        "confidence": "MEDIUM",
+        "reference": "PMID 34361040"
+      }
+    ]
+  },
+  {
+    "name": "Alpha-PiHP",
+    "aliases": [
+      "α-PiHP"
+    ],
+    "bindings": [
+      {
+        "target": "DAT",
+        "action": "reuptakeInhibitor",
+        "ic50_nm": 13.4,
+        "confidence": "LOW",
+        "reference": "PMID 40381809"
+      }
+    ]
+  },
+  {
+    "name": "Naphyrone",
+    "aliases": [
+      "NRG-1",
+      "Naphthylpyrovalerone"
+    ],
+    "bindings": [
+      {
+        "target": "DAT",
+        "action": "reuptakeInhibitor",
+        "ic50_nm": 40,
+        "confidence": "MEDIUM",
+        "reference": "doi:10.1016/j.euroneuro.2014.12.012"
+      },
+      {
+        "target": "NET",
+        "action": "reuptakeInhibitor",
+        "ic50_nm": 11.7,
+        "confidence": "MEDIUM",
+        "reference": "doi:10.1016/j.euroneuro.2014.12.012"
+      },
+      {
+        "target": "SERT",
+        "action": "reuptakeInhibitor",
+        "ic50_nm": 46,
+        "confidence": "MEDIUM",
+        "reference": "doi:10.1016/j.euroneuro.2014.12.012"
+      }
+    ]
+  },
+  {
+    "name": "MDPBP",
+    "bindings": [
+      {
+        "target": "DAT",
+        "action": "reuptakeInhibitor",
+        "ic50_nm": 70,
+        "confidence": "MEDIUM",
+        "reference": "PMID 34361040"
+      },
+      {
+        "target": "NET",
+        "action": "reuptakeInhibitor",
+        "ic50_nm": 140,
+        "confidence": "MEDIUM",
+        "reference": "PMID 34361040"
+      },
+      {
+        "target": "SERT",
+        "action": "reuptakeInhibitor",
+        "ic50_nm": 11000,
+        "confidence": "MEDIUM",
+        "reference": "PMID 34361040"
+      }
+    ]
+  },
+  {
+    "name": "MDPPP",
+    "bindings": [
+      {
+        "target": "DAT",
+        "action": "reuptakeInhibitor",
+        "ic50_nm": 540,
+        "confidence": "MEDIUM",
+        "reference": "PMID 34361040"
+      },
+      {
+        "target": "NET",
+        "action": "reuptakeInhibitor",
+        "ic50_nm": 1700,
+        "confidence": "MEDIUM",
+        "reference": "PMID 34361040"
+      },
+      {
+        "target": "SERT",
+        "action": "reuptakeInhibitor",
+        "ic50_nm": 43000,
+        "confidence": "MEDIUM",
+        "reference": "PMID 34361040"
+      }
+    ]
+  },
+  {
+    "name": "3-FA",
+    "aliases": [
+      "3-fluoroamphetamine",
+      "PAL-353",
+      "meta-fluoroamphetamine"
+    ]
+  },
+  {
+    "name": "4-FA",
+    "aliases": [
+      "4-fluoroamphetamine",
+      "PAL-303",
+      "para-fluoroamphetamine"
+    ],
+    "pk_routes": [
+      {
+        "route": "oral",
+        "half_life_min": 510,
+        "confidence": "HIGH",
+        "reference": "PMID 30912312"
+      }
+    ],
+    "bindings": [
+      {
+        "target": "DAT",
+        "action": "releasingAgent",
+        "ec50_nm": 51.5,
+        "confidence": "MEDIUM",
+        "reference": "PMID 15677348"
+      },
+      {
+        "target": "NET",
+        "action": "releasingAgent",
+        "ec50_nm": 28.0,
+        "confidence": "MEDIUM",
+        "reference": "PMID 15677348"
+      },
+      {
+        "target": "SERT",
+        "action": "releasingAgent",
+        "ec50_nm": 939,
+        "confidence": "MEDIUM",
+        "reference": "PMID 15677348"
+      }
+    ]
+  },
+  {
+    "name": "4-MA",
+    "aliases": [
+      "4-methylamphetamine",
+      "PAL-313",
+      "para-methylamphetamine"
+    ],
+    "bindings": [
+      {
+        "target": "MAO-A",
+        "action": "enzymeInhibitor",
+        "confidence": "MEDIUM",
+        "reference": "10.1111/j.1600-0773.1977.tb02673.x"
+      }
+    ]
+  },
+  {
+    "name": "Tramadol",
+    "pk_routes": [
+      {
+        "route": "oral",
+        "vd_l_per_kg": 2.7,
+        "bioavailability_pct": 75,
+        "half_life_min": 378,
+        "confidence": "HIGH",
+        "reference": "FDA ULTRAM (tramadol HCl) Prescribing Information, NDA 20-281"
+      }
+    ],
+    "bindings": [
+      {
+        "target": "MOR",
+        "action": "agonist",
+        "ki_nm": 2400,
+        "confidence": "MEDIUM",
+        "reference": "PMID 10961373"
+      }
+    ]
+  },
+  {
+    "name": "O-DSMT",
+    "aliases": [
+      "O-desmethyltramadol",
+      "M1"
+    ],
+    "bindings": [
+      {
+        "target": "MOR",
+        "action": "agonist",
+        "ki_nm": 3.4,
+        "confidence": "HIGH",
+        "reference": "PMID 10961373"
+      }
+    ]
+  },
+  {
+    "name": "Gabapentin",
+    "bindings": [
+      {
+        "target": "α2δ-1",
+        "action": "modulator",
+        "kd_nm": 59,
+        "ic50_nm": 140,
+        "confidence": "HIGH",
+        "reference": "PMID 8621444"
+      },
+      {
+        "target": "α2δ-2",
+        "action": "modulator",
+        "kd_nm": 153,
+        "confidence": "MEDIUM",
+        "reference": "PMID 27069626"
+      }
+    ]
+  },
+  {
+    "name": "Pregabalin",
+    "bindings": [
+      {
+        "target": "α2δ-1",
+        "action": "modulator",
+        "ic50_nm": 80,
+        "confidence": "MEDIUM",
+        "reference": "PMID 21651903"
+      },
+      {
+        "target": "α2δ-2",
+        "action": "modulator",
+        "confidence": "MEDIUM",
+        "reference": "PMID 21651903"
+      }
+    ]
+  },
+  {
+    "name": "Memantine",
+    "pk_routes": [
+      {
+        "route": "oral",
+        "half_life_min": 4200,
+        "confidence": "HIGH",
+        "reference": "PMID 9862242"
+      }
+    ],
+    "bindings": [
+      {
+        "target": "NMDA",
+        "action": "channelBlocker",
+        "ic50_nm": 1000,
+        "confidence": "HIGH",
+        "reference": "PMID 11026484"
+      },
+      {
+        "target": "α7 nAChR",
+        "action": "antagonist",
+        "ic50_nm": 340,
+        "confidence": "HIGH",
+        "reference": "PMID 15522999"
+      },
+      {
+        "target": "5-HT3",
+        "action": "antagonist",
+        "ic50_nm": 2200,
+        "confidence": "MEDIUM",
+        "reference": "PMID 11403963"
+      },
+      {
+        "target": "sigma-1",
+        "action": "modulator",
+        "ki_nm": 2600,
+        "confidence": "MEDIUM",
+        "reference": "PMID 15090047"
+      }
+    ]
+  },
+  {
+    "name": "Modafinil",
+    "bindings": [
+      {
+        "target": "DAT",
+        "action": "reuptakeInhibitor",
+        "confidence": "MEDIUM",
+        "reference": "PMID 22537794"
+      }
+    ]
+  },
+  {
+    "name": "Armodafinil",
+    "bindings": [
+      {
+        "target": "DAT",
+        "action": "reuptakeInhibitor",
+        "confidence": "MEDIUM",
+        "reference": "PMID 22537794"
+      }
+    ]
+  },
+  {
+    "name": "5-MAPB",
+    "bindings": [
+      {
+        "target": "DAT",
+        "action": "releasingAgent",
+        "ec50_nm": 41,
+        "confidence": "HIGH",
+        "reference": "PMID 32875347"
+      },
+      {
+        "target": "NET",
+        "action": "releasingAgent",
+        "ec50_nm": 24,
+        "confidence": "HIGH",
+        "reference": "PMID 32875347"
+      },
+      {
+        "target": "SERT",
+        "action": "releasingAgent",
+        "ec50_nm": 64,
+        "confidence": "HIGH",
+        "reference": "PMID 32875347"
+      }
+    ]
+  },
+  {
+    "name": "6-MAPB",
+    "bindings": [
+      {
+        "target": "DAT",
+        "action": "releasingAgent",
+        "ec50_nm": 20,
+        "confidence": "HIGH",
+        "reference": "PMID 32875347"
+      },
+      {
+        "target": "NET",
+        "action": "releasingAgent",
+        "ec50_nm": 14,
+        "confidence": "HIGH",
+        "reference": "PMID 32875347"
+      },
+      {
+        "target": "SERT",
+        "action": "releasingAgent",
+        "ec50_nm": 33,
+        "confidence": "HIGH",
+        "reference": "PMID 32875347"
+      }
+    ]
+  },
+  {
+    "name": "5-EAPB",
+    "bindings": [
+      {
+        "target": "SERT",
+        "action": "reuptakeInhibitor",
+        "ic50_nm": 720,
+        "confidence": "MEDIUM",
+        "reference": "PMID 25765500"
+      },
+      {
+        "target": "NET",
+        "action": "reuptakeInhibitor",
+        "ic50_nm": 560,
+        "confidence": "MEDIUM",
+        "reference": "PMID 25765500"
+      },
+      {
+        "target": "DAT",
+        "action": "reuptakeInhibitor",
+        "ic50_nm": 4900,
+        "confidence": "MEDIUM",
+        "reference": "PMID 25765500"
+      },
+      {
+        "target": "5-HT2A",
+        "action": "agonist",
+        "ec50_nm": 7600,
+        "emax_pct": 29,
+        "confidence": "MEDIUM",
+        "reference": "PMID 25765500"
+      }
+    ]
+  },
+  {
+    "name": "Methamphetamine",
+    "pk_routes": [
+      {
+        "route": "oral",
+        "bioavailability_pct": 67,
+        "tmax_min": 180,
+        "half_life_min": 600,
+        "vd_l_per_kg": 3.7,
+        "protein_binding_pct": 53,
+        "confidence": "MEDIUM",
+        "reference": "DOI 10.1111/j.1360-0443.2009.02564.x"
+      }
+    ],
+    "bindings": [
+      {
+        "target": "NET",
+        "action": "releasingAgent",
+        "ec50_nm": 12.3,
+        "confidence": "MEDIUM",
+        "reference": "PMID 11071707"
+      },
+      {
+        "target": "DAT",
+        "action": "releasingAgent",
+        "ec50_nm": 24.5,
+        "confidence": "MEDIUM",
+        "reference": "PMID 11071707"
+      },
+      {
+        "target": "SERT",
+        "action": "releasingAgent",
+        "ec50_nm": 736,
+        "confidence": "MEDIUM",
+        "reference": "PMID 11071707"
+      }
+    ]
+  },
+  {
+    "name": "Amphetamine",
+    "pk_routes": [
+      {
+        "route": "oral",
+        "bioavailability_pct": 75,
+        "tmax_min": 180,
+        "half_life_min": 630,
+        "vd_l_per_kg": 4.0,
+        "protein_binding_pct": 20,
+        "confidence": "MEDIUM",
+        "reference": "PMID 28910145"
+      }
+    ],
+    "bindings": [
+      {
+        "target": "NET",
+        "action": "releasingAgent",
+        "ec50_nm": 7.2,
+        "confidence": "MEDIUM",
+        "reference": "PMID 24796848"
+      },
+      {
+        "target": "DAT",
+        "action": "releasingAgent",
+        "ec50_nm": 24.8,
+        "confidence": "MEDIUM",
+        "reference": "PMID 24796848"
+      },
+      {
+        "target": "SERT",
+        "action": "releasingAgent",
+        "ec50_nm": 1765,
+        "confidence": "MEDIUM",
+        "reference": "PMID 24796848"
+      }
+    ]
+  },
+  {
+    "name": "Flunitrazepam",
+    "bindings": [
+      {
+        "target": "GABA-A α1β3γ2 (human recombinant)",
+        "action": "positiveAllostericModulator",
+        "ki_nm": 2.2,
+        "species": "human",
+        "radioligand": "[3H]Ro 15-1788",
+        "confidence": "HIGH",
+        "reference": "10.1021/jm990341r",
+        "notes": "Human recombinant subtype-resolved (α1β3γ2 = 2.2 nM); representative BZ-site Ki ~2–4 nM."
+      }
+    ]
+  },
+  {
+    "name": "Clonazepam",
+    "bindings": [
+      {
+        "target": "GABA-A benzodiazepine site",
+        "action": "positiveAllostericModulator",
+        "ki_nm": 2.0,
+        "species": "bovine",
+        "radioligand": "[3H]flunitrazepam",
+        "confidence": "MEDIUM",
+        "reference": "10.1021/np50094a001",
+        "notes": "Reference-compound value by [3H]flunitrazepam displacement; classic BZ-site Ki ~1–2 nM, multiply replicated."
+      }
+    ]
+  },
+  {
+    "name": "Midazolam",
+    "bindings": [
+      {
+        "target": "GABA-A benzodiazepine site",
+        "action": "positiveAllostericModulator",
+        "ki_nm": 2.0,
+        "species": "rat",
+        "radioligand": "[3H]flunitrazepam",
+        "confidence": "MEDIUM",
+        "reference": "10.1016/s0960-894x(02)00512-7",
+        "notes": "Rat BZD-receptor reference-compound Ki = 2 nM; consistent with textbook ~1–2 nM."
+      }
+    ]
+  },
+  {
+    "name": "Nitrazepam",
+    "bindings": [
+      {
+        "target": "GABA-A benzodiazepine site",
+        "action": "positiveAllostericModulator",
+        "ki_nm": 38.0,
+        "species": "bovine",
+        "radioligand": "[3H]flunitrazepam",
+        "confidence": "MEDIUM",
+        "reference": "10.1021/jm00382a022",
+        "notes": "IC50 = 38 nM (reference compound). Corroborated by DrugMatrix (44.6 nM) and NCATS SPD rat Gabra1 (22 nM); modern assays read ~22–45 nM vs the older folklore ~9–10 nM."
+      }
+    ]
+  },
+  {
+    "name": "Norfenfluramine",
+    "bindings": [
+      {
+        "target": "5-HT2B",
+        "action": "agonist",
+        "ki_nm": 52.1,
+        "species": "human",
+        "tissue_or_cell": "cloned human 5-HT2B receptor",
+        "confidence": "HIGH",
+        "reference": "10.1161/01.cir.102.23.2836",
+        "notes": "(±)-norfenfluramine Ki 52.1 ± 12.3 nM at human 5-HT2B (Rothman 2000, Table 1); (+)- 11.2 ± 4.3 nM, (−)- 47.8 ± 18.0 nM. Both enantiomers activate the receptor (Table 2: (+) Kact 18.4 nM, Vmax 73%; (−) Kact 357 nM, Vmax 71%); the racemate's functional potency was not determined. (±)-fenfluramine itself binds at 4,134 ± 675 nM."
+      }
+    ]
+  },
+  {
+    "name": "Temazepam",
+    "bindings": [
+      {
+        "target": "GABA-A benzodiazepine site",
+        "action": "positiveAllostericModulator",
+        "ic50_nm": 50.0,
+        "species": "mouse",
+        "tissue_or_cell": "mouse brain homogenate",
+        "radioligand": "[3H]flunitrazepam",
+        "confidence": "MEDIUM",
+        "reference": "10.1016/0091-3057(83)90279-4",
+        "notes": "IC50 50 ± 7 nM against [3H]flunitrazepam in mouse brain, beside diazepam 17 ± 2 nM in the same assay (Müller & Stillbauer 1983, Table 1). Temazepam = 3-hydroxydiazepam."
+      }
+    ]
+  },
+  {
+    "name": "Estazolam",
+    "bindings": [
+      {
+        "target": "GABA-A benzodiazepine site",
+        "action": "positiveAllostericModulator",
+        "ki_nm": 46.6,
+        "species": "rat",
+        "radioligand": "[3H]flunitrazepam",
+        "confidence": "MEDIUM",
+        "reference": "10.1016/j.bmc.2008.09.037",
+        "notes": "IC50 = 46.6 nM (reference compound). Corroborated: NCATS SPD rat Gabra1 = 33.6 nM, BindingDB human α1β3γ2 = 28.4 nM; ~28–47 nM across three sources."
+      }
+    ]
+  },
+  {
+    "name": "Nordazepam",
+    "bindings": [
+      {
+        "target": "GABA-A benzodiazepine site",
+        "action": "positiveAllostericModulator",
+        "ki_nm": 9.4,
+        "species": "rodent",
+        "radioligand": "[3H] displacement",
+        "confidence": "MEDIUM",
+        "reference": "10.1021/jm00372a012",
+        "notes": "IC50 ~9.4 nM (reference compound); ≈ diazepam affinity. Nordazepam (N-desmethyldiazepam) is diazepam's major active metabolite."
+      }
+    ]
+  },
+  {
+    "name": "Delorazepam",
+    "bindings": [
+      {
+        "target": "GABA-A benzodiazepine site",
+        "action": "positiveAllostericModulator",
+        "ki_nm": 2.0,
+        "species": "rat",
+        "radioligand": "[3H]diazepam",
+        "confidence": "HIGH",
+        "reference": "10.1016/0024-3205(85)90089-x",
+        "notes": "Ki = 2.0 nM (Cheng-Prusoff from IC50), read from Nakatsuka 1985 Table II (listed as chlordesmethyldiazepam). Potent active benzo; also the active metabolite of cloxazolam."
+      }
+    ]
+  },
+  {
+    "name": "Pinazepam",
+    "bindings": [
+      {
+        "target": "GABA-A benzodiazepine site (cerebellum)",
+        "action": "positiveAllostericModulator",
+        "ki_nm": 28.0,
+        "species": "rat",
+        "radioligand": "[3H]flumazenil",
+        "confidence": "MEDIUM",
+        "reference": "10.1016/s0091-3057(96)00565-5",
+        "notes": "IC50 = 28 nM in cerebellum (De Sarro 1997 Table 4). N-propargyl-nordazepam analog, active in its own right; partly converts to nordazepam."
+      }
+    ]
+  },
+  {
+    "name": "Phenazepam",
+    "bindings": [
+      {
+        "target": "GABA-A α1β2γ2 (human recombinant)",
+        "action": "positiveAllostericModulator",
+        "ki_nm": 0.05,
+        "species": "human",
+        "radioligand": "[3H]flunitrazepam",
+        "confidence": "HIGH",
+        "reference": "10.1016/j.bmcl.2022.128637",
+        "notes": "Competitive [3H]flunitrazepam displacement Ki, human recombinant panel (α1 0.05, α2 0.06, α3 0.12, α5 0.68 nM); sub-nanomolar."
+      }
+    ]
+  },
+  {
+    "name": "Bromazolam",
+    "bindings": [
+      {
+        "target": "GABA-A α1β2γ2 (human recombinant)",
+        "action": "positiveAllostericModulator",
+        "ki_nm": 2.8,
+        "species": "human",
+        "radioligand": "[3H]flunitrazepam",
+        "confidence": "MEDIUM",
+        "reference": "10.1016/j.bmcl.2022.128637",
+        "notes": "Real measured Ki despite being a designer benzo (8-bromo-alprazolam analog, Cook lab). Single med-chem source, no independent replication. NOT bromazepam."
+      }
+    ]
+  },
+  {
+    "name": "Phenytoin",
+    "pk_routes": [
+      {
+        "route": "oral",
+        "bioavailability_pct": 90,
+        "confidence": "MEDIUM",
+        "reference": "pmid:21233690",
+        "notes": "Absolute F by simultaneous oral dose plus stable-labelled parenteral phenytoin in steady-state epilepsy patients — the method that sidesteps the nonlinear kinetics an AUC ratio cannot handle here. 86.4 ± 19.4% in patients 21–49 and 92.5 ± 25.2% in patients 65–93; the spread between patients is wider than the difference between the strata. One value serves every oral form: formulation changes absorption RATE, not extent (Doak 1998, acid suspension 0.88 ± 0.15 vs sodium solution 0.91 ± 0.7), and no FDA label states an absolute F at all."
+      }
+    ]
+  }
+]

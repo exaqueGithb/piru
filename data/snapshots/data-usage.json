@@ -1,0 +1,3374 @@
+{
+  "aliases": {
+    "attributed_only": false,
+    "columns": {
+      "alias": {
+        "filled": 6019,
+        "verdict": "shown"
+      },
+      "alias_normalized": {
+        "filled": 6019,
+        "verdict": "shown"
+      },
+      "authority": {
+        "filled": 6,
+        "verdict": "shown"
+      },
+      "brand_family": {
+        "filled": 26,
+        "verdict": "unused"
+      },
+      "brand_rank": {
+        "filled": 90,
+        "verdict": "read"
+      },
+      "isomer": {
+        "filled": 35,
+        "verdict": "shown"
+      },
+      "kind": {
+        "filled": 643,
+        "verdict": "shown"
+      },
+      "locale": {
+        "filled": 229,
+        "verdict": "shown"
+      },
+      "owns_key": {
+        "filled": 6019,
+        "verdict": "read"
+      },
+      "release_form": {
+        "filled": 93,
+        "verdict": "shown"
+      },
+      "salt_form": {
+        "filled": 8,
+        "verdict": "shown"
+      },
+      "source_id": {
+        "filled": 5713,
+        "verdict": "plumbing"
+      },
+      "substance_id": {
+        "filled": 6019,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 6019,
+    "surface": "identity"
+  },
+  "attenuation_bands": {
+    "attributed_only": false,
+    "columns": {
+      "citation_id": {
+        "filled": 1,
+        "verdict": "unused"
+      },
+      "confidence": {
+        "filled": 1,
+        "verdict": "shown"
+      },
+      "notes": {
+        "filled": 1,
+        "verdict": "shown"
+      },
+      "reduction_high": {
+        "filled": 1,
+        "verdict": "read"
+      },
+      "reduction_low": {
+        "filled": 1,
+        "verdict": "read"
+      },
+      "source_id": {
+        "filled": 1,
+        "verdict": "plumbing"
+      },
+      "transporter": {
+        "filled": 1,
+        "verdict": "shown"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 1,
+    "surface": "combinations"
+  },
+  "biased_agonism": {
+    "attributed_only": false,
+    "columns": {
+      "bias_factor_log": {
+        "filled": 13,
+        "verdict": "unused"
+      },
+      "bias_reference_compound": {
+        "filled": 23,
+        "verdict": "unused"
+      },
+      "citation_id": {
+        "filled": 22,
+        "verdict": "read"
+      },
+      "id": {
+        "filled": 23,
+        "verdict": "plumbing"
+      },
+      "interpretation": {
+        "filled": 23,
+        "verdict": "shown"
+      },
+      "pathways_compared": {
+        "filled": 23,
+        "verdict": "read"
+      },
+      "source_id": {
+        "filled": 23,
+        "verdict": "plumbing"
+      },
+      "substance_id": {
+        "filled": 23,
+        "verdict": "plumbing"
+      },
+      "target": {
+        "filled": 23,
+        "verdict": "shown"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 23,
+    "surface": "receptorLiterature"
+  },
+  "bindings": {
+    "attributed_only": false,
+    "columns": {
+      "action": {
+        "filled": 1459,
+        "verdict": "shown"
+      },
+      "affinity_tier": {
+        "filled": 447,
+        "verdict": "shown"
+      },
+      "assay_notes": {
+        "filled": 4,
+        "verdict": "unused"
+      },
+      "assay_system": {
+        "filled": 743,
+        "verdict": "read"
+      },
+      "citation_id": {
+        "filled": 968,
+        "verdict": "read"
+      },
+      "comparable_set": {
+        "filled": 124,
+        "verdict": "read"
+      },
+      "confidence": {
+        "filled": 670,
+        "verdict": "shown"
+      },
+      "ec50_nm": {
+        "filled": 210,
+        "verdict": "shown"
+      },
+      "emax_pct": {
+        "filled": 10,
+        "verdict": "read"
+      },
+      "ic50_nm": {
+        "filled": 151,
+        "verdict": "shown"
+      },
+      "id": {
+        "filled": 1459,
+        "verdict": "plumbing"
+      },
+      "intrinsic_activity_pct": {
+        "filled": 167,
+        "verdict": "read"
+      },
+      "is_review": {
+        "filled": 1459,
+        "verdict": "unused"
+      },
+      "kd_nm": {
+        "filled": 18,
+        "verdict": "unused"
+      },
+      "ki_ci_lower_nm": {
+        "filled": 80,
+        "verdict": "unused"
+      },
+      "ki_ci_upper_nm": {
+        "filled": 80,
+        "verdict": "unused"
+      },
+      "ki_nm": {
+        "filled": 543,
+        "verdict": "shown"
+      },
+      "notes": {
+        "filled": 182,
+        "verdict": "shown"
+      },
+      "radioligand": {
+        "filled": 557,
+        "verdict": "read"
+      },
+      "reference_agonist": {
+        "filled": 227,
+        "verdict": "shown"
+      },
+      "relative_tau": {
+        "filled": 11,
+        "verdict": "read"
+      },
+      "source_id": {
+        "filled": 1459,
+        "verdict": "plumbing"
+      },
+      "species": {
+        "filled": 914,
+        "verdict": "shown"
+      },
+      "substance_id": {
+        "filled": 1459,
+        "verdict": "plumbing"
+      },
+      "target": {
+        "filled": 1459,
+        "verdict": "shown"
+      },
+      "target_base": {
+        "filled": 1459,
+        "verdict": "read"
+      },
+      "tissue_or_cell": {
+        "filled": 763,
+        "verdict": "unused"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 1459,
+    "surface": "receptorLiterature"
+  },
+  "bioavailability_by_dose": {
+    "attributed_only": false,
+    "columns": {
+      "bioavailability_pct": {
+        "filled": 10,
+        "verdict": "shown"
+      },
+      "citation_id": {
+        "filled": 10,
+        "verdict": "unused"
+      },
+      "citation_text": {
+        "filled": 10,
+        "verdict": "read"
+      },
+      "dose_basis": {
+        "filled": 10,
+        "verdict": "read"
+      },
+      "dose_mg": {
+        "filled": 10,
+        "verdict": "shown"
+      },
+      "notes": {
+        "filled": 10,
+        "verdict": "shown"
+      },
+      "route": {
+        "filled": 10,
+        "verdict": "shown"
+      },
+      "source_id": {
+        "filled": 10,
+        "verdict": "plumbing"
+      },
+      "substance_id": {
+        "filled": 10,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 10,
+    "surface": "pharmacokinetics"
+  },
+  "browse_extra_categories": {
+    "attributed_only": false,
+    "columns": {
+      "category": {
+        "filled": 6,
+        "verdict": "shown"
+      },
+      "substance_id": {
+        "filled": 6,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 6,
+    "surface": null
+  },
+  "by_volume_dosing": {
+    "attributed_only": false,
+    "columns": {
+      "canonical_unit": {
+        "filled": 2,
+        "verdict": "shown"
+      },
+      "concentration_kind": {
+        "filled": 2,
+        "verdict": "read"
+      },
+      "density_g_per_ml": {
+        "filled": 1,
+        "verdict": "read"
+      },
+      "notes": {
+        "filled": 2,
+        "verdict": "shown"
+      },
+      "source_id": {
+        "filled": 2,
+        "verdict": "plumbing"
+      },
+      "standard_unit_citation_id": {
+        "filled": 1,
+        "verdict": "unused"
+      },
+      "standard_unit_label": {
+        "filled": 1,
+        "verdict": "read"
+      },
+      "standard_unit_mass": {
+        "filled": 1,
+        "verdict": "read"
+      },
+      "substance_id": {
+        "filled": 2,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 2,
+    "surface": "doseDuration"
+  },
+  "categories": {
+    "attributed_only": false,
+    "columns": {
+      "category": {
+        "filled": 1583,
+        "verdict": "shown"
+      },
+      "confidence": {
+        "filled": 0,
+        "verdict": "empty"
+      },
+      "source_id": {
+        "filled": 1583,
+        "verdict": "plumbing"
+      },
+      "substance_id": {
+        "filled": 1583,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 1583,
+    "surface": "identity"
+  },
+  "category_interaction_classes": {
+    "attributed_only": false,
+    "columns": {
+      "category": {
+        "filled": 29,
+        "verdict": "shown"
+      },
+      "drug_class": {
+        "filled": 29,
+        "verdict": "shown"
+      },
+      "note": {
+        "filled": 5,
+        "verdict": "shown"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 29,
+    "surface": "combinations"
+  },
+  "category_mechanism_bindings": {
+    "attributed_only": false,
+    "columns": {
+      "action": {
+        "filled": 2,
+        "verdict": "shown"
+      },
+      "affinity_tier": {
+        "filled": 2,
+        "verdict": "shown"
+      },
+      "category": {
+        "filled": 2,
+        "verdict": "shown"
+      },
+      "target": {
+        "filled": 2,
+        "verdict": "shown"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 2,
+    "surface": null
+  },
+  "category_mechanisms": {
+    "attributed_only": false,
+    "columns": {
+      "category": {
+        "filled": 92,
+        "verdict": "shown"
+      },
+      "description": {
+        "filled": 92,
+        "verdict": "shown"
+      },
+      "language": {
+        "filled": 92,
+        "verdict": "shown"
+      },
+      "summary": {
+        "filled": 92,
+        "verdict": "shown"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 92,
+    "surface": null
+  },
+  "citations": {
+    "attributed_only": false,
+    "columns": {
+      "authors": {
+        "filled": 0,
+        "verdict": "empty"
+      },
+      "doi": {
+        "filled": 911,
+        "verdict": "shown"
+      },
+      "id": {
+        "filled": 2765,
+        "verdict": "plumbing"
+      },
+      "is_review": {
+        "filled": 2765,
+        "verdict": "unused"
+      },
+      "pmid": {
+        "filled": 1030,
+        "verdict": "shown"
+      },
+      "title": {
+        "filled": 1499,
+        "verdict": "shown"
+      },
+      "url": {
+        "filled": 1692,
+        "verdict": "shown"
+      },
+      "year": {
+        "filled": 1100,
+        "verdict": "shown"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 2765,
+    "surface": "sources"
+  },
+  "class_citations": {
+    "attributed_only": false,
+    "columns": {
+      "citation_id": {
+        "filled": 267,
+        "verdict": "read"
+      },
+      "class_context_id": {
+        "filled": 267,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 267,
+    "surface": "sources"
+  },
+  "class_contexts": {
+    "attributed_only": false,
+    "columns": {
+      "category": {
+        "filled": 49,
+        "verdict": "shown"
+      },
+      "display_name": {
+        "filled": 50,
+        "verdict": "shown"
+      },
+      "id": {
+        "filled": 50,
+        "verdict": "plumbing"
+      },
+      "sar_summary": {
+        "filled": 49,
+        "verdict": "shown"
+      },
+      "shared_mechanism": {
+        "filled": 50,
+        "verdict": "shown"
+      },
+      "shared_pk": {
+        "filled": 49,
+        "verdict": "read"
+      },
+      "shared_safety": {
+        "filled": 50,
+        "verdict": "shown"
+      },
+      "slug": {
+        "filled": 50,
+        "verdict": "shown"
+      },
+      "source_id": {
+        "filled": 50,
+        "verdict": "plumbing"
+      },
+      "subtitle": {
+        "filled": 34,
+        "verdict": "shown"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 50,
+    "surface": "drugClass"
+  },
+  "class_reference_compounds": {
+    "attributed_only": false,
+    "columns": {
+      "family": {
+        "filled": 40,
+        "verdict": "shown"
+      },
+      "rank": {
+        "filled": 40,
+        "verdict": "shown"
+      },
+      "substance_id": {
+        "filled": 40,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 40,
+    "surface": "receptorLiterature"
+  },
+  "class_representatives": {
+    "attributed_only": false,
+    "columns": {
+      "receptor_class": {
+        "filled": 7,
+        "verdict": "shown"
+      },
+      "substance_id": {
+        "filled": 7,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 7,
+    "surface": null
+  },
+  "class_warning_citations": {
+    "attributed_only": false,
+    "columns": {
+      "citation_id": {
+        "filled": 12,
+        "verdict": "read"
+      },
+      "class_warning_id": {
+        "filled": 12,
+        "verdict": "read"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 12,
+    "surface": null
+  },
+  "class_warning_exclusions": {
+    "attributed_only": false,
+    "columns": {
+      "class_warning_id": {
+        "filled": 8,
+        "verdict": "read"
+      },
+      "reason": {
+        "filled": 8,
+        "verdict": "shown"
+      },
+      "substance_id": {
+        "filled": 8,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 8,
+    "surface": null
+  },
+  "class_warnings": {
+    "attributed_only": false,
+    "columns": {
+      "basis": {
+        "filled": 5,
+        "verdict": "shown"
+      },
+      "class_context_id": {
+        "filled": 5,
+        "verdict": "plumbing"
+      },
+      "id": {
+        "filled": 5,
+        "verdict": "plumbing"
+      },
+      "kind": {
+        "filled": 5,
+        "verdict": "shown"
+      },
+      "source_id": {
+        "filled": 5,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 5,
+    "surface": null
+  },
+  "coded_products": {
+    "attributed_only": false,
+    "columns": {
+      "brand": {
+        "filled": 15774,
+        "verdict": "shown"
+      },
+      "country": {
+        "filled": 15778,
+        "verdict": "shown"
+      },
+      "form": {
+        "filled": 15778,
+        "verdict": "shown"
+      },
+      "id": {
+        "filled": 15778,
+        "verdict": "plumbing"
+      },
+      "psid": {
+        "filled": 15778,
+        "verdict": "plumbing"
+      },
+      "route": {
+        "filled": 15578,
+        "verdict": "shown"
+      },
+      "source": {
+        "filled": 15778,
+        "verdict": "shown"
+      },
+      "strength": {
+        "filled": 15124,
+        "verdict": "shown"
+      },
+      "substance_id": {
+        "filled": 15778,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 15778,
+    "surface": null
+  },
+  "combination_metabolites": {
+    "attributed_only": false,
+    "columns": {
+      "citation_id": {
+        "filled": 0,
+        "verdict": "empty"
+      },
+      "combination_id": {
+        "filled": 2,
+        "verdict": "read"
+      },
+      "confidence": {
+        "filled": 2,
+        "verdict": "shown"
+      },
+      "metabolite_name": {
+        "filled": 2,
+        "verdict": "shown"
+      },
+      "notes": {
+        "filled": 2,
+        "verdict": "shown"
+      },
+      "source_id": {
+        "filled": 2,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 2,
+    "surface": "pharmacokinetics"
+  },
+  "concentration_effects": {
+    "attributed_only": false,
+    "columns": {
+      "citation_id": {
+        "filled": 25,
+        "verdict": "read"
+      },
+      "concentration_unit": {
+        "filled": 25,
+        "verdict": "read"
+      },
+      "effect": {
+        "filled": 25,
+        "verdict": "shown"
+      },
+      "id": {
+        "filled": 25,
+        "verdict": "plumbing"
+      },
+      "kind": {
+        "filled": 2,
+        "verdict": "shown"
+      },
+      "peak_effect": {
+        "filled": 22,
+        "verdict": "read"
+      },
+      "source_id": {
+        "filled": 25,
+        "verdict": "plumbing"
+      },
+      "substance_id": {
+        "filled": 25,
+        "verdict": "plumbing"
+      },
+      "threshold": {
+        "filled": 24,
+        "verdict": "shown"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 25,
+    "surface": "pharmacokinetics"
+  },
+  "descriptions": {
+    "attributed_only": false,
+    "columns": {
+      "citation_id": {
+        "filled": 5,
+        "verdict": "read"
+      },
+      "id": {
+        "filled": 946,
+        "verdict": "plumbing"
+      },
+      "language": {
+        "filled": 946,
+        "verdict": "shown"
+      },
+      "machine_translated": {
+        "filled": 946,
+        "verdict": "shown"
+      },
+      "source_id": {
+        "filled": 946,
+        "verdict": "plumbing"
+      },
+      "substance_id": {
+        "filled": 946,
+        "verdict": "plumbing"
+      },
+      "text": {
+        "filled": 946,
+        "verdict": "shown"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 946,
+    "surface": "overview"
+  },
+  "diazepam_equivalents": {
+    "attributed_only": false,
+    "columns": {
+      "citation_id": {
+        "filled": 23,
+        "verdict": "read"
+      },
+      "display_text": {
+        "filled": 32,
+        "verdict": "shown"
+      },
+      "dose_mg": {
+        "filled": 28,
+        "verdict": "shown"
+      },
+      "equivalent_diazepam_mg": {
+        "filled": 28,
+        "verdict": "read"
+      },
+      "source_id": {
+        "filled": 32,
+        "verdict": "plumbing"
+      },
+      "substance_id": {
+        "filled": 32,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 32,
+    "surface": "doseDuration"
+  },
+  "dose_ranges": {
+    "attributed_only": false,
+    "columns": {
+      "citation_id": {
+        "filled": 2,
+        "verdict": "read"
+      },
+      "common_lower": {
+        "filled": 2723,
+        "verdict": "shown"
+      },
+      "common_upper": {
+        "filled": 2723,
+        "verdict": "shown"
+      },
+      "dose_context": {
+        "filled": 2731,
+        "verdict": "shown"
+      },
+      "elemental_fraction": {
+        "filled": 3,
+        "verdict": "shown"
+      },
+      "heavy": {
+        "filled": 2119,
+        "verdict": "shown"
+      },
+      "id": {
+        "filled": 2731,
+        "verdict": "plumbing"
+      },
+      "isomer": {
+        "filled": 19,
+        "verdict": "shown"
+      },
+      "isomer_display_name": {
+        "filled": 19,
+        "verdict": "shown"
+      },
+      "light_lower": {
+        "filled": 2529,
+        "verdict": "shown"
+      },
+      "light_upper": {
+        "filled": 2529,
+        "verdict": "shown"
+      },
+      "notes": {
+        "filled": 831,
+        "verdict": "shown"
+      },
+      "route": {
+        "filled": 2731,
+        "verdict": "shown"
+      },
+      "salt_form": {
+        "filled": 8,
+        "verdict": "shown"
+      },
+      "salt_rank": {
+        "filled": 8,
+        "verdict": "read"
+      },
+      "source_id": {
+        "filled": 2731,
+        "verdict": "plumbing"
+      },
+      "strong_lower": {
+        "filled": 2426,
+        "verdict": "shown"
+      },
+      "strong_upper": {
+        "filled": 2426,
+        "verdict": "shown"
+      },
+      "substance_id": {
+        "filled": 2731,
+        "verdict": "plumbing"
+      },
+      "threshold": {
+        "filled": 2091,
+        "verdict": "shown"
+      },
+      "unit": {
+        "filled": 2731,
+        "verdict": "shown"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 2731,
+    "surface": "doseDuration"
+  },
+  "downstream_signalling": {
+    "attributed_only": false,
+    "columns": {
+      "citation_id": {
+        "filled": 163,
+        "verdict": "read"
+      },
+      "source_id": {
+        "filled": 677,
+        "verdict": "plumbing"
+      },
+      "substance_id": {
+        "filled": 677,
+        "verdict": "plumbing"
+      },
+      "summary": {
+        "filled": 677,
+        "verdict": "shown"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 677,
+    "surface": "mechanism"
+  },
+  "drink_presets": {
+    "attributed_only": false,
+    "columns": {
+      "default_strength": {
+        "filled": 4,
+        "verdict": "read"
+      },
+      "kind": {
+        "filled": 4,
+        "verdict": "shown"
+      },
+      "rank": {
+        "filled": 4,
+        "verdict": "read"
+      },
+      "source_id": {
+        "filled": 4,
+        "verdict": "plumbing"
+      },
+      "substance_id": {
+        "filled": 4,
+        "verdict": "plumbing"
+      },
+      "volume_ml": {
+        "filled": 4,
+        "verdict": "read"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 4,
+    "surface": "doseDuration"
+  },
+  "drug_community_timelines": {
+    "attributed_only": false,
+    "columns": {
+      "citations_json": {
+        "filled": 755,
+        "verdict": "unused"
+      },
+      "duration_text_json": {
+        "filled": 755,
+        "verdict": "read"
+      },
+      "entry_index": {
+        "filled": 755,
+        "verdict": "shown"
+      },
+      "entry_json": {
+        "filled": 755,
+        "verdict": "read"
+      },
+      "kind": {
+        "filled": 755,
+        "verdict": "shown"
+      },
+      "modeling_exclusion": {
+        "filled": 755,
+        "verdict": "read"
+      },
+      "profile_sha256": {
+        "filled": 755,
+        "verdict": "unused"
+      },
+      "record_key": {
+        "filled": 755,
+        "verdict": "read"
+      },
+      "release_id": {
+        "filled": 755,
+        "verdict": "unused"
+      },
+      "route": {
+        "filled": 755,
+        "verdict": "shown"
+      },
+      "snapshot_sha256": {
+        "filled": 755,
+        "verdict": "unused"
+      },
+      "source_id": {
+        "filled": 755,
+        "verdict": "plumbing"
+      },
+      "source_name": {
+        "filled": 755,
+        "verdict": "read"
+      },
+      "substance_id": {
+        "filled": 755,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 755,
+    "surface": null
+  },
+  "drug_interactions_pk": {
+    "attributed_only": false,
+    "columns": {
+      "citation_id": {
+        "filled": 139,
+        "verdict": "read"
+      },
+      "clinical_effect": {
+        "filled": 205,
+        "verdict": "shown"
+      },
+      "id": {
+        "filled": 205,
+        "verdict": "plumbing"
+      },
+      "ki_um": {
+        "filled": 13,
+        "verdict": "read"
+      },
+      "mechanism": {
+        "filled": 205,
+        "verdict": "shown"
+      },
+      "source_id": {
+        "filled": 205,
+        "verdict": "plumbing"
+      },
+      "substance_id": {
+        "filled": 205,
+        "verdict": "plumbing"
+      },
+      "with_substance": {
+        "filled": 205,
+        "verdict": "shown"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 205,
+    "surface": "combinations"
+  },
+  "durations": {
+    "attributed_only": false,
+    "columns": {
+      "citation_id": {
+        "filled": 0,
+        "verdict": "empty"
+      },
+      "id": {
+        "filled": 10475,
+        "verdict": "plumbing"
+      },
+      "isomer": {
+        "filled": 89,
+        "verdict": "shown"
+      },
+      "max_minutes": {
+        "filled": 10475,
+        "verdict": "shown"
+      },
+      "min_minutes": {
+        "filled": 10475,
+        "verdict": "shown"
+      },
+      "phase": {
+        "filled": 10475,
+        "verdict": "shown"
+      },
+      "route": {
+        "filled": 10475,
+        "verdict": "shown"
+      },
+      "salt_form": {
+        "filled": 19,
+        "verdict": "shown"
+      },
+      "source_id": {
+        "filled": 10475,
+        "verdict": "plumbing"
+      },
+      "substance_id": {
+        "filled": 10475,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 10475,
+    "surface": "doseDuration"
+  },
+  "durations_of_action": {
+    "attributed_only": false,
+    "columns": {
+      "citation_id": {
+        "filled": 4,
+        "verdict": "read"
+      },
+      "id": {
+        "filled": 21,
+        "verdict": "plumbing"
+      },
+      "isomer": {
+        "filled": 0,
+        "verdict": "empty"
+      },
+      "max_minutes": {
+        "filled": 21,
+        "verdict": "shown"
+      },
+      "min_minutes": {
+        "filled": 21,
+        "verdict": "read"
+      },
+      "route": {
+        "filled": 21,
+        "verdict": "shown"
+      },
+      "salt_form": {
+        "filled": 0,
+        "verdict": "empty"
+      },
+      "source_id": {
+        "filled": 21,
+        "verdict": "plumbing"
+      },
+      "substance_id": {
+        "filled": 21,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 21,
+    "surface": "doseDuration"
+  },
+  "effect_vocab": {
+    "attributed_only": false,
+    "columns": {
+      "category": {
+        "filled": 263,
+        "verdict": "shown"
+      },
+      "vocab_id": {
+        "filled": 263,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": false,
+    "rows": 263,
+    "surface": null
+  },
+  "effect_vocab_labels": {
+    "attributed_only": false,
+    "columns": {
+      "label": {
+        "filled": 789,
+        "verdict": "shown"
+      },
+      "language": {
+        "filled": 789,
+        "verdict": "shown"
+      },
+      "machine_translated": {
+        "filled": 789,
+        "verdict": "shown"
+      },
+      "vocab_id": {
+        "filled": 789,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 789,
+    "surface": "effects"
+  },
+  "effects": {
+    "attributed_only": false,
+    "columns": {
+      "citation_id": {
+        "filled": 0,
+        "verdict": "empty"
+      },
+      "effect_category": {
+        "filled": 2952,
+        "verdict": "shown"
+      },
+      "id": {
+        "filled": 2952,
+        "verdict": "plumbing"
+      },
+      "kind": {
+        "filled": 0,
+        "verdict": "empty"
+      },
+      "language": {
+        "filled": 2952,
+        "verdict": "shown"
+      },
+      "machine_translated": {
+        "filled": 2952,
+        "verdict": "shown"
+      },
+      "source_id": {
+        "filled": 2952,
+        "verdict": "plumbing"
+      },
+      "substance_id": {
+        "filled": 2952,
+        "verdict": "plumbing"
+      },
+      "text": {
+        "filled": 2952,
+        "verdict": "shown"
+      },
+      "vocab_id": {
+        "filled": 2949,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 2952,
+    "surface": "effects"
+  },
+  "enzyme_modulators": {
+    "attributed_only": false,
+    "columns": {
+      "citation_id": {
+        "filled": 11,
+        "verdict": "unused"
+      },
+      "confidence": {
+        "filled": 11,
+        "verdict": "shown"
+      },
+      "direction": {
+        "filled": 11,
+        "verdict": "shown"
+      },
+      "display_name": {
+        "filled": 11,
+        "verdict": "shown"
+      },
+      "enzyme": {
+        "filled": 11,
+        "verdict": "shown"
+      },
+      "modulator_id": {
+        "filled": 11,
+        "verdict": "read"
+      },
+      "notes": {
+        "filled": 11,
+        "verdict": "read"
+      },
+      "origin": {
+        "filled": 11,
+        "verdict": "shown"
+      },
+      "rank": {
+        "filled": 11,
+        "verdict": "shown"
+      },
+      "source_id": {
+        "filled": 11,
+        "verdict": "plumbing"
+      },
+      "strength": {
+        "filled": 11,
+        "verdict": "shown"
+      },
+      "substance_id": {
+        "filled": 5,
+        "verdict": "plumbing"
+      },
+      "user_note": {
+        "filled": 11,
+        "verdict": "shown"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 11,
+    "surface": "pharmacokinetics"
+  },
+  "ester_pk": {
+    "attributed_only": false,
+    "columns": {
+      "analyte": {
+        "filled": 8,
+        "verdict": "shown"
+      },
+      "caution": {
+        "filled": 1,
+        "verdict": "shown"
+      },
+      "confidence": {
+        "filled": 8,
+        "verdict": "shown"
+      },
+      "d": {
+        "filled": 6,
+        "verdict": "shown"
+      },
+      "ester_id": {
+        "filled": 8,
+        "verdict": "read"
+      },
+      "ester_label": {
+        "filled": 8,
+        "verdict": "read"
+      },
+      "k1": {
+        "filled": 6,
+        "verdict": "shown"
+      },
+      "k2": {
+        "filled": 6,
+        "verdict": "shown"
+      },
+      "k3": {
+        "filled": 6,
+        "verdict": "shown"
+      },
+      "modelable": {
+        "filled": 8,
+        "verdict": "shown"
+      },
+      "parent": {
+        "filled": 8,
+        "verdict": "shown"
+      },
+      "parent_uid": {
+        "filled": 8,
+        "verdict": "read"
+      },
+      "provenance": {
+        "filled": 8,
+        "verdict": "shown"
+      },
+      "routes": {
+        "filled": 8,
+        "verdict": "shown"
+      },
+      "substance_id": {
+        "filled": 8,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 8,
+    "surface": null
+  },
+  "food_effects": {
+    "attributed_only": false,
+    "columns": {
+      "auc_ratio": {
+        "filled": 7,
+        "verdict": "unused"
+      },
+      "citation_id": {
+        "filled": 15,
+        "verdict": "unused"
+      },
+      "cmax_ratio": {
+        "filled": 7,
+        "verdict": "unused"
+      },
+      "meal": {
+        "filled": 15,
+        "verdict": "shown"
+      },
+      "notes": {
+        "filled": 15,
+        "verdict": "shown"
+      },
+      "product": {
+        "filled": 5,
+        "verdict": "shown"
+      },
+      "source_id": {
+        "filled": 15,
+        "verdict": "plumbing"
+      },
+      "substance_id": {
+        "filled": 14,
+        "verdict": "plumbing"
+      },
+      "tmax_delay_min": {
+        "filled": 15,
+        "verdict": "read"
+      },
+      "tmax_fasted_min": {
+        "filled": 12,
+        "verdict": "unused"
+      },
+      "tmax_fed_min": {
+        "filled": 12,
+        "verdict": "unused"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 15,
+    "surface": "pharmacokinetics"
+  },
+  "functional_assays": {
+    "attributed_only": false,
+    "columns": {
+      "assay_system": {
+        "filled": 111,
+        "verdict": "read"
+      },
+      "cell_system": {
+        "filled": 138,
+        "verdict": "unused"
+      },
+      "citation_id": {
+        "filled": 158,
+        "verdict": "read"
+      },
+      "ec50_nm": {
+        "filled": 105,
+        "verdict": "shown"
+      },
+      "emax_pct": {
+        "filled": 70,
+        "verdict": "read"
+      },
+      "ic50_nm": {
+        "filled": 9,
+        "verdict": "shown"
+      },
+      "id": {
+        "filled": 178,
+        "verdict": "plumbing"
+      },
+      "notes": {
+        "filled": 0,
+        "verdict": "empty"
+      },
+      "readout": {
+        "filled": 178,
+        "verdict": "shown"
+      },
+      "reference_agonist": {
+        "filled": 91,
+        "verdict": "shown"
+      },
+      "source_id": {
+        "filled": 178,
+        "verdict": "plumbing"
+      },
+      "species": {
+        "filled": 178,
+        "verdict": "shown"
+      },
+      "substance_id": {
+        "filled": 178,
+        "verdict": "plumbing"
+      },
+      "target": {
+        "filled": 178,
+        "verdict": "shown"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 178,
+    "surface": "receptorLiterature"
+  },
+  "half_lives": {
+    "attributed_only": false,
+    "columns": {
+      "citation_id": {
+        "filled": 507,
+        "verdict": "read"
+      },
+      "half_life_max_minutes": {
+        "filled": 15,
+        "verdict": "read"
+      },
+      "half_life_min_minutes": {
+        "filled": 15,
+        "verdict": "read"
+      },
+      "half_life_minutes": {
+        "filled": 707,
+        "verdict": "shown"
+      },
+      "notes": {
+        "filled": 181,
+        "verdict": "shown"
+      },
+      "source_id": {
+        "filled": 707,
+        "verdict": "plumbing"
+      },
+      "substance_id": {
+        "filled": 707,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 707,
+    "surface": "pharmacokinetics"
+  },
+  "interaction_rules": {
+    "attributed_only": false,
+    "columns": {
+      "citation_id": {
+        "filled": 32,
+        "verdict": "unused"
+      },
+      "class_a": {
+        "filled": 95,
+        "verdict": "read"
+      },
+      "class_b": {
+        "filled": 95,
+        "verdict": "read"
+      },
+      "id": {
+        "filled": 95,
+        "verdict": "plumbing"
+      },
+      "note": {
+        "filled": 95,
+        "verdict": "shown"
+      },
+      "severity": {
+        "filled": 95,
+        "verdict": "shown"
+      },
+      "source_id": {
+        "filled": 95,
+        "verdict": "plumbing"
+      },
+      "status": {
+        "filled": 0,
+        "verdict": "empty"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 95,
+    "surface": "combinations"
+  },
+  "intrinsic_efficacy": {
+    "attributed_only": false,
+    "columns": {
+      "citation_id": {
+        "filled": 2,
+        "verdict": "unused"
+      },
+      "efficacy": {
+        "filled": 2,
+        "verdict": "shown"
+      },
+      "notes": {
+        "filled": 2,
+        "verdict": "unused"
+      },
+      "source_id": {
+        "filled": 2,
+        "verdict": "plumbing"
+      },
+      "substance_id": {
+        "filled": 2,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 2,
+    "surface": null
+  },
+  "localized_names": {
+    "attributed_only": false,
+    "columns": {
+      "lang": {
+        "filled": 1630,
+        "verdict": "read"
+      },
+      "name": {
+        "filled": 1630,
+        "verdict": "shown"
+      },
+      "name_normalized": {
+        "filled": 1630,
+        "verdict": "read"
+      },
+      "substance_id": {
+        "filled": 1630,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 1630,
+    "surface": null
+  },
+  "manifest": {
+    "attributed_only": false,
+    "columns": {
+      "key": {
+        "filled": 6,
+        "verdict": "shown"
+      },
+      "value": {
+        "filled": 6,
+        "verdict": "read"
+      }
+    },
+    "read_in_swift": false,
+    "rows": 6,
+    "surface": null
+  },
+  "mechanisms_summary": {
+    "attributed_only": false,
+    "columns": {
+      "citation_id": {
+        "filled": 360,
+        "verdict": "read"
+      },
+      "description": {
+        "filled": 541,
+        "verdict": "shown"
+      },
+      "language": {
+        "filled": 1232,
+        "verdict": "shown"
+      },
+      "machine_translated": {
+        "filled": 1232,
+        "verdict": "shown"
+      },
+      "source_id": {
+        "filled": 1232,
+        "verdict": "plumbing"
+      },
+      "substance_id": {
+        "filled": 1232,
+        "verdict": "plumbing"
+      },
+      "summary": {
+        "filled": 1232,
+        "verdict": "shown"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 1232,
+    "surface": "mechanism"
+  },
+  "metabolism": {
+    "attributed_only": false,
+    "columns": {
+      "citation_id": {
+        "filled": 463,
+        "verdict": "read"
+      },
+      "conditional_combination_id": {
+        "filled": 2,
+        "verdict": "shown"
+      },
+      "enzyme": {
+        "filled": 560,
+        "verdict": "shown"
+      },
+      "formation_fraction_pct": {
+        "filled": 19,
+        "verdict": "shown"
+      },
+      "fraction_of_clearance_pct": {
+        "filled": 115,
+        "verdict": "shown"
+      },
+      "id": {
+        "filled": 560,
+        "verdict": "plumbing"
+      },
+      "metabolite_active": {
+        "filled": 471,
+        "verdict": "shown"
+      },
+      "metabolite_half_life_high_min": {
+        "filled": 38,
+        "verdict": "unused"
+      },
+      "metabolite_half_life_low_min": {
+        "filled": 38,
+        "verdict": "unused"
+      },
+      "metabolite_half_life_min": {
+        "filled": 47,
+        "verdict": "unused"
+      },
+      "metabolite_mechanism_vs_parent": {
+        "filled": 560,
+        "verdict": "shown"
+      },
+      "metabolite_name": {
+        "filled": 511,
+        "verdict": "shown"
+      },
+      "metabolite_potency_basis": {
+        "filled": 126,
+        "verdict": "shown"
+      },
+      "metabolite_potency_target": {
+        "filled": 104,
+        "verdict": "shown"
+      },
+      "metabolite_potency_vs_parent_pct": {
+        "filled": 126,
+        "verdict": "shown"
+      },
+      "metabolite_substance_id": {
+        "filled": 107,
+        "verdict": "read"
+      },
+      "metabolite_tmax_min": {
+        "filled": 7,
+        "verdict": "unused"
+      },
+      "notes": {
+        "filled": 89,
+        "verdict": "shown"
+      },
+      "route": {
+        "filled": 4,
+        "verdict": "shown"
+      },
+      "source_id": {
+        "filled": 560,
+        "verdict": "plumbing"
+      },
+      "substance_id": {
+        "filled": 560,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 560,
+    "surface": "pharmacokinetics"
+  },
+  "model_alias": {
+    "attributed_only": false,
+    "columns": {
+      "alias_key": {
+        "filled": 18,
+        "verdict": "read"
+      },
+      "canonical_key": {
+        "filled": 18,
+        "verdict": "read"
+      },
+      "canonical_substance_id": {
+        "filled": 18,
+        "verdict": "unused"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 18,
+    "surface": null
+  },
+  "model_overrides": {
+    "attributed_only": false,
+    "columns": {
+      "cae": {
+        "filled": 2,
+        "verdict": "read"
+      },
+      "deplete": {
+        "filled": 9,
+        "verdict": "read"
+      },
+      "felt_half_life_minutes": {
+        "filled": 1,
+        "verdict": "read"
+      },
+      "gaba": {
+        "filled": 1,
+        "verdict": "read"
+      },
+      "ka_per_hour": {
+        "filled": 1,
+        "verdict": "read"
+      },
+      "koff": {
+        "filled": 2,
+        "verdict": "read"
+      },
+      "model_key": {
+        "filled": 17,
+        "verdict": "read"
+      },
+      "mu": {
+        "filled": 4,
+        "verdict": "read"
+      },
+      "mu_eff": {
+        "filled": 4,
+        "verdict": "read"
+      },
+      "note": {
+        "filled": 17,
+        "verdict": "shown"
+      },
+      "rec_2a": {
+        "filled": 1,
+        "verdict": "read"
+      },
+      "rec_2c": {
+        "filled": 1,
+        "verdict": "read"
+      },
+      "rec_a2": {
+        "filled": 1,
+        "verdict": "read"
+      },
+      "rec_h1": {
+        "filled": 1,
+        "verdict": "read"
+      },
+      "reference_dose_mg": {
+        "filled": 17,
+        "verdict": "read"
+      },
+      "resp": {
+        "filled": 3,
+        "verdict": "read"
+      },
+      "substance_id": {
+        "filled": 16,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 17,
+    "surface": null
+  },
+  "molecule_shapes": {
+    "attributed_only": false,
+    "columns": {
+      "atoms_json": {
+        "filled": 964,
+        "verdict": "shown"
+      },
+      "bonds_json": {
+        "filled": 964,
+        "verdict": "shown"
+      },
+      "id": {
+        "filled": 964,
+        "verdict": "plumbing"
+      },
+      "substance_id": {
+        "filled": 964,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 964,
+    "surface": "chemistry"
+  },
+  "neuroimaging": {
+    "attributed_only": false,
+    "columns": {
+      "citation_id": {
+        "filled": 45,
+        "verdict": "read"
+      },
+      "finding": {
+        "filled": 52,
+        "verdict": "shown"
+      },
+      "id": {
+        "filled": 52,
+        "verdict": "plumbing"
+      },
+      "modality": {
+        "filled": 52,
+        "verdict": "shown"
+      },
+      "source_id": {
+        "filled": 52,
+        "verdict": "plumbing"
+      },
+      "substance_id": {
+        "filled": 52,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 52,
+    "surface": "receptorLiterature"
+  },
+  "off_targets": {
+    "attributed_only": false,
+    "columns": {
+      "citation_id": {
+        "filled": 135,
+        "verdict": "read"
+      },
+      "clinical_consequence": {
+        "filled": 204,
+        "verdict": "shown"
+      },
+      "concern_level": {
+        "filled": 206,
+        "verdict": "read"
+      },
+      "id": {
+        "filled": 209,
+        "verdict": "plumbing"
+      },
+      "ki_or_ic50_nm": {
+        "filled": 51,
+        "verdict": "read"
+      },
+      "source_id": {
+        "filled": 209,
+        "verdict": "plumbing"
+      },
+      "substance_id": {
+        "filled": 209,
+        "verdict": "plumbing"
+      },
+      "target": {
+        "filled": 209,
+        "verdict": "shown"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 209,
+    "surface": "receptorLiterature"
+  },
+  "opioid_mme": {
+    "attributed_only": false,
+    "columns": {
+      "citation_id": {
+        "filled": 11,
+        "verdict": "read"
+      },
+      "convertibility": {
+        "filled": 11,
+        "verdict": "shown"
+      },
+      "mme_per_mg": {
+        "filled": 8,
+        "verdict": "shown"
+      },
+      "notes": {
+        "filled": 7,
+        "verdict": "shown"
+      },
+      "rank": {
+        "filled": 11,
+        "verdict": "shown"
+      },
+      "source_id": {
+        "filled": 11,
+        "verdict": "plumbing"
+      },
+      "substance_id": {
+        "filled": 11,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 11,
+    "surface": "doseDuration"
+  },
+  "peptide_profiles": {
+    "attributed_only": false,
+    "columns": {
+      "iu_per_mg": {
+        "filled": 0,
+        "verdict": "empty"
+      },
+      "reconstituted_stability_days": {
+        "filled": 3,
+        "verdict": "shown"
+      },
+      "reconstitution_solvent": {
+        "filled": 32,
+        "verdict": "shown"
+      },
+      "sequence": {
+        "filled": 34,
+        "verdict": "shown"
+      },
+      "source_id": {
+        "filled": 44,
+        "verdict": "plumbing"
+      },
+      "storage_light_sensitive": {
+        "filled": 44,
+        "verdict": "read"
+      },
+      "storage_temperature": {
+        "filled": 44,
+        "verdict": "read"
+      },
+      "substance_id": {
+        "filled": 44,
+        "verdict": "plumbing"
+      },
+      "supplied_form": {
+        "filled": 44,
+        "verdict": "shown"
+      },
+      "typical_vial_mg": {
+        "filled": 12,
+        "verdict": "shown"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 44,
+    "surface": "doseDuration"
+  },
+  "pharmacogenetics": {
+    "attributed_only": false,
+    "columns": {
+      "citation_id": {
+        "filled": 150,
+        "verdict": "read"
+      },
+      "gene": {
+        "filled": 246,
+        "verdict": "shown"
+      },
+      "id": {
+        "filled": 246,
+        "verdict": "plumbing"
+      },
+      "phenotype_effects": {
+        "filled": 246,
+        "verdict": "shown"
+      },
+      "source_id": {
+        "filled": 246,
+        "verdict": "plumbing"
+      },
+      "substance_id": {
+        "filled": 246,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 246,
+    "surface": "pharmacokinetics"
+  },
+  "pharmacology_matchers": {
+    "attributed_only": false,
+    "columns": {
+      "matcher": {
+        "filled": 47,
+        "verdict": "shown"
+      },
+      "owner_id": {
+        "filled": 47,
+        "verdict": "read"
+      },
+      "relation": {
+        "filled": 47,
+        "verdict": "read"
+      },
+      "slot": {
+        "filled": 47,
+        "verdict": "shown"
+      },
+      "substance_id": {
+        "filled": 37,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 47,
+    "surface": null
+  },
+  "pk_routes": {
+    "attributed_only": false,
+    "columns": {
+      "auc_0_inf_ng_h_per_ml": {
+        "filled": 7,
+        "verdict": "unused"
+      },
+      "bioavailability_pct": {
+        "filled": 165,
+        "verdict": "shown"
+      },
+      "citation_id": {
+        "filled": 374,
+        "verdict": "read"
+      },
+      "clearance_ml_per_min_per_kg": {
+        "filled": 50,
+        "verdict": "shown"
+      },
+      "cmax_ng_per_ml": {
+        "filled": 68,
+        "verdict": "shown"
+      },
+      "confidence": {
+        "filled": 23,
+        "verdict": "shown"
+      },
+      "demographics": {
+        "filled": 154,
+        "verdict": "shown"
+      },
+      "dose_in_study_mg": {
+        "filled": 150,
+        "verdict": "read"
+      },
+      "half_life_min": {
+        "filled": 203,
+        "verdict": "shown"
+      },
+      "id": {
+        "filled": 432,
+        "verdict": "plumbing"
+      },
+      "notes": {
+        "filled": 148,
+        "verdict": "shown"
+      },
+      "protein_binding_pct": {
+        "filled": 218,
+        "verdict": "shown"
+      },
+      "route": {
+        "filled": 432,
+        "verdict": "shown"
+      },
+      "source_id": {
+        "filled": 432,
+        "verdict": "plumbing"
+      },
+      "species": {
+        "filled": 128,
+        "verdict": "shown"
+      },
+      "subject_n": {
+        "filled": 61,
+        "verdict": "read"
+      },
+      "substance_id": {
+        "filled": 432,
+        "verdict": "plumbing"
+      },
+      "tmax_min": {
+        "filled": 178,
+        "verdict": "shown"
+      },
+      "vd_l_per_kg": {
+        "filled": 109,
+        "verdict": "shown"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 432,
+    "surface": "pharmacokinetics"
+  },
+  "product_codes": {
+    "attributed_only": false,
+    "columns": {
+      "code": {
+        "filled": 103206,
+        "verdict": "shown"
+      },
+      "code_kind": {
+        "filled": 103206,
+        "verdict": "read"
+      },
+      "pack_count": {
+        "filled": 83553,
+        "verdict": "shown"
+      },
+      "pack_unit": {
+        "filled": 83553,
+        "verdict": "shown"
+      },
+      "product_id": {
+        "filled": 103206,
+        "verdict": "read"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 103206,
+    "surface": null
+  },
+  "product_durations": {
+    "attributed_only": false,
+    "columns": {
+      "afterglow_max": {
+        "filled": 0,
+        "verdict": "empty"
+      },
+      "afterglow_min": {
+        "filled": 0,
+        "verdict": "empty"
+      },
+      "comeup_max": {
+        "filled": 13,
+        "verdict": "shown"
+      },
+      "comeup_min": {
+        "filled": 13,
+        "verdict": "shown"
+      },
+      "offset_max": {
+        "filled": 13,
+        "verdict": "shown"
+      },
+      "offset_min": {
+        "filled": 13,
+        "verdict": "shown"
+      },
+      "onset_max": {
+        "filled": 13,
+        "verdict": "shown"
+      },
+      "onset_min": {
+        "filled": 13,
+        "verdict": "shown"
+      },
+      "peak_max": {
+        "filled": 13,
+        "verdict": "shown"
+      },
+      "peak_min": {
+        "filled": 13,
+        "verdict": "shown"
+      },
+      "product": {
+        "filled": 13,
+        "verdict": "shown"
+      },
+      "product_normalized": {
+        "filled": 13,
+        "verdict": "read"
+      },
+      "route": {
+        "filled": 13,
+        "verdict": "shown"
+      },
+      "substance_id": {
+        "filled": 13,
+        "verdict": "plumbing"
+      },
+      "total_max": {
+        "filled": 13,
+        "verdict": "read"
+      },
+      "total_min": {
+        "filled": 13,
+        "verdict": "read"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 13,
+    "surface": "doseDuration"
+  },
+  "product_strengths": {
+    "attributed_only": false,
+    "columns": {
+      "form": {
+        "filled": 33,
+        "verdict": "shown"
+      },
+      "product": {
+        "filled": 33,
+        "verdict": "shown"
+      },
+      "product_normalized": {
+        "filled": 33,
+        "verdict": "read"
+      },
+      "strengths_mg": {
+        "filled": 33,
+        "verdict": "read"
+      },
+      "substance_id": {
+        "filled": 33,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 33,
+    "surface": "doseDuration"
+  },
+  "protocol_dosing": {
+    "attributed_only": false,
+    "columns": {
+      "citation_id": {
+        "filled": 0,
+        "verdict": "empty"
+      },
+      "course_duration": {
+        "filled": 11,
+        "verdict": "shown"
+      },
+      "frequency": {
+        "filled": 52,
+        "verdict": "shown"
+      },
+      "high_amount": {
+        "filled": 36,
+        "verdict": "shown"
+      },
+      "id": {
+        "filled": 52,
+        "verdict": "plumbing"
+      },
+      "isomer": {
+        "filled": 0,
+        "verdict": "empty"
+      },
+      "low_amount": {
+        "filled": 42,
+        "verdict": "shown"
+      },
+      "notes": {
+        "filled": 52,
+        "verdict": "shown"
+      },
+      "route": {
+        "filled": 52,
+        "verdict": "shown"
+      },
+      "salt_form": {
+        "filled": 0,
+        "verdict": "empty"
+      },
+      "source_id": {
+        "filled": 52,
+        "verdict": "plumbing"
+      },
+      "substance_id": {
+        "filled": 52,
+        "verdict": "plumbing"
+      },
+      "titration_json": {
+        "filled": 1,
+        "verdict": "read"
+      },
+      "unit": {
+        "filled": 52,
+        "verdict": "shown"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 52,
+    "surface": "doseDuration"
+  },
+  "receptor_oligomers": {
+    "attributed_only": false,
+    "columns": {
+      "citation_id": {
+        "filled": 8,
+        "verdict": "read"
+      },
+      "complex_description": {
+        "filled": 8,
+        "verdict": "read"
+      },
+      "evidence_type": {
+        "filled": 8,
+        "verdict": "read"
+      },
+      "functional_consequence": {
+        "filled": 8,
+        "verdict": "read"
+      },
+      "id": {
+        "filled": 8,
+        "verdict": "plumbing"
+      },
+      "source_id": {
+        "filled": 8,
+        "verdict": "plumbing"
+      },
+      "substance_id": {
+        "filled": 8,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 8,
+    "surface": "receptorLiterature"
+  },
+  "regional_names": {
+    "attributed_only": false,
+    "columns": {
+      "alternate_name": {
+        "filled": 5,
+        "verdict": "read"
+      },
+      "alternate_regions": {
+        "filled": 5,
+        "verdict": "read"
+      },
+      "base_name": {
+        "filled": 5,
+        "verdict": "read"
+      },
+      "substance_id": {
+        "filled": 5,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 5,
+    "surface": null
+  },
+  "reported_effects": {
+    "attributed_only": false,
+    "columns": {
+      "domain": {
+        "filled": 12022,
+        "verdict": "shown"
+      },
+      "emerges_band": {
+        "filled": 3270,
+        "verdict": "shown"
+      },
+      "id": {
+        "filled": 12022,
+        "verdict": "plumbing"
+      },
+      "name": {
+        "filled": 12022,
+        "verdict": "shown"
+      },
+      "report_count": {
+        "filled": 12022,
+        "verdict": "shown"
+      },
+      "source_id": {
+        "filled": 12022,
+        "verdict": "plumbing"
+      },
+      "substance_id": {
+        "filled": 12022,
+        "verdict": "plumbing"
+      },
+      "vocab_id": {
+        "filled": 3561,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 12022,
+    "surface": "effects"
+  },
+  "saturable_kinetics": {
+    "attributed_only": false,
+    "columns": {
+      "citation_id": {
+        "filled": 6,
+        "verdict": "unused"
+      },
+      "citation_text": {
+        "filled": 6,
+        "verdict": "read"
+      },
+      "confidence": {
+        "filled": 6,
+        "verdict": "shown"
+      },
+      "half_life_min": {
+        "filled": 1,
+        "verdict": "shown"
+      },
+      "ka_per_min": {
+        "filled": 3,
+        "verdict": "read"
+      },
+      "km_mg_per_l": {
+        "filled": 2,
+        "verdict": "read"
+      },
+      "mechanism": {
+        "filled": 6,
+        "verdict": "shown"
+      },
+      "notes": {
+        "filled": 6,
+        "verdict": "shown"
+      },
+      "rank": {
+        "filled": 6,
+        "verdict": "shown"
+      },
+      "source_id": {
+        "filled": 6,
+        "verdict": "plumbing"
+      },
+      "substance_id": {
+        "filled": 6,
+        "verdict": "plumbing"
+      },
+      "vd_l_per_kg": {
+        "filled": 3,
+        "verdict": "shown"
+      },
+      "vmax": {
+        "filled": 2,
+        "verdict": "read"
+      },
+      "vmax_basis": {
+        "filled": 2,
+        "verdict": "read"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 6,
+    "surface": "pharmacokinetics"
+  },
+  "source_field_priority": {
+    "attributed_only": false,
+    "columns": {
+      "field": {
+        "filled": 2,
+        "verdict": "shown"
+      },
+      "note": {
+        "filled": 2,
+        "verdict": "shown"
+      },
+      "priority": {
+        "filled": 2,
+        "verdict": "shown"
+      },
+      "source_id": {
+        "filled": 2,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 2,
+    "surface": null
+  },
+  "sources": {
+    "attributed_only": false,
+    "columns": {
+      "default_enabled": {
+        "filled": 18,
+        "verdict": "read"
+      },
+      "default_priority": {
+        "filled": 18,
+        "verdict": "read"
+      },
+      "description": {
+        "filled": 18,
+        "verdict": "shown"
+      },
+      "display_name": {
+        "filled": 18,
+        "verdict": "shown"
+      },
+      "id": {
+        "filled": 18,
+        "verdict": "plumbing"
+      },
+      "slug": {
+        "filled": 18,
+        "verdict": "shown"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 18,
+    "surface": "sources"
+  },
+  "spectrum_levels": {
+    "attributed_only": false,
+    "columns": {
+      "band_index": {
+        "filled": 972,
+        "verdict": "shown"
+      },
+      "band_name": {
+        "filled": 972,
+        "verdict": "read"
+      },
+      "description": {
+        "filled": 972,
+        "verdict": "shown"
+      },
+      "id": {
+        "filled": 972,
+        "verdict": "plumbing"
+      },
+      "source_id": {
+        "filled": 972,
+        "verdict": "plumbing"
+      },
+      "substance_id": {
+        "filled": 972,
+        "verdict": "plumbing"
+      },
+      "top_effects_json": {
+        "filled": 972,
+        "verdict": "read"
+      },
+      "warnings_json": {
+        "filled": 346,
+        "verdict": "unused"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 972,
+    "surface": "effects"
+  },
+  "subjective_effect_concept_aliases": {
+    "attributed_only": false,
+    "columns": {
+      "effect_id": {
+        "filled": 1178,
+        "verdict": "read"
+      },
+      "id": {
+        "filled": 1178,
+        "verdict": "plumbing"
+      },
+      "label": {
+        "filled": 1178,
+        "verdict": "shown"
+      },
+      "normalized_label": {
+        "filled": 1178,
+        "verdict": "read"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 1178,
+    "surface": null
+  },
+  "subjective_effect_concepts": {
+    "attributed_only": false,
+    "columns": {
+      "definition": {
+        "filled": 506,
+        "verdict": "shown"
+      },
+      "domain": {
+        "filled": 506,
+        "verdict": "shown"
+      },
+      "id": {
+        "filled": 506,
+        "verdict": "plumbing"
+      },
+      "kind": {
+        "filled": 506,
+        "verdict": "shown"
+      },
+      "name": {
+        "filled": 506,
+        "verdict": "shown"
+      },
+      "parent_id": {
+        "filled": 485,
+        "verdict": "read"
+      },
+      "position": {
+        "filled": 506,
+        "verdict": "shown"
+      },
+      "slug": {
+        "filled": 506,
+        "verdict": "shown"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 506,
+    "surface": null
+  },
+  "subjective_effects": {
+    "attributed_only": false,
+    "columns": {
+      "citation_id": {
+        "filled": 0,
+        "verdict": "empty"
+      },
+      "description": {
+        "filled": 27,
+        "verdict": "shown"
+      },
+      "id": {
+        "filled": 23653,
+        "verdict": "plumbing"
+      },
+      "language": {
+        "filled": 23653,
+        "verdict": "shown"
+      },
+      "machine_translated": {
+        "filled": 23653,
+        "verdict": "shown"
+      },
+      "name": {
+        "filled": 23653,
+        "verdict": "shown"
+      },
+      "source_id": {
+        "filled": 23653,
+        "verdict": "plumbing"
+      },
+      "substance_id": {
+        "filled": 23653,
+        "verdict": "plumbing"
+      },
+      "vocab_id": {
+        "filled": 17501,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 23653,
+    "surface": "effects"
+  },
+  "substance_citations": {
+    "attributed_only": false,
+    "columns": {
+      "citation_id": {
+        "filled": 896,
+        "verdict": "read"
+      },
+      "substance_id": {
+        "filled": 896,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 896,
+    "surface": "sources"
+  },
+  "substance_classes": {
+    "attributed_only": false,
+    "columns": {
+      "class_context_id": {
+        "filled": 680,
+        "verdict": "plumbing"
+      },
+      "substance_id": {
+        "filled": 680,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 680,
+    "surface": "drugClass"
+  },
+  "substance_flags": {
+    "attributed_only": false,
+    "columns": {
+      "citation_id": {
+        "filled": 10,
+        "verdict": "read"
+      },
+      "flag": {
+        "filled": 11,
+        "verdict": "shown"
+      },
+      "notes": {
+        "filled": 11,
+        "verdict": "shown"
+      },
+      "source_id": {
+        "filled": 11,
+        "verdict": "plumbing"
+      },
+      "substance_id": {
+        "filled": 11,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 11,
+    "surface": "mechanism"
+  },
+  "substance_forms": {
+    "attributed_only": false,
+    "columns": {
+      "display_name": {
+        "filled": 1743,
+        "verdict": "shown"
+      },
+      "is_default": {
+        "filled": 1743,
+        "verdict": "shown"
+      },
+      "isomer_label": {
+        "filled": 16,
+        "verdict": "unused"
+      },
+      "psid": {
+        "filled": 1743,
+        "verdict": "plumbing"
+      },
+      "release": {
+        "filled": 1743,
+        "verdict": "shown"
+      },
+      "release_label": {
+        "filled": 46,
+        "verdict": "unused"
+      },
+      "salt": {
+        "filled": 1743,
+        "verdict": "shown"
+      },
+      "salt_label": {
+        "filled": 5,
+        "verdict": "unused"
+      },
+      "stereo": {
+        "filled": 1743,
+        "verdict": "read"
+      },
+      "substance_id": {
+        "filled": 1743,
+        "verdict": "plumbing"
+      },
+      "substance_uid": {
+        "filled": 1743,
+        "verdict": "unused"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 1743,
+    "surface": "identity"
+  },
+  "substance_interaction_classes": {
+    "attributed_only": false,
+    "columns": {
+      "drug_class": {
+        "filled": 213,
+        "verdict": "shown"
+      },
+      "name": {
+        "filled": 213,
+        "verdict": "shown"
+      },
+      "note": {
+        "filled": 192,
+        "verdict": "shown"
+      },
+      "rank": {
+        "filled": 213,
+        "verdict": "shown"
+      },
+      "source_id": {
+        "filled": 213,
+        "verdict": "plumbing"
+      },
+      "substance_id": {
+        "filled": 198,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 213,
+    "surface": "combinations"
+  },
+  "substances": {
+    "attributed_only": false,
+    "columns": {
+      "active_ingredient_substance_id": {
+        "filled": 1,
+        "verdict": "read"
+      },
+      "boiling_point_c": {
+        "filled": 44,
+        "verdict": "shown"
+      },
+      "canonical_name": {
+        "filled": 1680,
+        "verdict": "shown"
+      },
+      "cas": {
+        "filled": 899,
+        "verdict": "shown"
+      },
+      "combinations": {
+        "filled": 12,
+        "verdict": "shown"
+      },
+      "default_route": {
+        "filled": 470,
+        "verdict": "shown"
+      },
+      "display_class": {
+        "filled": 1680,
+        "verdict": "shown"
+      },
+      "display_name": {
+        "filled": 42,
+        "verdict": "shown"
+      },
+      "dosewiki_slug": {
+        "filled": 341,
+        "verdict": "shown"
+      },
+      "drug_class": {
+        "filled": 34,
+        "verdict": "shown"
+      },
+      "drug_class_ambiguous": {
+        "filled": 1680,
+        "verdict": "read"
+      },
+      "drug_community_slug": {
+        "filled": 423,
+        "verdict": "shown"
+      },
+      "duration_implausible": {
+        "filled": 1680,
+        "verdict": "shown"
+      },
+      "formula": {
+        "filled": 976,
+        "verdict": "shown"
+      },
+      "freeodwiki_slug": {
+        "filled": 360,
+        "verdict": "shown"
+      },
+      "hba": {
+        "filled": 941,
+        "verdict": "shown"
+      },
+      "hbd": {
+        "filled": 941,
+        "verdict": "shown"
+      },
+      "id": {
+        "filled": 1680,
+        "verdict": "plumbing"
+      },
+      "inchikey": {
+        "filled": 962,
+        "verdict": "shown"
+      },
+      "is_stub": {
+        "filled": 1680,
+        "verdict": "shown"
+      },
+      "iupac_name": {
+        "filled": 988,
+        "verdict": "shown"
+      },
+      "ld50_dermal_mg_per_kg": {
+        "filled": 4,
+        "verdict": "shown"
+      },
+      "ld50_oral_mg_per_kg": {
+        "filled": 10,
+        "verdict": "shown"
+      },
+      "logp": {
+        "filled": 914,
+        "verdict": "read"
+      },
+      "melting_point_c": {
+        "filled": 197,
+        "verdict": "shown"
+      },
+      "misconceptions": {
+        "filled": 1,
+        "verdict": "shown"
+      },
+      "molecular_weight": {
+        "filled": 994,
+        "verdict": "read"
+      },
+      "normalized_name": {
+        "filled": 1680,
+        "verdict": "unused"
+      },
+      "pk_reference_confidence": {
+        "filled": 1,
+        "verdict": "read"
+      },
+      "pk_reference_fields": {
+        "filled": 1,
+        "verdict": "read"
+      },
+      "pk_reference_name": {
+        "filled": 1,
+        "verdict": "read"
+      },
+      "popular_aliases": {
+        "filled": 21,
+        "verdict": "shown"
+      },
+      "popularity": {
+        "filled": 1680,
+        "verdict": "shown"
+      },
+      "psychonautwiki_page": {
+        "filled": 278,
+        "verdict": "shown"
+      },
+      "pubchem_cid": {
+        "filled": 908,
+        "verdict": "read"
+      },
+      "regulatory_status": {
+        "filled": 564,
+        "verdict": "shown"
+      },
+      "smiles": {
+        "filled": 964,
+        "verdict": "shown"
+      },
+      "substance_uid": {
+        "filled": 1680,
+        "verdict": "read"
+      },
+      "tpsa": {
+        "filled": 941,
+        "verdict": "shown"
+      },
+      "tripsit_slug": {
+        "filled": 533,
+        "verdict": "shown"
+      },
+      "water_heat": {
+        "filled": 3,
+        "verdict": "shown"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 1680,
+    "surface": "identity"
+  },
+  "tag_enzyme_interactions": {
+    "attributed_only": false,
+    "columns": {
+      "direction": {
+        "filled": 285,
+        "verdict": "shown"
+      },
+      "enzyme": {
+        "filled": 285,
+        "verdict": "shown"
+      },
+      "perpetrator_id": {
+        "filled": 285,
+        "verdict": "read"
+      },
+      "strength": {
+        "filled": 159,
+        "verdict": "shown"
+      },
+      "victim_id": {
+        "filled": 285,
+        "verdict": "read"
+      },
+      "victim_type": {
+        "filled": 285,
+        "verdict": "read"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 285,
+    "surface": null
+  },
+  "tags": {
+    "attributed_only": false,
+    "columns": {
+      "confidence": {
+        "filled": 1580,
+        "verdict": "shown"
+      },
+      "hidden": {
+        "filled": 7077,
+        "verdict": "shown"
+      },
+      "source_id": {
+        "filled": 7077,
+        "verdict": "plumbing"
+      },
+      "substance_id": {
+        "filled": 7077,
+        "verdict": "plumbing"
+      },
+      "tag": {
+        "filled": 7077,
+        "verdict": "shown"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 7077,
+    "surface": "identity"
+  },
+  "taper_interventions": {
+    "attributed_only": false,
+    "columns": {
+      "citation_id": {
+        "filled": 16,
+        "verdict": "unused"
+      },
+      "intervention": {
+        "filled": 16,
+        "verdict": "unused"
+      },
+      "notes": {
+        "filled": 16,
+        "verdict": "unused"
+      },
+      "rank": {
+        "filled": 16,
+        "verdict": "unused"
+      },
+      "sample_size": {
+        "filled": 9,
+        "verdict": "unused"
+      },
+      "source_id": {
+        "filled": 16,
+        "verdict": "plumbing"
+      },
+      "trial_count": {
+        "filled": 6,
+        "verdict": "unused"
+      },
+      "verdict": {
+        "filled": 16,
+        "verdict": "shown"
+      }
+    },
+    "read_in_swift": false,
+    "rows": 16,
+    "surface": "Discontinuation Evidence"
+  },
+  "tolerance": {
+    "attributed_only": false,
+    "columns": {
+      "build_rate": {
+        "filled": 0,
+        "verdict": "empty"
+      },
+      "citation_id": {
+        "filled": 0,
+        "verdict": "empty"
+      },
+      "full_reset_days": {
+        "filled": 0,
+        "verdict": "empty"
+      },
+      "half_life_days": {
+        "filled": 0,
+        "verdict": "empty"
+      },
+      "notes": {
+        "filled": 0,
+        "verdict": "empty"
+      },
+      "source_id": {
+        "filled": 0,
+        "verdict": "plumbing"
+      },
+      "substance_id": {
+        "filled": 0,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 0,
+    "surface": "pharmacokinetics"
+  },
+  "tolerance_modulation": {
+    "attributed_only": false,
+    "columns": {
+      "affected_class": {
+        "filled": 0,
+        "verdict": "empty"
+      },
+      "citation_id": {
+        "filled": 0,
+        "verdict": "empty"
+      },
+      "confidence": {
+        "filled": 0,
+        "verdict": "empty"
+      },
+      "modulator_class": {
+        "filled": 0,
+        "verdict": "empty"
+      },
+      "mu_factor": {
+        "filled": 0,
+        "verdict": "empty"
+      },
+      "note": {
+        "filled": 0,
+        "verdict": "empty"
+      },
+      "source_id": {
+        "filled": 0,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 0,
+    "surface": "tolerance"
+  },
+  "withdrawal_acting_class": {
+    "attributed_only": false,
+    "columns": {
+      "band": {
+        "filled": 9,
+        "verdict": "shown"
+      },
+      "citation_id": {
+        "filled": 8,
+        "verdict": "unused"
+      },
+      "notes": {
+        "filled": 9,
+        "verdict": "shown"
+      },
+      "source_id": {
+        "filled": 9,
+        "verdict": "plumbing"
+      },
+      "substance_id": {
+        "filled": 9,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": false,
+    "rows": 9,
+    "surface": "If You Stop"
+  },
+  "withdrawal_timing_bands": {
+    "attributed_only": false,
+    "columns": {
+      "band": {
+        "filled": 3,
+        "verdict": "shown"
+      },
+      "citation_id": {
+        "filled": 2,
+        "verdict": "unused"
+      },
+      "max_half_life_minutes": {
+        "filled": 2,
+        "verdict": "unused"
+      },
+      "min_half_life_minutes": {
+        "filled": 3,
+        "verdict": "unused"
+      },
+      "notes": {
+        "filled": 3,
+        "verdict": "shown"
+      },
+      "onset_max_hours": {
+        "filled": 0,
+        "verdict": "empty"
+      },
+      "onset_min_hours": {
+        "filled": 0,
+        "verdict": "empty"
+      },
+      "peak_max_hours": {
+        "filled": 2,
+        "verdict": "unused"
+      },
+      "peak_min_hours": {
+        "filled": 2,
+        "verdict": "unused"
+      },
+      "source_id": {
+        "filled": 3,
+        "verdict": "plumbing"
+      }
+    },
+    "read_in_swift": false,
+    "rows": 3,
+    "surface": "If You Stop"
+  },
+  "zero_order_kinetics": {
+    "attributed_only": false,
+    "columns": {
+      "citation_id": {
+        "filled": 1,
+        "verdict": "unused"
+      },
+      "ka_per_min": {
+        "filled": 1,
+        "verdict": "read"
+      },
+      "notes": {
+        "filled": 1,
+        "verdict": "shown"
+      },
+      "source_id": {
+        "filled": 1,
+        "verdict": "plumbing"
+      },
+      "substance_id": {
+        "filled": 1,
+        "verdict": "plumbing"
+      },
+      "vmax_mg_per_min": {
+        "filled": 1,
+        "verdict": "read"
+      },
+      "vmax_reference_weight_kg": {
+        "filled": 1,
+        "verdict": "read"
+      }
+    },
+    "read_in_swift": true,
+    "rows": 1,
+    "surface": null
+  }
+}

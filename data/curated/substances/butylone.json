@@ -1,0 +1,45 @@
+{
+  "name": "Butylone",
+  "aliases": [
+    "bk-MBDB",
+    "β-Keto-MBDB"
+  ],
+  "category": "Stimulant",
+  "defaultRoute": "insufflation",
+  "routes": [
+    {
+      "route": "insufflation",
+      "unit": "mg",
+      "doses": {
+        "threshold": 30,
+        "light": {
+          "lower": 50,
+          "upper": 100
+        },
+        "common": {
+          "lower": 100,
+          "upper": 150
+        },
+        "strong": {
+          "lower": 150,
+          "upper": 200
+        },
+        "heavy": 250
+      }
+    }
+  ],
+  "effects": [
+    "β-keto MBDB — entactogen-stimulant hybrid",
+    "Less empathogenic than MDMA, more stimulating",
+    "Cardiovascular strain at high doses"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Butylone",
+    "https://psychonautwiki.org/wiki/Butylone"
+  ],
+  "tags": [
+    "cathinone",
+    "research-chemical",
+    "MDMA-analog"
+  ]
+}

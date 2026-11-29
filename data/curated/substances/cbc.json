@@ -1,0 +1,31 @@
+{
+  "name": "CBC",
+  "aliases": [
+    "Cannabichromene",
+    "(+)-Cannabichromene",
+    "Cannabichrome"
+  ],
+  "category": "Cannabinoid",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Non-intoxicating — does not produce euphoria",
+    "Anti-inflammatory",
+    "Antidepressant (preclinical)",
+    "Analgesic via TRPA1/TRPV1 agonism",
+    "May synergize with THC and CBD (entourage effect)"
+  ],
+  "halfLifeMinutes": 720,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Cannabichromene",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/12304"
+  ],
+  "tags": [
+    "cannabinoid",
+    "phytocannabinoid",
+    "non-intoxicating",
+    "TRPV1-agonist",
+    "TRPA1-agonist",
+    "therapeutic"
+  ]
+}

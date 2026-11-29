@@ -1,0 +1,29 @@
+{
+  "name": "Perampanel",
+  "aliases": [
+    "Fycompa"
+  ],
+  "category": "Anticonvulsant",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Non-competitive AMPA receptor antagonist — unique glutamate-blocking mechanism",
+    "Anticonvulsant for focal and generalized seizures",
+    "Dizziness, sedation, behavioral/psychiatric side effects",
+    "Aggression, hostility, and irritability — psychiatric black box warning",
+    "US Schedule V controlled substance"
+  ],
+  "halfLifeMinutes": 6120,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Perampanel",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/9826451"
+  ],
+  "tags": [
+    "anticonvulsant",
+    "AMPA-antagonist",
+    "glutamate-modulator",
+    "US-Schedule-V",
+    "psychiatric-warning",
+    "prescription-only"
+  ]
+}

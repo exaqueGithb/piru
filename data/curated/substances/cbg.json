@@ -1,0 +1,31 @@
+{
+  "name": "CBG",
+  "aliases": [
+    "Cannabigerol",
+    "(-)-Cannabigerol"
+  ],
+  "category": "Cannabinoid",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Non-intoxicating — no euphoria",
+    "Anxiolytic (preclinical evidence)",
+    "Anti-inflammatory",
+    "Neuroprotective potential",
+    "Appetite stimulation",
+    "Precursor ('mother cannabinoid') to THC, CBD, CBC in the plant"
+  ],
+  "halfLifeMinutes": 720,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Cannabigerol",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/5315659"
+  ],
+  "tags": [
+    "cannabinoid",
+    "phytocannabinoid",
+    "non-intoxicating",
+    "CB1-partial-agonist",
+    "CB2-agonist",
+    "therapeutic"
+  ]
+}

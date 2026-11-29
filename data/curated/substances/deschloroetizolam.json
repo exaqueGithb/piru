@@ -1,0 +1,20 @@
+{
+  "name": "Deschloroetizolam",
+  "aliases": [],
+  "category": "Benzodiazepine",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Etizolam analog lacking the chloro substituent",
+    "Less potent than etizolam but similar profile",
+    "Limited human pharmacokinetic data"
+  ],
+  "sources": [
+    "https://psychonautwiki.org/wiki/Deschloroetizolam"
+  ],
+  "tags": [
+    "designer-benzo",
+    "thienodiazepine",
+    "research-chemical"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "name": "Pramiracetam",
+  "aliases": [
+    "CI-879",
+    "Pramistar",
+    "Neupramir"
+  ],
+  "category": "Nootropic",
+  "defaultRoute": "oral",
+  "routes": [
+    {
+      "route": "oral",
+      "unit": "mg",
+      "duration": {
+        "peak": {
+          "min": 120,
+          "max": 300
+        },
+        "offset": {
+          "min": 180,
+          "max": 300
+        }
+      }
+    }
+  ],
+  "effects": [
+    "Lipid-soluble racetam — higher potency by mass",
+    "High-affinity choline uptake potentiation",
+    "Cognitive enhancement in vascular dementia studies"
+  ],
+  "halfLifeMinutes": 300,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Pramiracetam",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/4842"
+  ],
+  "tags": [
+    "racetam",
+    "nootropic",
+    "cholinergic",
+    "lipophilic"
+  ]
+}

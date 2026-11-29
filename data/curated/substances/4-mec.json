@@ -1,0 +1,24 @@
+{
+  "name": "4-MEC",
+  "aliases": [
+    "4-Methyl-N-ethylcathinone"
+  ],
+  "category": "Stimulant",
+  "extraCategories": [
+    "Empathogen"
+  ],
+  "defaultRoute": "insufflation",
+  "effects": [
+    "Mephedrone N-ethyl analog",
+    "Slightly less euphoric than mephedrone",
+    "Linked to fatalities in mixed-drug contexts"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/4-Methyl-N-ethylcathinone"
+  ],
+  "tags": [
+    "cathinone",
+    "research-chemical",
+    "fatalities-reported"
+  ]
+}

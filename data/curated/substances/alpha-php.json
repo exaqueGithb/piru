@@ -1,0 +1,26 @@
+{
+  "name": "alpha-PHP",
+  "aliases": [
+    "α-PHP",
+    "α-Pyrrolidinohexiophenone",
+    "PV-7"
+  ],
+  "category": "Stimulant",
+  "defaultRoute": "insufflation",
+  "routes": [],
+  "effects": [
+    "Hexyl analog of α-PVP — similar potency profile",
+    "Compulsive redose risk",
+    "Linked to fatalities"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Alpha-PHP"
+  ],
+  "tags": [
+    "cathinone",
+    "pyrrolidinophenone",
+    "research-chemical",
+    "fatalities-reported",
+    "high-risk"
+  ]
+}

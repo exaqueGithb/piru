@@ -1,0 +1,104 @@
+{
+  "name": "PT-141",
+  "aliases": [
+    "Bremelanotide",
+    "Vyleesi"
+  ],
+  "category": "Peptide",
+  "defaultRoute": "subcutaneous",
+  "routes": [
+    {
+      "route": "subcutaneous",
+      "unit": "mg",
+      "doses": {
+        "threshold": 0.75,
+        "light": {
+          "lower": 0.75,
+          "upper": 1.25
+        },
+        "common": {
+          "lower": 1.25,
+          "upper": 1.75
+        },
+        "strong": {
+          "lower": 1.75,
+          "upper": 2.0
+        },
+        "heavy": 2.0
+      },
+      "duration": {
+        "onset": {
+          "min": 30,
+          "max": 90
+        },
+        "peak": {
+          "min": 60,
+          "max": 180
+        },
+        "offset": {
+          "min": 360,
+          "max": 720
+        },
+        "total": {
+          "min": 480,
+          "max": 900
+        }
+      }
+    },
+    {
+      "route": "subcutaneous",
+      "unit": "mg",
+      "doses": {},
+      "protocolDosing": {
+        "lowAmount": 1.75,
+        "highAmount": 1.75,
+        "frequency": "as needed, max once daily and 8 per month",
+        "notes": "Vyleesi prefilled autoinjector solution (room temp); MC4R-preferring agonist for HSDD; t½ ~2.7 h. Gray-market lyophilized vials require BAC water + refrigeration"
+      }
+    }
+  ],
+  "effects": [
+    "Melanocortin receptor agonist (MC3R/MC4R) — FDA-approved as Vyleesi for HSDD in premenopausal women (2019)",
+    "Increases sexual desire via central CNS mechanism — unique non-hormonal HSDD treatment",
+    "FDA-approved dose: 1.75 mg SC auto-injector 45 min before anticipated sexual activity; max 1x/day, 1x/8 weeks",
+    "Nausea most common (40%); flushing, headache, vomiting; transient blood pressure increase (~6 mmHg)",
+    "Hyperpigmentation (face, gums, breasts) with repeated use — monitor",
+    "Contraindicated with high cardiovascular disease risk; avoid with antihypertensives on same day",
+    "Grey-market versions often Melanotan II mislabeled — dose verification critical"
+  ],
+  "halfLifeMinutes": 162,
+  "halfLifeSource": "DailyMed: VYLEESI (bremelanotide) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf",
+  "halfLifeEvidence": {
+    "quote": "Following a single subcutaneous administration of VYLEESI, mean terminal half-life of bremelanotide is approximately 2.7 hours (range: 1.9– 4.0 hours)",
+    "section": "12.3 Pharmacokinetics",
+    "identity": "active ingredient of the label is bremelanotide, of which PT-141 is the development code",
+    "value": "2.7 hours",
+    "accessed": "2026-10-31",
+    "via": "hand"
+  },
+  "sources": [
+    "Vyleesi (bremelanotide) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf",
+    "https://en.wikipedia.org/wiki/Bremelanotide",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/9941379"
+  ],
+  "tags": [
+    "peptide",
+    "melanocortin-agonist",
+    "prescription-only",
+    "HSDD-treatment",
+    "aphrodisiac"
+  ],
+  "molarMass": 1025.17,
+  "peptideProfile": {
+    "sequence": "Ac-Nle-cyclo[Asp-His-D-Phe-Arg-Trp-Lys]-OH (cyclic, free C-terminal acid)",
+    "suppliedForm": "solution",
+    "typicalVialMg": null,
+    "reconstitutionSolvent": null,
+    "storage": {
+      "temperature": "room_temp",
+      "lightSensitive": true,
+      "reconstitutedStabilityDays": null
+    },
+    "iuPerMg": null
+  }
+}

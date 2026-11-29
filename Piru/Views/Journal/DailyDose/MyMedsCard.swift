@@ -1,0 +1,768 @@
+import SwiftData
+import SwiftUI
+
+/// The Journal tab's "My Meds" card — the daily front door of the Meds
+/// redesign: today's checklist at a
+/// glance, tap a circle to log, quiet meds folded into one "Supplements"
+/// row with a one-tap Take All. Hidden entirely while nothing is due today
+/// (no meds at all, only PRN meds, or only off-cycle schedules) — so a
+/// recreational-only journal never carries it.
+struct MyMedsCard: View {
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.appNavigator) private var navigator
+    @Environment(\.opensRecordsBesideList) private var opensRecordsBesideList
+
+    @Query(sort: \DailyDoseItem.sortOrder) private var items: [DailyDoseItem]
+    /// The last 72 hours of doses: what the interaction check reads, and the
+    /// pool today's undo picks from — wide enough to hold the whole journal
+    /// day, Day Starts At included, of a dose logged in any zone.
+    @Query private var recentEntries: [DoseEntry]
+    /// The Journal already holds the color query; one subscription serves both.
+    let substanceColors: [SubstanceColor]
+    /// Set where the card is pinned over the timeline: the card folds into one
+    /// row as the timeline scrolls down and unfolds as it scrolls up.
+    let fold: JournalHeaderFold?
+    /// Yesterday's and today's occurrences — today's drive the slot states,
+    /// yesterday's `missed` rows the missed-yesterday info line.
+    @Query private var recentOccurrences: [RoutineOccurrence]
+
+    @State private var supplementsExpanded = false
+    @State private var showInteractionSheet = false
+
+    /// The interaction warnings a tap has to clear — see ``MyMedsModel``.
+    @State private var model = MyMedsModel()
+
+    /// The info lines' fetched facts (supply projections) and the dismissed
+    /// missed-day keys, refreshed off `body`.
+    @State private var info = MyMedsInfoModel()
+
+    init(substanceColors: [SubstanceColor], fold: JournalHeaderFold? = nil) {
+        self.substanceColors = substanceColors
+        self.fold = fold
+        let yesterdayStart = Self.yesterdayStart
+        let cutoff = Date.now.addingTimeInterval(-72 * 3_600)
+        _recentEntries = Query(
+            filter: #Predicate<DoseEntry> { $0.timestamp >= cutoff },
+            sort: \DoseEntry.timestamp,
+        )
+        _recentOccurrences = Query(
+            filter: #Predicate<RoutineOccurrence> { $0.dueDay >= yesterdayStart },
+        )
+    }
+
+    /// "Today" is the journal day (Settings ▸ Journal ▸ Day Starts At): with a
+    /// 4 AM start, the checklist at 01:00 is still the evening before's.
+    private static var today: Date {
+        Calendar.current.journalDay(for: .now)
+    }
+
+    /// Today's doses, each placed by the clock of the zone it was logged in.
+    private var todayEntries: [DoseEntry] {
+        let calendar = Calendar.current
+        let boundaryHour = Calendar.sessionDayBoundaryHour
+        let today = calendar.journalDay(for: .now, boundaryHour: boundaryHour)
+        return recentEntries.filter { $0.journalDay(in: calendar, boundaryHour: boundaryHour) == today }
+    }
+
+    private static var yesterdayStart: Date {
+        let calendar = Calendar.current
+        return calendar.date(byAdding: .day, value: -1, to: today) ?? today
+    }
+
+    private var todayOccurrences: [RoutineOccurrence] {
+        let today = Self.today
+        return recentOccurrences.filter { $0.dueDay >= today }
+    }
+
+    /// Yesterday's slots that ended the day unlogged (`missed` is written by
+    /// `RoutineOccurrenceService.reconcile`, never inferred here).
+    private var yesterdayMissed: [RoutineOccurrence] {
+        let today = Self.today
+        return recentOccurrences.filter { $0.dueDay < today && $0.state == .missed }
+    }
+
+    // MARK: Slot derivation
+
+    /// What today's occurrence row records for a slot.
+    enum SlotState {
+        case pending
+        case taken
+        case skipped
+    }
+
+    /// One checkable dose slot: a due med × one of its reminder times (or a
+    /// single "anytime" slot). Earliest slots absorb today's matched doses
+    /// first.
+    ///
+    /// Holds a ``DailyMedSnapshot`` and the med's row identity, never the
+    /// `@Model`: the card keeps tapped slots across its interaction sheet, and
+    /// logging re-resolves the live med from the card's `@Query` by
+    /// ``itemID`` — a med deleted meanwhile is skipped instead of read.
+    struct MedSlot: Identifiable {
+        let med: DailyMedSnapshot
+        let itemID: PersistentIdentifier
+        let time: Int?
+        let index: Int
+        let state: SlotState
+        /// The `DoseEntry.id` that ticked this slot, when it is taken — the
+        /// dose an untick removes.
+        var satisfyingEntryID: UUID?
+
+        /// How long after its time a slot stays plainly due. Past this, a tap
+        /// asks whether the dose was taken at the slot's time or just now.
+        static let lateAfterMinutes = 60
+
+        var taken: Bool {
+            state == .taken
+        }
+
+        var id: String {
+            med.substance + String(med.sortOrder) + "#" + String(index)
+        }
+
+        var isDueNow: Bool {
+            isDue(at: Self.nowMinutes)
+        }
+
+        /// Pending, and more than ``lateAfterMinutes`` past its time.
+        var isLate: Bool {
+            isLate(at: Self.nowMinutes)
+        }
+
+        /// ``isDueNow`` at `nowMinutes` on the journal-day clock.
+        func isDue(at nowMinutes: Int, boundaryHour: Int = Calendar.sessionDayBoundaryHour) -> Bool {
+            guard state == .pending else { return false }
+            guard let time else { return true }
+            return Calendar.journalMinutes(ofSlot: time, boundaryHour: boundaryHour) <= nowMinutes
+        }
+
+        /// ``isLate`` at `nowMinutes` on the journal-day clock. An anytime
+        /// slot is never late.
+        func isLate(at nowMinutes: Int, boundaryHour: Int = Calendar.sessionDayBoundaryHour) -> Bool {
+            guard state == .pending, let time else { return false }
+            return Calendar.journalMinutes(ofSlot: time, boundaryHour: boundaryHour) + Self.lateAfterMinutes < nowMinutes
+        }
+
+        /// Now, on the journal-day clock (minutes from the midnight that opens
+        /// today's journal day; past 1440 after midnight).
+        static var nowMinutes: Int {
+            Calendar.current.journalMinutes(for: .now, loggedIn: nil)
+        }
+    }
+
+    // MARK: Body
+
+    /// Rows render only once the substance batch cache is warm: each row
+    /// resolves its display name through `CustomSubstanceStore` → the batch
+    /// index, and on the Journal's cold first frame that built the whole batch
+    /// synchronously on the main actor (caught by the DEBUG tripwire in
+    /// `SubstanceStore.all`). Starts warm when the cache already is: the pinned
+    /// header re-creates this card as the navigation bar collapses, and a card
+    /// that waited for `.task` again would sit empty over the timeline.
+    @State private var warmed = SubstanceStore.shared.isBatchCacheWarm
+
+    var body: some View {
+        Group {
+            if warmed {
+                card
+            } else {
+                // A real (zero-height) view, not `EmptyView` — `.task` on a
+                // view that never appears never fires, and the gate would
+                // deadlock closed.
+                Color.clear.frame(height: 0)
+            }
+        }
+        .task {
+            await SubstanceStore.shared.ensureAllLoaded()
+            warmed = true
+        }
+    }
+
+    @ViewBuilder
+    private var card: some View {
+        // The slot derivation rebuilds the occurrence index and walks every
+        // item, so derive it once per body pass and hand slices down.
+        let slots = MyMedsModel.slots(items: items, occurrences: todayOccurrences)
+        if !slots.isEmpty {
+            // The Supplements fold only pays for itself with 2+ quiet slots — a
+            // single quiet med renders as a plain row rather than a one-item group.
+            let collapseQuiet = slots.count(where: \.med.isQuiet) >= 2
+            let loudSlots = collapseQuiet ? slots.filter { !$0.med.isQuiet } : slots
+            let quietSlots = collapseQuiet ? slots.filter(\.med.isQuiet) : []
+            Group {
+                if let fold {
+                    HeaderFoldStack(fold: fold) {
+                        fullCard(slots: slots, loudSlots: loudSlots, quietSlots: quietSlots)
+                    } folded: {
+                        MyMedsFoldedRow(slots: slots.map { FoldedSlot(name: $0.med.displayName, state: $0.state, due: $0.isDueNow) }) {
+                            fold.unfold()
+                        }
+                    }
+                } else {
+                    fullCard(slots: slots, loudSlots: loudSlots, quietSlots: quietSlots)
+                }
+            }
+            .themeCard()
+            // Keyed on the commit counter: an id-less `.task` re-fires on every
+            // appearance, and a List recycles this row while scrolling, which
+            // would rerun the supply fetches mid-scroll.
+            .task(id: DoseLogService.shared.revision) {
+                info.refresh(items: items, in: modelContext)
+            }
+            .sheet(isPresented: $showInteractionSheet) {
+                InteractionWarningSheet(
+                    warnings: model.interactionWarnings,
+                    onProceed: {
+                        showInteractionSheet = false
+                        log(slots: model.pendingSlots, at: model.pendingTimestamp)
+                    },
+                    onCancel: {
+                        showInteractionSheet = false
+                        model.clearPending()
+                    },
+                )
+                .presentationDetents([.medium, .large])
+            }
+        }
+    }
+
+    private func fullCard(slots: [MedSlot], loudSlots: [MedSlot], quietSlots: [MedSlot]) -> some View {
+        VStack(alignment: .leading, spacing: Spacing.lg) {
+            header(slots: slots)
+
+            VStack(spacing: 0) {
+                ForEach(loudSlots) { slot in
+                    slotRow(slot, indented: false)
+                }
+                if !quietSlots.isEmpty {
+                    supplementsRow(quietSlots: quietSlots)
+                    if supplementsExpanded {
+                        ForEach(quietSlots) { slot in
+                            slotRow(slot, indented: true)
+                        }
+                    }
+                }
+            }
+
+            let lines = infoLines(slots: slots)
+            if !lines.isEmpty {
+                VStack(spacing: 0) {
+                    ForEach(lines, id: \.self) { line in
+                        infoLine(line)
+                    }
+                }
+            }
+        }
+        .padding(.vertical, Spacing.lg)
+        .padding(.horizontal, Spacing.xxl)
+    }
+
+    private func header(slots: [MedSlot]) -> some View {
+        MyMedsHeader(
+            takenCount: slots.count(where: \.taken),
+            total: slots.count,
+            onTap: { navigator.openRecord(.myMeds, besideList: opensRecordsBesideList) },
+        )
+    }
+
+    // MARK: Rows
+
+    /// One checklist row as its own invalidation boundary (value inputs
+    /// only), so toggling `supplementsExpanded` or logging one slot doesn't
+    /// re-evaluate every other row's body.
+    private func slotRow(_ slot: MedSlot, indented: Bool) -> some View {
+        SlotRowView(
+            title: slot.med.displayName,
+            subtitle: "\(slot.med.amount.doseFormatted) \(slot.med.unit)",
+            timeText: slot.time.map(Self.timeText),
+            slotState: slot.state,
+            due: slot.isDueNow,
+            asksWhenTaken: slot.isLate,
+            indented: indented,
+            onLogAtSlotTime: logAtSlotTime(slot),
+            onToggle: {
+                if slot.taken {
+                    unlog(slot)
+                } else {
+                    attemptLog(slots: [slot])
+                }
+            },
+            onOpen: {
+                navigator.openRecord(.medDetail(identityKey: slot.med.identityKey, sortOrder: slot.med.sortOrder), besideList: opensRecordsBesideList)
+            },
+        )
+    }
+
+    private func supplementsRow(quietSlots: [MedSlot]) -> some View {
+        SupplementsRowView(
+            takenCount: quietSlots.count(where: \.taken),
+            total: quietSlots.count,
+            expanded: $supplementsExpanded,
+            onTakeAll: { attemptLog(slots: quietSlots.filter { !$0.taken }) },
+        )
+    }
+
+    // MARK: Logging
+
+    /// Logging a due slot at its own reminder time today, or `nil` for a slot
+    /// with no time or one not yet due.
+    private func logAtSlotTime(_ slot: MedSlot) -> (() -> Void)? {
+        guard slot.isDueNow, let minutes = slot.time else { return nil }
+        return { attemptLog(slots: [slot], at: AdherenceCalculator.slotDate(minutes: minutes, on: Self.today)) }
+    }
+
+    /// Log `slots` at `timestamp`, or now when it is `nil`.
+    private func attemptLog(slots: [MedSlot], at timestamp: Date? = nil) {
+        if model.mayLog(slots: slots, at: timestamp, against: recentEntries) {
+            log(slots: slots, at: timestamp)
+        } else {
+            showInteractionSheet = true
+        }
+    }
+
+    /// Build the tapped slot(s)' entries and exact-name library matches; the
+    /// shared batch pipeline owns the rest (sessions, colors, Live Activity,
+    /// commit, deferred bookkeeping).
+    private func log(slots: [MedSlot], at timestamp: Date? = nil) {
+        guard !slots.isEmpty else { return }
+        let now = timestamp ?? .now
+        var batch: [(entry: DoseEntry, substance: Substance?)] = []
+
+        for slot in slots {
+            guard let item = liveItem(for: slot) else { continue }
+            // The slot rides on the dose, so the checklist ticks this slot
+            // whenever it was taken (`DoseEntry.medSlotMinutes`).
+            let entry = DoseEntry.medication(item, at: now, slotMinutes: slot.time)
+            let matched = SubstanceLibrary.lookup(item.substance).flatMap {
+                $0.name.lowercased() == item.substance.lowercased() ? $0 : nil
+            }
+            batch.append((entry, matched))
+        }
+        guard !batch.isEmpty else {
+            model.clearPending()
+            return
+        }
+
+        // Meds pass no deferredBookkeeping: routine medications skip the
+        // ramp-down notifications on purpose.
+        DoseLogService.shared.logBatch(batch, colors: Array(substanceColors), in: modelContext)
+        model.clearPending()
+    }
+
+    /// Undo a logged dose: delete the dose that ticked this slot (else
+    /// today's most-recent one matching its med) and drop it from the live
+    /// session. The check-circle toggles, so an accidental tap-to-log is
+    /// reversed by tapping the circle again.
+    private func unlog(_ slot: MedSlot) {
+        guard let item = liveItem(for: slot) else { return }
+        let matching = todayEntries.filter { AdherenceCalculator.entryMatches(entry: $0, item: item) }
+        guard let entry = matching.first(where: { $0.id == slot.satisfyingEntryID })
+            ?? matching.max(by: { $0.timestamp < $1.timestamp })
+        else { return }
+
+        SessionEditingService.shared.delete(entry, in: modelContext)
+    }
+
+    // MARK: Helpers
+
+    /// The slot's med as the store holds it now, or `nil` once it is deleted.
+    private func liveItem(for slot: MedSlot) -> DailyDoseItem? {
+        items.first { $0.persistentModelID == slot.itemID && !$0.isDeleted }
+    }
+
+    private func displayName(for item: DailyDoseItem) -> String {
+        item.productName ?? CustomSubstanceStore.shared.displayName(for: item.substance)
+    }
+
+    private static func timeText(_ minutes: Int) -> String {
+        let date = Calendar.current.date(
+            bySettingHour: minutes / 60, minute: minutes % 60, second: 0, of: .now,
+        ) ?? .now
+        return date.formatted(date: .omitted, time: .shortened)
+    }
+
+    // MARK: Info lines
+
+    /// The two-at-most facts under the rows, chosen by ``MyMedsInfo/select``.
+    private func infoLines(slots: [MedSlot]) -> [MyMedsInfoLine] {
+        // On the journal-day clock, like `MedSlot.nowMinutes`.
+        let summaries = slots.map { slot in
+            MyMedsInfo.SlotSummary(
+                name: slot.med.displayName,
+                minutes: slot.time.map { Calendar.journalMinutes(ofSlot: $0) },
+                pending: slot.state == .pending,
+            )
+        }
+        let missed = yesterdayMissed.map { occurrence in
+            let item = items.first { $0.substance.lowercased() == occurrence.substance.lowercased() }
+            let name = item.map(displayName(for:)) ?? CustomSubstanceStore.shared.displayName(for: occurrence.substance)
+            return (name: name, slotMinutes: occurrence.slotMinutes)
+        }
+        let missedLine = MyMedsInfo.missedYesterday(missed: missed, yesterday: Self.yesterdayStart)
+        let missedDismissed: Bool = if case let .missedYesterday(notice)? = missedLine {
+            info.isDismissed(notice.dayKey)
+        } else {
+            false
+        }
+        return MyMedsInfo.select(
+            restock: info.restock,
+            nextDue: MyMedsInfo.nextDue(slots: summaries, nowMinutes: MedSlot.nowMinutes),
+            missed: missedLine,
+            missedDismissed: missedDismissed,
+        )
+    }
+
+    @ViewBuilder
+    private func infoLine(_ line: MyMedsInfoLine) -> some View {
+        switch line {
+        case let .restock(name, daysLeft, itemID):
+            RestockInfoLine(name: name, daysLeft: daysLeft) {
+                navigator.present(.inventoryItemForm(id: itemID))
+            }
+        case let .nextDue(name, minutes):
+            NextDueInfoLine(name: name, timeText: Self.timeText(minutes % 1_440)) {
+                navigator.openRecord(.myMeds, besideList: opensRecordsBesideList)
+            }
+        case let .missedYesterday(notice):
+            MissedYesterdayInfoLine(
+                notice: notice,
+                onTap: { navigator.openRecord(.myMeds, besideList: opensRecordsBesideList) },
+                onDismiss: { withAnimation(.snappy) { info.dismiss(notice.dayKey) } },
+            )
+        }
+    }
+}
+
+// MARK: - Header
+
+/// The card's tappable header: the title and today's taken count while any
+/// slot is still pending. No due hint here: a pending row and its "due" chip
+/// already say it. Value inputs only, so a row logging elsewhere in the card
+/// doesn't re-evaluate the header.
+private struct MyMedsHeader: View {
+    let takenCount: Int
+    let total: Int
+    let onTap: () -> Void
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    var body: some View {
+        Button(action: onTap) {
+            HStack(spacing: Spacing.lg) {
+                // The count drops under the title at accessibility sizes,
+                // where beside it both truncated.
+                let titleLayout = dynamicTypeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.sm))
+                    : AnyLayout(HStackLayout(spacing: Spacing.md))
+                titleLayout {
+                    Text("My Meds")
+                        .cardTitle()
+                    // Plain caption text: the progress is a fact about today,
+                    // and a filled chip here read as a control. A finished day
+                    // says it with its checks.
+                    if takenCount < total {
+                        Text("\(takenCount)/\(total)")
+                            .monospacedDigit()
+                            .captionSecondary()
+                    }
+                }
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .infoLineTrailingSlot()
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("My Meds")
+        .accessibilityValue("\(takenCount) of \(total) taken")
+        .accessibilityHint("Opens your meds")
+    }
+}
+
+// MARK: - Folded row
+
+/// What the folded row shows of one slot.
+private struct FoldedSlot: Equatable {
+    let name: String
+    let state: MyMedsCard.SlotState
+    let due: Bool
+}
+
+/// The card folded into one row over the scrolled timeline: the title, the
+/// meds still to take today, and a check per slot. A tap unfolds the card,
+/// where each slot can be checked off.
+private struct MyMedsFoldedRow: View {
+    let slots: [FoldedSlot]
+    let onTap: () -> Void
+
+    /// Beyond this many slots the checks give way to the taken count.
+    private static let maxChecks = 6
+
+    private var pendingNames: [String] {
+        var seen = Set<String>()
+        return slots.filter { $0.state == .pending }.map(\.name).filter { seen.insert($0).inserted }
+    }
+
+    private var takenCount: Int {
+        slots.count { $0.state == .taken }
+    }
+
+    var body: some View {
+        Button(action: onTap) {
+            HStack(spacing: Spacing.md) {
+                Text("My Meds")
+                    .cardTitle()
+                    .layoutPriority(1)
+                Text(pendingNames.formatted(.list(type: .and)))
+                    .font(.subheadline)
+                    .foregroundStyle(Theme.secondaryLabel)
+                    .lineLimit(1)
+                Spacer(minLength: 0)
+                checks
+            }
+            // The full card's header row is as tall as its chevron slot; at
+            // the same height the two titles sit on one line as they cross-fade.
+            .frame(minHeight: IconSize.iconCompact)
+            .padding(.vertical, Spacing.lg)
+            .padding(.horizontal, Spacing.xxl)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("My Meds")
+        .accessibilityValue("\(takenCount) of \(slots.count) taken")
+        .accessibilityHint("Shows today's meds")
+    }
+
+    @ViewBuilder
+    private var checks: some View {
+        if slots.count <= Self.maxChecks {
+            HStack(spacing: Spacing.xs) {
+                ForEach(slots.indices, id: \.self) { index in
+                    MedSlotCheck(state: slots[index].state, due: slots[index].due)
+                }
+            }
+            .fixedSize()
+        } else {
+            Text("\(takenCount)/\(slots.count)")
+                .monospacedDigit()
+                .captionSecondary()
+        }
+    }
+}
+
+// MARK: - Row subviews
+
+/// The collapsed "Supplements" group row: a fractional ring, the taken count,
+/// a one-tap Take All, and the disclosure chevron.
+private struct SupplementsRowView: View {
+    let takenCount: Int
+    let total: Int
+    @Binding var expanded: Bool
+    let onTakeAll: () -> Void
+
+    var body: some View {
+        HStack(spacing: Spacing.lg) {
+            Button {
+                withAnimation(.snappy) { expanded.toggle() }
+            } label: {
+                HStack(spacing: Spacing.lg) {
+                    circle
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text("Supplements")
+                            .font(.subheadline.weight(.medium))
+                        Text("\(takenCount) of \(total) taken")
+                            .captionSecondary()
+                    }
+                    Spacer()
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Supplements")
+            .accessibilityValue("\(takenCount) of \(total) taken")
+            .accessibilityHint(expanded ? Text("Collapses the list") : Text("Expands the list"))
+
+            if takenCount < total {
+                Button(action: onTakeAll) {
+                    Text("Take All")
+                        .capsuleChip(
+                            text: .white,
+                            fill: Theme.accent,
+                            size: .hero,
+                        )
+                }
+                .buttonStyle(.plain)
+            }
+
+            Button {
+                withAnimation(.snappy) { expanded.toggle() }
+            } label: {
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(Theme.secondaryLabel)
+                    .rotationEffect(.degrees(expanded ? 90 : 0))
+            }
+            .buttonStyle(.plain)
+            .accessibilityHidden(true)
+        }
+        .padding(.vertical, Spacing.xs)
+    }
+
+    private var circle: some View {
+        ZStack {
+            if takenCount == total {
+                MedSlotCheck(state: .taken, due: false)
+            } else {
+                Circle()
+                    .stroke(Color.platformTertiarySystemFill, lineWidth: 2)
+                Circle()
+                    .trim(from: 0, to: total == 0 ? 0 : CGFloat(takenCount) / CGFloat(total))
+                    .stroke(Color.successAccent, style: StrokeStyle(lineWidth: 2, lineCap: .round))
+                    .rotationEffect(.degrees(-90))
+            }
+        }
+        .frame(width: 18, height: 18)
+        .accessibilityHidden(true)
+    }
+}
+
+/// One checklist row — value inputs only, so it invalidates independently of
+/// the card (CLAUDE.md decomposition rule: rows in a `ForEach` must not share
+/// the parent's boundary).
+private struct SlotRowView: View {
+    let title: String
+    let subtitle: String
+    let timeText: String?
+    let slotState: MyMedsCard.SlotState
+    let due: Bool
+    /// Whether a tap on the check asks when the dose was taken — the slot's
+    /// time or just now — instead of logging straight away: a slot well past
+    /// its time (``MyMedsCard/MedSlot/isLate``).
+    let asksWhenTaken: Bool
+    let indented: Bool
+    /// Logs the slot at its own reminder time: offered once that time has
+    /// passed, for a dose taken on time and checked off later.
+    let onLogAtSlotTime: (() -> Void)?
+    let onToggle: () -> Void
+    let onOpen: () -> Void
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @State private var askingWhen = false
+
+    private var taken: Bool {
+        slotState == .taken
+    }
+
+    var body: some View {
+        HStack(spacing: Spacing.lg) {
+            Button {
+                if asksWhenTaken, onLogAtSlotTime != nil {
+                    askingWhen = true
+                } else {
+                    onToggle()
+                }
+            } label: {
+                MedSlotCheck(state: slotState, due: due)
+                    .minimumHitTarget()
+            }
+            .buttonStyle(.plain)
+            .disabled(slotState == .skipped)
+            .contextMenu {
+                if let onLogAtSlotTime, let timeText {
+                    Button("Taken at \(timeText)", systemImage: "clock.arrow.circlepath", action: onLogAtSlotTime)
+                }
+            }
+            // Either answer ticks this slot: the dose carries the slot it was
+            // checked off for, whatever time it is stamped with.
+            .confirmationDialog(Text("When did you take \(title)?"), isPresented: $askingWhen, titleVisibility: .visible) {
+                if let onLogAtSlotTime, let timeText {
+                    Button("Taken at \(timeText)", action: onLogAtSlotTime)
+                }
+                Button("Just now", action: onToggle)
+            }
+            .accessibilityLabel(title)
+            .accessibilityValue(accessibilityStateValue)
+            // "Tap <name>" belongs to the row that opens the med, whose visible
+            // text is the name; the check gets its own spoken names.
+            .accessibilityInputLabels([Text("Check \(title)"), Text("Log \(title)")])
+            .accessibilityHint(slotState == .skipped ? Text("Skipped for today") : taken ? Text("Removes this entry") : Text("Records this entry"))
+
+            Button(action: onOpen) {
+                // At accessibility sizes the name takes its own lines and the
+                // amount and time wrap beneath it; on one line they truncated
+                // to "1… · 8:…".
+                if dynamicTypeSize.isAccessibilitySize {
+                    VStack(alignment: .leading, spacing: Spacing.xxs) {
+                        titleText
+                        HStack(alignment: .firstTextBaseline, spacing: Spacing.md) {
+                            stateChip
+                            trailingDetail
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .contentShape(Rectangle())
+                } else {
+                    HStack(spacing: Spacing.lg) {
+                        titleText
+                            .lineLimit(1)
+                        Spacer(minLength: 4)
+                        stateChip
+                        trailingDetail
+                            .lineLimit(1)
+                    }
+                    .contentShape(Rectangle())
+                }
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(Text("\(title) details"))
+            .accessibilityInputLabels([Text(title), Text("\(title) details")])
+            .accessibilityHint(Text("Opens this med"))
+        }
+        .padding(.vertical, Spacing.xs)
+        .padding(.leading, indented ? Spacing.xxl : 0)
+        .opacity(slotState == .skipped ? 0.6 : 1)
+    }
+
+    private var dismissed: Bool {
+        taken || slotState == .skipped
+    }
+
+    private var titleText: some View {
+        Text(title)
+            .font(.subheadline.weight(dismissed ? .regular : .medium))
+            .foregroundStyle(dismissed ? Theme.secondaryLabel : .primary)
+    }
+
+    @ViewBuilder
+    private var stateChip: some View {
+        if slotState == .skipped {
+            Text("Skipped")
+                .font(.caption2)
+                .foregroundStyle(Theme.secondaryLabel)
+        } else if due, timeText != nil {
+            Text("due")
+                .capsuleChip(text: Theme.accent, fill: Theme.accent)
+        }
+    }
+
+    private var trailingDetail: some View {
+        HStack(spacing: Spacing.xs) {
+            Text(subtitle)
+                .font(.footnote.monospacedDigit())
+            if let timeText {
+                Text("·")
+                Text(timeText)
+                    .font(.footnote.monospacedDigit())
+            }
+        }
+        .foregroundStyle(Theme.secondaryLabel)
+    }
+
+    private var accessibilityStateValue: Text {
+        switch slotState {
+        case .taken: Text("Taken")
+        case .skipped: Text("Skipped")
+        case .pending: Text("Not taken yet")
+        }
+    }
+}

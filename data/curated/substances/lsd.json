@@ -1,0 +1,39 @@
+{
+  "name": "LSD",
+  "aliases": [
+    "Delysid",
+    "麦角酸二乙酰胺",
+    "麥角酸二乙醯胺"
+  ],
+  "popularAliases": [
+    "Acid",
+    "Tabs",
+    "Blotter",
+    "Lucy"
+  ],
+  "cas": "50-37-3",
+  "inchikey": "VAYOSLLFUXYJDT-RDTXWAMCSA-N",
+  "pubchemCID": 5761,
+  "routes": [],
+  "sources": [
+    "https://psychonautwiki.org/wiki/LSD"
+  ],
+  "combinations": [
+    {
+      "severity": "caution",
+      "name": "Lithium",
+      "description": "A well-documented seizure trigger: reports of seizures and blackouts on lithium are consistent enough to take seriously. If you take lithium, sit this one out."
+    },
+    {
+      "severity": "caution",
+      "name": "Cannabis",
+      "description": "Strengthens the trip unpredictably. A normal dose at the peak can restart or sharply amplify it, and it's the most common factor in difficult trips. If you add it, use a fraction of your usual amount."
+    },
+    {
+      "severity": "note",
+      "name": "SSRIs",
+      "description": "Long-term SSRI use tends to weaken or shorten the LSD experience. Some people notice little change. Weaker, not dangerous.",
+      "note": "blunts"
+    }
+  ]
+}

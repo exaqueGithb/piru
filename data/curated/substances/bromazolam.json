@@ -1,0 +1,37 @@
+{
+  "name": "Bromazolam",
+  "aliases": [],
+  "category": "Benzodiazepine",
+  "defaultRoute": "oral",
+  "routes": [
+    {
+      "route": "oral",
+      "unit": "mg",
+      "duration": {
+        "peak": {
+          "min": 60,
+          "max": 180
+        },
+        "offset": {
+          "min": 360,
+          "max": 720
+        }
+      }
+    }
+  ],
+  "effects": [
+    "Long-duration; serial-dosing risk leading to multi-day blackouts and dependence.",
+    "Brominated alprazolam analog",
+    "Major presence in 2023-2024 US street benzo supply",
+    "Co-detection with fentanyl in many overdoses"
+  ],
+  "halfLifeMinutes": 1080,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Bromazolam"
+  ],
+  "tags": [
+    "designer-benzo",
+    "triazolobenzodiazepine",
+    "fatalities-reported"
+  ]
+}

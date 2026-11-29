@@ -1,0 +1,666 @@
+import Foundation
+import Testing
+
+/// Noon today: inside the current journal day for any Day Starts At hour before noon, so the
+/// suite never depends on the hour CI happens to run at.
+private let suiteNow = Calendar.current.date(bySettingHour: 12, minute: 0, second: 0, of: .now)!
+@testable import Piru
+
+@Suite("AdherenceCalculator")
+struct AdherenceCalculatorTests {
+    // MARK: - Helpers
+
+    private func makeEntry(
+        substance: String,
+        route: RouteOfAdministration = .oral,
+        substanceUID: String? = nil,
+        timestamp: Date = suiteNow,
+    ) -> DoseEntry {
+        DoseEntry(substance: substance, amount: 10, route: route, substanceUID: substanceUID, timestamp: timestamp)
+    }
+
+    private func makeItem(
+        substance: String,
+        route: RouteOfAdministration = .oral,
+        frequency: DoseFrequency = .daily,
+        frequencyDays: [Int] = [],
+        startDate: Date = .distantPast,
+        substanceUID: String? = nil,
+        reminderTimesMinutes: [Int] = [],
+        isAsNeeded: Bool = false,
+    ) -> DailyDoseItem {
+        DailyDoseItem(
+            substance: substance, amount: 10, unit: "mg", route: route,
+            frequency: frequency, frequencyDays: frequencyDays, startDate: startDate,
+            substanceUID: substanceUID,
+            reminderTimesMinutes: reminderTimesMinutes, isAsNeeded: isAsNeeded,
+        )
+    }
+
+    private var calendar: Calendar {
+        Calendar.current
+    }
+
+    private var today: Date {
+        calendar.startOfDay(for: suiteNow)
+    }
+
+    private func dayOffset(_ days: Int) -> Date {
+        calendar.date(byAdding: .day, value: days, to: today)!
+    }
+
+    // MARK: - entryMatches
+
+    @Test
+    func `Entry matches item case-insensitive`() {
+        let entry = makeEntry(substance: "Caffeine")
+        let item = makeItem(substance: "caffeine")
+        #expect(AdherenceCalculator.entryMatches(entry: entry, item: item))
+    }
+
+    @Test
+    func `Entry does not match different substance`() {
+        let entry = makeEntry(substance: "Caffeine")
+        let item = makeItem(substance: "Melatonin")
+        #expect(!AdherenceCalculator.entryMatches(entry: entry, item: item))
+    }
+
+    @Test
+    func `Identity join credits a brand-name item from a generic-name dose`() {
+        // Same resolved PSID identity under different display names.
+        let entry = makeEntry(substance: "Methylphenidate", substanceUID: "psid:mph")
+        let item = makeItem(substance: "Concerta", substanceUID: "psid:mph")
+        #expect(AdherenceCalculator.entryMatches(entry: entry, item: item))
+    }
+
+    @Test
+    func `Route mismatch never credits, even with matching identity`() {
+        // Boundary semantics: MPH injected is a journal entry, not adherence
+        // credit against the oral prescription.
+        let entry = makeEntry(substance: "Methylphenidate", route: .intravenous, substanceUID: "psid:mph")
+        let item = makeItem(substance: "Methylphenidate", route: .oral, substanceUID: "psid:mph")
+        #expect(!AdherenceCalculator.entryMatches(entry: entry, item: item))
+    }
+
+    @Test
+    func `Name fallback still matches when only one side is PSID-resolved`() {
+        let entry = makeEntry(substance: "Caffeine")
+        let item = makeItem(substance: "caffeine", substanceUID: "psid:caffeine")
+        #expect(AdherenceCalculator.entryMatches(entry: entry, item: item))
+    }
+
+    // MARK: - isDue()
+
+    @Test
+    func `Daily item is always due`() {
+        let item = makeItem(substance: "Caffeine", frequency: .daily)
+        #expect(AdherenceCalculator.isDue(item, on: today))
+        #expect(AdherenceCalculator.isDue(item, on: dayOffset(-5)))
+        #expect(AdherenceCalculator.isDue(item, on: dayOffset(10)))
+    }
+
+    @Test
+    func `Weekly item due on start day only`() {
+        let item = makeItem(substance: "Testosterone", frequency: .weekly, startDate: today)
+        #expect(AdherenceCalculator.isDue(item, on: today))
+        #expect(!AdherenceCalculator.isDue(item, on: dayOffset(1)))
+        #expect(!AdherenceCalculator.isDue(item, on: dayOffset(3)))
+        #expect(AdherenceCalculator.isDue(item, on: dayOffset(7)))
+        #expect(AdherenceCalculator.isDue(item, on: dayOffset(14)))
+    }
+
+    @Test
+    func `Every other day alternates correctly`() {
+        let item = makeItem(substance: "Vitamin D", frequency: .everyOtherDay, startDate: today)
+        #expect(AdherenceCalculator.isDue(item, on: today))
+        #expect(!AdherenceCalculator.isDue(item, on: dayOffset(1)))
+        #expect(AdherenceCalculator.isDue(item, on: dayOffset(2)))
+        #expect(!AdherenceCalculator.isDue(item, on: dayOffset(3)))
+    }
+
+    @Test
+    func `Biweekly item due every 14 days`() {
+        let item = makeItem(substance: "B12", frequency: .biweekly, startDate: today)
+        #expect(AdherenceCalculator.isDue(item, on: today))
+        #expect(!AdherenceCalculator.isDue(item, on: dayOffset(7)))
+        #expect(AdherenceCalculator.isDue(item, on: dayOffset(14)))
+    }
+
+    @Test
+    func `Specific days checks weekday`() throws {
+        // Monday=2, Wednesday=4, Friday=6 in Calendar
+        let item = makeItem(substance: "Methotrexate", frequency: .specificDays, frequencyDays: [2, 4, 6])
+
+        // Find next Monday from today
+        var monday = today
+        while calendar.component(.weekday, from: monday) != 2 {
+            monday = try #require(calendar.date(byAdding: .day, value: 1, to: monday))
+        }
+        let tuesday = try #require(calendar.date(byAdding: .day, value: 1, to: monday))
+        let wednesday = try #require(calendar.date(byAdding: .day, value: 2, to: monday))
+
+        #expect(AdherenceCalculator.isDue(item, on: monday))
+        #expect(!AdherenceCalculator.isDue(item, on: tuesday))
+        #expect(AdherenceCalculator.isDue(item, on: wednesday))
+    }
+
+    @Test
+    func `Item not due before start date`() {
+        let item = makeItem(substance: "New Med", frequency: .daily, startDate: today)
+        #expect(AdherenceCalculator.isDue(item, on: today))
+        #expect(!AdherenceCalculator.isDue(item, on: dayOffset(-1)))
+    }
+
+    // MARK: - Before a schedule begins
+
+    @Test
+    func `A day before a med's start date is no data, never a missed day`() {
+        let item = makeItem(substance: "Concerta", startDate: dayOffset(-3))
+        let before = AdherenceCalculator.adherence(for: dayOffset(-4), entries: [], dailyItems: [item])
+        #expect(before.status == .noData)
+        #expect(before.totalCount == 0)
+
+        let first = AdherenceCalculator.adherence(for: dayOffset(-3), entries: [], dailyItems: [item])
+        #expect(first.status == .missed)
+        #expect(first.totalCount == 1)
+    }
+
+    @Test
+    func `A med with no start date opens on the day of its first dose`() {
+        // Imported with no start date, taken on each of the last four days.
+        let item = makeItem(substance: "Concerta")
+        let entries = (-3 ... 0).map { makeEntry(substance: "Concerta", timestamp: dayOffset($0).addingTimeInterval(9 * 3_600)) }
+        let opens = AdherenceCalculator.scheduleOpens(for: [item], entries: entries, now: suiteNow)
+        #expect(opens[ObjectIdentifier(item)] == dayOffset(-3))
+
+        let days = (-20 ... 0).map {
+            AdherenceCalculator.adherence(for: dayOffset($0), entries: entries, dailyItems: [item], scheduleOpens: opens)
+        }
+        // 4 of 4: the sixteen days before the first dose are no data, never missed.
+        #expect(days.reduce(0) { $0 + $1.totalCount } == 4)
+        #expect(days.reduce(0) { $0 + $1.takenCount } == 4)
+        #expect(days.count { $0.status == .missed } == 0)
+        #expect(days.count { $0.status == .noData } == 17)
+    }
+
+    @Test
+    func `A med with no start date and no dose yet is due from today`() {
+        let item = makeItem(substance: "Concerta")
+        let opens = AdherenceCalculator.scheduleOpens(for: [item], entries: [], now: suiteNow)
+        #expect(opens[ObjectIdentifier(item)] == today)
+
+        let yesterday = AdherenceCalculator.adherence(for: dayOffset(-1), entries: [], dailyItems: [item], scheduleOpens: opens)
+        #expect(yesterday.status == .noData)
+        let now = AdherenceCalculator.adherence(for: today, entries: [], dailyItems: [item], scheduleOpens: opens)
+        #expect(now.status == .missed)
+        #expect(now.totalCount == 1)
+    }
+
+    @Test
+    func `A missed day after an undated med's first dose still counts`() {
+        // First dose five days ago, then nothing until today.
+        let item = makeItem(substance: "Concerta")
+        let entries = [-5, 0].map { makeEntry(substance: "Concerta", timestamp: dayOffset($0).addingTimeInterval(9 * 3_600)) }
+        let opens = AdherenceCalculator.scheduleOpens(for: [item], entries: entries, now: suiteNow)
+        let days = (-10 ... 0).map {
+            AdherenceCalculator.adherence(for: dayOffset($0), entries: entries, dailyItems: [item], scheduleOpens: opens)
+        }
+
+        #expect(days.reduce(0) { $0 + $1.totalCount } == 6)
+        #expect(days.count { $0.status == .missed } == 4)
+    }
+
+    @Test
+    func `Each undated med opens on its earliest matching dose, whatever order the journal is in`() {
+        let concerta = makeItem(substance: "Concerta")
+        let melatonin = makeItem(substance: "Melatonin")
+        let at9 = 9.0 * 3_600
+        var entries = [-6, -2, -9, 0].map { makeEntry(substance: "Concerta", timestamp: dayOffset($0).addingTimeInterval(at9)) }
+        entries += [-4, -1].map { makeEntry(substance: "Melatonin", timestamp: dayOffset($0).addingTimeInterval(at9)) }
+        // Melatonin by another route is a plain journal entry, so it opens nothing.
+        entries.append(makeEntry(substance: "Melatonin", route: .sublingual, timestamp: dayOffset(-8).addingTimeInterval(at9)))
+
+        let orders = [entries, entries.reversed(), entries.sorted { $0.timestamp < $1.timestamp }, entries.sorted { $0.timestamp > $1.timestamp }]
+        for order in orders {
+            let opens = AdherenceCalculator.scheduleOpens(for: [concerta, melatonin], entries: order, now: suiteNow)
+            #expect(opens[ObjectIdentifier(concerta)] == dayOffset(-9))
+            #expect(opens[ObjectIdentifier(melatonin)] == dayOffset(-4))
+        }
+    }
+
+    @Test
+    func `A med with a start date keeps it, whatever was logged before`() {
+        let item = makeItem(substance: "Concerta", startDate: dayOffset(-3))
+        let entries = [makeEntry(substance: "Concerta", timestamp: dayOffset(-9).addingTimeInterval(9 * 3_600))]
+        #expect(AdherenceCalculator.scheduleOpens(for: [item], entries: entries, now: suiteNow).isEmpty)
+    }
+
+    @Test
+    func `Days before a med began add nothing to the scheduled count`() {
+        // Started three days ago, taken every day since: 4 of 4, however far back the month reaches.
+        let item = makeItem(substance: "Concerta", startDate: dayOffset(-3))
+        let entries = (-3 ... 0).map { makeEntry(substance: "Concerta", timestamp: dayOffset($0).addingTimeInterval(9 * 3_600)) }
+        let days = (-20 ... 0).map { AdherenceCalculator.adherence(for: dayOffset($0), entries: entries, dailyItems: [item]) }
+
+        #expect(days.reduce(0) { $0 + $1.totalCount } == 4)
+        #expect(days.reduce(0) { $0 + $1.takenCount } == 4)
+        #expect(days.count { $0.status == .missed } == 0)
+    }
+
+    @Test
+    func `The off-main day status treats a day before the start date as no data`() {
+        let snapshot = AdherenceCalculator.DailyItemSnapshot(
+            substance: "Concerta", identityKey: "concerta", route: .oral, expectedPerDay: 1,
+            isAsNeeded: false, startDate: dayOffset(-3), frequency: .daily, frequencyDays: [],
+        )
+        #expect(AdherenceCalculator.dayStatus(for: dayOffset(-4), dayEntries: [], items: [snapshot]) == .noData)
+        #expect(AdherenceCalculator.dayStatus(for: dayOffset(-3), dayEntries: [], items: [snapshot]) == .missed)
+    }
+
+    // MARK: - adherence()
+
+    @Test
+    func `No daily items returns noData`() {
+        let result = AdherenceCalculator.adherence(for: today, entries: [], dailyItems: [])
+        #expect(result.status == .noData)
+        #expect(result.takenCount == 0)
+        #expect(result.totalCount == 0)
+        #expect(result.items.isEmpty)
+    }
+
+    @Test
+    func `All items taken returns complete`() throws {
+        let items = [makeItem(substance: "Caffeine"), makeItem(substance: "Melatonin")]
+        let noon = try #require(calendar.date(bySettingHour: 12, minute: 0, second: 0, of: today))
+        let entries = [
+            makeEntry(substance: "Caffeine", timestamp: noon),
+            makeEntry(substance: "Melatonin", timestamp: noon),
+        ]
+        let result = AdherenceCalculator.adherence(for: today, entries: entries, dailyItems: items)
+        #expect(result.status == .complete)
+        #expect(result.takenCount == 2)
+        #expect(result.totalCount == 2)
+    }
+
+    @Test
+    func `Some items taken returns partial`() throws {
+        let items = [makeItem(substance: "Caffeine"), makeItem(substance: "Melatonin")]
+        let noon = try #require(calendar.date(bySettingHour: 12, minute: 0, second: 0, of: today))
+        let entries = [makeEntry(substance: "Caffeine", timestamp: noon)]
+        let result = AdherenceCalculator.adherence(for: today, entries: entries, dailyItems: items)
+        #expect(result.status == .partial)
+        #expect(result.takenCount == 1)
+        #expect(result.totalCount == 2)
+    }
+
+    @Test
+    func `No items taken returns missed`() {
+        let items = [makeItem(substance: "Caffeine")]
+        let result = AdherenceCalculator.adherence(for: today, entries: [], dailyItems: items)
+        #expect(result.status == .missed)
+        #expect(result.takenCount == 0)
+        #expect(result.totalCount == 1)
+    }
+
+    @Test
+    func `Entries from different day not counted`() {
+        let items = [makeItem(substance: "Caffeine")]
+        let yesterday = dayOffset(-1).addingTimeInterval(3_600 * 12)
+        let entries = [makeEntry(substance: "Caffeine", timestamp: yesterday)]
+        let result = AdherenceCalculator.adherence(for: today, entries: entries, dailyItems: items)
+        #expect(result.status == .missed)
+    }
+
+    @Test
+    func `Case-insensitive matching in adherence`() throws {
+        let items = [makeItem(substance: "CAFFEINE")]
+        let noon = try #require(calendar.date(bySettingHour: 12, minute: 0, second: 0, of: today))
+        let entries = [makeEntry(substance: "caffeine", timestamp: noon)]
+        let result = AdherenceCalculator.adherence(for: today, entries: entries, dailyItems: items)
+        #expect(result.status == .complete)
+    }
+
+    @Test
+    func `Adherence date is set correctly`() {
+        let result = AdherenceCalculator.adherence(for: today, entries: [], dailyItems: [])
+        #expect(calendar.isDate(result.date, inSameDayAs: today))
+    }
+
+    // MARK: - Frequency-aware adherence
+
+    @Test
+    func `Weekly item not due returns noData for off-days`() {
+        let item = makeItem(substance: "Injection", frequency: .weekly, startDate: today)
+        // Tomorrow is not a due day
+        let result = AdherenceCalculator.adherence(for: dayOffset(1), entries: [], dailyItems: [item])
+        #expect(result.status == .noData)
+        #expect(result.totalCount == 0)
+    }
+
+    @Test
+    func `Weekly item due day shows missed when no entry`() {
+        let item = makeItem(substance: "Injection", frequency: .weekly, startDate: today)
+        let result = AdherenceCalculator.adherence(for: today, entries: [], dailyItems: [item])
+        #expect(result.status == .missed)
+        #expect(result.totalCount == 1)
+    }
+
+    @Test
+    func `Mixed frequencies: daily + weekly on off-day only checks daily`() throws {
+        let daily = makeItem(substance: "Caffeine", frequency: .daily)
+        let weekly = makeItem(substance: "Injection", frequency: .weekly, startDate: today)
+        // Tomorrow: daily is due, weekly is not
+        let noon = try #require(calendar.date(bySettingHour: 12, minute: 0, second: 0, of: dayOffset(1)))
+        let entries = [makeEntry(substance: "Caffeine", timestamp: noon)]
+        let result = AdherenceCalculator.adherence(for: dayOffset(1), entries: entries, dailyItems: [daily, weekly])
+        #expect(result.status == .complete)
+        #expect(result.totalCount == 1) // Only the daily item
+    }
+
+    @Test
+    func `Per-item detail tracks taken/missed`() throws {
+        let items = [makeItem(substance: "Caffeine"), makeItem(substance: "Melatonin")]
+        let noon = try #require(calendar.date(bySettingHour: 12, minute: 0, second: 0, of: today))
+        let entries = [makeEntry(substance: "Caffeine", timestamp: noon)]
+        let result = AdherenceCalculator.adherence(for: today, entries: entries, dailyItems: items)
+
+        #expect(result.items.count == 2)
+        let caffeine = result.items.first { $0.item.substance == "Caffeine" }
+        let melatonin = result.items.first { $0.item.substance == "Melatonin" }
+        #expect(caffeine?.taken == true)
+        #expect(melatonin?.taken == false)
+    }
+
+    // MARK: - Multi-time expectations & PRN
+
+    @Test
+    func `Multi-time med expects one slot per reminder time`() throws {
+        let item = makeItem(substance: "Methylphenidate", reminderTimesMinutes: [480, 780])
+        let morning = try #require(calendar.date(bySettingHour: 8, minute: 0, second: 0, of: today))
+
+        let oneDose = AdherenceCalculator.adherence(
+            for: today, entries: [makeEntry(substance: "Methylphenidate", timestamp: morning)], dailyItems: [item],
+        )
+        #expect(oneDose.status == .partial)
+        #expect(oneDose.takenCount == 1)
+        #expect(oneDose.totalCount == 2)
+
+        let afternoon = try #require(calendar.date(bySettingHour: 13, minute: 5, second: 0, of: today))
+        let bothDoses = AdherenceCalculator.adherence(
+            for: today,
+            entries: [
+                makeEntry(substance: "Methylphenidate", timestamp: morning),
+                makeEntry(substance: "Methylphenidate", timestamp: afternoon),
+            ],
+            dailyItems: [item],
+        )
+        #expect(bothDoses.status == .complete)
+        #expect(bothDoses.takenCount == 2)
+    }
+
+    @Test
+    func `Extra doses beyond expectations do not overcount`() throws {
+        let item = makeItem(substance: "Caffeine")
+        let noon = try #require(calendar.date(bySettingHour: 12, minute: 0, second: 0, of: today))
+        let entries = (0 ..< 3).map { makeEntry(substance: "Caffeine", timestamp: noon.addingTimeInterval(Double($0) * 3_600)) }
+        let result = AdherenceCalculator.adherence(for: today, entries: entries, dailyItems: [item])
+        #expect(result.status == .complete)
+        #expect(result.takenCount == 1)
+        #expect(result.totalCount == 1)
+    }
+
+    @Test
+    func `As-needed items carry no expectation`() {
+        let prn = makeItem(substance: "Ibuprofen", isAsNeeded: true)
+        let result = AdherenceCalculator.adherence(for: today, entries: [], dailyItems: [prn])
+        #expect(result.status == .noData)
+        #expect(result.totalCount == 0)
+    }
+
+    @Test
+    func `As-needed items are excluded alongside scheduled ones`() throws {
+        let daily = makeItem(substance: "Sertraline")
+        let prn = makeItem(substance: "Ibuprofen", isAsNeeded: true)
+        let noon = try #require(calendar.date(bySettingHour: 12, minute: 0, second: 0, of: today))
+        let result = AdherenceCalculator.adherence(
+            for: today, entries: [makeEntry(substance: "Sertraline", timestamp: noon)], dailyItems: [daily, prn],
+        )
+        #expect(result.status == .complete)
+        #expect(result.totalCount == 1)
+        #expect(result.items.count == 1)
+    }
+
+    @Test
+    func `Snapshot dayStatus mirrors model adherence for identity, route, and multi-time`() throws {
+        let noon = try #require(calendar.date(bySettingHour: 12, minute: 0, second: 0, of: today))
+        let entries = [
+            AdherenceCalculator.EntrySnapshot(
+                substance: "Methylphenidate", identityKey: "psid:mph", route: .oral, timestamp: noon,
+            ),
+            AdherenceCalculator.EntrySnapshot(
+                substance: "Methylphenidate", identityKey: "psid:mph", route: .intravenous, timestamp: noon,
+            ),
+        ]
+        let item = AdherenceCalculator.DailyItemSnapshot(
+            substance: "Concerta", identityKey: "psid:mph", route: .oral,
+            expectedPerDay: 2, isAsNeeded: false,
+            startDate: .distantPast, frequency: .daily, frequencyDays: [],
+        )
+        // Only the oral dose counts (route gate) → 1 of 2 slots → partial.
+        #expect(AdherenceCalculator.dayStatus(for: today, entries: entries, items: [item]) == .partial)
+
+        let prn = AdherenceCalculator.DailyItemSnapshot(
+            substance: "Ibuprofen", identityKey: "ibuprofen", route: .oral,
+            expectedPerDay: 1, isAsNeeded: true,
+            startDate: .distantPast, frequency: .daily, frequencyDays: [],
+        )
+        #expect(AdherenceCalculator.dayStatus(for: today, entries: [], items: [prn]) == .noData)
+    }
+
+    // MARK: - currentStreak()
+
+    @Test
+    func `No data returns zero streak`() {
+        #expect(AdherenceCalculator.currentStreak(adherenceData: [], now: suiteNow) == 0)
+    }
+
+    @Test
+    func `Consecutive complete days count as streak`() {
+        let data = [
+            DayAdherence(date: dayOffset(-1), status: .complete, takenCount: 2, totalCount: 2, items: []),
+            DayAdherence(date: dayOffset(-2), status: .complete, takenCount: 2, totalCount: 2, items: []),
+            DayAdherence(date: dayOffset(-3), status: .complete, takenCount: 2, totalCount: 2, items: []),
+        ]
+        #expect(AdherenceCalculator.currentStreak(adherenceData: data, now: suiteNow) == 3)
+    }
+
+    @Test
+    func `Partial days count toward streak`() {
+        let data = [
+            DayAdherence(date: dayOffset(-1), status: .partial, takenCount: 1, totalCount: 2, items: []),
+            DayAdherence(date: dayOffset(-2), status: .complete, takenCount: 2, totalCount: 2, items: []),
+        ]
+        #expect(AdherenceCalculator.currentStreak(adherenceData: data, now: suiteNow) == 2)
+    }
+
+    @Test
+    func `Missed day breaks streak`() {
+        let data = [
+            DayAdherence(date: dayOffset(-1), status: .missed, takenCount: 0, totalCount: 2, items: []),
+            DayAdherence(date: dayOffset(-2), status: .complete, takenCount: 2, totalCount: 2, items: []),
+        ]
+        #expect(AdherenceCalculator.currentStreak(adherenceData: data, now: suiteNow) == 0)
+    }
+
+    @Test
+    func `noData gap does not break streak`() {
+        // Weekly prescription: complete on day -7, noData on days -6 through -1
+        let data = [
+            DayAdherence(date: dayOffset(-7), status: .complete, takenCount: 1, totalCount: 1, items: []),
+            DayAdherence(date: dayOffset(-6), status: .noData, takenCount: 0, totalCount: 0, items: []),
+            DayAdherence(date: dayOffset(-5), status: .noData, takenCount: 0, totalCount: 0, items: []),
+            DayAdherence(date: dayOffset(-4), status: .noData, takenCount: 0, totalCount: 0, items: []),
+            DayAdherence(date: dayOffset(-3), status: .noData, takenCount: 0, totalCount: 0, items: []),
+            DayAdherence(date: dayOffset(-2), status: .noData, takenCount: 0, totalCount: 0, items: []),
+            DayAdherence(date: dayOffset(-1), status: .noData, takenCount: 0, totalCount: 0, items: []),
+        ]
+        #expect(AdherenceCalculator.currentStreak(adherenceData: data, now: suiteNow) == 1)
+    }
+
+    @Test
+    func `Today's complete data adds to streak`() {
+        let data = [
+            DayAdherence(date: today, status: .complete, takenCount: 2, totalCount: 2, items: []),
+            DayAdherence(date: dayOffset(-1), status: .complete, takenCount: 2, totalCount: 2, items: []),
+        ]
+        #expect(AdherenceCalculator.currentStreak(adherenceData: data, now: suiteNow) == 2)
+    }
+
+    @Test
+    func `Today's missed data does not add to streak`() {
+        let data = [
+            DayAdherence(date: today, status: .missed, takenCount: 0, totalCount: 2, items: []),
+            DayAdherence(date: dayOffset(-1), status: .complete, takenCount: 2, totalCount: 2, items: []),
+        ]
+        #expect(AdherenceCalculator.currentStreak(adherenceData: data, now: suiteNow) == 1)
+    }
+
+    // MARK: - Half-lit days
+
+    @Test
+    func `A day scheduled on both sides of noon splits into halves`() {
+        let item = makeItem(substance: "Testine", reminderTimesMinutes: [8 * 60, 20 * 60])
+        let morningDose = makeEntry(substance: "Testine", timestamp: today.addingTimeInterval(8 * 3_600))
+        let day = AdherenceCalculator.adherence(for: today, entries: [morningDose], dailyItems: [item])
+        #expect(day.halves?.morning == .complete)
+        #expect(day.halves?.evening == .missed)
+    }
+
+    @Test
+    func `An evening-only miss shades the trailing half`() {
+        let item = makeItem(substance: "Testine", reminderTimesMinutes: [8 * 60, 20 * 60])
+        let eveningDose = makeEntry(substance: "Testine", timestamp: today.addingTimeInterval(20 * 3_600))
+        let day = AdherenceCalculator.adherence(for: today, entries: [eveningDose], dailyItems: [item])
+        #expect(day.halves?.morning == .missed)
+        #expect(day.halves?.evening == .complete)
+    }
+
+    @Test
+    func `A morning dose checked off in the afternoon at its slot time stays in the morning`() {
+        let item = makeItem(substance: "Testine", reminderTimesMinutes: [8 * 60, 20 * 60])
+        // Taken at 8:00, ticked at 15:00 through "Taken at 8:00".
+        let morningDose = makeEntry(
+            substance: "Testine", timestamp: AdherenceCalculator.slotDate(minutes: 8 * 60, on: today),
+        )
+        let eveningDose = makeEntry(
+            substance: "Testine", timestamp: AdherenceCalculator.slotDate(minutes: 20 * 60, on: today),
+        )
+        let day = AdherenceCalculator.adherence(for: today, entries: [morningDose, eveningDose], dailyItems: [item])
+        #expect(day.halves?.morning == .complete)
+        #expect(day.halves?.evening == .complete)
+        #expect(day.halves?.mismatchDescription == nil)
+    }
+
+    @Test
+    func `A morning dose stamped when it was ticked off in the afternoon reads as late`() {
+        // By design: the half follows the dose's time, so a dose recorded at
+        // 15:00 is an afternoon dose. "Taken at <slot time>" is the way to
+        // record one taken on time.
+        let item = makeItem(substance: "Testine", reminderTimesMinutes: [8 * 60, 20 * 60])
+        let late = makeEntry(substance: "Testine", timestamp: AdherenceCalculator.slotDate(minutes: 15 * 60, on: today))
+        let day = AdherenceCalculator.adherence(for: today, entries: [late], dailyItems: [item])
+        #expect(day.halves?.morning == .missed)
+        #expect(day.halves?.evening == .complete)
+    }
+
+    @Test
+    func `A noon slot belongs to the evening half, and so does a dose at noon`() {
+        let morning = makeItem(substance: "Morningine", reminderTimesMinutes: [8 * 60])
+        let noon = makeItem(substance: "Noonine", reminderTimesMinutes: [12 * 60])
+        let entries = [
+            makeEntry(substance: "Morningine", timestamp: AdherenceCalculator.slotDate(minutes: 8 * 60, on: today)),
+            makeEntry(substance: "Noonine", timestamp: AdherenceCalculator.slotDate(minutes: 12 * 60, on: today)),
+        ]
+        let day = AdherenceCalculator.adherence(for: today, entries: entries, dailyItems: [morning, noon])
+        #expect(day.halves == DayAdherence.Halves(morningTaken: 1, morningTotal: 1, eveningTaken: 1, eveningTotal: 1))
+    }
+
+    @Test
+    func `A dose backdated past midnight belongs to the day it was taken`() {
+        let item = makeItem(substance: "Testine", reminderTimesMinutes: [8 * 60, 20 * 60])
+        let lastNight = makeEntry(
+            substance: "Testine", timestamp: AdherenceCalculator.slotDate(minutes: 20 * 60, on: dayOffset(-1)),
+        )
+        let yesterday = AdherenceCalculator.adherence(for: dayOffset(-1), entries: [lastNight], dailyItems: [item])
+        let todayResult = AdherenceCalculator.adherence(for: today, entries: [lastNight], dailyItems: [item])
+        #expect(yesterday.halves?.evening == .complete)
+        #expect(todayResult.takenCount == 0)
+    }
+
+    @Test(arguments: [
+        ("2026-03-08", "America/New_York"), // spring forward: the day is 23 hours
+        ("2026-11-01", "America/New_York"), // fall back: the day is 25 hours
+        ("2026-03-29", "Europe/Madrid"),
+        ("2026-06-15", "Asia/Shanghai"),
+    ])
+    func `slotDate keeps the wall-clock time on daylight-saving days`(day: String, zone: String) throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(identifier: zone))
+        let parts = day.split(separator: "-").compactMap { Int($0) }
+        let date = try #require(calendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2], hour: 15)))
+        for minutes in [7 * 60 + 30, 11 * 60 + 59, 12 * 60, 20 * 60] {
+            let slot = AdherenceCalculator.slotDate(minutes: minutes, on: date, calendar: calendar)
+            let fields = calendar.dateComponents([.day, .hour, .minute], from: slot)
+            #expect(fields.day == parts[2])
+            #expect(fields.hour == minutes / 60)
+            #expect(fields.minute == minutes % 60)
+        }
+    }
+
+    @Test(arguments: [
+        (AdherenceStatus.complete, AdherenceStatus.missed, "Evening dose not logged"),
+        (.complete, .partial, "Evening dose not logged"),
+        (.missed, .complete, "Morning dose not logged"),
+        (.partial, .complete, "Morning dose not logged"),
+        (.partial, .missed, "Morning partly logged, evening not logged"),
+        (.missed, .partial, "Morning not logged, evening partly logged"),
+    ])
+    func `A split day says which half went unlogged`(morning: AdherenceStatus, evening: AdherenceStatus, expected: String) {
+        let halves = Self.halves(morning: morning, evening: evening)
+        #expect(halves.mismatchDescription?.key == expected)
+    }
+
+    @Test(arguments: [AdherenceStatus.complete, .partial, .missed])
+    func `Matching halves leave the day's own status to speak`(status: AdherenceStatus) {
+        #expect(Self.halves(morning: status, evening: status).mismatchDescription == nil)
+    }
+
+    /// Halves of two slots each, standing at `morning` and `evening`.
+    private static func halves(morning: AdherenceStatus, evening: AdherenceStatus) -> DayAdherence.Halves {
+        func taken(_ status: AdherenceStatus) -> Int {
+            switch status {
+            case .complete: 2
+            case .partial: 1
+            case .missed, .noData: 0
+            }
+        }
+        return DayAdherence.Halves(
+            morningTaken: taken(morning), morningTotal: 2, eveningTaken: taken(evening), eveningTotal: 2,
+        )
+    }
+
+    @Test
+    func `A routine living in one half of the day gets no split`() {
+        let item = makeItem(substance: "Testine", reminderTimesMinutes: [8 * 60, 10 * 60])
+        let day = AdherenceCalculator.adherence(for: today, entries: [], dailyItems: [item])
+        #expect(day.halves == nil)
+    }
+
+    @Test
+    func `A med with no reminder times takes the whole day's split away`() {
+        let timed = makeItem(substance: "Testine", reminderTimesMinutes: [8 * 60, 20 * 60])
+        let untimed = makeItem(substance: "Otherine")
+        let day = AdherenceCalculator.adherence(for: today, entries: [], dailyItems: [timed, untimed])
+        #expect(day.halves == nil)
+    }
+}

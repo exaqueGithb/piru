@@ -1,0 +1,22 @@
+{
+  "name": "Flephedrone",
+  "aliases": [
+    "4-FMC",
+    "4-Fluoromethcathinone"
+  ],
+  "category": "Stimulant",
+  "defaultRoute": "insufflation",
+  "routes": [],
+  "effects": [
+    "Fluorinated cathinone with weaker dopaminergic activity than mephedrone",
+    "Sympathomimetic stimulant effects",
+    "Cardiovascular strain at high doses"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Flephedrone"
+  ],
+  "tags": [
+    "cathinone",
+    "research-chemical"
+  ]
+}

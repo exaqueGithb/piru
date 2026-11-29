@@ -1,0 +1,108 @@
+# Other — 37 substances (sorted by popularity)
+# fields: NAME [display] {aliases} <display_class> dose | #tags | also-categorized
+
+  Buspirone  <medical_rx>
+      aka: BuSpar
+      #5-HT1A-agonist  #anxiolytic  #azapirone  #prescription-only  #serotonin-agonist
+      also: Depressant
+  Sildenafil  <recreational>  — oral mg: common 30-50, heavy 100
+      aka: Revatio|Viagra
+      #phosphodiesterase-5 inhibitor
+  Epinephrine  <recreational>
+      aka: Articaine Hydrochloride And Epinephrine|L-adrenaline|L-dethylaminoethanolcatechol|L-epirenamine|Marcaine|Orabloc|Septocaine And Epinephrine|adrenalin|adrenaline|articaine/epinephrine
+      #no-human-data  #phenethylamine
+  Tadalafil  <recreational>  — oral mg: common 5-10, heavy 20
+      aka: Adcirca|Alyq|Cialis
+      #phosphodiesterase-5 inhibitor
+  Phenylephrine  <recreational>  — insufflation %: common 0.25-1, heavy 3
+      aka: DayQuil Sinex|Mydcombi|Mydfrin|Neo-Synephrine|Omidria|PEF100|Phenylephrine-nasal|R(-)-phenylephrine|Sudafed PE|Sudogest PE|Vazculep|m-oxedrine|m-synephrine|metasynephrine
+      #OTC  #alpha-agonist  #alpha1-agonist  #class:Phenylethanolamine  #decongestant  #ineffective-oral  #no-human-data  #phenethylamine  #vasoconstrictor  #α1-direct-agonist
+  Sumatriptan  <medical_rx>
+      aka: Imitrex|Migraine Pack|Sumavel DosePro|Treximet|Zembrace
+      #5-ht1b/1d agonist  #5HT1B-agonist  #antimigraine  #prescription-only  #serotonin-agonist  #triptan
+  Theobromine  <recreational>  — oral mg: common 200-300, heavy 600
+  Guaifenesin  <otc>  — oral mg: common 400-800, heavy 2400
+      aka: Humibid|Mucinex|Robitussin
+      #OTC  #expectorant  #muscle-relaxant-mild
+  Disulfiram  <medical_rx>
+      aka: Antabuse|Tetraethylthiuram disulfide
+      #ALDH-inhibitor  #AUD-treatment  #aversive-conditioning  #prescription-only
+  Acamprosate  <medical_rx>  — oral mg: common 1332-1998, heavy 1998
+      aka: Acetyl homotaurine|Campral
+      #AUD-treatment  #GABA-modulator  #NMDA-modulator  #anti-craving  #prescription-only
+  Rizatriptan  <medical_rx>
+      aka: Maxalt|Maxalt-MLT
+      #5-ht1b/1d agonist  #5HT1B-agonist  #antimigraine  #prescription-only  #serotonin-agonist  #triptan
+  Moclobemide  <recreational>  — oral mg: common 300-300, heavy 600
+      aka: Aurorex|Aurorix|Manerix|Ro 11-1163
+      #CYP2C19-substrate  #MAO-A-selective  #MAOI-A  #RIMA  #tyramine-safe
+  Eletriptan  <medical_rx>
+      aka: Relpax
+      #5-ht1b/1d agonist  #5HT1B-agonist  #antimigraine  #prescription-only  #serotonin-agonist  #triptan
+  Gepirone  <medical_rx>  — oral mg: common 36.4-72.8, heavy 109.2
+      aka: Ariza|Exxua
+      #5-HT1A-agonist  #anxiolytic  #azapirone  #prescription-only  #serotonin-agonist
+  Dihydroergotamine  <medical_rx>  — insufflation mg: common 1-2, heavy 4
+      aka: DHE 45|Migranal|Trudhesa
+      #antimigraine  #ergot-alkaloid  #prescription-only  #serotonin-agonist  #vasoconstrictor
+  Afamelanotide  <recreational>
+      aka: MT-I|NDP-MSH|melanotan 1|melanotan I|α-NDP-MSH
+      #no-human-data  #tryptamine
+  N-methylphenethylamine  [NMPEA]  (STUB)  <recreational>
+      aka: N-methyl-β-PEA|NMPEA
+      #TAAR1-agonist  #endogenous-trace-amine  #no-human-data  #phenethylamine
+  Hordenine  (STUB)  <recreational>
+      aka: N,N-Dimethyltyramine|anhaline|dimethyltyramine
+      #MAO-B-substrate  #TAAR1-agonist  #no-human-data  #phenethylamine
+  Benzphetamine  <recreational>  — oral mg: common 50-100, heavy 150
+      aka: (alphaS)-N,alpha-dimethylphenethylamine|Benzfetamina|Benzfetamine|Benzfetaminum|Benzylamphetamine|Didrex|benzaphetamine
+      #Schedule-III-US  #no-human-data  #phenethylamine  #prodrug
+  Gonadorelin  <recreational>
+      aka: Fertagyl|GnRH|GnRH-I|Gonadoliberin I|Gonadorelin decapeptide|Gonadorelina|Gonadorelinum|Gonadoréline|Gonadotropin-releasing hormone|Luteinizing Hormone-releasing Factor Diacetate Tetrahydrate
+      #no-human-data  #tryptamine
+  Norbaeocystin  (STUB)  <recreational>
+      aka: 4-PO-T|4-phosphoryloxytryptamine
+      #mushroom-minor-alkaloid  #no-human-data  #no-psychedelic-activity  #tryptamine
+  4-Chloromethamphetamine  [4-CMA]  <recreational>  — oral mg: common 15-30, heavy 45
+      aka: 4-CMA|CMA|PCMA|Ro 4-6861|p-Chloromethamphetamine|para-Chloromethamphetamine
+      #research-chemical  #serotonergic-neurotoxin
+  Norpsilocin  <recreational>
+      aka: 4-HO-NMT
+      #no-HTR  #no-human-data  #peripherally-restricted-5-HT2A  #tryptamine
+  5-chloro-N,N-dimethyltryptamine  [5-Chloro-DMT]  (STUB)  <recreational>
+      aka: 5-Chloro-DMT
+      #no-human-data  #tryptamine
+  Acetildenafil  <recreational>  — oral mg: common 15-30, heavy 40
+      aka: Hongdenafil
+      #research-chemical
+  5-MeO-AET  (STUB)  <recreational>
+      #no-human-data  #tryptamine
+  PRE-084  <recreational>  — insufflation mg: common 8-20, heavy 40
+      aka: Research ligand PRE-084
+      #tentative
+  Homosildenafil  <recreational>  — oral mg: common 25-50, heavy 100
+      #research-chemical
+  2-NMC  <recreational>  — inhalation mg: common 10-20, heavy 30
+      aka: 2'-Propionaphthone|2-naphthyl methcathinone|2-naphthylmethcathinone|2NMC
+      #inactive
+  4-FPM  (STUB)  <recreational>
+      #research-chemical
+  alpha-N,N-trimethyltryptamine  [ATMT]  (STUB)  <recreational>
+      aka: ATMT
+      #no-human-data  #tryptamine
+  Aminotadalafil  <recreational>  — oral mg: common 10-20, heavy 30
+  Cake  [🍰 Cake]  <recreational>  — oral g: common 65-100, heavy 300
+      aka: Caky|Cokoo
+      also: Depressant
+  Mephtetramine  (STUB)  <recreational>
+      aka: mtta
+      #research-chemical  #tentative
+  Methylenedioxydeschlorobupropion  [MDPT]  (STUB)  <recreational>
+      aka: D-Tertylone|MDPT|Tertylone|tBuONE
+      #DAT-NET-blocker-predicted  #bupropion-analog  #no-human-data  #phenethylamine
+  N-Ethylphenethylamine hydrochloride  (STUB)  <recreational>
+      aka: N-ethyl-β-PEA|NEPEA
+      #no-human-data  #phenethylamine
+  Zolmitriptan  <recreational>
+      aka: Zomig
+      #5-ht1b/1d agonist  #5HT1B-1D-agonist  #CYP1A2-substrate  #MAO-A-substrate  #no-human-data  #triptan  #tryptamine

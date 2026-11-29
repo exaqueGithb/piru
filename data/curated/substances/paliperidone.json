@@ -1,0 +1,53 @@
+{
+  "name": "Paliperidone",
+  "aliases": [
+    "Invega",
+    "Invega Sustenna",
+    "Invega Trinza",
+    "9-hydroxyrisperidone"
+  ],
+  "category": "Antipsychotic",
+  "defaultRoute": "oral",
+  "routes": [
+    {
+      "route": "intramuscular",
+      "unit": "mg",
+      "durationOfAction": {
+        "min": 120,
+        "max": 180,
+        "unit": "days"
+      }
+    }
+  ],
+  "effects": [
+    "Active metabolite of risperidone — similar but not renally cleared differently",
+    "Extended-release oral tablet (OROS technology): once-daily dosing",
+    "Highest prolactin elevation among atypicals (like risperidone)",
+    "Monthly (Invega Sustenna) or quarterly (Invega Trinza) IM depot options",
+    "Low metabolic burden relative to olanzapine/quetiapine",
+    "Moderate EPS at higher doses"
+  ],
+  "halfLifeMinutes": 1380,
+  "halfLifeSource": "DailyMed: Paliperidone (paliperidone) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=018cf3ca-bee9-23a6-e063-6394a90ad905",
+  "halfLifeEvidence": {
+    "quote": "The terminal elimination half-life of paliperidone is approximately 23 hours.",
+    "section": "12.3 Pharmacokinetics",
+    "identity": "active ingredient names 'Paliperidone' as whole words",
+    "value": "23 hours",
+    "accessed": "2026-10-30",
+    "via": "haiku-assisted 2026-10-30"
+  },
+  "sources": [
+    "Invega (paliperidone) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7b8e5b26-b9e4-4704-921b-3c3c0d159916",
+    "https://en.wikipedia.org/wiki/Paliperidone",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/115237"
+  ],
+  "tags": [
+    "antipsychotic",
+    "atypical-antipsychotic",
+    "D2-antagonist",
+    "5HT2A-antagonist",
+    "prescription-only",
+    "long-acting-injectable"
+  ]
+}

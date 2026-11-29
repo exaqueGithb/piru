@@ -1,0 +1,46 @@
+{
+  "name": "Selegiline",
+  "aliases": [
+    "Emsam (patch)",
+    "Eldepryl",
+    "Zelapar",
+    "L-deprenyl"
+  ],
+  "category": "Antidepressant",
+  "defaultRoute": "transdermal",
+  "routes": [],
+  "effects": [
+    "Selective MAO-B inhibitor at low oral doses (≤10 mg/day) — approved for Parkinson's; also acts as dopamine enhancer via amphetamine metabolites",
+    "Transdermal patch (Emsam) approved for MDD — higher doses lose MAO-B selectivity, inhibit MAO-A",
+    "At 6 mg/24h patch: no dietary tyramine restriction required; at ≥9 mg/24h: restrictions apply",
+    "Metabolized to L-amphetamine and L-methamphetamine (CNS stimulant effect)",
+    "Insomnia, application site reactions (patch), orthostatic hypotension",
+    "Requires washout before switching to serotonergic drugs"
+  ],
+  "halfLifeMinutesMin": 72,
+  "halfLifeMinutesMax": 210,
+  "halfLifeSource": "Wikipedia: Selegiline (revision 1381352134); https://en.wikipedia.org/w/index.php?title=Selegiline&oldid=1381352134",
+  "halfLifeEvidence": {
+    "quote": "Oral: • S (single): 1.2–3.5 h",
+    "section": "Infobox",
+    "identity": "the source is about this substance",
+    "value": "1.2-3.5 hours (oral, single dose)",
+    "note": "Selegiline's half-life is route- and dose-dependent; this is the oral single-dose range, matching this entry's oral dosing.",
+    "accessed": "2026-10-31",
+    "via": "hand"
+  },
+  "sources": [
+    "Emsam (selegiline) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b891bd9f-fdb8-4862-89c5-ecdd700398a3",
+    "https://en.wikipedia.org/wiki/Selegiline",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/26757"
+  ],
+  "tags": [
+    "antidepressant",
+    "MAOI",
+    "MAO-B-selective",
+    "dopamine-enhancer",
+    "prescription-only",
+    "serotonin-syndrome-risk",
+    "dietary-restriction"
+  ]
+}

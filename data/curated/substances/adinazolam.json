@@ -1,0 +1,20 @@
+{
+  "name": "Adinazolam",
+  "aliases": [],
+  "category": "Benzodiazepine",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Upjohn triazolobenzodiazepine with antidepressant activity",
+    "Active metabolite N-desmethyladinazolam",
+    "Never marketed — abandoned development"
+  ],
+  "halfLifeMinutes": 180,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Adinazolam"
+  ],
+  "tags": [
+    "designer-benzo",
+    "triazolobenzodiazepine"
+  ]
+}

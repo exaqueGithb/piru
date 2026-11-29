@@ -1,0 +1,29 @@
+{
+  "name": "CBDV",
+  "aliases": [
+    "Cannabidivarin",
+    "(-)-Cannabidivarin"
+  ],
+  "category": "Anticonvulsant",
+  "defaultRoute": "oral",
+  "effects": [
+    "Non-intoxicating",
+    "Anticonvulsant (being investigated for Rett syndrome and autism spectrum disorder)",
+    "Anti-nausea",
+    "Analgesic via TRPV1/TRPA1 modulation",
+    "Propyl analogue of CBD (shorter side chain)",
+    "No human pharmacokinetic study has been published — half-life unknown, deliberately not modeled"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Cannabidivarin",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/2877025"
+  ],
+  "tags": [
+    "cannabinoid",
+    "phytocannabinoid",
+    "non-intoxicating",
+    "anticonvulsant",
+    "therapeutic",
+    "TRPV1-agonist"
+  ]
+}

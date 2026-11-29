@@ -1,0 +1,85 @@
+# Pre-commit hooks — run on `git commit`, over staged files only.
+# Set up once:  pre-commit install
+# Run on everything:  pre-commit run --all-files
+#
+# SwiftLint runs here at commit time (not as an Xcode build phase) and is NOT
+# --strict: error-level violations block the commit, taste-level warnings don't.
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.15.15
+    hooks:
+      - id: ruff-format
+      - id: ruff
+        args: [--fix]
+
+  - repo: local
+    hooks:
+      - id: swiftformat
+        name: SwiftFormat
+        entry: swiftformat
+        language: system
+        types: [swift]
+
+      # Pre-push gate: refuse to push unformatted Swift. Mirrors CI exactly
+      # (`swiftformat --lint .`) so a green push means a green CI format check.
+      # The commit-time `swiftformat` hook above only reformats *staged* files;
+      # this catches anything that slipped through (amends, --no-verify, partial
+      # stages) before it reaches the remote. Install once:
+      #   pre-commit install --hook-type pre-push
+      - id: swiftformat-lint
+        name: SwiftFormat (lint, pre-push)
+        entry: swiftformat --lint .
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]
+      - id: swiftlint
+        name: SwiftLint
+        entry: swiftlint lint --quiet
+        language: system
+        types: [swift]
+
+      # Pre-push gate: run CI's whole Python job before anything reaches the
+      # remote. `ci_local.py` READS .github/workflows/ci.yml rather than keeping
+      # its own copy of the list, so a gate added to CI is a gate that runs here
+      # on the next push with no second edit. That matters: structural_dupes
+      # --gate sat in CI broken for six commits because nothing local ran it.
+      # ~4s for 13 checks. Skips the 200s identifier-integrity check, which is
+      # path-gated below.
+      - id: ci-local
+        name: CI (python job, local)
+        entry: python3 pipeline/ci_local.py
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]
+
+      # The one expensive check (~200s: it shells out to obabel once per row), so
+      # it runs only when the push actually touches what it reads — the bundled
+      # SQLite or the checker itself. It cannot newly fail otherwise, so this is a
+      # real precondition rather than a shortcut.
+      - id: ci-local-identifier-integrity
+        name: CI (identifier integrity, on data changes)
+        entry: python3 pipeline/ci_local.py --only test_identifier_integrity
+        language: system
+        pass_filenames: false
+        stages: [pre-push]
+        # One line on purpose: a YAML folded scalar (>-) joins lines with a SPACE,
+        # which lands inside the alternation and silently kills every branch but
+        # the last. Verified by matching all three paths after the change.
+        files: ^(Piru/Data/piru-substances\.sqlite|pipeline/build/check_identifier_integrity\.py|pipeline/build/tests/test_identifier_integrity\.py)$
+
+      # Fast, offline guard on the curated data layer — same validator the build
+      # uses. Only fires when a curated file is staged.
+      - id: validate-curated
+        name: Validate curated substances
+        entry: python3 pipeline/build/validate_curated.py
+        language: system
+        pass_filenames: false
+        files: ^data/curated/substances/.*\.json$
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-yaml
+      - id: check-merge-conflict

@@ -1,0 +1,29 @@
+{
+  "name": "alpha-PVP",
+  "aliases": [
+    "α-PVP",
+    "Flakka",
+    "Gravel",
+    "α-Pyrrolidinopentiophenone"
+  ],
+  "category": "Stimulant",
+  "defaultRoute": "insufflation",
+  "routes": [],
+  "effects": [
+    "Extremely strong DAT/NET inhibitor — compulsive redose risk",
+    "Severe agitation, psychosis, hyperthermia at heavy doses",
+    "Multiple fatalities reported",
+    "Start very low — milligram differences matter"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Alpha-Pyrrolidinopentiophenone",
+    "https://www.dea.gov/sites/default/files/2018-07/alpha-PVP-2018.pdf"
+  ],
+  "tags": [
+    "cathinone",
+    "pyrrolidinophenone",
+    "research-chemical",
+    "fatalities-reported",
+    "high-risk"
+  ]
+}

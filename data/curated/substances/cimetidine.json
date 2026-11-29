@@ -1,0 +1,30 @@
+{
+  "name": "Cimetidine",
+  "aliases": [
+    "Tagamet",
+    "Tagamet HB"
+  ],
+  "category": "Antihistamine",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Reduces gastric acid secretion",
+    "GERD and peptic ulcer relief",
+    "Significant CYP450 inhibition (CYP1A2, 2D6, 3A4) — many drug interactions",
+    "Antiandrogenic effects at high doses — gynecomastia possible with long-term use"
+  ],
+  "halfLifeMinutes": 120,
+  "sources": [
+    "https://www.accessdata.fda.gov/drugsatfda_docs/label/2004/017683s094lbl.pdf",
+    "https://en.wikipedia.org/wiki/Cimetidine",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/2756"
+  ],
+  "tags": [
+    "antihistamine",
+    "H2-antagonist",
+    "acid-reducer",
+    "non-sedating",
+    "CYP-inhibitor",
+    "OTC"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Esketamine",
+  "aliases": [
+    "Spravato",
+    "S-ketamine",
+    "(S)-ketamine"
+  ],
+  "category": "Dissociative",
+  "defaultRoute": "insufflation",
+  "routes": [],
+  "effects": [
+    "FDA-approved nasal spray for treatment-resistant depression (Spravato)",
+    "Roughly twice the NMDA potency of racemic ketamine",
+    "Requires REMS-monitored 2-hour observation post-dose"
+  ],
+  "halfLifeMinutes": 420,
+  "sources": [
+    "Spravato (esketamine hydrochloride) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d81a6a79-a74a-44b7-822c-0dfa3036eaed",
+    "https://en.wikipedia.org/wiki/Esketamine",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/182137"
+  ],
+  "tags": [
+    "arylcyclohexylamine",
+    "NMDA-antagonist",
+    "prescription-only",
+    "US-Schedule-III",
+    "antidepressant"
+  ]
+}

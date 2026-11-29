@@ -1,0 +1,5106 @@
+[
+  {
+    "name": "MDMA",
+    "aliases_added": [
+      "midomafetamine",
+      "(±)-MDMA",
+      "(RS)-MDMA"
+    ],
+    "iupac_name": "(RS)-1-(1,3-benzodioxol-5-yl)-N-methylpropan-2-amine",
+    "smiles": "CC(NC)Cc1ccc2OCOc2c1",
+    "inchikey": "SHXWCVYOXRDMCX-UHFFFAOYSA-N",
+    "cas": "42542-10-9",
+    "pubchem_cid": null,
+    "class_context_id": "methylenedioxy-entactogens",
+    "pharmacology": {
+      "primary_targets": [
+        "SERT",
+        "NET",
+        "DAT",
+        "VMAT2",
+        "5-HT2A",
+        "5-HT2B",
+        "TAAR1"
+      ],
+      "binding": [
+        {
+          "target": "SERT",
+          "ki_nm": null,
+          "ec50_nm": 5630,
+          "ec50_ci_nm": [
+            3500,
+            9200
+          ],
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "releasingAgent",
+          "species": "human",
+          "tissue_or_cell": "HEK293 stably expressing human SERT, release of preloaded [3H]-5-HT",
+          "radioligand_or_probe": "[3H]-5-HT efflux",
+          "reference": "doi:10.1111/j.1476-5381.2012.02145.x"
+        },
+        {
+          "target": "DAT",
+          "ki_nm": null,
+          "ec50_nm": 22000,
+          "ec50_ci_nm": [
+            8900,
+            53000
+          ],
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "releasingAgent",
+          "species": "human",
+          "tissue_or_cell": "HEK293 stably expressing human DAT",
+          "radioligand_or_probe": "[3H]-dopamine efflux",
+          "reference": "doi:10.1111/j.1476-5381.2012.02145.x"
+        },
+        {
+          "target": "SERT",
+          "ic50_nm": 1360,
+          "ic50_ci_nm": [
+            1000,
+            2000
+          ],
+          "action": "reuptakeInhibitor",
+          "species": "human",
+          "tissue_or_cell": "HEK293 hSERT, [3H]-5-HT uptake",
+          "reference": "doi:10.1111/j.1476-5381.2012.02145.x"
+        },
+        {
+          "target": "NET",
+          "ic50_nm": 447,
+          "ic50_ci_nm": [
+            330,
+            600
+          ],
+          "action": "reuptakeInhibitor",
+          "species": "human",
+          "tissue_or_cell": "HEK293 hNET, [3H]-NE uptake",
+          "reference": "doi:10.1111/j.1476-5381.2012.02145.x"
+        },
+        {
+          "target": "DAT",
+          "ic50_nm": 17000,
+          "ic50_ci_nm": [
+            12000,
+            24000
+          ],
+          "action": "reuptakeInhibitor",
+          "species": "human",
+          "tissue_or_cell": "HEK293 hDAT",
+          "reference": "doi:10.1111/j.1476-5381.2012.02145.x"
+        },
+        {
+          "target": "5-HT2A",
+          "ki_nm": 7800,
+          "action": "agonist",
+          "intrinsic_activity_pct": null,
+          "species": "human",
+          "tissue_or_cell": "HEK293 stably expressing h5-HT2A",
+          "reference": "doi:10.1111/j.1476-5381.2012.02145.x"
+        },
+        {
+          "target": "5-HT1A",
+          "ki_nm": 12200,
+          "action": null,
+          "species": "human",
+          "tissue_or_cell": "HEK293 h5-HT1A",
+          "reference": "doi:10.1111/j.1476-5381.2012.02145.x"
+        },
+        {
+          "target": "TAAR1",
+          "ki_nm": 370,
+          "action": "agonist",
+          "species": "rat",
+          "tissue_or_cell": "HEK293 stably expressing rat TAAR1",
+          "reference": "doi:10.1111/j.1476-5381.2012.02145.x"
+        },
+        {
+          "target": "α2A-adrenergic",
+          "ki_nm": 15000,
+          "action": null,
+          "species": "human",
+          "tissue_or_cell": "HEK293 hα2A",
+          "reference": "doi:10.1111/j.1476-5381.2012.02145.x"
+        },
+        {
+          "target": "SERT",
+          "ki_nm": null,
+          "ec50_nm": 49.6,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "releasingAgent",
+          "species": "rat",
+          "tissue_or_cell": "rat brain synaptosomes",
+          "reference": "doi:10.1038/npp.2011.304"
+        },
+        {
+          "target": "DAT",
+          "ki_nm": null,
+          "ec50_nm": 51.2,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "releasingAgent",
+          "species": "rat",
+          "tissue_or_cell": "rat brain synaptosomes",
+          "reference": "doi:10.1038/npp.2011.304"
+        },
+        {
+          "target": "NET",
+          "ki_nm": null,
+          "ec50_nm": 54.1,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "releasingAgent",
+          "species": "rat",
+          "tissue_or_cell": "rat brain synaptosomes",
+          "reference": "doi:10.1038/npp.2011.304"
+        }
+      ],
+      "functional": [
+        {
+          "target": "5-HT2A",
+          "readout": "PIP2 hydrolysis / IP1 accumulation",
+          "ec50_nm": null,
+          "emax_pct": null,
+          "reference_agonist": "5-HT",
+          "species": "human",
+          "cell_system": "HEK293",
+          "reference": "doi:10.1038/s41386-024-01972-6"
+        }
+      ],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "MDMA is primarily a transporter substrate, not a GPCR agonist of significance. It enters cells via DAT/NET/SERT, then triggers reverse transport (efflux) of monoamines through the same transporters. Inside the neuron, it also disrupts VMAT2 vesicular storage. The 5-HT release dominates the SSC subjective profile; concurrent NE release drives cardiovascular effects; weak DA release (low at human DAT) contributes to reinforcement. The mechanism-based inhibition of CYP2D6 (via reactive quinone/quinone-methide intermediates from the catechol metabolite HHMA) irreversibly inactivates the enzyme that clears MDMA itself, producing the well-documented nonlinear PK.",
+      "neuroimaging": [
+        {
+          "modality": "fMRI BOLD",
+          "finding": "MDMA attenuates left amygdala response to angry faces at 1.5 mg/kg PO (no effect on fearful faces) and enhances ventral striatum response to happy faces at 0.75 mg/kg PO",
+          "reference": "pmid:19680634"
+        },
+        {
+          "modality": "PET ([11C]-DASB)",
+          "finding": "Chronic ecstasy users show reduced SERT availability throughout cerebral cortex (-19 to -46%) and hippocampus (-21%), with striking sparing of the SERT-rich striatum.",
+          "reference": "pmid:20483717"
+        }
+      ]
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "HHMA (3,4-dihydroxymethamphetamine)",
+        "metabolite_active": false,
+        "metabolite_potency_vs_parent_pct": null,
+        "reference": "doi:10.1124/dmd.104.001180"
+      },
+      {
+        "enzyme": "CYP1A2",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "HHMA",
+        "metabolite_active": false,
+        "reference": "doi:10.1016/s0006-2952(00)00284-7"
+      },
+      {
+        "enzyme": "CYP2B6",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "MDA",
+        "metabolite_active": true,
+        "metabolite_potency_vs_parent_pct": null,
+        "reference": "doi:10.1124/dmd.108.021543"
+      },
+      {
+        "enzyme": "COMT",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "HMMA (4-hydroxy-3-methoxymethamphetamine)",
+        "metabolite_active": false,
+        "reference": "doi:10.1097/00007691-200404000-00009"
+      },
+      {
+        "enzyme": "UGT",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "HMMA glucuronide",
+        "metabolite_active": false,
+        "reference": "doi:10.1097/00007691-200404000-00009"
+      }
+    ],
+    "drug_interactions_pk": [
+      {
+        "with": "paroxetine",
+        "mechanism": "CYP2D6 inhibition (paroxetine inhibits, MDMA is a 2D6 substrate)",
+        "ki_um": null,
+        "clinical_effect": "Paroxetine pretreatment increases MDMA AUC by ~30% but blunts subjective effects via SSRI block of SERT: net effect is reduced euphoria with higher exposure.",
+        "reference": null
+      },
+      {
+        "with": "ritonavir",
+        "mechanism": "CYP2D6 + CYP3A4 inhibition",
+        "ki_um": null,
+        "clinical_effect": "Massive AUC increase reported in case reports; fatalities documented in HIV patients combining MDMA with protease inhibitors.",
+        "reference": null
+      },
+      {
+        "with": "fluoxetine",
+        "mechanism": "SERT block (5-HT reuptake blockade competing with MDMA at the transporter)",
+        "clinical_effect": "Blunts MDMA subjective effects (SERT competition); risk of serotonin syndrome at high combined doses.",
+        "reference": "pmid:17047932"
+      },
+      {
+        "with": "moclobemide / other MAOIs",
+        "mechanism": "MAO-A inhibition",
+        "clinical_effect": "Severe risk: massive 5-HT accumulation → serotonin syndrome, hyperthermia, fatality. Absolute contraindication.",
+        "reference": null
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2D6",
+        "COMT",
+        "5-HTTLPR"
+      ],
+      "phenotype_effects": "CYP2D6 PM status modestly increases MDMA exposure (~30% higher Cmax) and prolongs half-life, but the effect is much smaller than expected because MDMA itself rapidly inhibits CYP2D6: within 1 h of a 100 mg dose, even EMs are functionally phenoconverted to PM status. The auto-inhibition takes ~10 days to resolve (slow CYP2D6 resynthesis). Practical implication: re-dosing within a week stacks exposure unpredictably regardless of genotype. COMT Val/Met polymorphism affects HMMA formation kinetics. 5-HTTLPR short/short carriers report stronger subjective effects.",
+      "reference": "doi:10.3389/fgene.2012.00235"
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": "Acute pharmacodynamic tachyphylaxis within hours of redosing: in a controlled human trial (n=10), a second 100 mg dose 4 h later produced effects similar to a single dose despite doubling MDMA plasma concentrations.",
+      "cross_tolerance": [
+        "MDA",
+        "MDE",
+        "MBDB",
+        "methylone",
+        "5-APB",
+        "6-APB",
+        "4,4-DMAR",
+        "other SSRA entactogens"
+      ],
+      "withdrawal_syndrome": "No physical withdrawal syndrome. Post-acute 'comedown' (24-72 h) — dysphoria, fatigue, irritability, occasional depressive episodes — reflects depleted 5-HT stores rather than receptor adaptation. Resolves spontaneously; not pathognomonic of dependence.",
+      "reference": "pmid:26073279"
+    },
+    "off_targets": [
+      {
+        "target": "hERG",
+        "ki_or_ic50_nm": null,
+        "concern_level": "low",
+        "clinical_consequence": "Weak hERG block at supratherapeutic concentrations; clinically relevant QT prolongation usually requires overdose or co-ingestion. Hyperthermia from MDMA toxicity is the dominant cardiac concern, not QT.",
+        "reference": null
+      },
+      {
+        "target": "VMAT2",
+        "ki_or_ic50_nm": null,
+        "concern_level": "moderate",
+        "clinical_consequence": "MDMA rapidly decreases vesicular monoamine (VMAT-2) transport in rat striatum after high-dose administration; unlike methamphetamine, the deficit partially recovers within 24 h.",
+        "reference": "pmid:11861820"
+      },
+      {
+        "target": "5-HT2B",
+        "ki_or_ic50_nm": null,
+        "concern_level": "moderate",
+        "clinical_consequence": "MDMA and its metabolite MDA agonise 5-HT2B and drive fenfluramine-like proliferation of heart-valve cells in vitro: the same mechanism that made fen-phen cause valvulopathy. A small echocardiographic study of regular users found more mild-to-moderate valvular regurgitation than in controls. The concern is chronic, frequent use; a single or occasional dose is not implicated.",
+        "reference": "doi:10.1124/mol.63.6.1223"
+      }
+    ],
+    "demographic_differences": {
+      "sex": "Women show ~30-40% higher Cmax and stronger subjective effects per mg/kg, partly explained by lower body water and lower lean body mass. Women also have higher risk of MDMA-associated hyponatremia (combination of SIADH + polydipsia + smaller TBW).",
+      "age": null,
+      "weight": "Fixed-dose protocols (e.g., 125 mg flat) produce wide exposure range — light users get effective ~2 mg/kg, heavy users get ~1 mg/kg. Weight-adjusted dosing is preferred clinically.",
+      "renal_or_hepatic": "Hepatic impairment markedly extends half-life (CYP2D6 inhibition + reduced phase II capacity)."
+    },
+    "tags_to_add": [
+      "5-HT2B-agonist",
+      "CYP2D6-mechanism-based-inhibitor",
+      "nonlinear-PK",
+      "SNDRA",
+      "SSRA-dominant",
+      "Schedule-I"
+    ],
+    "tags_to_remove": [
+      "no-human-data"
+    ],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "Exact human 5-HT2B Ki (Setola data sometimes cited as 500 nM, sometimes as higher)",
+      "Quantitative protein binding fraction"
+    ],
+    "references_consulted": [
+      "doi:10.1111/j.1476-5381.2012.02145.x",
+      "doi:10.1046/j.1365-2125.2000.00121.x",
+      "doi:10.1016/s0006-2952(00)00284-7",
+      "doi:10.1038/s41386-024-01972-6",
+      null,
+      "doi:10.3389/fgene.2012.00235",
+      "doi:10.1177/0269881106065907"
+    ]
+  },
+  {
+    "name": "MDA",
+    "aliases_added": [
+      "EA-1299",
+      "SKF-5",
+      "tenamfetamine"
+    ],
+    "iupac_name": "1-(1,3-benzodioxol-5-yl)propan-2-amine",
+    "smiles": "CC(N)Cc1ccc2OCOc2c1",
+    "inchikey": "NGBBVGZWCFBOGO-UHFFFAOYSA-N",
+    "cas": "4764-17-4",
+    "pubchem_cid": null,
+    "class_context_id": "methylenedioxy-entactogens",
+    "pharmacology": {
+      "primary_targets": [
+        "SERT",
+        "NET",
+        "DAT",
+        "5-HT2A",
+        "5-HT2B",
+        "TAAR1"
+      ],
+      "binding": [
+        {
+          "target": "SERT",
+          "ec50_nm": 162,
+          "action": "releasingAgent",
+          "species": "rat",
+          "tissue_or_cell": "rat brain synaptosomes",
+          "reference": "pmid:32875347"
+        },
+        {
+          "target": "DAT",
+          "ec50_nm": 106,
+          "intrinsic_activity_pct": 104,
+          "action": "releasingAgent",
+          "species": "rat",
+          "tissue_or_cell": "rat brain synaptosomes, [3H]MPP+ release",
+          "reference": "pmid:32875347",
+          "notes": "Brandt 2020 Table 1, the same assay and table that give this entry's SERT 162 nM and MDMA's DAT 120 / NET 90 / SERT 85 nM — so MDA's release potency is read against MDMA's on one panel, not across labs."
+        },
+        {
+          "target": "NET",
+          "ec50_nm": 47,
+          "intrinsic_activity_pct": 91,
+          "action": "releasingAgent",
+          "species": "rat",
+          "tissue_or_cell": "rat brain synaptosomes, [3H]MPP+ release",
+          "reference": "pmid:32875347",
+          "notes": "Brandt 2020 Table 1 (same panel as the DAT and SERT rows)."
+        },
+        {
+          "target": "5-HT2A",
+          "ki_nm": 3300,
+          "ec50_nm": 630,
+          "emax_pct": 77,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "HEK293 expressing human 5-HT2A",
+          "reference": "doi:10.1111/bph.13128",
+          "notes": "Rickli 2015 Table 3. The same table measures MDMA at Ki 6.3 µM / EC50 6.1 µM / 55% max, so MDA activates 5-HT2A about ten times more potently and to a higher ceiling than MDMA does — which is the receptor half of why MDA reads as the more psychedelic of the pair."
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Mixed entactogen-psychedelic. Like MDMA, drives transporter-mediated monoamine efflux, but with substantially greater direct postsynaptic 5-HT2A agonism, producing visual/perceptual effects MDMA lacks.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "bioavailability_pct": null,
+          "cmax_ng_per_ml": 161,
+          "tmax_min": 90,
+          "auc_0_inf_ng_h_per_ml": null,
+          "half_life_min": 480,
+          "vd_l_per_kg": null,
+          "clearance_ml_per_min_per_kg": null,
+          "protein_binding_pct": null,
+          "dose_in_study_mg": 92,
+          "subject_n": 23,
+          "subject_demographics": "12 women, 11 men; healthy adults; equimolar to 100 mg MDMA",
+          "reference": "doi:10.1038/s41386-025-02248-3"
+        }
+      ],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "HHA (3,4-dihydroxyamphetamine)",
+        "metabolite_active": false,
+        "reference": "doi:10.1016/j.toxlet.2009.06.866"
+      },
+      {
+        "enzyme": "CYP2B6",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": null,
+        "metabolite_active": false,
+        "reference": "doi:10.1016/j.toxlet.2009.06.866"
+      }
+    ],
+    "drug_interactions_pk": [
+      {
+        "with": "MAOIs",
+        "mechanism": "MAO inhibition",
+        "clinical_effect": "Contraindicated: serotonin syndrome risk identical to MDMA.",
+        "reference": null
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2D6"
+      ],
+      "phenotype_effects": "Same auto-inhibition pattern as MDMA; CYP2D6 PM status has limited PK impact due to substrate-induced enzyme inactivation.",
+      "reference": "doi:10.3389/fgene.2012.00235"
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": "Same as MDMA — depletion of presynaptic 5-HT pools, transient SERT downregulation.",
+      "cross_tolerance": [
+        "MDMA",
+        "MDE",
+        "MBDB",
+        "methylone"
+      ],
+      "withdrawal_syndrome": "No physical withdrawal; post-acute serotonergic comedown.",
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "5-HT2A-agonist",
+      "5-HT2B-agonist",
+      "SNDRA",
+      "psychedelic-entactogen-hybrid"
+    ],
+    "tags_to_remove": [
+      "no-human-data"
+    ],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "Detailed human transporter EC50 (Simmler did not include MDA; rat synaptosome data dominates the literature)"
+    ],
+    "references_consulted": [
+      "doi:10.1038/s41386-025-02248-3",
+      null
+    ]
+  },
+  {
+    "name": "MDE",
+    "aliases_added": [
+      "MDEA",
+      "Eve",
+      "N-ethyl-MDA"
+    ],
+    "iupac_name": "N-ethyl-1-(1,3-benzodioxol-5-yl)propan-2-amine",
+    "smiles": "CCNC(C)Cc1ccc2OCOc2c1",
+    "inchikey": "PVXVWWANJIWJOO-UHFFFAOYSA-N",
+    "cas": "82801-81-8",
+    "pubchem_cid": null,
+    "class_context_id": "methylenedioxy-entactogens",
+    "pharmacology": {
+      "primary_targets": [
+        "SERT",
+        "NET",
+        "DAT"
+      ],
+      "binding": [
+        {
+          "target": "SERT",
+          "ic50_nm": 1270,
+          "ic50_ci_nm": [
+            930,
+            1700
+          ],
+          "action": "reuptakeInhibitor",
+          "species": "human",
+          "tissue_or_cell": "HEK293 hSERT",
+          "reference": "doi:10.1111/j.1476-5381.2012.02145.x"
+        },
+        {
+          "target": "NET",
+          "ic50_nm": 1020,
+          "ic50_ci_nm": [
+            780,
+            1300
+          ],
+          "action": "reuptakeInhibitor",
+          "species": "human",
+          "tissue_or_cell": "HEK293 hNET",
+          "reference": "doi:10.1111/j.1476-5381.2012.02145.x"
+        },
+        {
+          "target": "DAT",
+          "ic50_nm": 9300,
+          "ic50_ci_nm": [
+            8000,
+            11000
+          ],
+          "action": "reuptakeInhibitor",
+          "species": "human",
+          "tissue_or_cell": "HEK293 hDAT",
+          "reference": "doi:10.1111/j.1476-5381.2012.02145.x"
+        },
+        {
+          "target": "SERT",
+          "ec50_nm": 2880,
+          "ec50_ci_nm": [
+            1600,
+            5000
+          ],
+          "action": "releasingAgent",
+          "species": "human",
+          "tissue_or_cell": "HEK293 hSERT release",
+          "reference": "doi:10.1111/j.1476-5381.2012.02145.x"
+        },
+        {
+          "target": "DAT",
+          "ec50_nm": null,
+          "action": "releasingAgent",
+          "species": "human",
+          "tissue_or_cell": "HEK293 hDAT release",
+          "reference": "doi:10.1111/j.1476-5381.2012.02145.x"
+        },
+        {
+          "target": "5-HT2A",
+          "ki_nm": 13000,
+          "action": null,
+          "species": "human",
+          "reference": "doi:10.1111/j.1476-5381.2012.02145.x"
+        },
+        {
+          "target": "TAAR1",
+          "ki_nm": 320,
+          "action": "agonist",
+          "species": "rat",
+          "tissue_or_cell": "HEK293 rTAAR1",
+          "reference": "doi:10.1111/j.1476-5381.2012.02145.x"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Selective 5-HT/NE release with minimal DA release — pure entactogen profile, less euphoric/stimulant than MDMA. Lower abuse liability hypothesised but not proven clinically.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "MDA",
+        "metabolite_active": true,
+        "reference": "doi:10.1016/s0006-2952(00)00284-7"
+      }
+    ],
+    "drug_interactions_pk": [
+      {
+        "with": "MAOIs",
+        "mechanism": "MAO inhibition",
+        "clinical_effect": "Same serotonin syndrome risk as MDMA.",
+        "reference": null
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2D6"
+      ],
+      "phenotype_effects": "Less mechanism-based inhibition than MDMA; CYP2D6 PMs may show more pronounced exposure changes.",
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "MDMA",
+        "MDA",
+        "MBDB"
+      ],
+      "withdrawal_syndrome": "No physical withdrawal.",
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "SSRA-dominant",
+      "low-DA-release",
+      "Schedule-I"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "Cmax at standard recreational doses",
+      "Specific 5-HT2B data"
+    ],
+    "references_consulted": [
+      "doi:10.1111/j.1476-5381.2012.02145.x",
+      "doi:10.1016/s0006-2952(00)00284-7"
+    ]
+  },
+  {
+    "name": "Mdea",
+    "aliases_added": [
+      "MDE",
+      "Eve",
+      "N-ethyl-MDA"
+    ],
+    "iupac_name": "N-ethyl-1-(1,3-benzodioxol-5-yl)propan-2-amine",
+    "smiles": "CCNC(C)Cc1ccc2OCOc2c1",
+    "inchikey": "PVXVWWANJIWJOO-UHFFFAOYSA-N",
+    "cas": "82801-81-8",
+    "pubchem_cid": null,
+    "class_context_id": "methylenedioxy-entactogens",
+    "pharmacology": {
+      "primary_targets": [],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Same compound as MDE.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "duplicate-of-MDE"
+    ],
+    "tags_to_remove": [
+      "tentative"
+    ],
+    "confidence": "high",
+    "data_gaps_remaining": [],
+    "references_consulted": []
+  },
+  {
+    "name": "S-(+)-MDMA",
+    "aliases_added": [
+      "S-MDMA",
+      "(S)-(+)-MDMA"
+    ],
+    "iupac_name": "(2S)-1-(1,3-benzodioxol-5-yl)-N-methylpropan-2-amine",
+    "smiles": "C[C@@H](NC)Cc1ccc2OCOc2c1",
+    "inchikey": "SHXWCVYOXRDMCX-MRVPVSSYSA-N",
+    "cas": "66142-89-0",
+    "pubchem_cid": null,
+    "class_context_id": "methylenedioxy-entactogens",
+    "pharmacology": {
+      "primary_targets": [
+        "SERT",
+        "NET",
+        "DAT",
+        "5-HT2A"
+      ],
+      "binding": [
+        {
+          "target": "SERT",
+          "ec50_nm": null,
+          "action": "releasingAgent",
+          "species": "rat",
+          "tissue_or_cell": "rat brain synaptosomes",
+          "reference": "doi:10.1007/s00213-017-4812-5"
+        },
+        {
+          "target": "5-HT2A",
+          "ki_nm": null,
+          "action": "partialAgonist",
+          "intrinsic_activity_pct": null,
+          "species": "human",
+          "tissue_or_cell": "HEK293 h5-HT2A",
+          "reference": "doi:10.1038/s41386-024-01972-6"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "The 'stimulant enantiomer' — more potent DA release, more oxytocin release, shorter half-life. Drives the euphoric, energizing component of racemic MDMA.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "bioavailability_pct": null,
+          "cmax_ng_per_ml": 239,
+          "tmax_min": 168,
+          "auc_0_inf_ng_h_per_ml": 1917,
+          "half_life_min": 246,
+          "vd_l_per_kg": null,
+          "clearance_ml_per_min_per_kg": null,
+          "protein_binding_pct": null,
+          "dose_in_study_mg": 125,
+          "subject_n": 24,
+          "subject_demographics": "healthy adults; randomized crossover",
+          "reference": "doi:10.1038/s41386-024-01972-6"
+        }
+      ],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6",
+        "metabolite_name": "S-HHMA",
+        "metabolite_active": true,
+        "reference": "doi:10.1124/dmd.108.021543"
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2D6"
+      ],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "MDMA",
+        "R-MDMA",
+        "MDA"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "stimulant-enantiomer",
+      "fast-clearance"
+    ],
+    "tags_to_remove": [
+      "no-human-data",
+      "Antidepressant"
+    ],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "S-MDMA specific transporter EC50 at human transporters"
+    ],
+    "references_consulted": [
+      "doi:10.1038/s41386-024-01972-6",
+      "doi:10.1007/s00213-017-4812-5"
+    ]
+  },
+  {
+    "name": "R-(-)-MDMA",
+    "aliases_added": [
+      "R-MDMA",
+      "(R)-(−)-MDMA"
+    ],
+    "iupac_name": "(2R)-1-(1,3-benzodioxol-5-yl)-N-methylpropan-2-amine",
+    "smiles": "C[C@H](NC)Cc1ccc2OCOc2c1",
+    "inchikey": "SHXWCVYOXRDMCX-QMMMGPOBSA-N",
+    "cas": "81262-70-6",
+    "pubchem_cid": null,
+    "class_context_id": "methylenedioxy-entactogens",
+    "pharmacology": {
+      "primary_targets": [
+        "SERT",
+        "5-HT2A"
+      ],
+      "binding": [
+        {
+          "target": "5-HT2A",
+          "ki_nm": null,
+          "action": null,
+          "intrinsic_activity_pct": 0,
+          "species": "human",
+          "tissue_or_cell": "HEK293 h5-HT2A",
+          "reference": "doi:10.1038/s41386-024-01972-6"
+        },
+        {
+          "target": "SERT",
+          "ec50_nm": null,
+          "action": "releasingAgent",
+          "species": "rat",
+          "tissue_or_cell": "rat brain synaptosomes",
+          "reference": "doi:10.1007/s00213-017-4812-5"
+        },
+        {
+          "target": "DAT",
+          "ec50_nm": null,
+          "action": "releasingAgent",
+          "species": "rat",
+          "reference": "doi:10.1007/s00213-017-4812-5"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Preferential SERT-driven 5-HT release with minimal DA release. Animal data: lower locomotor stimulation, lower neurotoxicity signal, lower hyperthermia. Hypothesised as a 'safer' therapeutic enantiomer but the 2024 human trial showed comparable subjective intensity at equipotent doses (300 mg R ≈ 125 mg racemic).",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "bioavailability_pct": null,
+          "cmax_ng_per_ml": 335,
+          "tmax_min": 192,
+          "auc_0_inf_ng_h_per_ml": 6869,
+          "half_life_min": 720,
+          "dose_in_study_mg": 125,
+          "subject_n": 24,
+          "subject_demographics": "healthy adults",
+          "reference": "doi:10.1038/s41386-024-01972-6"
+        },
+        {
+          "route": "oral",
+          "cmax_ng_per_ml": 694,
+          "tmax_min": 216,
+          "auc_0_inf_ng_h_per_ml": 15754,
+          "half_life_min": 840,
+          "dose_in_study_mg": 250,
+          "subject_n": 24,
+          "subject_demographics": "healthy adults",
+          "reference": "doi:10.1038/s41386-024-01972-6"
+        }
+      ],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6",
+        "metabolite_name": "R-HHMA",
+        "metabolite_active": true,
+        "reference": "doi:10.1124/dmd.108.021543"
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2D6"
+      ],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "MDMA",
+        "S-MDMA"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "long-half-life",
+      "SSRA-dominant",
+      "investigational"
+    ],
+    "tags_to_remove": [
+      "no-human-data",
+      "Antidepressant"
+    ],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "Whether R-MDMA's preclinical safety advantages survive at therapeutically equivalent doses"
+    ],
+    "references_consulted": [
+      "doi:10.1038/s41386-024-01972-6",
+      "doi:10.1007/s00213-017-4812-5"
+    ]
+  },
+  {
+    "name": "Lys-MDA",
+    "aliases_added": [
+      "Lysine-MDA",
+      "L-Lys-MDA"
+    ],
+    "iupac_name": "(2S)-2,6-diamino-N-[1-(1,3-benzodioxol-5-yl)propan-2-yl]hexanamide",
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "methylenedioxy-entactogens",
+    "pharmacology": {
+      "primary_targets": [
+        "prodrug of MDA"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Lysine-amide prodrug of MDA. The parent molecule has no intrinsic monoamine activity; hydrolytic cleavage by aminopeptidases / esterases releases MDA gradually, producing a flatter, delayed exposure curve. Same downstream pharmacology as MDA once liberated.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "bioavailability_pct": null,
+          "cmax_ng_per_ml": null,
+          "tmax_min": null,
+          "auc_0_inf_ng_h_per_ml": null,
+          "half_life_min": null,
+          "dose_in_study_mg": 164,
+          "subject_n": 23,
+          "subject_demographics": "12 women, 11 men; healthy adults; equimolar to 92 mg MDA",
+          "reference": "doi:10.1038/s41386-025-02248-3"
+        }
+      ],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "peptidases/aminopeptidases (extrahepatic and hepatic)",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "MDA",
+        "metabolite_active": true,
+        "metabolite_potency_vs_parent_pct": null,
+        "reference": "doi:10.1038/s41386-025-02248-3"
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2D6"
+      ],
+      "phenotype_effects": "Once MDA is liberated, same CYP2D6 considerations as MDA.",
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "MDA",
+        "MDMA"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "prodrug",
+      "investigational",
+      "phase-1-data"
+    ],
+    "tags_to_remove": [
+      "no-human-data"
+    ],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "Fraction-converted-to-MDA in humans",
+      "Vd of intact prodrug",
+      "Effect of food on absorption"
+    ],
+    "references_consulted": [
+      "doi:10.1038/s41386-025-02248-3"
+    ]
+  },
+  {
+    "name": "Mdai",
+    "aliases_added": [
+      "MDAI",
+      "5,6-methylenedioxy-2-aminoindane",
+      "sparkle",
+      "mindy"
+    ],
+    "iupac_name": "6,7-dihydro-5H-cyclopenta[f][1,3]benzodioxol-6-amine",
+    "smiles": "NC1Cc2cc3OCOc3cc2C1",
+    "inchikey": "FQDRMHHCWZAXJM-UHFFFAOYSA-N",
+    "cas": "132741-81-2",
+    "pubchem_cid": null,
+    "class_context_id": "methylenedioxy-entactogens",
+    "pharmacology": {
+      "primary_targets": [
+        "SERT"
+      ],
+      "binding": [
+        {
+          "target": "SERT",
+          "ic50_nm": 512,
+          "action": "reuptakeInhibitor",
+          "species": "human",
+          "tissue_or_cell": "HEK293 expressing human SERT",
+          "reference": "pmid:1685125"
+        },
+        {
+          "target": "NET",
+          "ic50_nm": 1426,
+          "action": "reuptakeInhibitor",
+          "species": "human",
+          "tissue_or_cell": "HEK293 expressing human NET",
+          "reference": "pmid:1685125"
+        },
+        {
+          "target": "DAT",
+          "ic50_nm": 5920,
+          "action": "reuptakeInhibitor",
+          "species": "human",
+          "tissue_or_cell": "HEK293 expressing human DAT",
+          "reference": "pmid:1685125"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Conformationally constrained 2-aminoindane: the rigid indane ring locks the geometry that drives SERT selectivity. Acts predominantly as SERT-selective releaser/reuptake inhibitor with minimal DA effect. Nichols' original goal was a 'non-neurotoxic MDMA': animal data shows much-reduced serotonergic terminal damage vs MDMA, but cases of fatal hyperthermia in users have been reported. Not as safe as the 'non-neurotoxic' label implies clinically.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [
+      {
+        "with": "MAOIs",
+        "mechanism": "MAO inhibition",
+        "clinical_effect": "Serotonin syndrome risk: multiple fatalities reported from MDAI + serotonergic combinations.",
+        "reference": "doi:10.1002/hup.2298"
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "MDMA",
+        "MDA"
+      ],
+      "withdrawal_syndrome": "Serotonergic comedown.",
+      "reference": null
+    },
+    "off_targets": [
+      {
+        "target": "thermoregulation",
+        "ki_or_ic50_nm": null,
+        "concern_level": null,
+        "clinical_consequence": null,
+        "reference": null
+      }
+    ],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "SSRA-selective",
+      "fatalities-reported",
+      "Nichols-compound"
+    ],
+    "tags_to_remove": [],
+    "confidence": "medium",
+    "data_gaps_remaining": [
+      "Human PK data",
+      "Human 5-HT2B affinity"
+    ],
+    "references_consulted": [
+      "doi:10.1002/hup.2298",
+      "doi:10.1016/j.etap.2016.03.013"
+    ]
+  },
+  {
+    "name": "5-apb",
+    "aliases_added": [
+      "5-APB",
+      "1-(benzofuran-5-yl)propan-2-amine",
+      "benzofury"
+    ],
+    "iupac_name": "1-(1-benzofuran-5-yl)propan-2-amine",
+    "smiles": "CC(N)Cc1ccc2occc2c1",
+    "inchikey": "VKUMKUZDZWHMQU-UHFFFAOYSA-N",
+    "cas": "286834-85-3",
+    "pubchem_cid": null,
+    "class_context_id": "benzofuran-entactogens",
+    "pharmacology": {
+      "primary_targets": [
+        "NET",
+        "SERT",
+        "DAT",
+        "5-HT2B",
+        "TAAR1"
+      ],
+      "binding": [
+        {
+          "target": "NET",
+          "ic50_nm": 160,
+          "action": "reuptakeInhibitor",
+          "species": "human",
+          "tissue_or_cell": "HEK293 hNET",
+          "reference": "doi:10.1111/bph.13128"
+        },
+        {
+          "target": "SERT",
+          "ic50_nm": 290,
+          "action": "reuptakeInhibitor",
+          "species": "human",
+          "tissue_or_cell": "HEK293 hSERT",
+          "reference": "doi:10.1111/bph.13128"
+        },
+        {
+          "target": "DAT",
+          "ic50_nm": 6100,
+          "action": "reuptakeInhibitor",
+          "species": "human",
+          "tissue_or_cell": "HEK293 hDAT",
+          "reference": "doi:10.1111/bph.13128"
+        },
+        {
+          "target": "SERT",
+          "ec50_nm": 19,
+          "intrinsic_activity_pct": 104,
+          "action": "releasingAgent",
+          "species": "rat",
+          "tissue_or_cell": "rat brain synaptosomes",
+          "reference": "pmid:32875347"
+        },
+        {
+          "target": "DAT",
+          "ec50_nm": 31,
+          "intrinsic_activity_pct": 103,
+          "action": "releasingAgent",
+          "species": "rat",
+          "tissue_or_cell": "rat brain synaptosomes",
+          "reference": "pmid:32875347"
+        },
+        {
+          "target": "NET",
+          "ec50_nm": 21,
+          "intrinsic_activity_pct": 103,
+          "action": "releasingAgent",
+          "species": "rat",
+          "tissue_or_cell": "rat brain synaptosomes",
+          "reference": "pmid:32875347"
+        },
+        {
+          "target": "5-HT2A",
+          "ki_nm": 840,
+          "action": null,
+          "species": "human",
+          "tissue_or_cell": "HEK293 h5-HT2A",
+          "reference": "doi:10.1111/bph.13128"
+        },
+        {
+          "target": "5-HT2B",
+          "ec50_nm": 280,
+          "intrinsic_activity_pct": 61,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "HEK293 h5-HT2B",
+          "reference": "doi:10.1111/bph.13128"
+        },
+        {
+          "target": "5-HT2C",
+          "ki_nm": 880,
+          "action": null,
+          "species": "human",
+          "reference": "doi:10.1111/bph.13128"
+        },
+        {
+          "target": "α2A",
+          "ki_nm": 2900,
+          "action": null,
+          "species": "human",
+          "reference": "doi:10.1111/bph.13128"
+        },
+        {
+          "target": "TAAR1",
+          "ki_nm": 40,
+          "action": "agonist",
+          "species": "rat",
+          "reference": "doi:10.1111/bph.13128"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Benzofuran replacement of methylenedioxy ring shifts pharmacology toward more balanced SNDR release (less SERT-selective than MDMA). Combined with potent 5-HT2B agonism, this drives the documented cardiotoxicity in fatal cases: fenfluramine-like proliferative effects on heart valves.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [
+      {
+        "with": "MAOIs",
+        "mechanism": "MAO inhibition",
+        "clinical_effect": "Serotonin syndrome: multiple fatalities documented in 5-APB users with concurrent serotonergic agents.",
+        "reference": null
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "MDMA",
+        "MDA",
+        "6-APB",
+        "MDAI"
+      ],
+      "withdrawal_syndrome": "Serotonergic comedown; long-lasting because of extended half-life.",
+      "reference": null
+    },
+    "off_targets": [
+      {
+        "target": "5-HT2B",
+        "ki_or_ic50_nm": 280,
+        "concern_level": "high",
+        "clinical_consequence": "Potent full agonist at nM concentrations: substantial cardiac valvulopathy risk. Fenfluramine-class flag.",
+        "reference": "doi:10.1111/bph.13128"
+      }
+    ],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "5-HT2B-strong-agonist",
+      "SNDRA",
+      "fatalities-reported",
+      "cardiotoxicity-risk"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "Human PK data — no published controlled-dose study",
+      "Specific Cmax/half-life"
+    ],
+    "references_consulted": [
+      "doi:10.1002/dta.1389"
+    ]
+  },
+  {
+    "name": "6-apb",
+    "aliases_added": [
+      "6-APB",
+      "1-(benzofuran-6-yl)propan-2-amine",
+      "benzofury"
+    ],
+    "iupac_name": "1-(1-benzofuran-6-yl)propan-2-amine",
+    "smiles": "CC(N)Cc1ccc2ccoc2c1",
+    "inchikey": "FQDAMYLMQQKPRX-UHFFFAOYSA-N",
+    "cas": "286834-84-2",
+    "pubchem_cid": null,
+    "class_context_id": "benzofuran-entactogens",
+    "pharmacology": {
+      "primary_targets": [
+        "NET",
+        "DAT",
+        "SERT",
+        "5-HT2B"
+      ],
+      "binding": [
+        {
+          "target": "NET",
+          "ic50_nm": 190,
+          "action": "reuptakeInhibitor",
+          "species": "human",
+          "reference": "doi:10.1111/bph.13128"
+        },
+        {
+          "target": "DAT",
+          "ic50_nm": 3300,
+          "action": "reuptakeInhibitor",
+          "species": "human",
+          "reference": "doi:10.1111/bph.13128"
+        },
+        {
+          "target": "SERT",
+          "ic50_nm": 930,
+          "action": "reuptakeInhibitor",
+          "species": "human",
+          "reference": "doi:10.1111/bph.13128"
+        },
+        {
+          "target": "DAT",
+          "ec50_nm": 10,
+          "intrinsic_activity_pct": 101,
+          "action": "releasingAgent",
+          "species": "rat",
+          "reference": "pmid:32875347"
+        },
+        {
+          "target": "NET",
+          "ec50_nm": 14,
+          "intrinsic_activity_pct": 98,
+          "action": "releasingAgent",
+          "species": "rat",
+          "reference": "pmid:32875347"
+        },
+        {
+          "target": "SERT",
+          "ec50_nm": 36,
+          "intrinsic_activity_pct": null,
+          "action": "releasingAgent",
+          "species": "rat",
+          "reference": "pmid:32875347"
+        },
+        {
+          "target": "5-HT2B",
+          "ec50_nm": 140,
+          "intrinsic_activity_pct": 70,
+          "action": "agonist",
+          "species": "human",
+          "reference": "doi:10.1111/bph.13128"
+        },
+        {
+          "target": "α2A",
+          "ki_nm": 380,
+          "action": null,
+          "species": "human",
+          "reference": "doi:10.1111/bph.13128"
+        },
+        {
+          "target": "TAAR1",
+          "ki_nm": 50,
+          "action": "agonist",
+          "species": "rat",
+          "reference": "doi:10.1111/bph.13128"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "More balanced SNDR profile than 5-APB but with shifted DAT/SERT ratio favouring DA release: more stimulant, more reinforcing. Combined with 5-HT2B agonism: cardiotoxic at exposures users seek.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [
+      {
+        "with": "MAOIs",
+        "mechanism": "MAO inhibition",
+        "clinical_effect": "Severe serotonin syndrome risk.",
+        "reference": null
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "MDMA",
+        "5-APB"
+      ],
+      "withdrawal_syndrome": "Long serotonergic comedown reflecting extended half-life.",
+      "reference": null
+    },
+    "off_targets": [
+      {
+        "target": "5-HT2B",
+        "ki_or_ic50_nm": 140,
+        "concern_level": "high",
+        "clinical_consequence": "Even more potent 5-HT2B agonism than 5-APB.",
+        "reference": "doi:10.1111/bph.13128"
+      }
+    ],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "5-HT2B-strong-agonist",
+      "SNDRA",
+      "cardiotoxicity-risk",
+      "long-acting"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "Controlled human PK"
+    ],
+    "references_consulted": [
+      "doi:10.1002/dta.1389"
+    ]
+  },
+  {
+    "name": "5-mapb",
+    "aliases_added": [
+      "5-MAPB",
+      "N-methyl-5-APB"
+    ],
+    "iupac_name": "N-methyl-1-(1-benzofuran-5-yl)propan-2-amine",
+    "smiles": "CC(NC)Cc1ccc2occc2c1",
+    "inchikey": null,
+    "cas": "1354631-77-8",
+    "pubchem_cid": null,
+    "class_context_id": "benzofuran-entactogens",
+    "pharmacology": {
+      "primary_targets": [
+        "SERT",
+        "NET",
+        "DAT",
+        "5-HT2B"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "N-methyl version of 5-APB: analogous to MDMA/MDA relationship. Slightly longer half-life, more SERT-selective release than 5-APB. Inherits the 5-HT2B agonism / cardiotoxicity flag of the parent. Iversen 2013 data shows similar nanomolar 5-HT2B agonism.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6",
+        "metabolite_name": "5-APB (N-demethylation)",
+        "metabolite_active": true,
+        "reference": null
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2D6"
+      ],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "MDMA",
+        "5-APB",
+        "6-APB"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [
+      {
+        "target": "5-HT2B",
+        "ki_or_ic50_nm": null,
+        "concern_level": "high",
+        "clinical_consequence": "Inherits 5-HT2B agonism of 5-APB scaffold.",
+        "reference": null
+      }
+    ],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "5-HT2B-agonist",
+      "SNDRA"
+    ],
+    "tags_to_remove": [],
+    "confidence": "medium",
+    "data_gaps_remaining": [
+      "Specific 5-MAPB transporter EC50",
+      "5-HT2B specific data for the N-methyl variant"
+    ],
+    "references_consulted": [
+      "doi:10.1002/dta.1389"
+    ]
+  },
+  {
+    "name": "6-mapb",
+    "aliases_added": [
+      "6-MAPB",
+      "N-methyl-6-APB"
+    ],
+    "iupac_name": "N-methyl-1-(1-benzofuran-6-yl)propan-2-amine",
+    "smiles": "CC(NC)Cc1ccc2ccoc2c1",
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "benzofuran-entactogens",
+    "pharmacology": {
+      "primary_targets": [
+        "SERT",
+        "NET",
+        "DAT",
+        "5-HT2B"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "N-methyl variant of 6-APB. Same class-level mechanism. Brandt 2020 release data: S-6-MABB (the S-N-methyl-α-methyl variant) DAT EC50=41 nM, NET EC50=77 nM, SERT EC50=54 nM in rat synaptosomes; balanced SNDRA. 5-HT2B agonism inherited from 6-APB scaffold.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2D6"
+      ],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "6-APB",
+        "MDMA"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [
+      {
+        "target": "5-HT2B",
+        "ki_or_ic50_nm": null,
+        "concern_level": "high",
+        "clinical_consequence": "Inherits 5-HT2B agonism.",
+        "reference": null
+      }
+    ],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "5-HT2B-agonist",
+      "SNDRA"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "Direct human transporter EC50 for 6-MAPB",
+      "5-HT2B Ki for 6-MAPB specifically"
+    ],
+    "references_consulted": [
+      "doi:10.1002/dta.1389"
+    ]
+  },
+  {
+    "name": "5-eapb",
+    "aliases_added": [
+      "5-EAPB",
+      "N-ethyl-5-APB"
+    ],
+    "iupac_name": "N-ethyl-1-(1-benzofuran-5-yl)propan-2-amine",
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "benzofuran-entactogens",
+    "pharmacology": {
+      "primary_targets": [
+        "SERT",
+        "NET",
+        "DAT"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "N-ethyl-5-APB. By analogy to MDE vs MDMA, N-ethyl substitution should reduce DA release relative to 5-HT release, i.e. less stimulant. Direct pharmacology data sparse.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "5-APB",
+        "6-APB",
+        "MDMA"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "SNDRA-presumed"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "Direct binding/release data",
+      "5-HT2B data for the N-ethyl variant"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "6-eapb",
+    "aliases_added": [
+      "6-EAPB",
+      "N-ethyl-6-APB"
+    ],
+    "iupac_name": "N-ethyl-1-(1-benzofuran-6-yl)propan-2-amine",
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "benzofuran-entactogens",
+    "pharmacology": {
+      "primary_targets": [
+        "SERT",
+        "NET",
+        "DAT"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "N-ethyl-6-APB. Same SAR reasoning as 5-EAPB. No direct human data.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "6-APB",
+        "5-EAPB"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "SNDRA-presumed"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "Everything — no peer-reviewed pharmacology"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "5-apdb",
+    "aliases_added": [
+      "5-APDB",
+      "EMA-3"
+    ],
+    "iupac_name": "1-(2,3-dihydro-1-benzofuran-5-yl)propan-2-amine",
+    "smiles": "CC(N)Cc1ccc2OCCc2c1",
+    "inchikey": null,
+    "cas": "152624-02-7",
+    "pubchem_cid": null,
+    "class_context_id": "benzofuran-entactogens",
+    "pharmacology": {
+      "primary_targets": [
+        "NET",
+        "SERT",
+        "5-HT2C"
+      ],
+      "binding": [
+        {
+          "target": "NET",
+          "ic50_nm": 290,
+          "action": "reuptakeInhibitor",
+          "species": "human",
+          "reference": "doi:10.1111/bph.13128"
+        },
+        {
+          "target": "SERT",
+          "ic50_nm": 580,
+          "action": "reuptakeInhibitor",
+          "species": "human",
+          "reference": "doi:10.1111/bph.13128"
+        },
+        {
+          "target": "DAT",
+          "ic50_nm": 49000,
+          "action": "reuptakeInhibitor",
+          "species": "human",
+          "reference": "doi:10.1111/bph.13128"
+        },
+        {
+          "target": "5-HT2B",
+          "ec50_nm": 1200,
+          "intrinsic_activity_pct": 50,
+          "action": "agonist",
+          "species": "human",
+          "reference": "doi:10.1111/bph.13128"
+        },
+        {
+          "target": "5-HT2C",
+          "ki_nm": 60,
+          "action": null,
+          "species": "human",
+          "reference": "doi:10.1111/bph.13128"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Saturated benzofuran (dihydrobenzofuran) ring. Lower DA release than 5-APB: more selectively serotonergic.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "5-APB",
+        "MDMA"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [
+      {
+        "target": "5-HT2B",
+        "ki_or_ic50_nm": 1200,
+        "concern_level": "moderate",
+        "clinical_consequence": "5-HT2B partial agonist: moderate cardiac concern.",
+        "reference": "doi:10.1111/bph.13128"
+      }
+    ],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "SSRA-NRI",
+      "5-HT2C-affinity"
+    ],
+    "tags_to_remove": [],
+    "confidence": "medium",
+    "data_gaps_remaining": [
+      "Human PK"
+    ],
+    "references_consulted": [
+      "doi:10.1002/dta.1389"
+    ]
+  },
+  {
+    "name": "6-apdb",
+    "aliases_added": [
+      "6-APDB",
+      "EMA-4",
+      "4-desoxy-MDA"
+    ],
+    "iupac_name": "1-(2,3-dihydro-1-benzofuran-6-yl)propan-2-amine",
+    "smiles": "CC(N)Cc1ccc2CCOc2c1",
+    "inchikey": null,
+    "cas": "152623-93-3",
+    "pubchem_cid": null,
+    "class_context_id": "benzofuran-entactogens",
+    "pharmacology": {
+      "primary_targets": [
+        "NET",
+        "SERT",
+        "5-HT2B",
+        "5-HT2C"
+      ],
+      "binding": [
+        {
+          "target": "NET",
+          "ic50_nm": 560,
+          "action": "reuptakeInhibitor",
+          "species": "human",
+          "reference": "doi:10.1111/bph.13128"
+        },
+        {
+          "target": "SERT",
+          "ic50_nm": 2300,
+          "action": "reuptakeInhibitor",
+          "species": "human",
+          "reference": "doi:10.1111/bph.13128"
+        },
+        {
+          "target": "DAT",
+          "ic50_nm": 33000,
+          "action": "reuptakeInhibitor",
+          "species": "human",
+          "reference": "doi:10.1111/bph.13128"
+        },
+        {
+          "target": "5-HT2B",
+          "ec50_nm": 120,
+          "intrinsic_activity_pct": 66,
+          "action": "agonist",
+          "species": "human",
+          "reference": "doi:10.1111/bph.13128"
+        },
+        {
+          "target": "5-HT2C",
+          "ki_nm": 60,
+          "action": null,
+          "species": "human",
+          "reference": "doi:10.1111/bph.13128"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Like 5-APDB but with the benzofuran oxygen migrated to the 6-position. Higher 5-HT2B and lower DAT compared to 5-APDB.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "6-APB",
+        "MDMA"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [
+      {
+        "target": "5-HT2B",
+        "ki_or_ic50_nm": 120,
+        "concern_level": "high",
+        "clinical_consequence": "Potent 5-HT2B agonist.",
+        "reference": "doi:10.1111/bph.13128"
+      }
+    ],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "5-HT2B-agonist",
+      "SSRA-NRI"
+    ],
+    "tags_to_remove": [],
+    "confidence": "medium",
+    "data_gaps_remaining": [
+      "Human PK"
+    ],
+    "references_consulted": [
+      "doi:10.1002/dta.1389"
+    ]
+  },
+  {
+    "name": "5-mapdb",
+    "aliases_added": [
+      "5-MAPDB",
+      "N-methyl-5-APDB"
+    ],
+    "iupac_name": "N-methyl-1-(2,3-dihydro-1-benzofuran-5-yl)propan-2-amine",
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "benzofuran-entactogens",
+    "pharmacology": {
+      "primary_targets": [
+        "NET",
+        "SERT"
+      ],
+      "binding": [
+        {
+          "target": "NET",
+          "ic50_nm": 960,
+          "action": "reuptakeInhibitor",
+          "species": "human",
+          "reference": "doi:10.1111/bph.13128"
+        },
+        {
+          "target": "SERT",
+          "ic50_nm": 1200,
+          "action": "reuptakeInhibitor",
+          "species": "human",
+          "reference": "doi:10.1111/bph.13128"
+        },
+        {
+          "target": "DAT",
+          "ic50_nm": 77000,
+          "action": "reuptakeInhibitor",
+          "species": "human",
+          "reference": "doi:10.1111/bph.13128"
+        },
+        {
+          "target": "5-HT2C",
+          "ki_nm": 100,
+          "action": null,
+          "species": "human",
+          "reference": "doi:10.1111/bph.13128"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "N-methyl-5-APDB: like other N-methyl substitutions in this class, slightly shifts the DAT/SERT balance.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "5-APDB"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "SSRA-NRI"
+    ],
+    "tags_to_remove": [],
+    "confidence": "medium",
+    "data_gaps_remaining": [
+      "5-HT2B for the N-methyl variant",
+      "Human PK"
+    ],
+    "references_consulted": [
+      "doi:10.1002/dta.1389"
+    ]
+  },
+  {
+    "name": "4,4-dmar",
+    "aliases_added": [
+      "4,4'-DMAR",
+      "4,4'-dimethylaminorex",
+      "Serotoni"
+    ],
+    "iupac_name": "(4S,5S)-4-methyl-5-(4-methylphenyl)-4,5-dihydro-1,3-oxazol-2-amine (cis)",
+    "smiles": "CC1OC(=N)NC1c1ccc(C)cc1",
+    "inchikey": null,
+    "cas": "1445569-01-6",
+    "pubchem_cid": null,
+    "class_context_id": "aminorex-derivatives",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT",
+        "SERT",
+        "NET",
+        "VMAT2"
+      ],
+      "binding": [
+        {
+          "target": "VMAT2",
+          "ic50_nm": null,
+          "action": "channelBlocker",
+          "species": "human",
+          "reference": null
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Highly potent and well-balanced SNDRA: single-digit-nM at DAT, ~20 nM at SERT and NET. The aminorex parent (1960s anorectic) was withdrawn for pulmonary hypertension; the dimethyl analogues retain this risk profile plus add serotonergic toxicity. The serotonergic component (5-HT2B + massive 5-HT release) is the proposed mechanism of the >30 fatal serotonin-syndrome-like cases reported in Europe 2013-2014.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [
+      {
+        "with": "MAOIs / SSRIs",
+        "mechanism": "serotonergic",
+        "clinical_effect": "Lethal serotonin syndrome: multiple confirmed fatalities.",
+        "reference": "doi:10.1111/bcpt.12399"
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "MDMA",
+        "4-MAR"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [
+      {
+        "target": "VMAT2",
+        "concern_level": "high",
+        "clinical_consequence": "Chronic neurotoxicity risk.",
+        "reference": null
+      },
+      {
+        "target": "pulmonary vasculature (aminorex-class)",
+        "concern_level": "high",
+        "clinical_consequence": "Parent aminorex causes pulmonary arterial hypertension (1960s clinical disaster).",
+        "reference": "doi:10.1111/bcpt.12399"
+      }
+    ],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "SNDRA",
+      "fatalities-confirmed",
+      "PAH-risk",
+      "aminorex-class"
+    ],
+    "tags_to_remove": [
+      "tentative"
+    ],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "Human PK"
+    ],
+    "references_consulted": [
+      "doi:10.1016/j.neuropharm.2018.06.025",
+      "doi:10.1111/bcpt.12399"
+    ]
+  },
+  {
+    "name": "Methamnetamine",
+    "aliases_added": [
+      "MNA",
+      "PAL-1046",
+      "N-methyl-PAL-287"
+    ],
+    "iupac_name": "N-methyl-1-(naphthalen-2-yl)propan-2-amine",
+    "smiles": "CC(NC)Cc1ccc2ccccc2c1",
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "naphthyl-entactogens",
+    "pharmacology": {
+      "primary_targets": [
+        "SERT",
+        "DAT",
+        "NET",
+        "5-HT2A"
+      ],
+      "binding": [
+        {
+          "target": "SERT",
+          "ec50_nm": 13,
+          "action": "releasingAgent",
+          "species": "rat",
+          "tissue_or_cell": "rat brain synaptosomes",
+          "reference": "pmid:22271821"
+        },
+        {
+          "target": "DAT",
+          "ec50_nm": null,
+          "action": "releasingAgent",
+          "species": "rat",
+          "tissue_or_cell": "rat brain synaptosomes",
+          "reference": "pmid:33811503"
+        },
+        {
+          "target": "NET",
+          "ec50_nm": 34,
+          "action": "releasingAgent",
+          "species": "rat",
+          "tissue_or_cell": "rat brain synaptosomes",
+          "reference": "pmid:22271821"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Naphthyl ring replacement of phenyl gives a balanced SNDRA with very low nM potency. PAL-287 was investigated as a stimulant-use-disorder treatment because the 5-HT release dampens DA reinforcement. Methamnetamine is the N-methyl analogue.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP",
+        "metabolite_name": "PAL-287",
+        "metabolite_active": true,
+        "reference": null
+      }
+    ],
+    "drug_interactions_pk": [
+      {
+        "with": "MAOIs / SSRIs",
+        "mechanism": "serotonergic",
+        "clinical_effect": "Serotonin syndrome risk.",
+        "reference": null
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "MDMA",
+        "PAL-287"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "SNDRA",
+      "balanced-release"
+    ],
+    "tags_to_remove": [
+      "tentative"
+    ],
+    "confidence": "medium",
+    "data_gaps_remaining": [
+      "Human PK"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "Mexedrone",
+    "aliases_added": [
+      "4-MMeOC",
+      "4-methylmethcathinone β-methoxy"
+    ],
+    "iupac_name": "3-methoxy-2-(methylamino)-1-(4-methylphenyl)propan-1-one",
+    "smiles": "COCC(NC)C(=O)c1ccc(C)cc1",
+    "inchikey": null,
+    "cas": "1607439-32-6",
+    "pubchem_cid": null,
+    "class_context_id": "cathinone-entactogens",
+    "pharmacology": {
+      "primary_targets": [
+        "SERT"
+      ],
+      "binding": [
+        {
+          "target": "SERT",
+          "ec50_nm": null,
+          "action": "releasingAgent",
+          "species": "rat",
+          "tissue_or_cell": "rat brain synaptosomes",
+          "reference": "doi:10.1002/dta.2053"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "β-methoxy modification of mephedrone scaffold collapses transporter activity: only weak SERT release remains, with no DA/NE release. Subjective effects in users are weak compared to mephedrone, consistent with this. Sold as a 'legal' mephedrone replacement; actually weakly active.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "mephedrone"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "weak-SSRA",
+      "cathinone"
+    ],
+    "tags_to_remove": [],
+    "confidence": "medium",
+    "data_gaps_remaining": [
+      "Human PK"
+    ],
+    "references_consulted": [
+      "doi:10.1002/dta.2053"
+    ]
+  },
+  {
+    "name": "5-iai",
+    "aliases_added": [
+      "5-IAI",
+      "5-iodo-2-aminoindane"
+    ],
+    "iupac_name": "5-iodo-2,3-dihydro-1H-inden-2-amine",
+    "smiles": "NC1Cc2cc(I)ccc2C1",
+    "inchikey": null,
+    "cas": "132747-99-6",
+    "pubchem_cid": null,
+    "class_context_id": "aminoindane-entactogens",
+    "pharmacology": {
+      "primary_targets": [
+        "SERT",
+        "NET"
+      ],
+      "binding": [
+        {
+          "target": "SERT",
+          "ic50_nm": null,
+          "action": "releasingAgent",
+          "species": "human",
+          "tissue_or_cell": "HEK293 expressing human SERT",
+          "reference": "pmid:24486525"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Conformationally constrained aminoindane similar to MDAI. Serotonin–norepinephrine–dopamine releasing agent. Lower in-vivo serotonergic neurotoxicity than MDMA in animals.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "MDAI",
+        "MDMA"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "SSRA-selective",
+      "Nichols-compound"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "Specific EC50 values",
+      "Human PK"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "5-apdi",
+    "aliases_added": [
+      "5-APDI",
+      "IAP",
+      "5-(2-aminopropyl)-2,3-dihydro-1H-indene"
+    ],
+    "iupac_name": "1-(2,3-dihydro-1H-inden-5-yl)propan-2-amine",
+    "smiles": "CC(N)Cc1ccc2CCCc2c1",
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "aminoindane-entactogens",
+    "pharmacology": {
+      "primary_targets": [
+        "SERT"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Indane-fused 2-aminopropyl variant. Sparse direct data; presumed SERT-preferring releaser by class analogy.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "MDAI",
+        "5-IAI"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "aminoindane-class"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "Direct pharmacology data"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "5-it",
+    "aliases_added": [
+      "5-IT",
+      "5-API",
+      "5-(2-aminopropyl)indole"
+    ],
+    "iupac_name": "1-(1H-indol-5-yl)propan-2-amine",
+    "smiles": "CC(N)Cc1ccc2[nH]ccc2c1",
+    "inchikey": null,
+    "cas": "3784-30-3",
+    "pubchem_cid": null,
+    "class_context_id": "alpha-methyltryptamine-derivatives",
+    "pharmacology": {
+      "primary_targets": [
+        "MAO-A",
+        "SERT",
+        "DAT",
+        "NET"
+      ],
+      "binding": [
+        {
+          "target": "MAO-A",
+          "ic50_nm": 1600,
+          "action": "enzymeInhibitor",
+          "species": "human",
+          "tissue_or_cell": "recombinant hMAO-A",
+          "reference": "pmid:24115740"
+        },
+        {
+          "target": "SERT",
+          "ec50_nm": null,
+          "action": "releasingAgent",
+          "species": "rat",
+          "reference": null
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Positional isomer of α-methyltryptamine (AMT). Acts as both monoamine releaser AND potent MAO-A inhibitor, so serotonin syndrome is likely at supratherapeutic doses. Self-MAO-inhibition prolongs its own half-life. The combination accounts for the cluster of fatalities reported when 5-IT entered EU markets 2011-2013.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [
+      {
+        "with": "any serotonergic agent or sympathomimetic",
+        "mechanism": "self-MAOI plus releaser: fatal stack",
+        "clinical_effect": "Fatal in combination: four UK deaths reported with 5-IT at 0.4-1.2 mg/L femoral blood, three of them alongside other serotonergic drugs (MDMA, methylone, 6-APB, MDA, BZP) and attributed to the combined 'cocktail effect'.",
+        "reference": "pmid:23861338"
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "AMT"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [
+      {
+        "target": "MAO-A",
+        "concern_level": "high",
+        "clinical_consequence": "Built-in MAO-A inhibition while releasing 5-HT: fatal interaction with own pharmacology and any other serotonergic input.",
+        "reference": "pmid:24115740"
+      }
+    ],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "MAO-A-inhibitor",
+      "fatalities-confirmed",
+      "self-potentiating"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "Specific human PK"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "5-meo-amt",
+    "aliases_added": [
+      "5-MeO-AMT",
+      "α,O-DMS",
+      "Alpha-O"
+    ],
+    "iupac_name": "1-(5-methoxy-1H-indol-3-yl)propan-2-amine",
+    "smiles": "COc1ccc2[nH]cc(CC(C)N)c2c1",
+    "inchikey": "OGNJZVNNKBZFRM-UHFFFAOYSA-N",
+    "cas": "1137-04-8",
+    "pubchem_cid": null,
+    "class_context_id": "alpha-methyltryptamine-derivatives",
+    "pharmacology": {
+      "primary_targets": [
+        "5-HT2A",
+        "SERT",
+        "MAO-A"
+      ],
+      "binding": [
+        {
+          "target": "5-HT2A",
+          "ki_nm": null,
+          "action": "agonist",
+          "intrinsic_activity_pct": null,
+          "species": "rat",
+          "tissue_or_cell": "rat prefrontal cortex (in vivo)",
+          "reference": null
+        },
+        {
+          "target": "SERT",
+          "ec50_nm": 460,
+          "action": "releasingAgent",
+          "species": "rat",
+          "tissue_or_cell": "rat brain synaptosomes",
+          "reference": "pmid:17223101"
+        },
+        {
+          "target": "DAT",
+          "ec50_nm": 1500,
+          "action": "releasingAgent",
+          "species": "rat",
+          "reference": "pmid:17223101"
+        },
+        {
+          "target": "NET",
+          "ec50_nm": 8900,
+          "action": "releasingAgent",
+          "species": "rat",
+          "reference": "pmid:17223101"
+        },
+        {
+          "target": "MAO-A",
+          "ic50_nm": 31000,
+          "action": "enzymeInhibitor",
+          "species": "human",
+          "reference": "pmid:28302559"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Dominant pharmacology is 5-HT2A agonism (psychedelic): the releaser activity is secondary. Shulgin TIHKAL dose 2.5-4.5 mg; duration 12-18 h. NOT an entactogen: this is misclassified.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [
+      {
+        "with": "MAOIs",
+        "mechanism": "serotonergic",
+        "clinical_effect": "Fatal serotonin syndrome: multiple deaths reported in 2003-2004 US cluster.",
+        "reference": null
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "5-MeO-DMT",
+        "AMT"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "5-HT2A-agonist",
+      "psychedelic",
+      "fatalities-reported",
+      "MISCATEGORIZED"
+    ],
+    "tags_to_remove": [
+      "research-chemical"
+    ],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "Human PK"
+    ],
+    "references_consulted": [
+      "doi:10.1016/j.neuropharm.2018.06.020"
+    ]
+  },
+  {
+    "name": "MDOH",
+    "aliases_added": [
+      "N-hydroxy-MDA"
+    ],
+    "iupac_name": "N-hydroxy-1-(1,3-benzodioxol-5-yl)propan-2-amine",
+    "smiles": "CC(NO)Cc1ccc2OCOc2c1",
+    "inchikey": null,
+    "cas": "74698-46-9",
+    "pubchem_cid": null,
+    "class_context_id": "methylenedioxy-entactogens",
+    "pharmacology": {
+      "primary_targets": [
+        "SERT",
+        "NET",
+        "DAT"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "N-hydroxy variant of MDA. The N-OH is metabolically labile and rapidly reduced to MDA in vivo: MDOH effectively acts as a prodrug of MDA. PIHKAL #114; dose 100-160 mg, duration 3-6 h.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "N-hydroxyamine reductase",
+        "metabolite_name": "MDA",
+        "metabolite_active": true,
+        "reference": null
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2D6"
+      ],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "MDA",
+        "MDMA"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "MDA-prodrug",
+      "PIHKAL"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "Direct binding/release data — only PIHKAL human dose-response is published"
+    ],
+    "references_consulted": [
+      "https://erowid.org/library/books_online/pihkal/pihkal114.shtml"
+    ]
+  },
+  {
+    "name": "MDPR",
+    "aliases_added": [
+      "N-propyl-MDA"
+    ],
+    "iupac_name": "N-propyl-1-(1,3-benzodioxol-5-yl)propan-2-amine",
+    "smiles": "CCCNC(C)Cc1ccc2OCOc2c1",
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "methylenedioxy-entactogens",
+    "pharmacology": {
+      "primary_targets": [
+        "SERT",
+        "NET"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "N-propyl extension of MDA scaffold. Per Shulgin SAR: extension beyond N-ethyl progressively kills monoamine release activity at the human transporters. PIHKAL describes weak activity at ~200 mg.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "MDMA",
+        "MDE"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "PIHKAL",
+      "weak-activity"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "Modern transporter assay data"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "MDAL",
+    "aliases_added": [
+      "N-allyl-MDA"
+    ],
+    "iupac_name": "N-(prop-2-en-1-yl)-1-(1,3-benzodioxol-5-yl)propan-2-amine",
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "methylenedioxy-entactogens",
+    "pharmacology": {
+      "primary_targets": [
+        "SERT"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "N-allyl-MDA. PIHKAL compound with sparse direct pharmacology data.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "MDMA"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "PIHKAL"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "Direct pharmacology data"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "3,4-Methylenedioxyamphetamine",
+    "aliases_added": [
+      "MDA"
+    ],
+    "iupac_name": "1-(1,3-benzodioxol-5-yl)propan-2-amine",
+    "smiles": "CC(N)Cc1ccc2OCOc2c1",
+    "inchikey": "NGBBVGZWCFBOGO-UHFFFAOYSA-N",
+    "cas": "4764-17-4",
+    "pubchem_cid": null,
+    "class_context_id": "methylenedioxy-entactogens",
+    "pharmacology": {
+      "primary_targets": [],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Same compound as MDA.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "duplicate-of-MDA"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [],
+    "references_consulted": []
+  },
+  {
+    "name": "MMDA",
+    "aliases_added": [
+      "3-methoxy-4,5-methylenedioxyamphetamine"
+    ],
+    "iupac_name": "1-(7-methoxy-1,3-benzodioxol-5-yl)propan-2-amine",
+    "smiles": "COc1cc(CC(C)N)cc2OCOc12",
+    "inchikey": null,
+    "cas": "13674-05-0",
+    "pubchem_cid": null,
+    "class_context_id": "methylenedioxy-entactogens",
+    "pharmacology": {
+      "primary_targets": [
+        "5-HT2A",
+        "SERT"
+      ],
+      "binding": [
+        {
+          "target": "5-HT2A",
+          "ki_nm": null,
+          "action": "agonist",
+          "species": "rat",
+          "reference": null
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Methoxy substitution on the methylenedioxyamphetamine ring shifts pharmacology from entactogen toward psychedelic: more 5-HT2A agonism, less monoamine release. MMDA is the proposed active metabolite of myristicin (nutmeg).",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [
+      {
+        "with": "MAOIs",
+        "mechanism": "serotonergic",
+        "clinical_effect": "Serotonin syndrome risk.",
+        "reference": null
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "MDA",
+        "psychedelic-class"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "PIHKAL",
+      "5-HT2A-agonist",
+      "myristicin-metabolite"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "Modern receptor-binding data"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "MMDA-2",
+    "aliases_added": [
+      "2-methoxy-4,5-methylenedioxyamphetamine"
+    ],
+    "iupac_name": "1-(6-methoxy-1,3-benzodioxol-5-yl)propan-2-amine",
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "methylenedioxy-entactogens",
+    "pharmacology": {
+      "primary_targets": [
+        "5-HT2A"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "PIHKAL #133. Methoxy position isomer of MMDA. Psychedelic > entactogen.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "MMDA"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "PIHKAL"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "Receptor-binding data"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "MMDA-3a",
+    "aliases_added": [],
+    "iupac_name": "1-(4-methoxy-1,3-benzodioxol-5-yl)propan-2-amine",
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "methylenedioxy-entactogens",
+    "pharmacology": {
+      "primary_targets": [],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "PIHKAL #134. Sparse data.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "PIHKAL"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "All pharmacology"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "MMDA-3b",
+    "aliases_added": [],
+    "iupac_name": "1-(7-methoxy-1,3-benzodioxol-4-yl)propan-2-amine",
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "methylenedioxy-entactogens",
+    "pharmacology": {
+      "primary_targets": [],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "PIHKAL positional isomer. An efficacious serotonin releasing agent with little effect on dopamine, like MMDA.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "PIHKAL"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "All pharmacology"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "DMMDA",
+    "aliases_added": [
+      "2,5-dimethoxy-3,4-methylenedioxyamphetamine"
+    ],
+    "iupac_name": "1-(4,7-dimethoxy-1,3-benzodioxol-5-yl)propan-2-amine",
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "methylenedioxy-entactogens",
+    "pharmacology": {
+      "primary_targets": [
+        "5-HT2A"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "PIHKAL #62. Di-methoxy version of MMDA: pushed further toward psychedelic/2C-x-like profile. Shulgin reported active at 30-75 mg.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "DOI",
+        "2C-x"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "PIHKAL",
+      "psychedelic-leaning"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "Receptor binding"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "DMMDA-2",
+    "aliases_added": [
+      "2,3-dimethoxy-4,5-methylenedioxyamphetamine"
+    ],
+    "iupac_name": "1-(6,7-dimethoxy-1,3-benzodioxol-5-yl)propan-2-amine",
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "methylenedioxy-entactogens",
+    "pharmacology": {
+      "primary_targets": [],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "PIHKAL #63. Positional isomer of DMMDA. Sparse data.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "DMMDA"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "PIHKAL"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "All receptor data"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "2-BR-4,5-MDA",
+    "aliases_added": [
+      "6-Br-MDA",
+      "2-bromo-4,5-methylenedioxyamphetamine"
+    ],
+    "iupac_name": "1-(6-bromo-1,3-benzodioxol-5-yl)propan-2-amine",
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "methylenedioxy-entactogens",
+    "pharmacology": {
+      "primary_targets": [
+        "5-HT2A"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Ortho-bromo MDA: by 2C-B/DOB analogy, 6-bromo substitution markedly increases 5-HT2A binding affinity. Likely shifts pharmacology toward psychedelic. PIHKAL.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "MDA"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "PIHKAL",
+      "psychedelic-leaning"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "Receptor data"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "2-Bromo-4,5-MDMA",
+    "aliases_added": [
+      "6-Br-MDMA",
+      "2-bromo-4,5-methylenedioxymethamphetamine"
+    ],
+    "iupac_name": "N-methyl-1-(6-bromo-1,3-benzodioxol-5-yl)propan-2-amine",
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "methylenedioxy-entactogens",
+    "pharmacology": {
+      "primary_targets": [
+        "5-HT2A"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "N-methyl variant of 2-Br-MDA. Same 5-HT2A-affinity-boosting bromine effect.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "MDMA",
+        "2-Br-MDA"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "psychedelic-leaning"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "All pharmacology"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "2T-MMDA-3a",
+    "aliases_added": [
+      "3,4-methylenedioxy-2-methylthioamphetamine"
+    ],
+    "iupac_name": "1-[4-(methylsulfanyl)-1,3-benzodioxol-5-yl]propan-2-amine",
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "methylenedioxy-entactogens",
+    "pharmacology": {
+      "primary_targets": [],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Thio-methyl variant of MMDA-3a. Shulgin PIHKAL. Sparse direct data.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "PIHKAL"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "All pharmacology"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "4T-MMDA-2",
+    "aliases_added": [
+      "2-methoxy-4,5-methylenethiooxyamphetamine"
+    ],
+    "iupac_name": "1-(5-methoxy-1,3-benzoxathiol-6-yl)propan-2-amine",
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "methylenedioxy-entactogens",
+    "pharmacology": {
+      "primary_targets": [],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Sulfur-bridged ring variant: benzoxathiol replaces methylenedioxy. PIHKAL/SAR exploration; no clinical data.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "PIHKAL"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "All pharmacology"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "METHYL-MMDA-2",
+    "aliases_added": [
+      "MMDMA-2"
+    ],
+    "iupac_name": "1-(6-methoxy-1,3-benzodioxol-5-yl)-N-methylpropan-2-amine",
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "methylenedioxy-entactogens",
+    "pharmacology": {
+      "primary_targets": [],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "N-methyl-MMDA-2. PIHKAL. Sparse data.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "PIHKAL"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "All pharmacology"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "BOH",
+    "aliases_added": [
+      "β-methoxy-3,4-methylenedioxyphenethylamine"
+    ],
+    "iupac_name": "2-(1,3-benzodioxol-5-yl)-2-methoxyethan-1-amine",
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "methylenedioxy-entactogens",
+    "pharmacology": {
+      "primary_targets": [],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "β-methoxy phenethylamine. PIHKAL. Sparse data.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "PIHKAL"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "All pharmacology"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "(RS)-5-methoxy-3,4-methylenedioxymethamphetamine",
+    "aliases_added": [
+      "5-methoxy-MDMA"
+    ],
+    "iupac_name": "N-methyl-1-(7-methoxy-1,3-benzodioxol-5-yl)propan-2-amine",
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "methylenedioxy-entactogens",
+    "pharmacology": {
+      "primary_targets": [],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "5-methoxy-MDMA = N-methylated MMDA. Methoxy adds 5-HT2A affinity at cost of releaser activity.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "MMDA",
+        "MDMA"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "All pharmacology"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "2,3-methylenedioxyamphetamine",
+    "aliases_added": [
+      "2,3-MDA"
+    ],
+    "iupac_name": "1-(1,3-benzodioxol-4-yl)propan-2-amine",
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "methylenedioxy-entactogens",
+    "pharmacology": {
+      "primary_targets": [],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Positional isomer of MDA — the methylenedioxy is on the 2,3 positions rather than 3,4. Much weaker than MDA at both transporters and 5-HT2A; the 3,4-arrangement is the pharmacophore.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "weak-activity"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "Direct binding data"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "2,3-methylenedioxymethamphetamine",
+    "aliases_added": [
+      "2,3-MDMA"
+    ],
+    "iupac_name": "N-methyl-1-(1,3-benzodioxol-4-yl)propan-2-amine",
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "methylenedioxy-entactogens",
+    "pharmacology": {
+      "primary_targets": [],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Positional isomer of MDMA with the methylenedioxy on 2,3 instead of 3,4. Markedly reduced activity vs MDMA.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "weak-activity"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "Direct binding data"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "Myristicin",
+    "aliases_added": [
+      "3-methoxy-4,5-methylenedioxyallylbenzene",
+      "nutmeg principal",
+      "MMDA-precursor"
+    ],
+    "iupac_name": "5-allyl-1-methoxy-2,3-methylenedioxybenzene",
+    "smiles": "COc1cc(CC=C)cc2OCOc12",
+    "inchikey": "BNWJOHGLIBDBOB-UHFFFAOYSA-N",
+    "cas": "607-91-0",
+    "pubchem_cid": null,
+    "class_context_id": "methylenedioxy-entactogens",
+    "pharmacology": {
+      "primary_targets": [
+        "MAO-A (weak)",
+        "5-HT2A (via MMDA metabolite)"
+      ],
+      "binding": [
+        {
+          "target": "MAO-A",
+          "ic50_nm": null,
+          "action": "enzymeInhibitor",
+          "species": "rat",
+          "tissue_or_cell": "rat brain mitochondria",
+          "reference": "doi:10.3390/molecules26195914"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Itself an aromatic ether with no primary amine: not a classical entactogen. Hypothesised to be metabolised in humans to MMDA (3-methoxy-4,5-MDA) via an aminotransferase/CYP-mediated process that adds an amine to the allyl side chain: this proposed amphetamine metabolite would then act on 5-HT2A. The metabolic conversion has been demonstrated in rodent in vitro systems but the in vivo human conversion is debated and quantitatively small. Nutmeg's psychoactivity probably stems from a combination of weak MAO inhibition, slow generation of trace amphetamine metabolites, and CNS effects of other constituents (elemicin, safrole).",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "bioavailability_pct": null,
+          "cmax_ng_per_ml": null,
+          "tmax_min": 300,
+          "half_life_min": null,
+          "dose_in_study_mg": null,
+          "subject_n": null,
+          "subject_demographics": null,
+          "reference": "doi:10.3390/molecules26195914"
+        }
+      ],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP",
+        "metabolite_name": "MMDA (proposed)",
+        "metabolite_active": true,
+        "reference": "doi:10.3390/molecules26195914"
+      }
+    ],
+    "drug_interactions_pk": [
+      {
+        "with": "MAOIs",
+        "mechanism": "weak MAO-A inhibition",
+        "clinical_effect": "Additive risk.",
+        "reference": null
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [],
+      "withdrawal_syndrome": "Hangover-like residual effects 1-2 days.",
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "natural-product",
+      "weak-MAOI",
+      "deliriant",
+      "MMDA-precursor"
+    ],
+    "tags_to_remove": [],
+    "confidence": "medium",
+    "data_gaps_remaining": [
+      "Quantitative human MMDA formation",
+      "Specific metabolic enzymes"
+    ],
+    "references_consulted": [
+      "doi:10.3390/molecules26195914"
+    ]
+  },
+  {
+    "name": "Psilocin",
+    "aliases_added": [
+      "4-OH-DMT",
+      "4-hydroxy-N,N-dimethyltryptamine"
+    ],
+    "iupac_name": "3-[2-(dimethylamino)ethyl]-1H-indol-4-ol",
+    "smiles": "CN(C)CCc1c[nH]c2cccc(O)c12",
+    "inchikey": "SPCIYGNTAMCTRO-UHFFFAOYSA-N",
+    "cas": "520-53-6",
+    "pubchem_cid": null,
+    "class_context_id": "tryptamine-psychedelics",
+    "pharmacology": {
+      "primary_targets": [
+        "5-HT2A",
+        "5-HT2C",
+        "5-HT1A"
+      ],
+      "binding": [
+        {
+          "target": "5-HT2A",
+          "ki_nm": 49,
+          "action": "agonist",
+          "intrinsic_activity_pct": 89,
+          "species": "human",
+          "tissue_or_cell": "HEK293 h5-HT2A",
+          "reference": "pmid:27216487"
+        },
+        {
+          "target": "5-HT2C",
+          "ki_nm": 94.0,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "HEK293 h5-HT2C",
+          "reference": "pmid:27216487"
+        },
+        {
+          "target": "5-HT1A",
+          "ki_nm": 123.0,
+          "action": "agonist",
+          "species": "human",
+          "reference": "pmid:27216487"
+        },
+        {
+          "target": "5-HT1A",
+          "ki_nm": 164,
+          "ec50_nm": null,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "human cloned receptor",
+          "reference": "doi:10.1021/acsptsci.2c00177",
+          "comparable_set": "glatfelter-2022-human-5ht",
+          "confidence": "HIGH"
+        },
+        {
+          "target": "5-HT2A",
+          "ki_nm": 180,
+          "ec50_nm": null,
+          "action": "partialAgonist",
+          "species": "human",
+          "tissue_or_cell": "human cloned receptor",
+          "reference": "doi:10.1021/acsptsci.2c00177",
+          "comparable_set": "glatfelter-2022-human-5ht",
+          "confidence": "HIGH"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "MISCATEGORIZED: Psilocin is the active metabolite of psilocybin and a classical 5-HT2A agonist psychedelic. NOT an entactogen: does not significantly release monoamines. Recategorize as Psychedelic.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "psilocybin",
+        "LSD",
+        "DMT"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "5-HT2A-agonist",
+      "psychedelic",
+      "MISCATEGORIZED"
+    ],
+    "tags_to_remove": [
+      "research-chemical",
+      "tentative"
+    ],
+    "confidence": "high",
+    "data_gaps_remaining": [],
+    "references_consulted": []
+  },
+  {
+    "name": "Ayahuasca",
+    "aliases_added": [
+      "yagé",
+      "pharmahuasca"
+    ],
+    "iupac_name": null,
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "tryptamine-psychedelics",
+    "pharmacology": {
+      "primary_targets": [
+        "MAO-A",
+        "5-HT2A (via DMT)"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "MISCATEGORIZED: Ayahuasca is a brew combining MAOI β-carbolines (harmine, harmaline, THH from Banisteriopsis caapi) with the 5-HT2A agonist DMT (from Psychotria viridis). Acts as a classical psychedelic, not an entactogen. The MAOIs prevent gut MAO from destroying the orally administered DMT.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "DMT",
+        "LSD"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "psychedelic",
+      "MAOI",
+      "MISCATEGORIZED"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [],
+    "references_consulted": []
+  },
+  {
+    "name": "Yopo",
+    "aliases_added": [
+      "Anadenanthera peregrina snuff"
+    ],
+    "iupac_name": null,
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "tryptamine-psychedelics",
+    "pharmacology": {
+      "primary_targets": [
+        "5-HT2A (via bufotenin/DMT)"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "MISCATEGORIZED: Yopo is a snuff prepared from Anadenanthera peregrina seeds — contains bufotenin (5-HO-DMT), DMT, and 5-MeO-DMT. Classical psychedelic, not an entactogen.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "5-MeO-DMT",
+        "DMT"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "psychedelic",
+      "MISCATEGORIZED"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [],
+    "references_consulted": []
+  },
+  {
+    "name": "JWH-367",
+    "aliases_added": [],
+    "iupac_name": "(5-(3-methoxyphenyl)-1-pentyl-1H-pyrrol-3-yl)(naphthalen-1-yl)methanone",
+    "smiles": null,
+    "inchikey": null,
+    "cas": "914458-30-3",
+    "pubchem_cid": null,
+    "class_context_id": "synthetic-cannabinoids",
+    "pharmacology": {
+      "primary_targets": [
+        "CB1",
+        "CB2"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "MISCATEGORIZED: JWH-367 is a JWH-series synthetic cannabinoid (Huffman pyrrole). It is a cannabinoid receptor agonist, not an MDMA-family entactogen. This compound does not belong in this group. The source dataset includes it accidentally.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "JWH-018",
+        "synthetic cannabinoids"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "synthetic-cannabinoid",
+      "MISCATEGORIZED",
+      "wrong-group"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [],
+    "references_consulted": []
+  },
+  {
+    "name": "2c-b-fly-nbome",
+    "aliases_added": [],
+    "iupac_name": null,
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "phenethylamine-psychedelics",
+    "pharmacology": {
+      "primary_targets": [
+        "5-HT2A"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "MISCATEGORIZED: This is a hybrid of the 2C-B-FLY scaffold with an NBOMe N-substitution — a hyper-potent (sub-nM) 5-HT2A agonist psychedelic. Belongs in the NBOMe / phenethylamine-psychedelic group, not entactogens. The NBOMe N-substitution converts the parent into a much more potent and longer-acting 5-HT2A agonist with known fatality risk (vasoconstriction, hyperthermia, seizures).",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "2C-B-FLY",
+        "25I-NBOMe"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "5-HT2A-agonist",
+      "psychedelic",
+      "MISCATEGORIZED",
+      "fatality-risk"
+    ],
+    "tags_to_remove": [],
+    "confidence": "medium",
+    "data_gaps_remaining": [
+      "Direct binding/functional data"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "4-aco-mipt",
+    "aliases_added": [
+      "4-AcO-MiPT",
+      "mipracetin"
+    ],
+    "iupac_name": "3-[2-(methyl(propan-2-yl)amino)ethyl]-1H-indol-4-yl acetate",
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "tryptamine-psychedelics",
+    "pharmacology": {
+      "primary_targets": [
+        "5-HT2A"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "MISCATEGORIZED: 4-acetoxy-N-methyl-N-isopropyltryptamine — a 4-acetoxy psilocin-analogue prodrug for 4-HO-MiPT. Classical 5-HT2A-agonist tryptamine psychedelic, not an entactogen.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "esterases",
+        "metabolite_name": "4-HO-MiPT",
+        "metabolite_active": true,
+        "reference": null
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "psilocin",
+        "4-HO-MiPT"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "5-HT2A-agonist",
+      "psychedelic",
+      "prodrug",
+      "MISCATEGORIZED"
+    ],
+    "tags_to_remove": [],
+    "confidence": "medium",
+    "data_gaps_remaining": [],
+    "references_consulted": []
+  },
+  {
+    "name": "MD-PHP",
+    "aliases_added": [
+      "MDPHP",
+      "3,4-MDPHP",
+      "zombie dust",
+      "monkey dust"
+    ],
+    "iupac_name": "1-(1,3-benzodioxol-5-yl)-2-(pyrrolidin-1-yl)hexan-1-one",
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "pyrovalerone-cathinones",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT",
+        "NET"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "MISCATEGORIZED for this group: MD-PHP is a pyrovalerone-class methylenedioxy cathinone — a pure DAT/NET reuptake inhibitor (NDRI) with NO serotonergic activity. The MDMA/entactogen group is wrong for it. Pharmacologically similar to MDPV: potent stimulant, high abuse potential, NOT empathogenic. Drives the 'zombie' presentations widely reported in UK Stoke 2018+.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "MDPV",
+        "α-PVP"
+      ],
+      "withdrawal_syndrome": "Strong post-stimulant crash, dysphoria, anhedonia.",
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "NDRI",
+      "pyrovalerone-cathinone",
+      "stimulant-not-entactogen"
+    ],
+    "tags_to_remove": [],
+    "confidence": "medium",
+    "data_gaps_remaining": [
+      "Direct EC50/IC50 values"
+    ],
+    "references_consulted": [
+      "doi:10.3390/ph14080732"
+    ]
+  },
+  {
+    "name": "MD-PiHP",
+    "aliases_added": [
+      "MDPiHP"
+    ],
+    "iupac_name": "1-(1,3-benzodioxol-5-yl)-4-methyl-2-(pyrrolidin-1-yl)pentan-1-one",
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "pyrovalerone-cathinones",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT",
+        "NET"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "MISCATEGORIZED: Isohexanophenone pyrrolidinophenone — pyrovalerone class NDRI stimulant, not entactogen. Same notes as MD-PHP.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "MD-PHP",
+        "α-PVP"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "NDRI",
+      "pyrovalerone-cathinone",
+      "stimulant-not-entactogen"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "Direct EC50/IC50 values"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "A-pihp",
+    "aliases_added": [
+      "α-PiHP"
+    ],
+    "iupac_name": "4-methyl-1-phenyl-2-(pyrrolidin-1-yl)pentan-1-one",
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "pyrovalerone-cathinones",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT",
+        "NET"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "MISCATEGORIZED: α-PiHP is a pyrovalerone-class NDRI stimulant cathinone analogous to α-PVP. No serotonergic activity; pure stimulant.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "α-PVP",
+        "MDPV"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "NDRI",
+      "pyrovalerone-cathinone",
+      "stimulant-not-entactogen"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "Direct binding data"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "Mdpa",
+    "aliases_added": [
+      "methylenedioxyphenylacetamide"
+    ],
+    "iupac_name": null,
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "methylenedioxy-entactogens",
+    "pharmacology": {
+      "primary_targets": [],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Methylenedioxyphenylacetamide. Sparse/no published pharmacology. The amide is likely metabolically labile or weakly active; no clear monoamine releaser activity reported.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "All pharmacology"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "Nm-2-ai",
+    "aliases_added": [
+      "N-methyl-2-aminoindane",
+      "NM2AI"
+    ],
+    "iupac_name": "N-methyl-2,3-dihydro-1H-inden-2-amine",
+    "smiles": "CNC1Cc2ccccc2C1",
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "aminoindane-entactogens",
+    "pharmacology": {
+      "primary_targets": [
+        "SERT",
+        "NET"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "N-methyl-2-aminoindane. Without the methylenedioxy ring, much weaker than MDAI. Pure 2-aminoindane scaffold is itself an NRI; N-methylation slightly shifts profile. Limited direct data.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "MDAI",
+        "5-IAI"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "aminoindane-class"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "Direct EC50/IC50"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "Cyclo-methiodrone",
+    "aliases_added": [],
+    "iupac_name": null,
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "cathinone-entactogens",
+    "pharmacology": {
+      "primary_targets": [],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Putative cathinone derivative. No published pharmacology found.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "All pharmacology — no peer-reviewed data found"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "3-meomc",
+    "aliases_added": [
+      "3-methoxymethcathinone"
+    ],
+    "iupac_name": "2-(methylamino)-1-(3-methoxyphenyl)propan-1-one",
+    "smiles": "COc1cccc(C(=O)C(C)NC)c1",
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "cathinone-entactogens",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT",
+        "NET",
+        "SERT"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "3-methoxymethcathinone. Cathinone scaffold. By analogy to other methoxy-cathinones, mixed monoamine uptake inhibitor/releaser, more stimulant than empathogenic.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "methcathinone",
+        "mephedrone"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "cathinone"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "Direct binding/release data"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "4-cbc",
+    "aliases_added": [],
+    "iupac_name": null,
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "cathinone-entactogens",
+    "pharmacology": {
+      "primary_targets": [],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Identification ambiguous — could be 4-chlorobutylcathinone or a cannabichromene confusion. No published pharmacology under this exact name.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "Identification",
+      "All pharmacology"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "4-fpp",
+    "aliases_added": [
+      "4-fluorophenylpiperazine"
+    ],
+    "iupac_name": "1-(4-fluorophenyl)piperazine",
+    "smiles": "Fc1ccc(N2CCNCC2)cc1",
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "piperazine-entactogens",
+    "pharmacology": {
+      "primary_targets": [
+        "5-HT1A",
+        "5-HT2A",
+        "SERT"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "4-Fluorophenylpiperazine. Piperazine class: 5-HT1A and 5-HT2A activity with weak SERT inhibition. Not a true entactogen; more of a fenfluramine-like serotonergic. Recategorize.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "mCPP",
+        "BZP"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "piperazine",
+      "5-HT-agonist"
+    ],
+    "tags_to_remove": [
+      "tentative"
+    ],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "Specific Ki/EC50 values"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "5-meo-dibf",
+    "aliases_added": [],
+    "iupac_name": null,
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "tryptamine-related",
+    "pharmacology": {
+      "primary_targets": [],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "5-methoxy-N,N-diisobutyltryptamine analogue (presumed). Sparse direct data; class would suggest 5-HT2A agonism.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "Identification and pharmacology"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "Dimemebfe",
+    "aliases_added": [
+      "5-MeO-BFE"
+    ],
+    "iupac_name": null,
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "benzofuran-entactogens",
+    "pharmacology": {
+      "primary_targets": [],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "5-Methoxy benzofuran-ethylamine variant. Sparse direct pharmacology. By class, likely 5-HT releaser/5-HT2A agonist hybrid.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "5-APB"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "All pharmacology"
+    ],
+    "references_consulted": []
+  },
+  {
+    "is_class_context": true,
+    "class_context_id": "methylenedioxy-entactogens",
+    "class_name": "Methylenedioxy phenethylamine entactogens (MDxx and SAR-related)",
+    "shared_mechanism": "Substrate-type monoamine releasers at SERT, NET, and DAT. Compound enters the neuron via the same transporter it will then reverse: once inside, it triggers efflux of stored monoamines, with VMAT2 inhibition contributing to cytosolic monoamine availability. The 3,4-methylenedioxy ring is the entactogen signature: it shifts SERT selectivity above DAT (the opposite of methamphetamine). The α-methyl group protects against MAO oxidation, doubling duration vs the deaminated phenethylamines. The N-substituent modulates the DAT:SERT release ratio: N-H (MDA) gives broad release with some 5-HT2A agonism; N-methyl (MDMA) is the prototypical entactogen with strong SERT/NET, modest DAT; N-ethyl (MDE) collapses DA release; N-propyl/N-allyl further reduce all activity. Ring substitution (e.g., 5-methoxy → MMDA, 6-bromo → 2-Br-MDA) shifts pharmacology from releaser toward direct 5-HT2A agonist psychedelic. The class is also defined by potent 5-HT2B agonism (MDA Ki ≈100 nM, MDMA ≈500 nM), responsible for the cardiac valvular fibrosis risk shared by all members at heavy chronic exposure.",
+    "shared_pk_summary": "Oral bioavailability ~70%, Tmax 1.5-2.5 h, half-life 6-10 h for the prototypical MDxx compounds. Metabolism is primarily CYP2D6 (O-demethylenation of the catechol; generating reactive ortho-quinones that mechanism-based-inhibit the enzyme) and CYP2B6 (N-dealkylation). The mechanism-based inhibition of CYP2D6 is the source of MDMA's characteristic nonlinear PK: doubling the dose more than doubles AUC, half-life lengthens at higher doses, and the inhibited CYP2D6 takes ~10 days to recover via de novo protein synthesis. This means CYP2D6 polymorphism has less impact than predicted from first principles, but co-administration of other CYP2D6 substrates is dangerous: repeat-dosing within a week stacks exposure unpredictably regardless of genotype. Major active metabolites are MDA from MDMA (N-demethylation, half-life ~12 h; explains next-day stimulant tail). HMMA via COMT methylation of HHMA is the major urinary metabolite. Phase II glucuronide/sulfate conjugation of HMMA dominates elimination.",
+    "shared_safety": "Acute: serotonin syndrome (with any MAOI / serotonergic agent; absolute contraindication for MAOIs); SIADH-mediated hyponatremia (especially with the polydipsia typical of recreational use; women at higher risk); hyperthermia driven by NE release + skeletal muscle activity + impaired heat dissipation, capable of causing rhabdomyolysis, DIC, multi-organ failure. Cardiovascular: dose-dependent HR and BP increases. Chronic: 5-HT2B-mediated cardiac valvular fibrosis (fenfluramine-class concern); serotonergic axonal pruning at heavy repeated doses (animal evidence robust; human imaging with [11C]-DASB PET shows reduced SERT availability in heavy users with partial recovery on abstinence). Lifetime exposure matters more than single-dose intensity for valve disease and SERT downregulation. Re-dosing within a session is particularly inefficient and increases risk because CYP2D6 is already inhibited and 5-HT pools are depleted: gives more side effects without more euphoria.",
+    "sar_summary": "α-methyl: protects from MAO oxidation, doubles duration relative to phenethylamine. N-substituent: H = MDA (broad release + 5-HT2A agonist character); methyl = MDMA (canonical entactogen, balanced SERT/NET, weaker DA); ethyl = MDE (collapses DA, pure entactogen); larger N-alkyls progressively kill activity. Ring substitution: 3,4-methylenedioxy = entactogen signature (SERT-selective); halogenation (Br, I) on the ring increases 5-HT2A binding (psychedelic shift); methoxy substitution (e.g., MMDA) increases 5-HT2A agonism at the cost of release; benzofuran ring-replacement (5-APB/6-APB) gives single-digit-nM SNDRA potency with high 5-HT2B agonism (more dangerous); 2-aminoindane scaffold (MDAI) constrains geometry for SERT-selectivity (less neurotoxic per Nichols' design but still capable of fatal hyperthermia). β-keto (cathinone) ring shifts toward stimulant character with VMAT2 inactivity (methylone is 4-5× less potent at SERT release than MDMA). Lysine-amide prodrugs (Lys-MDA, Lys-MDMA) extend onset/duration with no intrinsic activity until peptidase cleavage.",
+    "key_references": [
+      "doi:10.1111/j.1476-5381.2012.02145.x",
+      "doi:10.1046/j.1365-2125.2000.00121.x",
+      "doi:10.1016/s0006-2952(00)00284-7",
+      "doi:10.1038/s41386-024-01972-6",
+      "doi:10.1038/s41386-025-02248-3",
+      null,
+      "doi:10.3389/fgene.2012.00235",
+      "doi:10.1177/0269881106065907"
+    ]
+  },
+  {
+    "is_class_context": true,
+    "class_context_id": "benzofuran-entactogens",
+    "class_name": "Benzofuran and dihydrobenzofuran amphetamines (APB/APDB family)",
+    "shared_mechanism": "The benzofuran ring (and its saturated dihydrobenzofuran analogue) replaces the methylenedioxy of MDxx with a furan oxygen, while keeping the α-methyl phenethylamine pharmacophore. The substitution dramatically increases potency at human monoamine transporters: 5-APB and 6-APB are 3-10× more potent than MDA at every transporter (single-digit nM EC50 at rat DAT/NET/SERT). The class-defining liability is potent agonism at 5-HT2B (5-APB EC50 280 nM Emax 61%, 6-APB EC50 140 nM Emax 70%; both full agonists in the nanomolar range), which substantially exceeds MDMA's 5-HT2B affinity. This explains the higher rate of fatal cardiac events seen with APB-class drugs at recreational doses. The 5- and 6-positional isomers differ: 5-APB is more SERT-selective; 6-APB is more potent at DAT. Dihydrobenzofuran (APDB) variants have weaker DAT activity and shift toward NRI/SSRA profile. N-methyl substitution (MAPB) gives MDMA-like profile shifts (less DAT release). N-ethyl (EAPB) collapses DA release further.",
+    "shared_pk_summary": "Longer half-lives than MDMA (8-12 h reported for APBs vs 6-8 h MDMA). Slower onset (~2 h vs ~1 h for MDMA). Hepatic metabolism via CYP2D6 (analogous to MDMA) plus likely furan ring oxidation (epoxide intermediates; potential hepatotoxic mechanism not well-characterised). No controlled human PK studies published.",
+    "shared_safety": "Acute: same serotonin syndrome risks as MDMA but multiplied by higher transporter potency. Multiple fatalities documented in UK 2012-2014 ('benzofury'), prompting UK ban. The potent 5-HT2B agonism makes chronic use highly likely to cause cardiac valvular fibrosis (fenfluramine-class concern, but more potent than fenfluramine on a molar basis). Furan ring metabolism may generate reactive epoxides: hepatotoxicity signal in case reports. Long duration combined with vasoconstriction makes hyperthermia/cardiotoxicity worse than equivalent MDMA dose.",
+    "sar_summary": "Furan O position (5 vs 6) determines DAT:SERT ratio. Dihydro- (saturated) form weakens DAT. Same N-substitution effects as MDxx family: H = APB (SNDRA), methyl = MAPB, ethyl = EAPB. All retain potent 5-HT2B agonism: there is no published structural modification that decouples desirable release activity from this cardiotoxic off-target in this scaffold.",
+    "key_references": [
+      "doi:10.1002/dta.1389"
+    ]
+  },
+  {
+    "is_class_context": true,
+    "class_context_id": "aminoindane-entactogens",
+    "class_name": "2-Aminoindane entactogens (MDAI family)",
+    "shared_mechanism": "The 2-aminoindane scaffold conformationally constrains the phenethylamine into a rigid 'extended' geometry. This geometry is favourable for SERT activity but disfavours DAT: yielding selective serotonin releasers/reuptake inhibitors with minimal dopamine effect. MDAI (5,6-methylenedioxy-2-aminoindane) is the prototype, developed by David Nichols at Purdue as a 'non-neurotoxic MDMA' research tool. SERT IC50 512 nM, DAT IC50 5920 nM (~12-fold SERT-selective) in rat synaptosomes (Johnson et al 1991). The reduced neurotoxicity in animals stems from low DA-mediated oxidative stress; serotonergic axonal pruning is still possible but markedly reduced.",
+    "shared_pk_summary": "Limited published human PK. Onset 1-2 h, duration 4-6 h reported by users. Hepatic metabolism with CYP2D6 contribution presumed.",
+    "shared_safety": "The 'non-neurotoxic' label has been misleading in practice: Corkery 2013 documented fatalities, and Pálenicek 2016 rat LD50 work demonstrated a narrow safety margin with severe hyperthermia. SERT-selective release still produces serotonin syndrome with MAOIs and SSRIs. 5-HT2B agonism (likely retained by class) adds cardiac concern.",
+    "sar_summary": "Aminoindane core (2-aminopropyl built into a cyclopentane ring fused to benzene) gives rigidity. 5,6-methylenedioxy = MDAI; 5-iodo = 5-IAI (similar profile, halogenated); 5-amino (unsubstituted) = 5-APDI = IAP. Without ring substitution, the parent 2-aminoindane is itself a selective NRI used as a research reference. N-methylation reduces serotonergic potency.",
+    "key_references": [
+      "doi:10.1002/hup.2298",
+      "doi:10.1016/j.etap.2016.03.013"
+    ]
+  },
+  {
+    "is_class_context": true,
+    "class_context_id": "aminorex-derivatives",
+    "class_name": "Aminorex derivatives (4-MAR, 4,4'-DMAR family)",
+    "shared_mechanism": "2-amino-oxazoline ring system. Parent aminorex was a 1960s anorectic (withdrawn for pulmonary arterial hypertension). The dimethyl/methyl analogues retain release activity at all three monoamine transporters; 4,4'-DMAR is a single-digit-nM SNDRA (DAT EC50 8.6 nM, SERT 18.5 nM, NET 26.9 nM) and a VMAT2 inhibitor.",
+    "shared_pk_summary": "Limited published human PK.",
+    "shared_safety": "The most dangerous compounds in the entactogen/empathogen-adjacent space by user-fatality ratio. 4,4'-DMAR caused >30 fatal cases in EU 2013-2014 (cluster in Northern Ireland alone: 19 deaths). Mechanism: serotonin syndrome from massive 5-HT release, plus retained aminorex pulmonary toxicity, plus VMAT2-mediated neurotoxicity. Avoid entirely.",
+    "sar_summary": "Methylation at the 4-position of the oxazoline (cis-4-methyl) and on the phenyl ring (4'-methyl) gives 4,4'-DMAR: the most active and most fatal variant. 3,4-DMAR (3'-methyl instead of 4'-methyl) is somewhat less potent.",
+    "key_references": [
+      "doi:10.1016/j.neuropharm.2018.06.025",
+      "doi:10.1111/bcpt.12399"
+    ]
+  },
+  {
+    "is_class_context": true,
+    "class_context_id": "alpha-methyltryptamine-derivatives",
+    "class_name": "α-Methyltryptamine and 5-(2-aminopropyl)indole derivatives",
+    "shared_mechanism": "α-methyl tryptamines combine 5-HT2A agonism (psychedelic) with monoamine releaser activity AND MAO-A inhibition. The MAO-A inhibition is the dangerous feature: it is built into the compound's own pharmacology, so the released 5-HT cannot be metabolised. 5-IT (5-API, the indole positional isomer of AMT) is a particularly potent MAO-A inhibitor. 5-MeO-AMT adds 5-methoxy substitution that boosts 5-HT2A agonism markedly (Shulgin's α,O-DMS), extremely potent at 2.5-5 mg active dose.",
+    "shared_pk_summary": "Very long duration (12-18 h for 5-MeO-AMT) reflecting MAO inhibition prolonging the compound's own half-life.",
+    "shared_safety": "The built-in MAO-A inhibition makes fatal serotonin syndrome likely with any additional serotonergic input. Multiple fatality clusters: 5-MeO-AMT in US 2003-2004, 5-IT in EU 2011-2013 (>20 confirmed deaths). These are tryptamine psychedelics rather than entactogens.",
+    "sar_summary": "Adding 5-methoxy boosts 5-HT2A. Moving the 2-aminopropyl from indole-3 (true tryptamines) to indole-5 (5-IT/5-API) shifts activity from receptor agonism to MAO inhibition.",
+    "key_references": []
+  },
+  {
+    "is_class_context": true,
+    "class_context_id": "cathinone-entactogens",
+    "class_name": "Cathinone-class entactogens (β-keto amphetamines)",
+    "shared_mechanism": "β-keto (cathinone) shifts the amphetamine scaffold toward stimulant character. Methylone (3,4-methylenedioxymethcathinone) is the β-keto MDMA: much weaker SERT release (~5× less than MDMA) but retains stimulant-like DAT activity, no VMAT2 inhibition (lower neurotoxicity). Mephedrone and 4-MEC inherit similar profiles. The cathinone class is generally less SERT-selective than the MDxx amphetamines, more reinforcing, and shorter-acting. β-methoxy modifications (mexedrone) collapse activity.",
+    "shared_pk_summary": "Shorter half-lives than MDxx (mephedrone ~2-3 h). Hepatic metabolism via CYP2D6 (analogous demethylenation). Cathinones generally have lower oral bioavailability than amphetamines.",
+    "shared_safety": "Lower serotonergic neurotoxicity than MDMA at equivalent doses but higher abuse potential due to DAT activity. Cardiotoxicity from sympathomimetic load. Methylone cleared US Phase 1 trials for PTSD: apparently safer subjective profile than MDMA at equivalent serotonergic effect.",
+    "sar_summary": "β-keto = stimulant shift, VMAT2-inactive. N-methyl vs N-ethyl: same dose-shifting as MDxx. Ring substitution: 3,4-methylenedioxy = methylone/butylone family; 4-methyl = mephedrone.",
+    "key_references": [
+      "doi:10.1111/j.1476-5381.2012.02145.x",
+      "doi:10.1002/dta.2053"
+    ]
+  },
+  {
+    "is_class_context": true,
+    "class_context_id": "naphthyl-entactogens",
+    "class_name": "Naphthyl amphetamines (PAL-287 / methamnetamine family)",
+    "shared_mechanism": "Naphthalene ring replacement of phenyl. PAL-287 (naphthylaminopropane) is a balanced SNDRA with single-digit-nM potency at all three monoamine transporters (5-HT 3.4 nM, NE 11.1 nM, DA 12.6 nM): originally developed as a candidate stimulant-use-disorder treatment because the balanced release dampens DA reinforcement. Methamnetamine is the N-methyl analogue (similar profile).",
+    "shared_pk_summary": "Limited human PK.",
+    "shared_safety": "Serotonin syndrome with MAOIs. No published fatalities cluster, but research-chemical exposure is low.",
+    "sar_summary": "Naphthyl ring boosts potency at all transporters. N-methylation and N-ethylation shift the DAT:SERT ratio analogously to phenethylamine families.",
+    "key_references": []
+  },
+  {
+    "is_class_context": true,
+    "class_context_id": "pyrovalerone-cathinones",
+    "class_name": "Pyrovalerone cathinones (MDPV / α-PVP / MD-PHP family) — included by accident",
+    "shared_mechanism": "Pure DAT/NET reuptake inhibitors with NO serotonergic activity. Pyrrolidine-N + extended α-alkyl chain. MDPV is the prototype; α-PVP, MD-PHP, MD-PiHP, α-PiHP all share the same NDRI profile. These are pure stimulants — not entactogens. Their inclusion in this group is a categorisation error.",
+    "shared_pk_summary": "Hepatic CYP2D6/CYP1A2 metabolism. Short half-lives (2-4 h for MDPV).",
+    "shared_safety": "High abuse potential, cardiovascular toxicity, agitation/psychosis (the 'bath salts' presentation). No serotonin syndrome risk because no serotonergic activity. Should be reclassified to a stimulant group.",
+    "sar_summary": "Pyrrolidine N + α-alkyl chain length (propyl/butyl/pentyl/hexyl) tunes DAT potency. β-keto retained. Methylenedioxy ring on phenyl gives MD-PHP/MD-PiHP/MDPV.",
+    "key_references": [
+      "doi:10.3390/ph14080732"
+    ]
+  },
+  {
+    "is_class_context": true,
+    "class_context_id": "tryptamine-psychedelics",
+    "class_name": "Classical tryptamine psychedelics — miscategorized in this group",
+    "shared_mechanism": "5-HT2A agonists. Psilocin (active form of psilocybin), Ayahuasca (DMT + β-carboline MAOIs), Yopo (bufotenin/DMT snuff) all share 5-HT2A-driven psychedelic mechanism. NOT entactogens — they do not release monoamines significantly.",
+    "shared_pk_summary": null,
+    "shared_safety": "Class-typical psychedelic risks (HPPD, psychiatric exacerbation), with MAOI-specific risks for Ayahuasca.",
+    "sar_summary": null,
+    "key_references": []
+  },
+  {
+    "is_class_context": true,
+    "class_context_id": "phenethylamine-psychedelics",
+    "class_name": "Phenethylamine psychedelics — miscategorized (2C-x, NBOMe)",
+    "shared_mechanism": "Direct 5-HT2A agonists, not monoamine releasers. NBOMe N-substitution converts 2C-x parents into hyper-potent (sub-nM) 5-HT2A agonists with serious fatality risk.",
+    "shared_pk_summary": null,
+    "shared_safety": "NBOMe vasoconstriction, hyperthermia, seizures; multiple documented fatalities.",
+    "sar_summary": null,
+    "key_references": []
+  },
+  {
+    "is_class_context": true,
+    "class_context_id": "piperazine-entactogens",
+    "class_name": "Phenylpiperazines (BZP / mCPP / pFPP)",
+    "shared_mechanism": "5-HT1A, 5-HT2A, 5-HT2C agonism plus weak SERT inhibition. Fenfluramine-like serotonergic profile. Not strictly entactogens: produce dysphoric serotonergic effects more than empathy.",
+    "shared_pk_summary": null,
+    "shared_safety": "Headache, nausea, anxiety. mCPP is the active metabolite of trazodone.",
+    "sar_summary": null,
+    "key_references": []
+  },
+  {
+    "is_class_context": true,
+    "class_context_id": "synthetic-cannabinoids",
+    "class_name": "Synthetic cannabinoids — wrong group (JWH-367)",
+    "shared_mechanism": "CB1/CB2 receptor agonists. JWH-367 is a Huffman pyrrole cannabinoid. Has nothing in common with MDMA/entactogens — appears in this group by error.",
+    "shared_pk_summary": null,
+    "shared_safety": null,
+    "sar_summary": null,
+    "key_references": []
+  },
+  {
+    "is_class_context": true,
+    "class_context_id": "tryptamine-related",
+    "class_name": "Miscellaneous tryptamine-related (ambiguous identifications)",
+    "shared_mechanism": "Catch-all for entries with ambiguous identification.",
+    "shared_pk_summary": null,
+    "shared_safety": null,
+    "sar_summary": null,
+    "key_references": []
+  }
+]

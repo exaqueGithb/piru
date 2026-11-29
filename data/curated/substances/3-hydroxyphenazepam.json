@@ -1,0 +1,17 @@
+{
+  "name": "3-Hydroxyphenazepam",
+  "aliases": [],
+  "category": "Benzodiazepine",
+  "defaultRoute": "oral",
+  "effects": [
+    "Active metabolite of phenazepam now sold standalone",
+    "Long half-life with cumulative dosing risk"
+  ],
+  "sources": [
+    "https://psychonautwiki.org/wiki/3-Hydroxyphenazepam"
+  ],
+  "tags": [
+    "designer-benzo",
+    "metabolite-as-drug"
+  ]
+}

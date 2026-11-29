@@ -1,0 +1,65 @@
+{
+  "name": "Lurasidone",
+  "aliases": [
+    "Latuda"
+  ],
+  "category": "Antipsychotic",
+  "defaultRoute": "oral",
+  "routes": [
+    {
+      "route": "oral",
+      "unit": "mg",
+      "duration": {
+        "onset": {
+          "min": 60,
+          "max": 180
+        },
+        "peak": {
+          "min": 60,
+          "max": 180
+        },
+        "offset": {
+          "min": 360,
+          "max": 720
+        },
+        "total": {
+          "min": 720,
+          "max": 1440
+        }
+      }
+    }
+  ],
+  "effects": [
+    "Must be taken with food (≥350 kcal): 3x higher absorption than fasted",
+    "D2, 5HT2A, and 5HT7 antagonism; 5HT1A partial agonism",
+    "Weight-neutral with favorable metabolic profile",
+    "FDA-approved for bipolar depression (with or without mood stabilizer)",
+    "Moderate akathisia and EPS risk",
+    "Minimal QTc prolongation; minimal sedation"
+  ],
+  "halfLifeMinutes": 1080,
+  "halfLifeSource": "pmid:27722855",
+  "halfLifeEvidence": {
+    "quote": "a mean elimination half-life of 18 h",
+    "section": "Abstract",
+    "identity": "title/abstract names the substance ('lurasidone')",
+    "value": "18 h",
+    "accessed": "2026-10-30",
+    "via": "haiku-assisted 2026-10-30"
+  },
+  "sources": [
+    "Latuda (lurasidone hydrochloride) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=afad3051-9df2-4c54-9684-e8262a133af8",
+    "https://en.wikipedia.org/wiki/Lurasidone",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/213046"
+  ],
+  "tags": [
+    "antipsychotic",
+    "atypical-antipsychotic",
+    "D2-antagonist",
+    "5HT2A-antagonist",
+    "5HT7-antagonist",
+    "5HT1A-partial-agonist",
+    "prescription-only",
+    "bipolar-depression"
+  ]
+}

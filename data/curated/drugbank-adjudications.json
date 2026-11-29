@@ -1,0 +1,324 @@
+{
+  "_comment": "Adjudicated outcomes from pipeline/audit/compare_to_drugbank.py, so a settled question stops resurfacing as new work on every run. DrugBank is a verification source only -- nothing here is a DrugBank value. `half_life_divergences` are rows where our value disagrees with DrugBank and OURS was verified against a primary source; the reason states why DrugBank's number differs (usually it describes a metabolite, an effect duration, or an intracellular species rather than parent-drug plasma elimination). `half_life_unresolvable` are substances with no half-life row where no honest single value exists -- non-absorbed agents, botanical mixtures, ester-dependent depots, endogenous compounds, or drugs whose only source could not be read. `enzyme_coverage` and `metabolite_coverage` do the same for the enzyme and metabolite checks — a substance whose missing enzyme or metabolite is genuinely not applicable. Removing an entry puts the substance back on the work-list, which is the correct move when new evidence appears.",
+  "half_life_divergences": [
+    {
+      "substance": "Clotiazepam",
+      "verdict": "piru_correct",
+      "reason": "10.2 h in healthy matched controls after a single 5 mg oral dose (pmid:2872061).",
+      "source": "pmid:2872061"
+    },
+    {
+      "substance": "Famciclovir",
+      "verdict": "piru_correct",
+      "reason": "2.3 h is plasma penciclovir, the active moiety, after oral famciclovir (FDA label); DrugBank's 10 h is the INTRACELLULAR penciclovir triphosphate, a different quantity.",
+      "source": "FDA label for famciclovir tablets, Clinical Pharmacology/Pharmacokinetics"
+    },
+    {
+      "substance": "Hyaluronidase",
+      "verdict": "piru_correct",
+      "reason": "2.1 min is serum clearance after IV administration (pmid:24197934); DrugBank's 24-48 h is the DERMAL EFFECT duration, not elimination.",
+      "source": "pmid:24197934"
+    },
+    {
+      "substance": "Methamphetamine",
+      "verdict": "piru_correct",
+      "reason": "peer-review-primary value ~10 h is what the human PK literature reports; DrugBank's own amphetamine record says 9-11 h for d-amphetamine, so its 4-5 h methamphetamine figure contradicts its own data.",
+      "source": ""
+    },
+    {
+      "substance": "Methylene blue",
+      "verdict": "piru_correct",
+      "reason": "FDA PROVAYBLUE label states ~24 h; DrugBank's 5-6.5 h traces to older secondary sources.",
+      "source": "FDA label for PROVAYBLUE (methylene blue), Clinical Pharmacology"
+    },
+    {
+      "substance": "Phendimetrazine",
+      "verdict": "piru_correct",
+      "reason": "The label states 3.7 h for both formulations, so the existing 4 h is right within rounding; DrugBank's 19-24 h is off roughly six-fold and is directly contradicted by the label.",
+      "source": "FDA label for phendimetrazine tartrate, Clinical Pharmacology"
+    },
+    {
+      "substance": "Phenmetrazine",
+      "verdict": "piru_correct",
+      "reason": "The nearest primary human data is the same authors' controlled self-experiment with the close analogue 3-fluorophenmetrazine, which gave 8.8 h and which they explicitly describe as similar to phenmetrazine; DrugBank's 16-31 h has no traceable support.",
+      "source": "pmid:30784204"
+    },
+    {
+      "substance": "Thioridazine",
+      "verdict": "piru_correct",
+      "reason": "6.8-9.3 h measured across single oral doses in 11 healthy males (pmid:3271648); elimination is non-linear so higher-dose figures run longer.",
+      "source": "pmid:3271648"
+    }
+  ],
+  "half_life_unresolvable": [
+    {
+      "substance": "Azathioprine",
+      "reason": "The DrugBank hint (5 h) traces to the FDA label's decay of total 35S radioactivity, which the label itself disclaims: 'This is not an estimate of the half-life of azathioprine itself, but is the decay rate for all 35S-containing metabolites of the drug.' Azathioprine is a prodrug rapidly cleaved to 6-mercaptopurine, and no human PK study stating a parent-compound terminal half-life could be verified (the only quantitative parent study found was in rhesus monkeys, PMID 43222)."
+    },
+    {
+      "substance": "Benzphetamine",
+      "reason": "The FDA label for benzphetamine hydrochloride states outright under Clinical Pharmacology that \"Pharmacokinetic data in humans are not available\", and a PubMed search for human benzphetamine pharmacokinetics returns only an unrelated famotidine drug-interaction review. No human half-life exists in a readable source."
+    },
+    {
+      "substance": "Clomiphene",
+      "reason": "Isomer-dependent kinetics make a single value misleading: the FDA label and the single-dose PK study in normal volunteers (pmid:3091405, closed access) state no numeric half-life, only that the active zuclomiphene (Z) isomer is eliminated much more slowly than enclomiphene and remains detectable in plasma up to 1 month post-dose."
+    },
+    {
+      "substance": "Cloxazolam",
+      "reason": "No readable source. The only human PK study (Lavene et al., Therapie 1980, pmid:6110252) is in French, has no abstract in PubMed, and papers get returns status closed with no free copy anywhere; cloxazolam has no FDA label (openFDA returns zero records) and no other human PK paper exists in PubMed."
+    },
+    {
+      "substance": "Cyclizine",
+      "reason": "No US FDA label exists (openFDA has zero cyclizine records), and the only verifiable human PK study (PMID 22209223, closed-access) reports in its abstract a median half-life of 13 h with IQR 7-48 h in palliative-care patients on subcutaneous infusion — not healthy adults, and a ~7x spread that would be misleading as a single value."
+    },
+    {
+      "substance": "Estrogens, Conjugated",
+      "reason": "Mixture, not a single parent compound: the Premarin FDA label reports only per-component half-lives (total estrone 26.7 h, total equilin 11.4 h, baseline-adjusted total estrone 14.8-17.5 h depending on dose), so any single number would be misleading; DrugBank's cited PMID 28798519 is paywalled (papers status closed) and its abstract states no value."
+    },
+    {
+      "substance": "Fluocinolone Acetonide",
+      "reason": "No verifiable source states a numeric plasma half-life: the DrugBank-cited paper (PMID 1874579) is closed-access and its abstract reports no numeric value ('no significant difference... with regard to... half-life'); PubMed 'fluocinolone acetonide' PK hits are actually flunisolide studies (MeSH indexing lumps them together); topical/intravitreal products give no quantifiable systemic PK."
+    },
+    {
+      "substance": "Glutethimide",
+      "reason": "No verifiable source. Glutethimide was withdrawn and has no FDA label (openFDA returns zero records); the human PK study (Crow et al., Clin Pharmacol Ther 1977, pmid:902458) is status closed and its abstract states no half-life value, and no other PubMed human study with an accessible half-life exists — PubMed's MeSH mapping mostly returns aminoglutethimide papers, a different drug."
+    },
+    {
+      "substance": "Halobetasol",
+      "reason": "Topical-only corticosteroid marketed as the propionate ester (INN ulobetasol — same compound, so the alias match is correct): FDA labels for the ointment, cream, foam, and Bryhali lotion state no elimination half-life; systemic exposure is barely quantifiable (<6% absorbed, pg/mL plasma levels), so no verifiable parent-compound t½ exists."
+    },
+    {
+      "substance": "Ibandronate",
+      "reason": "A single value would mislead: the FDA label (ibandronate sodium tablets, 12.3) states plasma elimination is multiphasic with redistribution from bone, that 'the observed apparent terminal half-life for ibandronate is generally dependent on the dose studied and on assay sensitivity,' and gives 37 to 157 hours for the 150 mg oral tablet in healthy postmenopausal women — a >4x spread."
+    },
+    {
+      "substance": "Ketazolam",
+      "reason": "No verifiable human PK source: the only PubMed hit on ketazolam pharmacokinetics is a tolerance study with no parent half-life, and it is not FDA-approved so there is no label. The DrugBank hint (26-200 h) spans nearly 8-fold, reflecting that ketazolam acts largely as a prodrug of diazepam/nordazepam whose accumulating active metabolites dominate its kinetics — a single parent value would be misleading."
+    },
+    {
+      "substance": "Methylcellulose",
+      "reason": "Methylcellulose is a non-absorbed bulk-forming agent — it passes through the gut essentially unabsorbed, so there is no systemic terminal elimination half-life to state. Any single number (including the 4-minute hint) would describe something other than elimination of an absorbed parent compound."
+    },
+    {
+      "substance": "Opium",
+      "reason": "Opium is a botanical mixture of alkaloids (morphine, codeine, thebaine, papaverine, noscapine) with individually distinct kinetics, not a single parent compound; a single elimination half-life cannot be assigned to the preparation."
+    },
+    {
+      "substance": "Progesterone",
+      "reason": "Formulation-dependent and endogenous. The oral micronized capsule label -- the dominant US product -- states no elimination half-life at all, giving only Tmax 1.5-2.3 h; the 34.8-55.13 h figure in the MedTAP corpus is Endometrin's, a vaginal insert whose apparent half-life is absorption-rate-limited rather than elimination-limited. Progesterone is also produced endogenously and cycles, so no single terminal half-life represents the app's generic 'Progesterone' entry."
+    },
+    {
+      "substance": "Sebelipase Alfa",
+      "reason": "No source states a value. Sebelipase alfa is a BLA biologic absent from openFDA's drug-label endpoint (zero records for substance, generic name, and brand Kanuma), and the only PubMed PK-tagged trial (Balwani et al., Hepatology 2013, doi 10.1002/hep.26289, read in full) explicitly defers the numbers — \"The pharmacokinetic profile will be reported separately\" — describing only \"the rapid clearance of sebelipase alfa from the circulation following administration (data not shown)\"."
+    },
+    {
+      "substance": "Sennosides",
+      "reason": "DrugBank's cited PMID 25330022 is off-topic (a radioiodinated necrosis-avid tracer study in rats, not sennosides). Sennosides are non-absorbed prodrugs converted by colonic bacteria to rhein-anthrone; systemic species are metabolites, so no verifiable parent-compound plasma half-life exists, and OTC senna labels carry no PK section."
+    },
+    {
+      "substance": "Sibutramine",
+      "reason": "Parent-compound half-life is inconsistently reported and misleading as a single value: the full text of pmid:21209232 measured a control-phase sibutramine t1/2 of 7.8 +/- 5.0 h in 13 healthy subjects while its own introduction cites the conventional 1.1 h figure; sibutramine has no openFDA label (withdrawn 2010) to arbitrate. It is also a prodrug — the pharmacological effect follows the active metabolites M1/M2 (t1/2 roughly 15-19 h in the same study), not the parent."
+    },
+    {
+      "substance": "Sodium",
+      "reason": "The app's substance is the bare electrolyte sodium, but the DrugBank match (DB09154) is sodium citrate — a different substance — and its 18–54 min hint describes citrate disposition. Sodium itself is homeostatically regulated (renal/hormonal), so a single elimination half-life would be misleading."
+    },
+    {
+      "substance": "Spironolactone",
+      "reason": "A prodrug whose effect belongs to its metabolites. The FDA label (12.3, set_id 08738ad4-1607-4d55-af71-6790477353bd) states 'The mean half-life of spironolactone is 1.4 hour' while canrenone, TMS and HTMS are 16.5, 13.8 and 15 hours -- a ~10x gap between the parent's decay and the aldosterone antagonism a user would feel. The 10 minutes carried by the MedTAP corpus is a third value again, matching neither."
+    },
+    {
+      "substance": "Sulfacetamide",
+      "reason": "No verifiable human PK source: sulfacetamide is used topically/ophthalmically, its FDA labels state systemic absorption is uncharacterized and carry no half-life, and the only PubMed PK hit is an Italian mini-pig study (PMID 756268). DrugBank's 7.0-12.8 h hint could not be traced to a readable human source."
+    },
+    {
+      "substance": "Testosterone",
+      "reason": "Formulation/ester-dependent: native testosterone clears in minutes to ~1.7 h, while the injectable esters that dominate actual use (cypionate, enanthate, undecanoate) have apparent half-lives of days to weeks driven by depot absorption, and testosterone is also endogenous — no single terminal half-life honestly represents the app's generic 'Testosterone' entry."
+    },
+    {
+      "substance": "Tetracosactide",
+      "reason": "No verifiable source states a parent-compound half-life: both current FDA cosyntropin labels' Clinical Pharmacology sections contain no pharmacokinetic half-life at all, and no PubMed abstract found states a human plasma half-life for ACTH(1-24), so DrugBank's 15-min hint could not be confirmed against anything actually read."
+    },
+    {
+      "substance": "Thiopental",
+      "reason": "No current US FDA label exists, and the authoritative PK review (Russo & Bressolle, Clin Pharmacokinet 1998, pmid:9739479) states the adult first-order elimination half-life 'ranged from 5 to 22 hours' — a >4x spread that further varies with sex (5.45 h men vs 8.92 h women), age, obesity, and dose (9.7–49.4 h with Michaelis-Menten kinetics at high doses), so any single number would be misleading."
+    },
+    {
+      "substance": "Vitamin A",
+      "reason": "Retinol has no single meaningful elimination half-life: plasma retinol is homeostatically clamped by large hepatic stores, whole-body turnover is measured in months, and the hours-scale figure describes post-dose retinyl-ester clearance instead. The compartments differ by orders of magnitude, so any one number would misrepresent how a dose behaves."
+    }
+  ],
+  "enzyme_coverage": [
+    {
+      "substance": "Hydroxyzine",
+      "reason": "Not a CYP3A4 substrate. Hydroxyzine is an aliphatic alcohol oxidized to cetirizine by NAD-dependent alcohol dehydrogenase — \"the initial aldehyde formation is considered the rate-limiting step in cetirizine production and is suggested to be catalyzed by NAD-dependent alcohol dehydrogenase (ADH)\". The ADH row is present; no grapefruit card should render, because grapefruit does not act on ADH."
+    },
+    {
+      "substance": "Rupatadine",
+      "reason": "The measured enzyme is CYP3A5, not CYP3A4: rupatadine \"is shown as the substrate of CYP3A5 and P-gp\", and plasma concentrations differ by CYP3A5 genotype in 36 healthy volunteers (pmid:26319517). The CYP3A5 row is present. Grapefruit's inhibition is CYP3A4-selective in the gut wall, so the card would overstate an effect that has not been shown for this substrate."
+    },
+    {
+      "substance": "Busulfan",
+      "reason": "Conjugative, not oxidative: \"Busulfan is predominantly metabolized by conjugation with glutathione, both spontaneously and by glutathione S-transferase (GST) catalysis\" (FDA label, Clinical Pharmacology 12.3). The GST row is present; a CYP3A4 grapefruit card would describe a pathway busulfan does not use."
+    },
+    {
+      "substance": "Tianeptine",
+      "reason": "Cleared by beta-oxidation of the C5 side chain rather than by CYP oxidation — the pharmacokinetic study that characterized its metabolite MC5 describes clearance \"mainly via extrarenal route\" with no CYP attribution (Salvadori 1990). The beta-oxidation row is present. This one matters more than the other three: tianeptine is taken recreationally, so a grapefruit warning here would be read and acted on."
+    }
+  ],
+  "metabolite_coverage": [
+    {
+      "substance": "Caffeine",
+      "metabolite": "1,3,7-Trimethyluric acid",
+      "reason": "The C-8 oxidation product: inactive, and a minor fate beside the three N-demethylations that carry ~94% of the dose (79.6% paraxanthine, 10.8% theobromine, 3.7% theophylline; pmid:3756066). Nothing in the app reads it — it is not a substance we carry, it drives no modulator or metabolizer card, and the enzyme rows that do are already present."
+    }
+  ],
+  "metabolizer_coverage": [
+    {
+      "substance": "Vilazodone",
+      "reason": "CYP2D6 is a minor pathway with no reported phenotype effect. The FDA label (dailymed setid 0374fbb1-b0fb-4150-b1e7-92e2b0d32ecf) states that vilazodone is metabolized through CYP and non-CYP pathways and that \"CYP3A4 is primarily responsible for its metabolism among CYP pathways, with minor contributions from CYP2C19 and CYP2D6\"; the label reports no exposure difference by CYP2D6 phenotype, and I found no primary study comparing phenotype groups."
+    },
+    {
+      "substance": "Selegiline",
+      "reason": "CYP2D6 has no established role in selegiline metabolism, so there is no CYP2D6 phenotype effect to describe. The FDA label's clinical pharmacology section names no CYP enzyme at all, and a recombinant-enzyme study concluded that \"In contrast to previous reports, we could not find any role for CYP2D6 in the metabolism of selegiline. The data strongly indicate that the high extent of interindividual variation seen in vivo for selegiline clearance is caused by the metabolism of the compound by the highly polymorphic CYP2B6 and CYP2C19\" (Hidestrand et al., Drug Metab Dispos 2001, pmid:11602525). If Piru later wants a non-CYP2D6 pharmacogenetics row, selegiline is a CYP2B6/CYP2C19 candidate — but the evidence there is in vitro, not a human phenotype-group comparison."
+    },
+    {
+      "substance": "Cariprazine",
+      "reason": "CYP3A4 dominates; the Vraylar label states outright that \"CYP2D6 poor metabolizer status does not have clinically relevant effect on pharmacokinetics of cariprazine, DCAR, or DDCAR\" and that CYP2D6 inhibitors are not expected to influence it either. Nothing changes with phenotype, so there is no row to write. (dailymed setid 4b5f7c65-aa2d-452a-b3db-bc85c06ff12f)"
+    },
+    {
+      "substance": "Olanzapine",
+      "reason": "Primarily UGT and CYP1A2, with CYP2D6 far behind. The DPWG 2024 systematic review (pmid:37002327) concluded there is no CYP2D6 gene-drug interaction: the majority of included studies found no pharmacokinetic differences between CYP2D6 phenotypes, and it names olanzapine as an alternative for patients with CYP2D6 variants."
+    },
+    {
+      "substance": "Quetiapine",
+      "reason": "CYP2D6 contributes only a limited 7-hydroxylation step; the DPWG 2024 review (pmid:37002327) concluded there is no CYP2D6 gene-drug interaction for quetiapine. Note for the lead: the same review does establish a large CYP3A4 effect — dose-corrected serum concentration a factor 3.2 higher in CYP3A4 PMs (*22/*22) and 1.2 in IMs, from one study of 207 NMs / 29 IMs / 2 PMs. That would make a well-sourced row keyed on CYP3A4 rather than CYP2D6; left out here because it is outside the CYP2D6 work-list."
+    },
+    {
+      "substance": "Chlorpromazine",
+      "reason": "CYP2D6 handles part of chlorpromazine's oxidation, but no phenotype-stratified exposure study specific to chlorpromazine supports a stated effect. The nearest source, a review of antipsychotic pharmacogenetics (pmid:10688273), reports only that steady-state concentrations of \"some classical neuroleptics\" track CYP2D6 activity and that the usefulness of phenotype for predicting clinical effects \"must be further explored.\" Writing a row would mean inventing the size and direction of the effect."
+    },
+    {
+      "substance": "Prochlorperazine",
+      "reason": "Directly measured and negative: in 48 cancer patients on oral prochlorperazine, \"The CYP genotypes did not affect the plasma concentrations of prochlorperazine and its metabolites\" (pmid:28853295, CYP2C19/CYP2D6/CYP3A5 genotyped). A CYP2D6*41 family case report of acute dystonia exists (pmid:34407866) but is a single pedigree with no exposure data."
+    },
+    {
+      "substance": "Quinine",
+      "reason": "Quinine's CYP2D6 relevance is on the inhibitor side, not the substrate side — its own clearance runs through CYP3A4 to 3-hydroxyquinine. No phenotype-stratified exposure study establishes that a person's CYP2D6 status changes quinine exposure, so per the batch instruction only the substrate side was considered and there is nothing to record."
+    },
+    {
+      "substance": "Buprenorphine",
+      "reason": "CYP3A4 runs buprenorphine's primary N-dealkylation to norbuprenorphine; in recombinant-enzyme work, of eight CYPs tested (including CYP2D6) only CYP3A4 catalyzed the reaction (pmid:9698298). No published comparison of buprenorphine exposure or effect between CYP2D6 phenotype groups. Piru already carries a buprenorphine pharmacogenetics row naming CYP3A4/5, CYP2C8, OPRM1 and UGT2B7, which are the genes that actually move its exposure."
+    },
+    {
+      "substance": "Loperamide",
+      "reason": "The FDA label puts loperamide N-demethylation on CYP2C8 and CYP3A4, adding that \"CYP2B6 and CYP2D6 appear to play a minor role in loperamide N-demethylation\" (setid 03c907d5-87f8-47a6-9544-5a24f5272739). What governs how much loperamide reaches the brain is P-glycoprotein, not CYP2D6; no PM/UM exposure or response comparison exists to report."
+    },
+    {
+      "substance": "Labetalol",
+      "reason": "Cleared by conjugation, not oxidation — the FDA label states \"The metabolism of labetalol is mainly through conjugation to glucuronide metabolites\" (setid 04f9dcdf-4023-48ee-9e7d-ca9366d9db72). CPIC's 2024 beta-blocker guideline included labetalol in its systematic review and found insufficient evidence for any CYP2D6 recommendation (pmid:38951961)."
+    },
+    {
+      "substance": "Atenolol",
+      "reason": "Atenolol is not meaningfully metabolized at all — the FDA label states \"Unlike propranolol or metoprolol, but like nadolol, atenolol undergoes little or no metabolism by the liver, and the absorbed portion is eliminated primarily by renal excretion\" (setid 09b21985-1818-449d-9b29-98f733cf7b9f). CPIC reviewed atenolol and made no CYP2D6 recommendation; kidney function, not CYP2D6 phenotype, is what changes atenolol exposure."
+    },
+    {
+      "substance": "Loratadine",
+      "reason": "Conversion of loratadine to desloratadine is shared between CYP3A4 and CYP2D6, and no CYP2D6 phenotype group has been shown to differ in loratadine exposure or effect. The one genuine metabolizer phenotype in this drug's story belongs to desloratadine and has no gene attached to it: the FDA desloratadine label reports that ~6% of 3,748 subjects were 'poor metabolizers of desloratadine' with median AUC ~6-fold higher and no safety difference across 94 PMs vs 123 normal metabolizers, while stating 'The enzyme(s) responsible for the formation of 3-hydroxydesloratadine have not been identified.' A pharmacogenetics row needs a gene to key on, and there isn't one."
+    },
+    {
+      "substance": "Azelastine",
+      "reason": "Azelastine N-demethylation is split three ways across CYP1A2, CYP2D6 and CYP3A4 (Nakajima et al., J Pharm Sci 2002, pmid:11948533), which is the classic pattern for a substrate whose phenotype effect is buffered by redundant pathways. No study compares azelastine exposure or effect across CYP2D6 phenotype groups, and the FDA labels for the nasal and ophthalmic products carry no metabolizer-phenotype statement — consistent with their low systemic exposure. Nothing measurable to describe."
+    },
+    {
+      "substance": "Cyclobenzaprine",
+      "reason": "Cyclobenzaprine's characterized oxidative metabolism is CYP3A4 and CYP1A2 — CYP1A2 is the pathway its documented clinical interactions run through — and its FDA labels carry no metabolizer-phenotype statement. There is no published comparison of cyclobenzaprine pharmacokinetics or effect between CYP2D6 phenotype groups, so any row would be an inference about an enzyme that is not even the main route."
+    },
+    {
+      "substance": "Sildenafil",
+      "reason": "Sildenafil's clearance runs through CYP3A4 and CYP2C9, not CYP2D6: the FDA label states 'Sildenafil is cleared predominantly by the CYP3A4 (major route) and CYP2C9 (minor route) hepatic microsomal isoenzymes.' No phenotype-stratified difference in sildenafil exposure or response is established for CYP2D6, CYP2C9 or CYP3A5."
+    },
+    {
+      "substance": "Enclomiphene",
+      "reason": "Enclomiphene has no approved FDA label (openFDA returns no record for it) and no published pharmacokinetic or response comparison across metabolizer phenotype groups for any gene. There is no phenotype effect on record to state."
+    },
+    {
+      "substance": "Acetaminophen",
+      "reason": "Cleared overwhelmingly by glucuronidation and sulfation, with the reactive NAPQI fraction formed mainly by CYP2E1 (with CYP1A2 and CYP3A4). CYP2D6 turnover has been seen in vitro but no study establishes that CYP2D6 phenotype changes acetaminophen exposure or effect in people, so there is no phenotype claim to make."
+    },
+    {
+      "substance": "Cannabis",
+      "reason": "A botanical mixture rather than a single molecule, so a CYP2D6 phenotype claim about 'Cannabis' would be a category error whatever an assay shows about one constituent. The constituent with the clearest oxidative route, THC, is handled by CYP2C9 and CYP3A4, and CYP2C9 phenotype work on THC does not transfer to the plant material as dosed."
+    },
+    {
+      "substance": "CBD",
+      "reason": "The Epidiolex label puts cannabidiol's metabolism on CYP2C19, CYP3A4 and UGT1A7/1A9/2B7, with no CYP2D6 role. Even the CYP2C19 pathway fails to support a phenotype row: strong CYP2C19 inhibition by fluconazole raised CBD AUC by only 22%, which the label calls not clinically meaningful."
+    },
+    {
+      "substance": "Opium",
+      "reason": "A botanical mixture of alkaloids, so a single CYP2D6 phenotype statement about 'Opium' would be a category error. Its dominant active constituent, morphine, is cleared by UGT2B7 glucuronidation rather than CYP2D6; the CYP2D6 activation story belongs to codeine as an isolated drug, and the codeine fraction of opium is small relative to its morphine content."
+    },
+    {
+      "substance": "Ivermectin",
+      "reason": "Cleared by CYP3A4 with no CYP2D6 contribution of consequence. The genetic story cited for ivermectin is ABCB1/P-glycoprotein at the blood-brain barrier, and that is established in MDR1-mutant dogs rather than as a measured human phenotype effect, so there is no human phenotype claim to record."
+    },
+    {
+      "substance": "Dapagliflozin",
+      "reason": "The FDA label states that dapagliflozin's metabolism is primarily mediated by UGT1A9 and that CYP-mediated metabolism is a minor clearance pathway in humans, so no CYP2D6 phenotype effect on exposure exists to describe."
+    },
+    {
+      "substance": "Progesterone",
+      "reason": "Oxidized mainly by CYP3A4 and reduced by 5-alpha- and 5-beta-reductases; CYP2D6 is not an established route. No study reports a progesterone exposure or effect difference across CYP2D6 phenotypes."
+    },
+    {
+      "substance": "Clonidine",
+      "reason": "The FDA label reports that 40–60% of an absorbed oral dose appears unchanged in urine within 24 hours and about 50% is metabolized hepatically, and carries no pharmacogenomics section. CYP2D6 forms 4-hydroxyclonidine in vitro, but with renal excretion carrying half the dose there is no measured phenotype effect on clonidine exposure."
+    },
+    {
+      "substance": "Buspirone",
+      "reason": "The FDA label states buspirone is metabolized primarily by oxidation mediated by CYP3A4, which is also why its exposure moves so sharply with CYP3A4 inhibitors. CYP3A4 is not a phenotype-tested pharmacogene, and no CYP2D6 phenotype effect on buspirone exposure has been measured."
+    },
+    {
+      "substance": "Methadone",
+      "reason": "Already carries the pharmacogenetics that matter for it (CYP2B6 on its existing record); CYP2D6 is not its story. Methadone's phenotype story is CYP2B6, so the CYP2D6 poor/ultrarapid split that governs codeine and tramadol does not carry over here. CYP2B6 slow metabolizers (*6/*6, about 6% of the patients studied) carry roughly 1.8-fold higher trough levels of (S)-methadone — the enantiomer that contributes little of the opioid effect but blocks the cardiac hERG channel about 3."
+    },
+    {
+      "substance": "Tapentadol",
+      "reason": "Already carries the pharmacogenetics that matter for it (CYP2D6 on its existing record); CYP2D6 is not its story. Tapentadol's opioid effect comes from the molecule that was swallowed, so a CYP2D6 phenotype has nothing to switch on or off — unlike codeine and tramadol, which are prodrugs that CYP2D6 has to activate. Only about 2% of a tapentadol dose passes through CYP2D6 at all, and the product is inactive; almost all of the drug is cleared by glucuronidation instead."
+    },
+    {
+      "substance": "Dextropropoxyphene",
+      "reason": "Already carries the pharmacogenetics that matter for it (CYP3A4, CYP2D6 on its existing record); CYP2D6 is not its story. Dextropropoxyphene is cleared by CYP3A4, and a study that dosed CYP2D6 poor and extensive metabolizers directly found the same exposure in both — though with only three people per group, it can only rule out a large effect."
+    },
+    {
+      "substance": "Simvastatin",
+      "reason": "Carries a pharmacogenetics row, for SLCO1B1 — the gene that actually changes this drug for a person. CYP2D6 is a minor in-vitro pathway here, and a CYP2D6 row would displace the real story with a weaker one. The gene that changes simvastatin for a person is SLCO1B1, which encodes OATP1B1, the liver transporter that pulls simvastatin out of the blood and into liver cells.",
+      "source": "pmid:18650507"
+    },
+    {
+      "substance": "Celecoxib",
+      "reason": "Carries a pharmacogenetics row, for CYP2C9 — the gene that actually changes this drug for a person. CYP2D6 is a minor in-vitro pathway here, and a CYP2D6 row would displace the real story with a weaker one. Celecoxib's phenotype story runs through CYP2C9, and the effect is large at the low end: poor metabolizers clear it far more slowly, hold a much longer half-life, and reach several-fold higher plasma levels at the same dose.",
+      "source": "pmid:32189324"
+    },
+    {
+      "substance": "Phenytoin",
+      "reason": "Carries a pharmacogenetics row, for CYP2C9, HLA-B — the gene that actually changes this drug for a person. CYP2D6 is a minor in-vitro pathway here, and a CYP2D6 row would displace the real story with a weaker one. Phenytoin's genetics split across two genes doing two different things: CYP2C9 governs how fast it is cleared, and HLA-B governs the risk of a severe skin reaction.",
+      "source": "pmid:32779747"
+    },
+    {
+      "substance": "Nicotine",
+      "reason": "Carries a pharmacogenetics row, for CYP2A6 — the gene that actually changes this drug for a person. CYP2D6 is a minor in-vitro pathway here, and a CYP2D6 row would displace the real story with a weaker one. Nicotine's clearance is set by the highly polymorphic CYP2A6 enzyme.",
+      "source": "pmid:29194389"
+    },
+    {
+      "substance": "Caffeine",
+      "reason": "Carries a pharmacogenetics row, for CYP1A2 — the gene that actually changes this drug for a person. CYP2D6 is a minor in-vitro pathway here, and a CYP2D6 row would displace the real story with a weaker one. Caffeine is cleared almost entirely by CYP1A2, whose common intron-1 variant rs762551 (CYP1A2*1F) behaves as an inducibility genotype rather than a fixed fast/slow switch — it separates metabolic rates only where CYP1A2 is being induced.",
+      "source": "pmid:10233211"
+    },
+    {
+      "substance": "Benzocaine",
+      "reason": "Carries a pharmacogenetics row, for G6PD — the gene that actually changes this drug for a person. CYP2D6 is a minor in-vitro pathway here, and a CYP2D6 row would displace the real story with a weaker one. Benzocaine's genetic story is about susceptibility to its known adverse effect — methemoglobinemia, in which the blood carries less oxygen — rather than about how fast it is cleared.",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9777acbb-8166-4734-9932-dc66b05bfcb5"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Etizolam",
+  "aliases": [
+    "Etilaam",
+    "Etizest",
+    "Etizex"
+  ],
+  "category": "Benzodiazepine",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Thienodiazepine — bioisostere of benzodiazepines",
+    "Approved in Japan, Italy, India for anxiety/sleep",
+    "Rapid tolerance — schedule with breaks",
+    "Lower euphoria than triazolams, similar dependence liability"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Etizolam"
+  ],
+  "tags": [
+    "designer-benzo",
+    "thienodiazepine",
+    "prescription-some-countries"
+  ]
+}

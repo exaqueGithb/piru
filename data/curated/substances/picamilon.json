@@ -1,0 +1,26 @@
+{
+  "name": "Picamilon",
+  "aliases": [
+    "N-Nicotinoyl-GABA",
+    "Pikamilon",
+    "Pycamilon",
+    "N-nicotinoyl-γ-aminobutyric acid"
+  ],
+  "category": "Nootropic",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "GABA-niacin conjugate — crosses BBB and hydrolyses to GABA + niacin",
+    "Cerebral vasodilation",
+    "Anxiolytic without sedation",
+    "FDA-rejected as dietary supplement"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Picamilon"
+  ],
+  "tags": [
+    "nootropic",
+    "GABAergic",
+    "vasodilator"
+  ]
+}

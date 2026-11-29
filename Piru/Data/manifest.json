@@ -1,0 +1,102 @@
+{
+  "content_version": "2026-11-29.0",
+  "generated_at": "2026-11-29T00:00:25.259886+00:00",
+  "generator_version": "pipeline/build/sqlite.py",
+  "schema_version": 6,
+  "sources": {
+    "benzos-cited": {
+      "bindings": 0,
+      "categories": 0,
+      "dose_ranges": 0
+    },
+    "dailymed": {
+      "bindings": 0,
+      "categories": 0,
+      "dose_ranges": 0
+    },
+    "dea-orange-book": {
+      "bindings": 0,
+      "categories": 0,
+      "dose_ranges": 0
+    },
+    "dosewiki": {
+      "bindings": 12,
+      "categories": 0,
+      "dose_ranges": 292
+    },
+    "drug.community": {
+      "bindings": 0,
+      "categories": 0,
+      "dose_ranges": 826
+    },
+    "erowid-pihkal": {
+      "bindings": 0,
+      "categories": 168,
+      "dose_ranges": 93
+    },
+    "erowid-tihkal": {
+      "bindings": 0,
+      "categories": 47,
+      "dose_ranges": 37
+    },
+    "freeodwiki": {
+      "bindings": 0,
+      "categories": 45,
+      "dose_ranges": 378
+    },
+    "medtap": {
+      "bindings": 0,
+      "categories": 0,
+      "dose_ranges": 0
+    },
+    "nps-datahub": {
+      "bindings": 0,
+      "categories": 0,
+      "dose_ranges": 0
+    },
+    "pdsp": {
+      "bindings": 0,
+      "categories": 0,
+      "dose_ranges": 0
+    },
+    "peer-review-primary": {
+      "bindings": 1013,
+      "categories": 0,
+      "dose_ranges": 0
+    },
+    "piru-curated": {
+      "bindings": 459,
+      "categories": 656,
+      "dose_ranges": 157
+    },
+    "psychonautwiki": {
+      "bindings": 0,
+      "categories": 63,
+      "dose_ranges": 376
+    },
+    "pubchem": {
+      "bindings": 0,
+      "categories": 0,
+      "dose_ranges": 0
+    },
+    "pyrls": {
+      "bindings": 0,
+      "categories": 99,
+      "dose_ranges": 0
+    },
+    "tripsit": {
+      "bindings": 0,
+      "categories": 410,
+      "dose_ranges": 573
+    },
+    "wikidata": {
+      "bindings": 0,
+      "categories": 95,
+      "dose_ranges": 0
+    }
+  },
+  "sqlite_path": "piru-substances.sqlite",
+  "sqlite_sha256": "f4740ce7cc8a7f759ed9860b95c3a2f2d48d984c9895a1f3082dbd516715b29e",
+  "sqlite_size_bytes": 21692416,
+  "substance_count": 1680
+}

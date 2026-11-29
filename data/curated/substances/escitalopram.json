@@ -1,0 +1,31 @@
+{
+  "name": "Escitalopram",
+  "aliases": [
+    "Lexapro",
+    "Cipralex"
+  ],
+  "category": "Antidepressant",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Reduces depressive and anxious symptoms over 2–6 weeks",
+    "Generally well tolerated — one of the cleanest SSRI profiles",
+    "Nausea, headache, insomnia in early treatment",
+    "Sexual dysfunction",
+    "QTc prolongation at high doses — ECG monitoring recommended above 20 mg",
+    "Discontinuation syndrome on abrupt stop"
+  ],
+  "halfLifeMinutes": 1800,
+  "sources": [
+    "Lexapro (escitalopram) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13bb8267-1cab-43e5-acae-55a4d957630a",
+    "https://en.wikipedia.org/wiki/Escitalopram",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/146570"
+  ],
+  "tags": [
+    "antidepressant",
+    "SSRI",
+    "prescription-only",
+    "serotonin-syndrome-risk",
+    "QTc-prolongation-risk"
+  ]
+}

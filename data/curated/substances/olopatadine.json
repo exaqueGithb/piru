@@ -1,0 +1,34 @@
+{
+  "name": "Olopatadine",
+  "aliases": [
+    "Patanol",
+    "Pataday",
+    "Pazeo"
+  ],
+  "category": "Antihistamine",
+  "defaultRoute": "ophthalmic",
+  "routes": [],
+  "effects": [
+    "Allergic conjunctivitis relief",
+    "Mast cell stabilization",
+    "H1 antagonism — selectively topical",
+    "Minimal systemic absorption",
+    "Intranasal form for allergic rhinitis"
+  ],
+  "halfLifeMinutes": 183,
+  "sources": [
+    "https://www.accessdata.fda.gov/drugsatfda_docs/label/2004/021521s004lbl.pdf",
+    "https://en.wikipedia.org/wiki/Olopatadine",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/152165"
+  ],
+  "tags": [
+    "antihistamine",
+    "H1-antagonist",
+    "second-gen-antihistamine",
+    "non-sedating",
+    "mast-cell-stabilizer",
+    "ophthalmic",
+    "nasal",
+    "prescription-only"
+  ]
+}

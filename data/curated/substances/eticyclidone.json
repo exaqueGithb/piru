@@ -1,0 +1,27 @@
+{
+  "name": "Eticyclidone",
+  "aliases": [
+    "O-PCE",
+    "2'-Oxo-PCE",
+    "N-Ethyldeschloroketamine"
+  ],
+  "category": "Dissociative",
+  "defaultRoute": "insufflation",
+  "routes": [],
+  "effects": [
+    "More potent than ketamine — start low",
+    "Stimulating dissociative",
+    "Chronic use linked to ulcerative cystitis (extrapolated from ketamine)",
+    "Compulsive redose risk reported"
+  ],
+  "sources": [
+    "https://psychonautwiki.org/wiki/O-PCE",
+    "https://en.wikipedia.org/wiki/Eticyclidone"
+  ],
+  "tags": [
+    "arylcyclohexylamine",
+    "NMDA-antagonist",
+    "research-chemical",
+    "designer-dissociative"
+  ]
+}

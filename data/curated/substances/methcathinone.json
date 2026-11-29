@@ -1,0 +1,24 @@
+{
+  "name": "Methcathinone",
+  "aliases": [
+    "Ephedrone",
+    "Cat",
+    "Jeff"
+  ],
+  "category": "Stimulant",
+  "defaultRoute": "insufflation",
+  "routes": [],
+  "effects": [
+    "Methamphetamine-like cathinone",
+    "Russian preparations linked to manganese-induced parkinsonism (when reduced with permanganate)",
+    "Cardiovascular strain at high doses",
+    "Highly addictive"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Methcathinone"
+  ],
+  "tags": [
+    "cathinone",
+    "US-Schedule-I"
+  ]
+}

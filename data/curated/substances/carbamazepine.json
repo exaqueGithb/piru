@@ -1,0 +1,43 @@
+{
+  "name": "Carbamazepine",
+  "aliases": [
+    "Tegretol",
+    "Carbatrol",
+    "Equetro",
+    "Epitol"
+  ],
+  "category": "Anticonvulsant",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Sodium channel blocker — reduces neuronal firing",
+    "Mood stabilizer, anticonvulsant, trigeminal neuralgia",
+    "Sedation, ataxia, diplopia, cognitive blunting",
+    "Strong CYP450 inducer — major drug interactions",
+    "Rare but life-threatening Stevens-Johnson syndrome (especially HLA-B*1502 carriers)",
+    "Aplastic anemia and agranulocytosis risk — blood monitoring required"
+  ],
+  "halfLifeMinutesMin": 960,
+  "halfLifeMinutesMax": 1440,
+  "halfLifeSource": "Wikipedia: Carbamazepine (revision 1369634918); https://en.wikipedia.org/w/index.php?title=Carbamazepine&oldid=1369634918",
+  "halfLifeEvidence": {
+    "quote": "Elimination half-life 36 hours (single dose), 16–24 hours (repeated dosing)",
+    "section": "Infobox",
+    "identity": "the source is about this substance",
+    "value": "16-24 hours (repeated dosing)",
+    "note": "The 36-hour figure is a single dose; anyone taking carbamazepine is on repeated dosing, which is the range stored.",
+    "accessed": "2026-10-31",
+    "via": "hand"
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Carbamazepine",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/2554"
+  ],
+  "tags": [
+    "anticonvulsant",
+    "mood-stabilizer",
+    "sodium-channel-blocker",
+    "narrow-therapeutic-index",
+    "prescription-only"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "Fasoracetam",
+  "aliases": [
+    "NS-105",
+    "LAM-105"
+  ],
+  "category": "Nootropic",
+  "defaultRoute": "oral",
+  "routes": [
+    {
+      "route": "oral",
+      "unit": "mg",
+      "duration": {
+        "peak": {
+          "min": 60,
+          "max": 180
+        },
+        "offset": {
+          "min": 120,
+          "max": 240
+        }
+      }
+    }
+  ],
+  "effects": [
+    "mGluR upregulator and GABA-B agonist",
+    "Trialled for ADHD with mGluR mutations",
+    "Anxiolytic in rodent models"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Fasoracetam",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/189158"
+  ],
+  "tags": [
+    "racetam",
+    "nootropic",
+    "GABA-B-agonist",
+    "mGluR-modulator"
+  ]
+}

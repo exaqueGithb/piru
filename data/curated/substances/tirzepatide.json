@@ -1,0 +1,123 @@
+{
+  "name": "Tirzepatide",
+  "aliases": [
+    "Mounjaro",
+    "Zepbound"
+  ],
+  "category": "Peptide",
+  "defaultRoute": "subcutaneous",
+  "routes": [
+    {
+      "route": "subcutaneous",
+      "unit": "mg",
+      "doses": {
+        "threshold": 2.5,
+        "light": {
+          "lower": 2.5,
+          "upper": 5.0
+        },
+        "common": {
+          "lower": 5.0,
+          "upper": 10.0
+        },
+        "strong": {
+          "lower": 10.0,
+          "upper": 15.0
+        },
+        "heavy": 15.0
+      },
+      "durationOfAction": {
+        "min": 7,
+        "max": 10,
+        "unit": "days"
+      }
+    },
+    {
+      "route": "subcutaneous",
+      "unit": "mg",
+      "doses": {},
+      "protocolDosing": {
+        "lowAmount": 2.5,
+        "highAmount": 15,
+        "frequency": "once weekly",
+        "titration": [
+          {
+            "amount": 2.5,
+            "label": "weeks 1-4"
+          },
+          {
+            "amount": 5.0,
+            "label": "weeks 5-8"
+          },
+          {
+            "amount": 7.5,
+            "label": "step up"
+          },
+          {
+            "amount": 10.0,
+            "label": "step up"
+          },
+          {
+            "amount": 12.5,
+            "label": "step up"
+          },
+          {
+            "amount": 15.0,
+            "label": "maximum"
+          }
+        ],
+        "notes": "Mounjaro/Zepbound; dual GIP+GLP-1 agonist; prefilled pen/vial, refrigerate; t½ ~5 days"
+      },
+      "durationOfAction": {
+        "min": 7,
+        "max": 10,
+        "unit": "days"
+      }
+    }
+  ],
+  "effects": [
+    "Dual GLP-1 and GIP receptor agonist — synergistic appetite suppression",
+    "Superior weight loss vs. semaglutide in head-to-head trials (SURPASS-CVOT): ~22% body weight at 15 mg",
+    "Lowers HbA1c; approved for T2DM (Mounjaro) and obesity (Zepbound)",
+    "Nausea, vomiting, diarrhea, constipation — titrate over 20 weeks",
+    "Risk of pancreatitis; gallbladder disease; thyroid C-cell tumors (rodent data)",
+    "Hypoglycemia risk when combined with insulin or sulfonylureas"
+  ],
+  "halfLifeMinutes": 7200,
+  "halfLifeSource": "DailyMed: Mounjaro (tirzepatide) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d2d7da5d-ad07-4228-955f-cf7e355c8cc0",
+  "halfLifeEvidence": {
+    "quote": "with an elimination half-life of approximately 5 days",
+    "section": "Label",
+    "identity": "active ingredient names 'Tirzepatide' as whole words",
+    "value": "5 days",
+    "accessed": "2026-10-30",
+    "via": "haiku-assisted 2026-10-30"
+  },
+  "sources": [
+    "Mounjaro (tirzepatide) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d2d7da5d-ad07-4228-955f-cf7e355c8cc0",
+    "https://en.wikipedia.org/wiki/Tirzepatide",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/2723949"
+  ],
+  "tags": [
+    "peptide",
+    "GLP-1-agonist",
+    "GIP-agonist",
+    "prescription-only",
+    "anti-obesity",
+    "anti-diabetic",
+    "weight-loss"
+  ],
+  "molarMass": 4813.5,
+  "peptideProfile": {
+    "sequence": "39-aa synthetic GIP-based backbone with Aib2/Aib13, Lys20 acylated with C20 diacid via γGlu/2×AEEA, C-terminal amide",
+    "suppliedForm": "solution",
+    "typicalVialMg": null,
+    "reconstitutionSolvent": null,
+    "storage": {
+      "temperature": "refrigerate",
+      "lightSensitive": true,
+      "reconstitutedStabilityDays": null
+    },
+    "iuPerMg": null
+  }
+}

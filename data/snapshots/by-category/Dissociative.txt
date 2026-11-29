@@ -1,0 +1,156 @@
+# Dissociative — 54 substances (sorted by popularity)
+# fields: NAME [display] {aliases} <display_class> dose | #tags | also-categorized
+
+  Ketamine  <recreational>  — insufflation mg: common 56-84, heavy 140
+      aka: 2-CL-2'-oxo-PCM|2-CXM|Arketamine|Cat Tranquilizer|Cat Valium|Esketamine|JNJ-54135419|Jet|K|Ket|Ketalar|Ketanest|Ketanest S|Ketaset|Kit Kat|Kitty|K他命|K粉|PCN-101|Purple|S-(-)-ketamine|Special K|Spravato|Vitamin K|arketamine / R-ketamine|esketamine / S-ketamine|horse tranquilizer|kittens|racemic ketamine|wonk|克他命|喵喵|嗨药|氯胺酮|维生素K|茄
+      #CYP2B6-substrate  #CYP3A4-substrate  #FDA-approved-TRD  #FDA-approved-anesthetic  #HCN1-inhibitor  #NMDA-antagonist  #US-Schedule-III  #antidepressant  #arylcyclohexylamine  #common  #habit-forming  #investigational
+  Nitrous  <recreational>  — inhalation g: common 8-16, heavy 40
+      aka: Hippy Crack|Laughing Gas|N2O|NOS|Nangs|Nitro|Nitrous Oxide|dinitrogen monoxide|laughing_gas|n20|一氧化二氮|氧化亚氮|氧化亞氮|笑气|笑氣
+      #B12-inactivation-neurotoxin  #Olney-lesion-positive-at-high-doses  #common  #endogenous-opioid-releaser  #fastest-onset-dissociative  #habit-forming
+  Dextromethorphan  <recreational>  — oral mg/kg: common 2.5-7.5, heavy 15
+      aka: Abatuss Dmx|CCC / Triple C|Coricidin/CCC|Cough Control|Cough Dm|DM|DMO|DXM|Delsym|Dex|DexAlone|Dextromethorphan Polistirex Extended Release|Dextromethorphan polistirex|Healthy Accents Night Time Cough|Leader Childrens Cough Dm|Non-drowsy Formula Wal-tussin|Q Tapp Cold And Cough|Robitussin|Robo|Robotripping|Scot-tussin Diabetes Cough Formula With Dm|Silphen Dm Cough|Topcare Cough Dm|Tussin|Tussin 12 Hr|Tussin Dm Cough|brompheniramine/dextromethorphan/pseudoephedrine|brompheniramine/pseudoephedrine/dextromethorphan|dexchlorpheniramine/dextromethorphan/pseudoephedrine|dextromethorphan/doxylamine|dextromethorphan/promethazine|robotussin|syrup|右美沙芬
+      #CYP2D6-substrate  #SERT-inhibitor  #bromide-load-risk-chronic  #class:substituted morphinans  #hERG-moderate  #habit-forming  #serotonin-syndrome-risk-with-MAOI-SSRI  #sigma-1-agonist
+  DXM Polistirex  <recreational>  — oral mg (DXM base equivalent): common 150-360, heavy 720
+      aka: DXM Poli|DXM extended-release|DXM polistirex ER|Delsym|Dextromethorphan polistirex
+      #ion-exchange-resin
+  Memantine  <recreational>  — oral mg: common 20-40, heavy 40
+      aka: Akatinol|Axura|D-145|DRG-0267|Ebixa|Memantina|Memantinum|Memaxa|Namenda|Namenda XR|Namzaric|Namzaric (with donepezil|both extended-release)|美金刚
+      #NMDA-antagonist  #class:Adamantane derivative  #class:adamantanes  #extrasynaptic-selective  #fast-off-rate-NMDA-blocker  #minimal-CYP-DDI  #nootropic  #prescription-only  #renal-clearance-dominant  #tentative
+  Methoxetamine  <recreational>  — insufflation mg: common 25-50, heavy 100
+      aka: 3-MeO-2'-oxo-PCE|3-MeO-2'oxo-PCE|3-MeO-2-oxo-PCE|KMAX|M-ket|MXE|Mexxy|Special
+      #NMDA-antagonist  #SERT-inhibitor  #arylcyclohexylamine  #designer-dissociative  #fatalities-reported  #habit-forming  #long-duration-dissociative  #research-chemical
+  2-Fluorodeschloroketamine  [2-FDCK]  <recreational>  — insufflation mg: common 45-100, heavy 175
+      aka: 2-F-DCK|2-FDCK|2-FL-2'-oxo-PCM|2-FL-2'-氧代-PCM|2f-DCK|2f-KET|2f-ketamine|2fdck|2fket|Fluoroketamine
+      #NMDA-antagonist  #arylcyclohexylamine  #designer-dissociative  #fatalities-reported  #habit-forming  #research-chemical  #tentative
+  Dizocilpine  <recreational>  — insufflation mg: common 0.25-0.8, heavy 1.5
+      aka: CID 180081|MK-801|mk801
+      #Olney-lesion-positive  #habit-forming  #high-affinity-NMDA-blocker  #research-chemical  #research-tool-only  #tentative  #trapping-blocker
+  Tiletamine  <recreational>  — insufflation mg: common 7-20, heavy 35
+      aka: CI-634|Telazol|Telazol component|Tiletaminum|Zoletil
+      #NMDA-antagonist  #arylcyclohexylamine  #habit-forming  #no-human-data  #research-chemical  #tentative  #veterinary-only
+  3-MeO-PCP  <recreational>  — inhalation mg: common 10-20, heavy 25
+      aka: 3-MeO|3-MeO PCP|3-Methoxyphencyclidine|3-OMe-PCP|3-甲氧基苯环己哌啶|3meopcp
+      #NMDA-antagonist  #PCP-analog  #SERT-inhibitor  #agitation-risk  #arylcyclohexylamine  #designer-dissociative  #fatal-overdose-narrow-window  #fatalities-reported  #habit-forming  #psychosis-inducing  #research-chemical  #sigma-1
+  Norketamine  <recreational>
+      aka: DMK|N-Desmethylketamine
+      #NMDA-antagonist  #active-metabolite  #arylcyclohexylamine  #metabolite  #no-human-data
+  DMXE  <recreational>  — insufflation mg: common 30-60, heavy 120
+      aka: 3-Me-2'-oxo-PCE|3D-MXE|Deoxymethoxetamine|Warm-K|脱氧甲氧基氯胺酮
+      #NMDA-antagonist  #arylcyclohexylamine  #designer-dissociative  #research-chemical
+  3-HO-PCP  <recreational>  — insufflation mg: common 4-6, heavy 8
+      aka: 3-HOP|3-HOPCP|3-Hydroxy-PCP|3-Hydroxyphencyclidine|3-OH-PCP|3hopcp|Hydroxyphencyclidine
+      #MOR-agonist  #NMDA-antagonist  #PCP-analog  #arylcyclohexylamine  #habit-forming  #naloxone-responsive-respiratory-depression  #no-human-data  #research-chemical  #sigma-1  #sigma-1-agonist  #tentative
+  O-pce  <recreational>  — insufflation mg: common 6-12, heavy 20
+      aka: 2'-oxo-PCE|2'-氧代-PCE|2-DCNEK|2-oxo-PCE|Eticyclidone|N-Ethyldeschloroketamine|OPCE|eticyclidon|乙环利定
+      #NMDA-antagonist  #arylcyclohexylamine  #designer-dissociative  #habit-forming  #research-chemical  #tentative
+  Deschloroketamine  <recreational>  — inhalation mg: common 10-20, heavy 40
+      aka: 2'-oxo-PCM|2-oxo-PCM|DCK|DXE|O-PCM|opcm
+      #NMDA-antagonist  #arylcyclohexylamine  #designer-dissociative  #habit-forming  #longer-duration-than-ketamine  #research-chemical  #tentative
+  3-MeO-PCE  <recreational>  — insufflation mg: common 6-12, heavy 20
+      aka: 3-MeO-Eticyclidine|3-Methoxy-eticyclidine|3-Methoxyeticyclidine|3meopce|Methoxieticyclidine|Methoxyeticyclidine|methoxyieticyclidine
+      #NMDA-antagonist  #PCP-analog  #agitation-risk  #arylcyclohexylamine  #designer-dissociative  #habit-forming  #research-chemical  #tentative  #σ1-active
+  Diphenidine  <recreational>  — inhalation mg: common 20-40, heavy 55
+      aka: 1,2-DEP|DEP|DND|DPD|DPH
+      #NMDA-antagonist  #PCP-like-affinity  #class:Diarylethylamine dissociative  #class:diarylethylamines  #diarylethylamine  #habit-forming  #high-affinity-NMDA-blocker  #long-duration-dissociative  #research-chemical  #tentative
+  Canket  <recreational>  — insufflation mg: common 20-40, heavy 60
+      aka: 2-F-2'-oxo-PCE|2-FXE|2F-2'-oxo-PCE|2F-NENDCK|2F-NENK|Canberra ketamine
+  Fluorexetamine  <recreational>  — insufflation mg: common 15-30, heavy 50
+      aka: 3-F-2'-oxo-PCE|3-F-2-oxo-PCE|3-FXE|3F-2'-oxo-PCE|FXE
+      #NMDA-antagonist  #arylcyclohexylamine  #designer-dissociative  #research-chemical
+  Ephenidine  <recreational>  — insufflation mg: common 40-100, heavy 150
+      aka: 1,2-DP-E|2-DP-E|DPD-E|EPE|NEDPA|依芬尼丁|依芬尼定|依芬尼定（Ephenidine）
+      #DAT-active  #NMDA-antagonist  #class:1,2-Diarylethylamine  #class:diarylethylamines  #diarylethylamine  #habit-forming  #mid-affinity-NMDA-blocker  #research-chemical  #tentative
+  PCE  <recreational>  — inhalation mg: common 4-8, heavy 12
+      aka: CI-400|Cyclohexamine|Eticyclidine
+      #arylcyclohexylamine  #habit-forming  #tentative
+  3-Me-PCPy  <recreational>  — inhalation mg: common 10-20, heavy 25
+      aka: 3-MePCPy|3-Methylrolicyclidine|3-methyl-PCPy|M3ppy|Tolicyclidine
+  Methoxphenidine  <recreational>  — oral mg: common 80-120, heavy 200
+      aka: 2-MXP|2-MeO-DPP|2-MeO-Diphenidine|2-MeO-二苯乙胺|2-Methoxydiphenidine|MXP|Methoxyphenidine|甲氧芬尼定
+      #NMDA-antagonist  #class:diarylethylamines  #designer-dissociative  #diarylethylamine  #fatalities-documented  #fatalities-reported  #habit-forming  #high-affinity-NMDA-blocker  #long-duration-dissociative  #research-chemical  #tentative
+  Hydroxynorketamine  <recreational>
+      aka: 2R,6R-HNK|HNK
+      #AMPA-active  #AMPA-potentiator  #arylcyclohexylamine  #investigational-antidepressant  #metabolite  #no-human-data  #non-dissociative  #research-chemical  #α7-nAChR-active
+  4-MeO-PCP  <recreational>  — insufflation mg: common 75-150, heavy 150
+      aka: 4-Methoxy-PCP|4-Methoxyphencyclidine|4meopcp|Methoxydine
+      #NMDA-antagonist  #arylcyclohexylamine  #habit-forming  #lower-NMDA-than-3-MeO-isomer  #research-chemical  #sigma-1  #σ2-active
+  3-Me-PCP  <recreational>  — inhalation mg: common 10-20, heavy 25
+      aka: 3-methyl-PCP|3-methyl-phencyclidine|3-甲基苯环利定|meta-methyl-PCP
+      #dissociative  #no-human-data  #pcp-analog  #psychosis-risk  #research-chemical
+  Rolicyclidine  <recreational>  — inhalation mg: common 4-8, heavy 12
+      aka: PCPy|咯环利定
+      #NMDA-antagonist  #arylcyclohexylamine  #habit-forming  #research-chemical  #tentative
+  Fluorolintane  <recreational>  — oral mg: common 100-150, heavy 250
+      aka: 2-F-DPPy|2F-DPPy
+      #DAT > NMDA affinity  #habit-forming  #pyrrolidine-analogue  #research-chemical  #tentative
+  Etoxadrol  <recreational>  — intravenous mg/kg: common 0.6-0.9, heavy 2
+      aka: CL-1848C|U-37862A
+  MXiPr  <recreational>  — insufflation mg: common 20-40, heavy 60
+      aka: MXiP|N-Isopropyl-MXE|methoxipropamine
+      #NMDA-antagonist  #arylcyclohexylamine  #no-human-data  #research-chemical
+  Methoxmetamine  <recreational>  — insufflation mg: common 60-130, heavy 200
+      aka: 2-MeO-K|2-MeO-Ketamine|3-MeO-2'-oxo-PCM|3-MeO-2-oxo-PCM|E-MXE|MMXE|MXM|Methoxyketamine|Methoxymetamine|O-methoxyketamine|e-Methoxetamine
+      #NMDA-antagonist  #arylcyclohexylamine  #habit-forming  #no-human-data  #research-chemical
+  3-Me-PCE  <recreational>
+      aka: 3-methyl-PCE|3-methyl-eticyclidine
+      #dissociative  #no-human-data  #pcp-analog  #psychosis-risk  #research-chemical
+  HXE  <recreational>  — insufflation mg: common 40-70, heavy 120
+      aka: 3-HO-2'-氧代-PCE|3-HO-2-oxo-PCE|Hydroxetamine|O-desmethyl Methoxetamine
+      #NMDA-antagonist  #arylcyclohexylamine  #no-human-data  #possible-μ-opioid-agonist  #research-chemical  #respiratory-depression-risk
+  Isophenidine  <recreational>  — insufflation mg: common 100-150, heavy 200
+      aka: NPDPA|NSC 34569|isopropylphenidine
+      #class:1,2-diarylethylamine
+  Ethketamine  <recreational>  — oral mg: common 40-90, heavy 160
+      aka: Ethylketamine|N-Ethylnorketamine|NEK|n-ethyl-norketamine
+      #5-HT2-active  #AMPA-active  #NMDA-antagonist  #arylcyclohexylamine  #habit-forming  #no-human-data  #research-chemical
+  Bromoketamine  [2-Br-DCK]  <recreational>  — insufflation mg: common 90-160, heavy 250
+      aka: 2-BDCK|2-BR-DCK|2-BrDCK|2-Bromodeschloroketamine|BDCK|Bromo-DCK
+      #NMDA-antagonist  #arylcyclohexylamine  #no-human-data  #research-chemical
+  2-Chloro-Ephenidine  <recreational>  — oral mg: common 130-175, heavy 200
+      aka: 2-CL-ephenidine|2-chloroephenidine|2chloroephenidine|2clephenidine
+      #NMDA-antagonist  #diarylethylamine  #research-chemical  #tentative
+  2-FXiPr  <recreational>
+      aka: 2-F-2-oxo-PCiPr|FXiPr
+      #dissociative  #no-human-data  #oxo-arylcyclohexylamine  #research-chemical
+  3,4-Methylenedioxy-phencyclidine  [4-MD-PCP]  <recreational>  — insufflation mg: common 5-15, heavy 30
+      aka: 3,4-MD-PCP|3,4-benzodioxole-PCP|3,4-methylenedioxy-PCP|4-MD-PCP|MDPCP
+  3-CL-PCP  (STUB)  <recreational>
+      aka: 3-Chloro-PCP
+  3-EtO-PCP  <recreational>  — inhalation mg (free-base): common 15-30, heavy 50
+      aka: 3-OEt-PCP|3-ethoxy-PCP
+      #arylcyclohexylamine
+  3-F-PCP  <recreational>  — insufflation mg: common 15-35, heavy 60
+      aka: 3'-F-PCP|3-Fluoro-PCP|3-fluoro phencyclidine|3F-PCP|3FPCP
+      #NMDA-antagonist  #PCP-analog  #arylcyclohexylamine  #no-human-data  #research-chemical
+  3-HO-PCE  <recreational>  — insufflation mg: common 15-30, heavy 50
+      aka: 3-HO-Eticyclidine|3-Hydroxy PCE|3-Hydroxyeticyclidine|3-OH-PCE|3-hydroxy-PCE|3HOPCE|HO-PCE|Hydroxyeticyclidine
+      #NMDA-antagonist  #arylcyclohexylamine  #habit-forming  #possible-μ-opioid-agonist  #research-chemical  #respiratory-depression-risk  #tentative
+  3-MeO-PCMO  <recreational>  — insufflation mg: common 100-160, heavy 220
+      aka: 3-methoxy-PCMo|PCMo
+      #arylcyclohexylamine  #research-chemical  #tentative
+  3-MeO-PCPR  <recreational>  — insufflation mg: common 3-8, heavy 15
+      aka: 3-methoxy-PCPr
+      #NMDA-antagonist  #arylcyclohexylamine  #habit-forming  #research-chemical  #sigma-1  #tentative
+  3-MeO-PCPY  <recreational>  — insufflation mg: common 3-6, heavy 10
+      #NMDA-antagonist  #arylcyclohexylamine  #habit-forming  #research-chemical  #sigma-1  #tentative
+  Amantadine  <recreational>  — oral mg: common 300-450, heavy 600
+      aka: 金刚烷胺
+  Dxme  <recreational>  — oral mg: common 30-50, heavy 80
+      #habit-forming  #research-chemical  #unidentified-RC
+  MXPCP  <recreational>  — insufflation mg: common 30-80, heavy 120
+      aka: 3-MeO-2'-oxo-PCP|3-MeO-O-PCP
+      #likely-very-high-NMDA-potency
+  MXPr  <recreational>  — oral mg: common 30-50, heavy 80
+      aka: 3-MeO-2-oxo-PCPr|N-Propyl-MXE
+      #NMDA-antagonist  #arylcyclohexylamine  #no-human-data  #research-chemical
+  O-PCP  <recreational>  — inhalation mg: common 8-15, heavy 25
+      aka: 2'-oxo-PCP|2-keto-PCP|2-oxo-PCP
+      #β-keto-PCP-analog
+  O-PCPr  <recreational>  — insufflation mg: common 20-40, heavy 70
+      aka: 2'-oxo-PCPr|2-keto-PCPr|2-oxo-PCPr|Deschloro-N-propyl ketamine|N-Propyl-DCK
+      #NMDA-antagonist  #arylcyclohexylamine  #no-human-data  #research-chemical
+  PCP  <recreational>  — inhalation mg: common 4-8, heavy 12
+      aka: Angel Dust|Boat|Crystal|Dust|Embalming Fluid|Fry|Goon|Hog|KW|Killer Weed|Love Boat|Mintweed|Monkey Dust|Peace Pill|Phencyclidine|Rocket Fuel|Sernyl|Sherm|Sherman|Supergrass|Tic|Tic Tac|Wet|Zoom|angel|angel_dust|angeldust
+      #NMDA-antagonist  #arylcyclohexylamine  #habit-forming  #sigma-1
+  Tilmetamine  <recreational>  — insufflation mg: common 5-10, heavy 20
+      #arylcyclohexylamine

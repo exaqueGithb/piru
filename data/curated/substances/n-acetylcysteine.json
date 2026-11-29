@@ -1,0 +1,51 @@
+{
+  "name": "N-Acetylcysteine",
+  "aliases": [
+    "NAC",
+    "Acetylcysteine",
+    "Mucomyst",
+    "Fluimucil",
+    "N-acetyl-L-cysteine",
+    "N-acetyl cysteine"
+  ],
+  "category": "Supplement",
+  "defaultRoute": "oral",
+  "routes": [
+    {
+      "route": "oral",
+      "unit": "mg",
+      "duration": {
+        "peak": {
+          "min": 60,
+          "max": 180
+        },
+        "offset": {
+          "min": 240,
+          "max": 480
+        }
+      }
+    }
+  ],
+  "effects": [
+    "Glutathione precursor — primary antioxidant replenishment mechanism",
+    "Mucolytic (breaks disulfide bonds in mucus glycoproteins)",
+    "Investigated for OCD, trichotillomania, addiction — modest RCT evidence",
+    "Acetaminophen overdose antidote (IV/oral clinical use)",
+    "Mild GI upset, nausea common above 1200 mg",
+    "Possible sulfur-like body odor at high doses"
+  ],
+  "halfLifeMinutes": 360,
+  "sources": [
+    "https://pubchem.ncbi.nlm.nih.gov/compound/12035",
+    "https://en.wikipedia.org/wiki/Acetylcysteine",
+    "https://ods.od.nih.gov/factsheets/Antioxidants-HealthProfessional/"
+  ],
+  "tags": [
+    "supplement",
+    "antioxidant",
+    "glutathione-precursor",
+    "amino-acid-derivative",
+    "OTC",
+    "mucolytic"
+  ]
+}

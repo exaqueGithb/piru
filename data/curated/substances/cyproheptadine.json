@@ -1,0 +1,33 @@
+{
+  "name": "Cyproheptadine",
+  "aliases": [
+    "Periactin",
+    "Vimicon"
+  ],
+  "category": "Antihistamine",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Sedation",
+    "Appetite stimulation via 5-HT2 antagonism",
+    "Used as serotonin antagonist in serotonin syndrome management",
+    "Anticholinergic: dry mouth, constipation",
+    "H1 and serotonin receptor antagonist — dual mechanism"
+  ],
+  "halfLifeMinutes": 480,
+  "sources": [
+    "https://www.accessdata.fda.gov/drugsatfda_docs/label/2004/009761s028lbl.pdf",
+    "https://en.wikipedia.org/wiki/Cyproheptadine",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/2913"
+  ],
+  "tags": [
+    "antihistamine",
+    "H1-antagonist",
+    "first-gen-antihistamine",
+    "sedating",
+    "anticholinergic",
+    "serotonin-antagonist",
+    "appetite-stimulant",
+    "prescription-only"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Pentylone",
+  "aliases": [
+    "β-Keto-methylbenzodioxolylpentanamine"
+  ],
+  "category": "Stimulant",
+  "defaultRoute": "insufflation",
+  "routes": [],
+  "effects": [
+    "Long-lasting MDPV-like stimulant",
+    "Strong reuptake inhibition — compulsive redose risk",
+    "Implicated in mass-overdose events at festivals"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Pentylone"
+  ],
+  "tags": [
+    "cathinone",
+    "research-chemical",
+    "MDMA-analog",
+    "fatalities-reported"
+  ]
+}

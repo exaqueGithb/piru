@@ -1,0 +1,36 @@
+{
+  "name": "Levetiracetam",
+  "aliases": [
+    "Keppra",
+    "UCB-LO59",
+    "etiracetam S-enantiomer"
+  ],
+  "category": "Anticonvulsant",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "SV2A binding — antiseizure",
+    "Irritability and mood changes in significant minority of patients",
+    "Renal clearance — dose-adjust in renal impairment"
+  ],
+  "halfLifeMinutes": 420,
+  "halfLifeSource": "DailyMed: Keppra (levetiracetam) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3ca9df05-a506-4ec8-a4fe-320f1219ab21",
+  "halfLifeEvidence": {
+    "quote": "Levetiracetam plasma half-life in adults is 7 ± 1 hour and is unaffected by either dose or repeated administration.",
+    "section": "Label",
+    "identity": "active ingredient names 'Levetiracetam' as whole words",
+    "value": "7 ± 1 hour",
+    "accessed": "2026-10-30",
+    "via": "haiku-assisted 2026-10-30"
+  },
+  "sources": [
+    "Keppra (levetiracetam) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3ca9df05-a506-4ec8-a4fe-320f1219ab21",
+    "https://en.wikipedia.org/wiki/Levetiracetam"
+  ],
+  "tags": [
+    "racetam",
+    "anticonvulsant",
+    "SV2A-ligand",
+    "prescription-only"
+  ]
+}

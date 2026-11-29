@@ -1,0 +1,575 @@
+{
+  "_comment": "Adjudicated removals — compounds that are not physiologically active substances anyone doses, and rows that carry no pharmacology at all (a detail screen whose only content is a banner saying there is no content). Applied by SQLiteBuilder.drop_removed_substances(), which deliberately OUTRANKS the curated layer: a curated file is usually what kept an empty row alive, so removing a name here means deleting its data/curated/substances/*.json too (the build warns if one is left behind). Matching is on canonical_name only, never aliases — junk rows routinely share an alias with a legitimate one. Verdicts: not_a_substance (reagent, diagnostic analyte, cosmetic-cream ingredient, chemical-class name, protonated-cation record, vendor SKU), no_relevant_activity (real molecule, no activity a dose tracker can model), no_content (real compound, zero pharmacology in the catalog), catalog_noise (paper/patent/trial-only, never in human circulation), duplicate (supersededBy names the survivor). contentRowsAtRemoval records how many fact rows the entry held when it was cut, so a reviewer can see nothing substantial was thrown away. Each entry carries its own evidence; nothing here was removed on a hunch. A verdict that rests on a pharmacology or market claim also carries a `citation` (PMID, DOI, PubChem CID, CAS, patent or label set id) for that claim; the entries whose evidence is self-contained — the row's own emptiness, a PIHKAL commentary line, a vendor-code synonym list — are a shrink-only list in pipeline/build/tests/reason-only-baseline.json.",
+  "removed": [
+    {
+      "name": "2,3-Methylenedioxyamphetamine",
+      "verdict": "catalog_noise",
+      "reason": "Not its own PIHKAL entry — a mention inside #100 (MDA): *\"At 50 milligrams, one person was awake and alert all night, but reported no MDA-like effects.\"* No vendor, seizure, or trip-report footprint. A commentary mention is not the \"well-known Shulgin entry\" the bias rule protects.",
+      "evidence": "Provenance: peer-review-primary, wikidata. Evidence of human use: one Shulgin trial, 50 mg.",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "2,3-Methylenedioxymethamphetamine",
+      "verdict": "catalog_noise",
+      "reason": "Not in PIHKAL. And it is not an MDMA impurity — the forensic literature (e.g. Aalberg, PMID 10955507) synthesized all ten MW-193 regioisomers as standards precisely so 3,4-MDMA can be excluded from them; every mainstream route inherits the 3,4 bridge from its precursor.",
+      "evidence": "Provenance: peer-review-primary, wikidata. Evidence of human use: none.",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "2-(Phenethylamino)ethanol",
+      "verdict": "not_a_substance",
+      "reason": "N-phenethylethanolamine, an industrial synthesis intermediate. PubChem synonyms are catalog codes only.",
+      "evidence": "PubChem CID 17826; CAS 2842-37-7; synonyms NSC 194893 / BRN 2084395",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "2-Chlorodeschloroketamine",
+      "verdict": "duplicate",
+      "reason": "Survivor: 391 Ketamine. DCK is ketamine minus the 2-Cl; putting a 2-Cl back on regenerates ketamine. The row already carries the tag name-collision-with-ketamine. 0 PubChem hits for the name.",
+      "evidence": "Provenance: piru-curated, peer-review-primary. Evidence of human use: n/a.",
+      "supersededBy": "Ketamine",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "2C-G-4",
+      "verdict": "catalog_noise",
+      "reason": "PIHKAL #29, DOSAGE unknown: *\"The product 2C-G-4 lies just one synthetic step (the LAH reduction) away from completion.\"* A compound Shulgin never made.",
+      "evidence": "Provenance: erowid-pihkal, wikidata. Evidence of human use: none — never synthesized.",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "3-O-methyldopamine",
+      "verdict": "not_a_substance",
+      "reason": "3-Methoxytyramine, dopamine's major extracellular COMT metabolite. Has real TAAR1 activity but only when infused directly into the brain of DA-depleted mice; in humans it is a urinary analyte.",
+      "evidence": "Sotnikova 2010 PLoS One, doi:10.1371/journal.pone.0013452",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "4,5-MDO-DMT",
+      "verdict": "catalog_noise",
+      "reason": "TIHKAL #30, but DOSAGE/DURATION both \"unknown\" and Shulgin writes *\"it has not been looked at in man, to my knowledge.\"* A TIHKAL number is not a bioassay.",
+      "evidence": "Provenance: erowid-tihkal. Evidence of human use: none.",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "4-O-methyldopamine",
+      "verdict": "not_a_substance",
+      "reason": "Regioisomer of 3-methoxytyramine; a screening-library reference standard. Its only catalog alias is a Sigma LOPAC product number.",
+      "evidence": "PubChem CID 1748; DB alias 'Lopac-H-3132'",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "5,6-MDO-DiPT",
+      "verdict": "catalog_noise",
+      "reason": "TIHKAL #29: *\"none of these three 5,6-methylenedioxy N,N-disubstituted tryptamines … has been explored up to an active level.\"* Synthesis recipe only.",
+      "evidence": "Provenance: erowid-tihkal. Evidence of human use: none.",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "5-(2-Aminoethyl)-2,3-Dimethoxyphenol",
+      "verdict": "no_relevant_activity",
+      "reason": "3-O-desmethylmescaline, a minor mescaline metabolite. Its own curated note says 'not a major active metabolite — phenolic OH likely sulfated/glucuronidated'.",
+      "evidence": "PubChem CID 44559361; synonyms are catalog codes (AKOS006291416, EN300-8580924)",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "5-Hydroxydopamine",
+      "verdict": "not_a_substance",
+      "reason": "5-OHDA, a NET-selective catecholaminergic neurotoxin used to lesion noradrenergic neurons. Never given to humans by any route.",
+      "evidence": "PubChem CID 114772; the curated row already tags it neurotoxin-NE / research-only",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "5-MeO-NET",
+      "verdict": "catalog_noise",
+      "reason": "No TripSit, PsychonautWiki 404, no vendor, no EWS notification. The whole literature is one 1994 SAR table of 5-HT2 binding affinities (pmid:8027974); ChEMBL carries its five activity rows from that single paper and marks it not a dosed ingredient. No human administration is recorded anywhere. [scrape-bias]",
+      "evidence": "Provenance: wikidata. Evidence of human use: none.",
+      "contentRowsAtRemoval": 0,
+      "citation": "pmid:8027974"
+    },
+    {
+      "name": "5-Methoxytryptamine",
+      "verdict": "not_a_substance",
+      "reason": "Endogenous tryptamine, self-tagged endogenous + no-human-data: it is the deacetylation product of melatonin in pineal gland and retina (pmid:21358968), not a dosed compound.",
+      "evidence": "Endogenous compound with zero dose and zero duration rows in the catalog: there is no dose, no route, and no event to record. Piru is a dose log, not a neurochemistry reference.",
+      "contentRowsAtRemoval": 0,
+      "citation": "pmid:21358968"
+    },
+    {
+      "name": "ABT-126",
+      "verdict": "catalog_noise",
+      "reason": "NCT01549834 (n=434) among 14 registered trials; failed Phase 2b. No consumer sale.",
+      "evidence": "Provenance: peer-review-primary, piru-curated. Evidence of human use: trial-only.",
+      "contentRowsAtRemoval": 1
+    },
+    {
+      "name": "ABT-418",
+      "verdict": "catalog_noise",
+      "reason": "Abbott α4β2 agonist; transdermal 75 mg/day in 32 ADHD adults (PMID 10588407). Never marketed, not sold to consumers.",
+      "evidence": "Provenance: peer-review-primary, piru-curated. Evidence of human use: trial-only (bucket C).",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "Adenosine",
+      "verdict": "not_a_substance",
+      "reason": "Endogenous nucleoside whose only prescription use is a clinician-pushed rapid IV bolus for PSVT — the label says \"For rapid bolus intravenous use only\". A hospital procedure, not a dose someone records; every other adenosine label in openFDA is a topical cosmetic.",
+      "evidence": "Endogenous compound with zero dose and zero duration rows in the catalog: there is no dose, no route, and no event to record. Piru is a dose log, not a neurochemistry reference.",
+      "contentRowsAtRemoval": 0,
+      "citation": "DailyMed Adenosine Injection, USP, set_id 1809fc7e-f5d8-18d8-e063-6394a90a7713, §Dosage and Administration"
+    },
+    {
+      "name": "Butylcathinone",
+      "verdict": "catalog_noise",
+      "reason": "Genuinely distinct from butylone and buphedrone (CID 423965). But the single PubMed hit for the string (PMID 37977086) is about MDPT / D-Tertylone, a real widely-abused NPS — this row is most likely a truncation of MDPT. Verify before deleting rather than after.",
+      "evidence": "Provenance: peer-review-primary, wikidata. Evidence of human use: none for this molecule.",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "CX-1739",
+      "verdict": "catalog_noise",
+      "reason": "RespireRx Ph1 SAD/MAD 100-1200 mg (NCT02735629; PMID 39302241). No consumer vendor found.",
+      "evidence": "Provenance: peer-review-primary, piru-curated. Evidence of human use: trial-only.",
+      "contentRowsAtRemoval": 3
+    },
+    {
+      "name": "CX-1942",
+      "verdict": "catalog_noise",
+      "reason": "Preclinical only (PMID 39301929, title begins \"Preclinical characterization…\"); 0 registered trials.",
+      "evidence": "Provenance: peer-review-primary, piru-curated. Evidence of human use: none.",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "CX-546",
+      "verdict": "catalog_noise",
+      "reason": "0 NCTs; lab-reagent listings only (Tocris/Sigma/Selleck). Its Wikipedia article makes no \"sold as a designer drug\" claim.",
+      "evidence": "Provenance: peer-review-primary, piru-curated. Evidence of human use: none.",
+      "contentRowsAtRemoval": 2
+    },
+    {
+      "name": "CX-614",
+      "verdict": "catalog_noise",
+      "reason": "Lab reagent only: all 42 indexed papers are slice, culture or recombinant-receptor pharmacology at micromolar concentrations (pmid:10999951), and ClinicalTrials.gov returns 0 trials. Wikipedia likewise makes no market claim.",
+      "evidence": "Provenance: peer-review-primary, piru-curated. Evidence of human use: none.",
+      "contentRowsAtRemoval": 2,
+      "citation": "pmid:10999951"
+    },
+    {
+      "name": "CX-691",
+      "verdict": "catalog_noise",
+      "reason": "Farampator / Org 24448: 500 mg oral in 16 healthy elderly (PMID 17119538; NCT00113022, NCT00780585). Never marketed.",
+      "evidence": "Provenance: peer-review-primary, piru-curated. Evidence of human use: trial-only.",
+      "contentRowsAtRemoval": 4
+    },
+    {
+      "name": "CX-717",
+      "verdict": "catalog_noise",
+      "reason": "Extensive human trials (PMID 21940760 sleep-dep; PMID 40783159 Ph2A ADHD). Gray-market claim checked and refuted: the \"nootropic users synthesize and sell it\" line is self-described as unsubstantiated at its source, and the Longecity group buy was abandoned before any purchase.",
+      "evidence": "Provenance: peer-review-primary, piru-curated. Evidence of human use: trial-only.",
+      "contentRowsAtRemoval": 2
+    },
+    {
+      "name": "Dehydronorketamine",
+      "verdict": "no_relevant_activity",
+      "reason": "Terminal ketamine metabolite, inactive at NMDA: its Kᵢ there is ~39 µM against an α7-nicotinic IC50 of 55 nM — three orders apart — so only a residual α7 negative-allosteric action remains (pmid:23183107), and there is no dose, duration or route.",
+      "evidence": "Distinct from Norketamine and Hydroxynorketamine, both of which are NMDA-active and kept",
+      "contentRowsAtRemoval": 2,
+      "citation": "pmid:23183107"
+    },
+    {
+      "name": "Deoxyepinephrine",
+      "verdict": "not_a_substance",
+      "reason": "Epinine / N-methyldopamine. Pharmacologically active and infused in 1990s heart-failure studies — at rates chosen to mimic plasma levels after an oral dose of the prodrug ibopamine (pmid:1376782) — but never marketed as itself: openFDA holds no label for it or for ibopamine, and the trials registry no trial.",
+      "evidence": "Endogenous compound with zero dose and zero duration rows in the catalog: there is no dose, no route, and no event to record. Piru is a dose log, not a neurochemistry reference.",
+      "contentRowsAtRemoval": 0,
+      "citation": "pmid:1376782"
+    },
+    {
+      "name": "Desglymidodrine",
+      "verdict": "no_relevant_activity",
+      "reason": "Active metabolite of midodrine, but never itself a dosed product — ChEMBL carries it as 'Midodrine related compound A', a USP reference standard. (Midodrine itself is missing from the catalog: a real coverage gap.)",
+      "evidence": "ChEMBL CHEMBL1076: max_phase -1, therapeutic_flag false, dosed_ingredient false",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "Dimiracetam",
+      "verdict": "catalog_noise",
+      "reason": "Two registered Ph2 neuropathic-pain trials (NCT01135251 n=116, NCT01444690). Not sold to consumers.",
+      "evidence": "Provenance: peer-review-primary, piru-curated. Evidence of human use: trial-only.",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "Dopamine",
+      "verdict": "not_a_substance",
+      "reason": "Endogenous catecholamine. Same shape as norepinephrine: an infusion titrated in µg/kg/min by a clinician in intensive care, with no fixed dose to log.",
+      "evidence": "Endogenous compound with zero dose and zero duration rows in the catalog: there is no dose, no route, and no event to record. Piru is a dose log, not a neurochemistry reference.",
+      "contentRowsAtRemoval": 0,
+      "citation": "DailyMed Dopamine Hydrochloride Injection, set_id 0e499952-46c7-4172-8c70-186312e240a3, §2.1-2.2"
+    },
+    {
+      "name": "EEE",
+      "verdict": "catalog_noise",
+      "reason": "PIHKAL #73, DOSAGE and DURATION both unknown. Shulgin: \"This amphetamine … has never been tried in man.\" One of 33 TMA-2 ethoxy homologues synthesized in 23 days.",
+      "evidence": "Adjudicated against the rule that a PIHKAL/TIHKAL entry number is not evidence of human bioassay — the same test that removed 2C-G-4 (never synthesized) and 4,5-MDO-DMT (\"not looked at in man\"). Corroborated against this repo's own Erowid scrape in data/intermediate/sourced-substances.json, which parses DOSAGE/DURATION into `routes` when the book states them (5-MeO-DMT, DET, DPT all carry ranges) and emitted `routes: []` plus a `no-human-data` tag for every row listed here.",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "EEM",
+      "verdict": "catalog_noise",
+      "reason": "PIHKAL #74, DOSAGE and DURATION both unknown. Shulgin calls it \"a totally unexplored molecule … there is no way of guessing what the nature of its activity might be.\"",
+      "evidence": "Adjudicated against the rule that a PIHKAL/TIHKAL entry number is not evidence of human bioassay — the same test that removed 2C-G-4 (never synthesized) and 4,5-MDO-DMT (\"not looked at in man\"). Corroborated against this repo's own Erowid scrape in data/intermediate/sourced-substances.json, which parses DOSAGE/DURATION into `routes` when the book states them (5-MeO-DMT, DET, DPT all carry ranges) and emitted `routes: []` plus a `no-human-data` tag for every row listed here.",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "EME",
+      "verdict": "catalog_noise",
+      "reason": "PIHKAL #75, DOSAGE and DURATION both unknown. Shulgin: \"This compound has never been assayed … I suspect that it will never be assayed, certainly not by me.\"",
+      "evidence": "Adjudicated against the rule that a PIHKAL/TIHKAL entry number is not evidence of human bioassay — the same test that removed 2C-G-4 (never synthesized) and 4,5-MDO-DMT (\"not looked at in man\"). Corroborated against this repo's own Erowid scrape in data/intermediate/sourced-substances.json, which parses DOSAGE/DURATION into `routes` when the book states them (5-MeO-DMT, DET, DPT all carry ranges) and emitted `routes: []` plus a `no-human-data` tag for every row listed here.",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "ETHYL-K",
+      "verdict": "not_a_substance",
+      "reason": "A phantom row minted by stripping the beta-ketone prefix from the alias 'betak-Ethyl-K', which belongs to N-Ethylpentylone / Ephylone. Dropping the marker names a DIFFERENT molecule (the non-ketone benzodioxolylpentanamine). The row held no SMILES, formula or InChIKey, so nothing is lost; the cathinone it was corrupted from stays under its own two rows.",
+      "evidence": "Alias 'betak-Ethyl-K' present on N-Ethylpentylone and 'bk-ethyl-K' on Ephylone. No NPS source uses bare 'ETHYL-K' for any cathinone. Same failure family as the micro-sign and U+2011 hyphen bugs.",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "Etryptamine",
+      "verdict": "duplicate",
+      "reason": "alpha-ethyltryptamine — the same molecule as the populated a-ET row. Its own downstream_signalling row literally reads 'See a-ET'.",
+      "evidence": "Survivor a-ET carries dose_ranges, durations, pk_routes and the TIHKAL/agranulocytosis tags. NB a third copy (AET) also exists — an identity merge tracked separately.",
+      "supersededBy": "a-ET",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "G-4",
+      "verdict": "catalog_noise",
+      "reason": "PIHKAL #83 — never synthesized. \"although the final product has not yet been made, this last synthetic step should be … simply a matter of technique.\" Identical case to 2C-G-4, removed on the same grounds.",
+      "evidence": "Adjudicated against the rule that a PIHKAL/TIHKAL entry number is not evidence of human bioassay — the same test that removed 2C-G-4 (never synthesized) and 4,5-MDO-DMT (\"not looked at in man\"). Corroborated against this repo's own Erowid scrape in data/intermediate/sourced-substances.json, which parses DOSAGE/DURATION into `routes` when the book states them (5-MeO-DMT, DET, DPT all carry ranges) and emitted `routes: []` plus a `no-human-data` tag for every row listed here.",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "G-N",
+      "verdict": "no_content",
+      "reason": "PIHKAL #86. Tried once and inactive: \"An initial trial at the 2 milligram level showed neither central action, nor toxicity … this level is not known to anyone, anywhere, because no one has yet defined it.\"",
+      "evidence": "Adjudicated against the rule that a PIHKAL/TIHKAL entry number is not evidence of human bioassay — the same test that removed 2C-G-4 (never synthesized) and 4,5-MDO-DMT (\"not looked at in man\"). Corroborated against this repo's own Erowid scrape in data/intermediate/sourced-substances.json, which parses DOSAGE/DURATION into `routes` when the book states them (5-MeO-DMT, DET, DPT all carry ranges) and emitted `routes: []` plus a `no-human-data` tag for every row listed here.",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "Imuracetam",
+      "verdict": "catalog_noise",
+      "reason": "Zero PubMed records under that name; zero NCTs. No primary literature at all — a name with no science behind it.",
+      "evidence": "Provenance: peer-review-primary, piru-curated. Evidence of human use: none.",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "Indanorex",
+      "verdict": "catalog_noise",
+      "reason": "Marketed France as Dietor, Laboratoires Jacques Logeais, late 1970s-80s (human study PMID 422305). French amphetaminic anorectics all withdrawn by end-1990s.",
+      "evidence": "Provenance: peer-review-primary, piru-curated. Evidence of human use: historical only (bucket B).",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "Ispronicline",
+      "verdict": "catalog_noise",
+      "reason": "AZD-3480 / TC-1734, NCT00501111 n=659; Alzforum lists it Inactive. Never marketed.",
+      "evidence": "Provenance: peer-review-primary, piru-curated. Evidence of human use: trial-only.",
+      "contentRowsAtRemoval": 1
+    },
+    {
+      "name": "JWH-367",
+      "verdict": "catalog_noise",
+      "reason": "Naphthoylpyrrole synthesized by Huffman in 2006 as a CB1 binding probe (CID 44418330). Never found in products — absent from the forensic literature, 0 PubMed hits, no TripSit/PW entry. Note the row's MISCATEGORIZED tag is itself the error: the \"synthetic cannabinoid\" class tag is correct.",
+      "evidence": "Provenance: peer-review-primary, wikidata. Evidence of human use: none.",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "LHRH, N-epsilon-azidobenzoyl-lys(6)-",
+      "verdict": "not_a_substance",
+      "reason": "LHRH bearing a 4-azidobenzoyl crosslinker on Lys6 — a photoaffinity-labeling bench reagent for mapping the GnRH receptor. Never administered to anyone.",
+      "evidence": "PubChem CID 25079037; CAS 78527-81-8; PubChem's leading synonym is 'Lab-gnrh'",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "LR-5182",
+      "verdict": "catalog_noise",
+      "reason": "Eli Lilly internal code; rodent/cat only (PMID 713683, PMID 460546). Appears mostly as a reference compound in others' assays.",
+      "evidence": "Provenance: peer-review-primary, piru-curated. Evidence of human use: none.",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "LY-404187",
+      "verdict": "catalog_noise",
+      "reason": "0 registered trials; mouse/rat s.c. only (PMID 16803862). Stereochemically unspecified form, CAS 211311-95-4. See the LY note below.",
+      "evidence": "Provenance: peer-review-primary, piru-curated. Evidence of human use: none.",
+      "contentRowsAtRemoval": 2
+    },
+    {
+      "name": "LY-451646",
+      "verdict": "catalog_noise",
+      "reason": "0 registered trials; DBA/2 mice only (PMID 16175401). The (2R) enantiomer, CAS 507483-43-4, CID 66857735. Its aliases \"Mibampator; Pesampator\" are WRONG — mibampator is LY-451395, CID 9889366, C21H30N2O4S2, a different molecule. Fix or drop that alias even if the row goes.",
+      "evidence": "Provenance: peer-review-primary, piru-curated. Evidence of human use: none.",
+      "contentRowsAtRemoval": 1
+    },
+    {
+      "name": "LY-503430",
+      "verdict": "catalog_noise",
+      "reason": "Rodent PD models, rat/dog PK (PMID 15867954). No human dosing.",
+      "evidence": "Provenance: peer-review-primary, piru-curated. Evidence of human use: none.",
+      "contentRowsAtRemoval": 1
+    },
+    {
+      "name": "M-Tyramine",
+      "verdict": "no_relevant_activity",
+      "reason": "Minor endogenous trace amine (meta isomer), not sold or ingested — conspicuously absent from the FDA Dietary Supplement Ingredient Advisory List that names its para isomer, octopamine and N-methyltyramine.",
+      "evidence": "Pawar 2020, doi:10.1002/dta.2871. Not to be confused with p-tyramine (kept).",
+      "contentRowsAtRemoval": 1
+    },
+    {
+      "name": "Medifoxamine",
+      "verdict": "catalog_noise",
+      "reason": "Marketed France/Spain/Morocco as Clédial and Gerdaxyl (~1990 on), withdrawn Morocco 1999 / France 2000 for hepatotoxicity (PMID 12506267). Unobtainable.",
+      "evidence": "Provenance: peer-review-primary, piru-curated. Evidence of human use: historical only (bucket B).",
+      "contentRowsAtRemoval": 1
+    },
+    {
+      "name": "Metanephrine",
+      "verdict": "not_a_substance",
+      "reason": "Inactive COMT metabolite of epinephrine, used solely as a plasma/urine diagnostic analyte for pheochromocytoma. Nobody administers it.",
+      "evidence": "PubChem CID 21100; CAS 5001-33-2; 43 PubMed hits as a diagnostic, zero as an administered agent",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "N-desmethyl zolmitriptan",
+      "verdict": "not_a_substance",
+      "reason": "A metabolite, never administered as a product — the dosed drug, Zolmitriptan, is already in the catalog and this is formed from it in the body. It is removed for that reason and not for inactivity: the label calls it active and 2 to 6 times the parent's 5-HT1B/1D potency, so it may carry a substantial part of the parent's effect.",
+      "evidence": "Zero fact rows; the DB tag 'zolmitriptan-active-metabolite' describes activity, not administration. The label (§12.3) names it an active metabolite, which is why the verdict is 'never a dosed product' rather than 'no relevant activity'.",
+      "supersededBy": "Zolmitriptan",
+      "contentRowsAtRemoval": 1,
+      "citation": "DailyMed Zolmitriptan tablets, set_id 0b37962f-253b-4dc9-9ed2-ff44d2370e51, §12.3"
+    },
+    {
+      "name": "N-methyltryptamine",
+      "verdict": "not_a_substance",
+      "reason": "Endogenous tryptamine, self-tagged endogenous + no-human-data: in mammals it is the intermediate INMT makes on the way from tryptamine to DMT (pmid:36609666). No human administration of NMT itself is recorded, and no source states its own oral activity either way.",
+      "evidence": "Endogenous compound with zero dose and zero duration rows in the catalog: there is no dose, no route, and no event to record. Piru is a dose log, not a neurochemistry reference.",
+      "contentRowsAtRemoval": 0,
+      "citation": "pmid:36609666"
+    },
+    {
+      "name": "N-methyltyramine",
+      "verdict": "not_a_substance",
+      "reason": "A trace co-constituent of bitter orange rather than a dosed substance: p-synephrine accounts for over 80% of the biogenic amine content of those materials and the minor alkaloids sit near the limit of quantitation (pmid:17373438). The FDA lists it on its Dietary Supplement Ingredient Advisory List (pmid:32497396), which is a warning about an ingredient, not a dose.",
+      "evidence": "Endogenous compound with zero dose and zero duration rows in the catalog: there is no dose, no route, and no event to record. Piru is a dose log, not a neurochemistry reference.",
+      "contentRowsAtRemoval": 0,
+      "citation": "pmid:17373438"
+    },
+    {
+      "name": "Nebracetam",
+      "verdict": "catalog_noise",
+      "reason": "800 mg/day × 8 wk in 9 Alzheimer outpatients with CSF levels, Tottori Univ. (PMID 8104098), plus two Boehringer healthy-volunteer ERP studies. Wikipedia's \"human trials have not yet been conducted\" is flatly false and uncited — don't inherit it. Still: never marketed, no vendor.",
+      "evidence": "Provenance: peer-review-primary, piru-curated. Evidence of human use: trial-only.",
+      "contentRowsAtRemoval": 1
+    },
+    {
+      "name": "NET",
+      "verdict": "no_content",
+      "reason": "TIHKAL #49 has no DOSAGE or DURATION field at all — a dual synthesis recipe describing \"two monoalkyltryptamines which have received only modest human trials but which have yet to have any active levels discovered.\"",
+      "evidence": "Adjudicated against the rule that a PIHKAL/TIHKAL entry number is not evidence of human bioassay — the same test that removed 2C-G-4 (never synthesized) and 4,5-MDO-DMT (\"not looked at in man\"). Corroborated against this repo's own Erowid scrape in data/intermediate/sourced-substances.json, which parses DOSAGE/DURATION into `routes` when the book states them (5-MeO-DMT, DET, DPT all carry ranges) and emitted `routes: []` plus a `no-human-data` tag for every row listed here.",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "Nitazene",
+      "verdict": "not_a_substance",
+      "reason": "Reads as the class name for the entire nitazene family and already exists as an alias on N-Desethylprotonitazene. Shipping a bare 'Nitazene' row next to 20 specific nitazenes is a search hazard in the one class where a mis-identification is lethal.",
+      "evidence": "Alias collision: 'Nitazene' is attached to both this row and id 481",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "Norepinephrine",
+      "verdict": "not_a_substance",
+      "reason": "Endogenous catecholamine. Real as an ICU vasopressor (Levophed, ATC C01CA03) but administered by infusion in a hospital, never self-dosed — and the catalog holds no dose or duration for it.",
+      "evidence": "Endogenous compound with zero dose and zero duration rows in the catalog: there is no dose, no route, and no event to record. Piru is a dose log, not a neurochemistry reference.",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "Normetanephrine",
+      "verdict": "not_a_substance",
+      "reason": "Inactive COMT metabolite of norepinephrine; pheochromocytoma biomarker.",
+      "evidence": "ChEMBL CHEMBL774: max_phase null, therapeutic_flag false, dosed_ingredient false, no ATC",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "Octopamine",
+      "verdict": "not_a_substance",
+      "reason": "Endogenous trace amine; appears in bitter-orange supplements as a trace constituent near the limit of quantitation (pmid:17373438) and on the FDA's Dietary Supplement Ingredient Advisory List (pmid:32497396), but nobody doses octopamine itself and the catalog has no ladder for it.",
+      "evidence": "Endogenous compound with zero dose and zero duration rows in the catalog: there is no dose, no route, and no event to record. Piru is a dose log, not a neurochemistry reference.",
+      "contentRowsAtRemoval": 0,
+      "citation": "pmid:17373438"
+    },
+    {
+      "name": "Org 26576",
+      "verdict": "catalog_noise",
+      "reason": "Merck/Organon MDD + ADHD Ph2 (NCT00610649, NCT00610441; PMID 22954616). Never marketed.",
+      "evidence": "Provenance: peer-review-primary, piru-curated. Evidence of human use: trial-only.",
+      "contentRowsAtRemoval": 2
+    },
+    {
+      "name": "Oxedrine",
+      "verdict": "no_content",
+      "reason": "Synephrine, removed on scope and not on pharmacology: the row carried no dose, duration or other fact. It is NOT inactive and it is NOT undosed — human trials give 10-53 mg/day orally for up to 12 weeks (pmid:22991491) with a measured blood-pressure effect over prolonged use (pmid:36235672). A bitter-orange / p-synephrine entry with real ladders would belong in the catalog; this empty duplicate-shaped row did not.",
+      "evidence": "Zero dose and zero duration rows at removal. Human dosing exists in the literature (pmid:22991491), so the removal rests on the row's emptiness alone.",
+      "contentRowsAtRemoval": 0,
+      "citation": "pmid:22991491"
+    },
+    {
+      "name": "Oxidopamine",
+      "verdict": "not_a_substance",
+      "reason": "6-OHDA, the standard Parkinson's-model lesioning neurotoxin. Its own off_targets row already reads 'research-only, not for human use'.",
+      "evidence": "ChEMBL CHEMBL337702: therapeutic_flag false, dosed_ingredient false, never approved; 211 PubMed hits are intracerebral lesion models",
+      "contentRowsAtRemoval": 1
+    },
+    {
+      "name": "P21",
+      "verdict": "no_content",
+      "reason": "P021, a CNTF-derived neurotrophic peptide mimetic. Real and structurally defined, but single-lab and rodent-only, and the row carries no route, no dose and nothing to track.",
+      "evidence": "PMIDs 20600002, 26401692, 28387677, 34057082; 0 trials, 0 human data",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "PEPA",
+      "verdict": "catalog_noise",
+      "reason": "Pure lab tool (Tocris #2929); the \"PEPA\" trial hits are a dialysis membrane.",
+      "evidence": "Provenance: peer-review-primary, piru-curated. Evidence of human use: none.",
+      "contentRowsAtRemoval": 1
+    },
+    {
+      "name": "Podocarpamide",
+      "verdict": "no_relevant_activity",
+      "reason": "A plant cinnamamide. A tertiary amide with no basic amine — structurally incapable of being a DOx, despite carrying 5-HT2A-agonist and DOx tags.",
+      "evidence": "PubChem CID 5320643; CAS 121880-09-9",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "Pridefine",
+      "verdict": "catalog_noise",
+      "reason": "A.H. Robins AHR-1118; open trial in depressed patients (PMID 7406986). Never marketed.",
+      "evidence": "Provenance: peer-review-primary, piru-curated. Evidence of human use: trial-only.",
+      "contentRowsAtRemoval": 1
+    },
+    {
+      "name": "PYR-T",
+      "verdict": "no_content",
+      "reason": "TIHKAL #52, DOSAGE unknown. The one human report is negative: \"(with 25 mg, orally) There was a general malaise without any particular spiritual or noble side to it. I was sick.\"",
+      "evidence": "Adjudicated against the rule that a PIHKAL/TIHKAL entry number is not evidence of human bioassay — the same test that removed 2C-G-4 (never synthesized) and 4,5-MDO-DMT (\"not looked at in man\"). Corroborated against this repo's own Erowid scrape in data/intermediate/sourced-substances.json, which parses DOSAGE/DURATION into `routes` when the book states them (5-MeO-DMT, DET, DPT all carry ranges) and emitted `routes: []` plus a `no-human-data` tag for every row listed here.",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "Resedine",
+      "verdict": "not_a_substance",
+      "reason": "5-Phenyl-1,3-oxazolidin-2-one — a synthesis building block / chiral auxiliary. An oxazolidinone with no amine, despite a 'phenethylamine' tag.",
+      "evidence": "PubChem CID 202193; CAS 7693-77-8",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "RG3487",
+      "verdict": "catalog_noise",
+      "reason": "MEM-3454, NCT00454870. Never marketed, no consumer sale.",
+      "evidence": "Provenance: peer-review-primary, piru-curated. Evidence of human use: trial-only.",
+      "contentRowsAtRemoval": 1
+    },
+    {
+      "name": "Rolziracetam",
+      "verdict": "catalog_noise",
+      "reason": "Every \"human\" claim traces to one 1987 sentence (PMID 3820221) saying CI-911 \"was selected for evaluation in cognitively impaired human subjects\" — a plan with no published result.",
+      "evidence": "Provenance: peer-review-primary, piru-curated. Evidence of human use: none.",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "RTI-133",
+      "verdict": "catalog_noise",
+      "reason": "0 PubChem hits, 0 PubMed hits, and absent from the RTI-4229 preferred-compound enumerations in Carroll patents US6329520B1 and US7189737B2 (both jump 132 → 139). Likely a mis-transcription of RTI-113 / RTI-126 / RTI-132. Removing the name is right either way; if you want the real compound, resolve which one was meant.",
+      "evidence": "Provenance: peer-review-primary, piru-curated. Evidence of human use: none — probably does not exist.",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "RTI-150",
+      "verdict": "catalog_noise",
+      "reason": "Carroll/RTI phenyltropane (RTI-4229-150), CID 9972881, rodent/primate only. A *different* series member (RTI-126) appeared in a DEA Microgram case — that does not transfer.",
+      "evidence": "Provenance: peer-review-primary, piru-curated. Evidence of human use: none.",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "S-18986",
+      "verdict": "catalog_noise",
+      "reason": "Servier Ph2 in MCI, 15/50 mg oral × 12 months, n=38, terminated (NCT00202540). Never marketed.",
+      "evidence": "Provenance: peer-review-primary, piru-curated. Evidence of human use: trial-only.",
+      "contentRowsAtRemoval": 2
+    },
+    {
+      "name": "Scorodocarpine B",
+      "verdict": "no_relevant_activity",
+      "reason": "N-erucoyl-serotonin, a C22 fatty-acid amide from Scorodocarpus borneensis. The serotonin nitrogen is acylated, so there is no 5-HT receptor activity — a plant lipid (XLogP 10.1).",
+      "evidence": "PubChem CID 101159107",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "Scorodocarpine C",
+      "verdict": "no_relevant_activity",
+      "reason": "N-gondoyl-serotonin, the C20 homolog of Scorodocarpine B. Same acylated-nitrogen reasoning.",
+      "evidence": "PubChem CID 101159108",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "Serotonin",
+      "verdict": "not_a_substance",
+      "reason": "The body's own 5-HT. Not administered by any route — ChEMBL CHEMBL39 has therapeutic_flag=false, dosed_ingredient=false, oral=false, parenteral=false. High recognition (popularity 0.91) is why it was kept once; it is still not a thing anyone takes.",
+      "evidence": "Endogenous compound with zero dose and zero duration rows in the catalog: there is no dose, no route, and no event to record. Piru is a dose log, not a neurochemistry reference.",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "Tametraline",
+      "verdict": "catalog_noise",
+      "reason": "Pfizer CP-24,441, sertraline's parent, CID 163308. PubMed returns 0 records; no vendor, no PsychonautWiki, no TripSit. Directly checked and refuted: it is not sold on the gray/nootropic market.",
+      "evidence": "Provenance: peer-review-primary, piru-curated. Evidence of human use: none.",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "Tropoxane",
+      "verdict": "catalog_noise",
+      "reason": "O-1072, 8-oxa analogue of dichloropane (PMID 9276012, where it is compound \"6g\"). \"Tropoxane\" looks like a Wikipedia/community coinage.",
+      "evidence": "Provenance: piru-curated. Evidence of human use: none.",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "Tryptamine",
+      "verdict": "not_a_substance",
+      "reason": "Endogenous trace amine, primarily metabolized by oxidative deamination by MAO with \"an extremely rapid turnover and half-life\" (pmid:6131482); the only human administration on record is an intravenous infusion study (pmid:4922520). The parent of a class, not a member of it.",
+      "evidence": "Endogenous compound with zero dose and zero duration rows in the catalog: there is no dose, no route, and no event to record. Piru is a dose log, not a neurochemistry reference.",
+      "contentRowsAtRemoval": 0,
+      "citation": "pmid:6131482"
+    },
+    {
+      "name": "Tyramine",
+      "verdict": "not_a_substance",
+      "reason": "Dietary/endogenous trace amine. Matters as the MAOI cheese-reaction agent — 6 mg in food may produce a mild hypertensive crisis and 10-25 mg severe headaches (pmid:3525654) — an interaction, which the interaction engine models by food, not by logging a tyramine dose. The only oral products naming it are homeopathic dilutions with no stated amine content.",
+      "evidence": "Endogenous compound with zero dose and zero duration rows in the catalog: there is no dose, no route, and no event to record. Piru is a dose log, not a neurochemistry reference.",
+      "contentRowsAtRemoval": 0,
+      "citation": "pmid:3525654"
+    },
+    {
+      "name": "Zoptarelin Doxorubicin",
+      "verdict": "not_a_substance",
+      "reason": "AEZS-108 / AN-152, a GnRH-agonist–doxorubicin cytotoxic conjugate (IV oncology, discontinued after a failed Phase 3). Catalogued as 'Psychedelic' with 5-HT2A-agonist tags.",
+      "evidence": "PubChem CID 16134409; CAS 139570-93-7",
+      "contentRowsAtRemoval": 0
+    },
+    {
+      "name": "B-lymphocyte antigen CD20",
+      "verdict": "not_a_substance",
+      "reason": "The row names a human antigen — the TARGET of anti-CD20 antibodies — not a drug. Its aliases (obinutuzumab, Gazyva) show it is the MedTAP label record for obinutuzumab filed under the target's name; the antibody itself is an IV oncology infusion dosed by clinic protocol, nothing a self-dose tracker models. Surfaced by audit/compare_to_drugbank.py when the row name-matched DrugBank's Obinutuzumab via the alias.",
+      "evidence": "Provenance: medtap. No InChIKey, no structure, is_stub=1; only content was two brand/INN aliases.",
+      "contentRowsAtRemoval": 0
+    }
+  ]
+}

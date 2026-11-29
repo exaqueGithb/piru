@@ -1,0 +1,159 @@
+# Depressant — 52 substances (sorted by popularity)
+# fields: NAME [display] {aliases} <display_class> dose | #tags | also-categorized
+
+  Propofol  <recreational>  — intravenous mg: common 30-60, heavy 100
+      aka: 2,6-diisopropylphenol|diprivan|milk-of-amnesia
+      #GABA-A-PAM-beta-pocket  #IV-anaesthetic  #PRIS-risk  #UGT1A9-substrate  #habit-forming
+  Methaqualone  <recreational>  — inhalation mg: common 100-200, heavy 300
+      aka: 714s|Disco biscuits|Dr. Jekyll and Mr. Hyde|Lemmon 714|Lemons|Ludes|Mandies|Mandrakes|Mandrax|Mequelone|Mequin|Parest|Quaalude|Quaaludes|Quack|Quacks|Rorer 714|Soaper|Soapers|Sopes|Sopor|Vitamin Q|qualudes|甲喹酮
+      #GABA-A-PAM-etomidate-site  #habit-forming  #quinazolinone
+  Cyclobenzaprine  <recreational>  — oral mg: common 5-10, heavy 15
+      aka: Amrix|Cyclobenzaprinum|Cycoflex|Fexmid|Flexeril|MK-130|TNX-102|apo-cyclobenzaprin|novo-cycloprine
+      #5-HT2A-antagonist  #habit-forming  #muscle-relaxant-central  #skeletal muscle relaxant
+  Chloroform  (STUB)  <recreational>
+      #abandoned  #cardiotoxic  #habit-forming  #hepatotoxic  #tentative  #volatile-anaesthetic
+  Methocarbamol  <recreational>
+      aka: Robaxin|Robaxin-750
+      #muscle-relaxant  #prescription-only  #sedating  #skeletal muscle relaxant
+  Clonidine  <recreational>  — oral µg: common 50-100, heavy 250
+      aka: Catapres|Catapres-TTS|Duraclon|Kapvay|Nexiclon XR|可乐定
+      #I1-imidazoline-agonist  #adhd  #alpha-2A-partial-agonist  #alpha2-agonist  #antihypertensive  #class:arylaminoimidazoline  #imidazoline  #opioid-withdrawal  #prescription-only  #rebound-hypertension-risk  #sedating
+  Thiopental  <recreational>  — intravenous mg/kg: common 3-5, heavy 6
+      aka: Nesdonal|Penthiobarbital|Pentothal|Sodipental|Sodium pentothal|Sodium thiopental|Thiomebumal|Thionembutal|Thiopental Sodium|Thiopentobarbital|Thiopentone|Trapanal
+      #IV-anaesthetic  #barbiturate  #context-sensitive-half-life  #habit-forming  #thiobarbiturate
+  Tizanidine  <recreational>
+      aka: 2,1,3-苯并噻二唑|Sirdalud|Zanaflex|替扎尼定
+      #CYP1A2-substrate  #alpha2-agonist  #antispasmodic  #class:arylaminoimidazoline  #imidazoline  #muscle-relaxant  #prescription-only  #sedating  #skeletal muscle relaxant
+  Pentobarbital  <recreational>  — intramuscular mg: common 150-200, heavy 200
+      aka: Nembutal|Pentobarbitone|Yellow Jackets|novopentobarb|戊巴比妥
+      #CYP-inducer  #GABA-A-direct-agonist  #anaesthetic-grade-lethality  #barbiturate  #habit-forming
+  Phenobarbital  <recreational>  — oral mg: common 100-150, heavy 300
+      aka: Luminal|PB|Phenobarb|Phenobarbitol|Phenobarbitone|Sezaby|Solfoton|pheno|苯巴比妥
+      #CYP-pan-inducer  #GABA-A-PAM-direct-agonist-high-conc  #anticonvulsant  #barbiturate  #habit-forming  #very-long-half-life  #withdrawal-treatment-tool
+      also: Anticonvulsant
+  Baclofen  <recreational>  — oral mg: common 20-50, heavy 75
+      aka: Fleqsuvy|Gablofen|Kemstro|Liofen|Lioresal|Lyvispah|Ozobax|巴氯芬
+      #GABA-B-selective-agonist  #class:butyric acid  #class:gabapentinoids  #gaba analogue  #habit-forming  #intrathecal-route  #renally-cleared  #skeletal muscle relaxant  #withdrawal-emergency
+  Progesterone  <recreational>  — oral mg: common 200-400, heavy 600
+      aka: Endometrin
+      #class:steroid
+  Carisoprodol  <recreational>  — oral mg: common 325-500, heavy 750
+      aka: Carisoma|Carisoprodolo|Carisoprodolum|Isomeprobamate|Isopropyl meprobamate|Mio Relax|Rela|Soma|Somadril|Vanadom|卡立普多
+      #CYP2C19-pharmacogenetic  #GABA-A-PAM  #carbamate  #class:1,3-propanediol dicarbamate  #habit-forming  #meprobamate-prodrug  #skeletal muscle relaxant
+  Secobarbital  <recreational>  — oral mg: common 50-150, heavy 300
+      aka: Quinalbarbitone|Red Birds|Red Devils|Reds|Secobarbitone|Seconal|Seggy|司可巴比妥|司可巴比妥酮|速可眠
+      #MAID-protocol-drug  #barbiturate  #barbiturate-short-acting  #habit-forming
+  1,4-Butanediol  <recreational>  — oral ml: common 1-1.5, heavy 1.5
+      aka: 1,4-B|1,4-BD|1,4-丁二醇|14bd|BD|BDO|Butylene Glycol|Liquid Fantasy|One Comma Four|One Four B-D-O|One Four Bee|Tetramethylene glycol|butane-1,4-DIOL
+      #ADH-substrate  #GHB-prodrug  #class:alkanediol  #class:diol  #ethanol-interaction-major  #habit-forming
+  Amobarbital  <recreational>  — intramuscular mg: common 125-250, heavy 400
+      aka: Amylobarbitone|Amytal|Blue Heavens/Blues|Blue angels|Blue birds|Blue devils|Blue heavens|Blue velvet|Blues|Sodium Amytal|Sodium amobarbital
+      #barbiturate-intermediate-acting  #habit-forming
+  Halothane  (STUB)  <recreational>
+      #MH-trigger  #halothane-hepatitis  #tentative  #volatile-anaesthetic
+  Barbital  <recreational>  — oral mg: common 650-970, heavy 970
+      aka: Veronal|diethylbarbituric acid
+      #barbiturate-long-acting  #habit-forming
+  Orphenadrine  <recreational>
+      aka: Disipal|Norflex|Norgesic
+      #NMDA-antagonist  #abuse-potential  #anticholinergic  #antihistamine  #muscle-relaxant  #prescription-only  #skeletal muscle relaxant
+      also: Antihistamine
+  Ramelteon  <recreational>
+      aka: Rozerem
+      #circadian  #hypnotic  #melatonin receptor agonist  #melatonin-agonist  #prescription-only  #sedative-hypnotic
+  Cyclizine  <recreational>  — oral mg: common 25-50, heavy 50
+      aka: Marezine
+      #H1-antiemetic
+  Clomethiazole  <recreational>  — oral mg: common 150-200, heavy 200
+      aka: Heminevrin|chlormethiazole
+      #GABA-A-PAM  #alcohol-withdrawal-treatment  #glycine-PAM  #habit-forming  #research-chemical  #tentative
+  Placdyl  <recreational>  — oral mg: common 200-500, heavy 750
+      aka: Placidyl|ethchlorvnol
+      #habit-forming  #historic  #tertiary-alcohol-hypnotic
+  Metaxalone  <recreational>  — oral mg: common 800-1600, heavy 2400
+      aka: Metaxall|Skelaxin
+      #central-muscle-relaxant  #mechanism-unknown  #skeletal muscle relaxant
+  2-Methyl-2-Butanol  <recreational>  — oral g: common 5-7.5, heavy 15
+      aka: 2-甲基-2-丁醇|2M2B|Amylene hydrate|TAA|tert-Amyl alcohol
+      #ADH-resistant  #GABA-A-PAM-alcohol-pocket  #class:alcohol  #habit-forming  #tentative  #tertiary-alcohol
+  Gaboxadol  <recreational>  — oral mg: common 15-30, heavy 45
+      aka: Lu 02-030|MK-0928|MK0928|THIP|加波沙多|四氢异噁唑并吡啶
+      #class:3-hydroxyisoxazole  #class:Isoxazole derivative
+  Glutethimide  <recreational>  — oral mg: common 500-500, heavy 750
+      aka: doriden|elrodorm|glimid|noxyron
+      #CYP-inducer  #anticholinergic  #habit-forming  #non-barbiturate-hypnotic
+  Pagoclone  (STUB)  <recreational>
+      #BZ-site-partial-agonist  #cyclopyrrolone  #habit-forming  #research-chemical  #tentative
+  Ronlax  <recreational>  — oral mg: common 1-2, heavy 4
+      aka: Meilax|Victan|ethyl loflazepate|ethyl-loflazepate
+      #BZ-prodrug  #habit-forming  #very-long-acting
+  Hexobarbital  <recreational>  — oral mg: common 15-20, heavy 30
+      aka: Evipal
+      #CYP2C19-probe-drug  #barbiturate-short-acting  #habit-forming  #tentative
+  Emylcamate  <recreational>  — oral mg: common 200-400, heavy 400
+      aka: Striatal|Striatran
+      #carbamate  #depressant  #discontinued  #historical
+  Methyprylon  <recreational>  — oral mg: common 200-300, heavy 300
+      aka: Noludar
+      #habit-forming  #historic  #non-barbiturate-hypnotic  #tentative
+  Ethaqualone  <recreational>  — oral mg: common 175-300, heavy 450
+      aka: etaqualone
+      #habit-forming  #quinazolinone  #research-chemical
+  Allobarbital  <recreational>
+      aka: diallylbarbituric acid
+      #barbiturate-intermediate-acting  #habit-forming  #historic  #tentative
+  Methylmethaqualone  <recreational>  — inhalation mg: common 5-10, heavy 20
+      aka: MMQ
+      #habit-forming  #pro-convulsant  #quinazolinone  #research-chemical
+  Tolibut  (STUB)  <recreational>
+      aka: tolybut
+      #GABA-B-agonist  #habit-forming  #phenibut-analog  #research-chemical  #tentative
+  SL-164  <recreational>  — insufflation mg: common 60-120, heavy 200
+      aka: Dicloqualone|SL 164|SL164|methaqualone analogue|quinazolinone sedative
+      #quinazolinone  #research-chemical
+  Afloqualone  <recreational>  — oral mg: common 75-100, heavy 200
+      aka: Aflocualona|Afloqualon|Arofuto|HQ 495|HQ-495
+      #habit-forming  #muscle-relaxant-japan  #quinazolinone  #tentative
+  Mebroqualone  <recreational>  — inhalation mg: common 5-10, heavy 20
+      aka: MBQ
+      #habit-forming  #quinazolinone  #research-chemical  #tentative
+  Alcohol  <recreational>  — oral units: common 2-4, heavy 5
+      aka: Bevvy|Booze|EtOH|Ethanol|Ethyl alcohol|Juice|Liquor|Moonshine|Sauce|beer|hooch|乙醇|乙醇（Ethanol）|酒|酒精|酒精（Alcohol）
+      #5-HT3-PAM  #ALDH2-pharmacogenetic  #CYP2E1-substrate-inducer  #GABA-A-PAM-delta  #NMDA-antagonist  #class:alcohol  #common  #glycine-PAM  #habit-forming  #zero-order-PK
+  Chloral-betaine  <recreational>  — oral mg: common 250-500, heavy 1000
+      aka: Beta-Chlor
+      #chloral-hydrate-prodrug  #habit-forming
+  Diethyl-ether  (STUB)  <recreational>
+      aka: ether
+      #flammable  #habit-forming  #historic  #tentative  #volatile-anaesthetic
+  GBL  <recreational>  — oral ml: common 0.6-1.5, heavy 2
+      aka: 1,2-Butanolide|1,4-butanolide|1,4-lactone|1,4-内酯|4-butyrolactone|4-丁内酯|4-羟基丁酸内酯|Blue Nitro|Butyrolactone|Easy Lay|G|Gamma-Butyrolactone|Geebs|Goop|Grievous Bodily Harm|Juice|Liquid Ecstasy|Liquid X|Renewtrient|Revivarant|Scoop|gamma-BL|γ-butyrolactone|γ-丁内酯|γ-羟基丁酸内酯|氧杂环戊烷-2-酮
+      #GHB-prodrug  #PON1-substrate  #class:lactone  #habit-forming  #rapid-onset
+  GHB  <recreational>  — oral g: common 1-2.5, heavy 3.5
+      aka: 4-hydroxybutanoic acid|4-hydroxybutyric acid|G|Gamma-Hydroxybutyric Acid|Liquid Ecstasy|Liquid X|NaGHB|Scoop|Sodium oxybate|Xyrem|Xywav|γ-hydroxybutyrate|γ-羟基丁酸|γ-羥基丁酸|羟基丁酸钠
+      #GABA-B-partial-agonist  #GHB-receptor-agonist  #capacity-limited-PK  #class:γ-hydroxy acid  #euphoriant  #gaba-b receptor agonist  #habit-forming  #hypnotic  #narrow-therapeutic-index  #severe-withdrawal
+  Kanna  <recreational>  — inhalation mg: common 50-100, heavy 250
+      aka: Sceletium tortuosum|channa
+      #SSRI-like-natural-product  #habit-forming  #miscategorized
+  Kava  <recreational>  — oral mg: common 70-150, heavy 300
+      aka: Piper methysticum|kava-kava|卡瓦
+      #CYP3A4-inhibitor  #GABA-A-PAM-non-BZ-site  #habit-forming  #hepatotoxicity-rare
+  Mephenaqualone  <recreational>  — oral mg: common 1.5-2.5, heavy 4
+      #quinazolinone
+  Nitromethaqualone  <recreational>  — insufflation mg: common 10-30, heavy 60
+      aka: 硝基甲喹酮
+  Tuinal  <recreational>  — oral mg: common 75-150, heavy 300
+      aka: beans|chirstmas-trees|jeebs|nawls|rainbows|tuinol
+      #barbiturate-combination-product  #habit-forming  #historic
+  Zaleplon  <recreational>  — oral mg: common 5-10, heavy 20
+      aka: Sonata|扎来普隆
+      #GABA-modulator  #US-Schedule-IV  #Z-drug  #aldehyde-oxidase-substrate  #alpha1-highly-selective  #benzodiazepine receptor agonist  #habit-forming  #hypnotic  #prescription-only  #sedative-hypnotic  #ultra-short-half-life
+      also: Benzodiazepine
+  Zolpidem  <recreational>  — oral mg: common 5-10, heavy 20
+      aka: Ambien|Ambien CR|Edluar|Hypnogen|Intermezzo|Ivedal|Nimadorm|Stilnoct|Stilnox|Stilnox CR|Zolpidem Tartrate Sublingual|Zolpimist|Zolsana|Zoltis|唑吡坦
+      #CYP3A4-substrate  #GABAA-PAM  #alpha1-preferring  #benzodiazepine receptor agonist  #class:Imidazopyridine  #class:imidazopyridine  #complex-sleep-behaviors  #habit-forming  #hypnotic
+      also: Benzodiazepine
+  Zopiclone  <recreational>  — oral mg: common 1-2, heavy 4
+      aka: (右)佐匹克隆|Eszop|Eszopiclone|Imovane|Limovan|Lunesta|Nu-Zopiclone|Optidorm|Rhovane|Siaten|Somnosan|Ximovan|Zileze|Zimovane|Zopiclon AL|Zopiclon Stada|Zopiclon TAD|Zopiclon-neuraxpharm|Zopiclon-ratiopharm|Zopitan
+      #CYP3A4-substrate  #GABAA-PAM  #S-enantiomer-of-zopiclone  #benzodiazepine receptor agonist  #cyclopyrrolone  #habit-forming  #hypnotic  #non-selective-GABA-A  #non-selective-Z-drug  #racemate
+      also: Benzodiazepine

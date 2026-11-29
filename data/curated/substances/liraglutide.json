@@ -1,0 +1,97 @@
+{
+  "name": "Liraglutide",
+  "aliases": [
+    "Victoza",
+    "Saxenda"
+  ],
+  "category": "Peptide",
+  "defaultRoute": "subcutaneous",
+  "routes": [
+    {
+      "route": "subcutaneous",
+      "unit": "mg",
+      "durationOfAction": {
+        "min": 1,
+        "max": 1,
+        "unit": "days"
+      }
+    },
+    {
+      "route": "subcutaneous",
+      "unit": "mg",
+      "doses": {},
+      "protocolDosing": {
+        "lowAmount": 0.6,
+        "highAmount": 3.0,
+        "frequency": "once daily",
+        "titration": [
+          {
+            "amount": 0.6,
+            "label": "week 1"
+          },
+          {
+            "amount": 1.2,
+            "label": "week 2"
+          },
+          {
+            "amount": 1.8,
+            "label": "week 3"
+          },
+          {
+            "amount": 2.4,
+            "label": "week 4 (Saxenda)"
+          },
+          {
+            "amount": 3.0,
+            "label": "maintenance (Saxenda)"
+          }
+        ],
+        "notes": "Victoza up to 1.8 mg (T2DM), Saxenda up to 3.0 mg (obesity); in-use pen 30 days room temp"
+      }
+    }
+  ],
+  "effects": [
+    "GLP-1 receptor agonist — daily injection (half-life ~13h)",
+    "Weight loss ~8% body weight at 3 mg/day (Saxenda); HbA1c reduction (Victoza)",
+    "Cardioprotective in T2DM — LEADER trial: reduced major adverse cardiovascular events",
+    "Nausea, vomiting very common especially at initiation",
+    "Pancreatitis risk; gallbladder disease; thyroid C-cell tumor concern (rodent data)",
+    "Approved for children ≥12 years (Saxenda — obesity)"
+  ],
+  "halfLifeMinutes": 780,
+  "halfLifeSource": "DailyMed: Victoza (liraglutide) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9ef4ea-c76a-4d34-a604-27c5b505f5a4",
+  "halfLifeEvidence": {
+    "quote": "with an elimination half-life of approximately 13 hours",
+    "section": "12.3 Pharmacokinetics",
+    "identity": "active ingredient names 'Liraglutide' as whole words",
+    "value": "13 hours",
+    "accessed": "2026-10-30",
+    "via": "haiku-assisted 2026-10-30"
+  },
+  "sources": [
+    "Victoza (liraglutide) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9ef4ea-c76a-4d34-a604-27c5b505f5a4",
+    "https://en.wikipedia.org/wiki/Liraglutide",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/44147092"
+  ],
+  "tags": [
+    "peptide",
+    "GLP-1-agonist",
+    "prescription-only",
+    "anti-obesity",
+    "anti-diabetic",
+    "weight-loss"
+  ],
+  "molarMass": 3751.2,
+  "peptideProfile": {
+    "sequence": "GLP-1(7-37) with Arg34; Lys26 acylated with palmitoyl (C16) via γGlu spacer",
+    "suppliedForm": "solution",
+    "typicalVialMg": null,
+    "reconstitutionSolvent": null,
+    "storage": {
+      "temperature": "refrigerate",
+      "lightSensitive": true,
+      "reconstitutedStabilityDays": 30
+    },
+    "iuPerMg": null
+  }
+}

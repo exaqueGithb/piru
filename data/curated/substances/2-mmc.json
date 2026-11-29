@@ -1,0 +1,82 @@
+{
+  "name": "2-MMC",
+  "aliases": [
+    "2-Methylmethcathinone"
+  ],
+  "category": "Stimulant",
+  "defaultRoute": "insufflation",
+  "routes": [
+    {
+      "route": "insufflation",
+      "unit": "mg",
+      "doses": {
+        "threshold": 30,
+        "light": {
+          "lower": 30,
+          "upper": 60
+        },
+        "common": {
+          "lower": 60,
+          "upper": 120
+        },
+        "strong": {
+          "lower": 120,
+          "upper": 200
+        },
+        "heavy": 250
+      },
+      "doseReason": "Dutch market tablets were sold at 220–250 mg (https://drugsforum.nl/threads/vraag-over-nieuwe-batch-2mmc.78665/); community ladders predate the 2-MMC market. Pending a sourced dose.wiki update.",
+      "duration": {
+        "onset": {
+          "min": 5,
+          "max": 15
+        },
+        "peak": {
+          "min": 30,
+          "max": 90
+        },
+        "offset": {
+          "min": 60,
+          "max": 120
+        },
+        "total": {
+          "min": 120,
+          "max": 240
+        }
+      }
+    },
+    {
+      "route": "oral",
+      "unit": "mg",
+      "doses": {
+        "threshold": 20,
+        "light": {
+          "lower": 50,
+          "upper": 100
+        },
+        "common": {
+          "lower": 100,
+          "upper": 200
+        },
+        "strong": {
+          "lower": 200,
+          "upper": 300
+        },
+        "heavy": 350
+      },
+      "doseReason": "Dutch market tablets were sold at 220–250 mg (https://drugsforum.nl/threads/vraag-over-nieuwe-batch-2mmc.78665/); community ladders predate the 2-MMC market. Pending a sourced dose.wiki update."
+    }
+  ],
+  "effects": [
+    "Positional isomer of mephedrone",
+    "Anecdotally less stimulating than 3-MMC/4-MMC",
+    "Limited published pharmacology — values are community-derived"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/2-Methylmethcathinone"
+  ],
+  "tags": [
+    "cathinone",
+    "research-chemical"
+  ]
+}

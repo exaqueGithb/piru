@@ -1,0 +1,45 @@
+{
+  "name": "Aripiprazole",
+  "aliases": [
+    "Abilify",
+    "Abilify Maintena",
+    "Aristada"
+  ],
+  "category": "Antipsychotic",
+  "defaultRoute": "oral",
+  "routes": [
+    {
+      "route": "intramuscular",
+      "unit": "mg",
+      "durationOfAction": {
+        "min": 120,
+        "max": 180,
+        "unit": "days"
+      }
+    }
+  ],
+  "effects": [
+    "D2/D3 partial agonist and 5HT2A antagonist — third-generation profile",
+    "Activating rather than sedating — akathisia is the main side effect",
+    "Favorable metabolic profile: minimal weight gain, no significant dyslipidemia",
+    "No hyperprolactinemia (actually slightly lowers prolactin)",
+    "Monthly IM depot (Abilify Maintena) for adherence",
+    "Augmentation agent in depression at sub-antipsychotic doses"
+  ],
+  "halfLifeMinutes": 4680,
+  "sources": [
+    "Abilify (aripiprazole) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c040bd1d-45b7-49f2-93ea-aed7220b30ac",
+    "https://en.wikipedia.org/wiki/Aripiprazole",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/60795"
+  ],
+  "tags": [
+    "antipsychotic",
+    "atypical-antipsychotic",
+    "D2-partial-agonist",
+    "D3-partial-agonist",
+    "5HT2A-antagonist",
+    "5HT1A-partial-agonist",
+    "prescription-only",
+    "long-acting-injectable"
+  ]
+}

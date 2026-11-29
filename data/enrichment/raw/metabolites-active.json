@@ -1,0 +1,2131 @@
+[
+  {
+    "name": "Diazepam",
+    "parent_half_life_min": 2760.0,
+    "parent_half_life_reference": "pmid:1505149",
+    "parent_half_life_notes": "Average ~46h in healthy adults (Friedman et al 1992, as cited by NCBI StatPearls NBK537022); terminal elimination phase described as up to ~48h. Prolonged with repeated dosing, in the elderly, obesity, and hepatic impairment.",
+    "metabolism": [
+      {
+        "enzyme": "CYP2C19/CYP3A4",
+        "metabolite_name": "nordazepam (N-desmethyldiazepam)",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 6000,
+        "metabolite_half_life_range_min": [
+          1800,
+          12000
+        ],
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": 100,
+        "metabolite_potency_basis": "clinical",
+        "reference": "doi:10.1002/j.1552-4604.1988.tb03228.x",
+        "metabolite_mechanism_vs_parent": "scaled",
+        "metabolite_potency_target": "clinical-effect"
+      }
+    ]
+  },
+  {
+    "name": "Chlordiazepoxide",
+    "parent_half_life_min": 600.0,
+    "parent_half_life_reference": "pmid:700911",
+    "parent_half_life_notes": "Greenblatt et al 1978, single 50mg oral dose in 3 healthy volunteers: individual t1/2 = 7.6, 9.8, 12.6h (mean used here ~10h). Broader range 6.6-28h reported by Schwartz et al 1971 (pmid:5129365); half-life increases markedly with age (~7h at 20yo to ~40h at 80yo).",
+    "metabolism": [
+      {
+        "enzyme": "CYP3A4/CYP2C19 (N-demethylation)",
+        "metabolite_name": "desmethylchlordiazepoxide",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 868,
+        "metabolite_half_life_range_min": [
+          594,
+          1062
+        ],
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": "pmid:700911",
+        "metabolite_mechanism_vs_parent": "scaled"
+      },
+      {
+        "enzyme": "CYP3A4 (oxidation)",
+        "metabolite_name": "demoxepam",
+        "metabolite_active": true,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": [
+          840,
+          5700
+        ],
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": "doi:10.1002/jps.2600601012",
+        "metabolite_mechanism_vs_parent": "scaled"
+      },
+      {
+        "enzyme": "reduction of demoxepam",
+        "metabolite_name": "nordazepam (desmethyldiazepam)",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 5580,
+        "metabolite_half_life_range_min": [
+          1800,
+          12000
+        ],
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": 100,
+        "metabolite_potency_basis": "clinical",
+        "reference": "doi:10.1002/j.1552-4604.1988.tb03228.x",
+        "metabolite_mechanism_vs_parent": "scaled",
+        "metabolite_potency_target": "clinical-effect"
+      },
+      {
+        "enzyme": "CYP3A4 hydroxylation + glucuronidation (from nordazepam)",
+        "metabolite_name": "oxazepam",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 525,
+        "metabolite_half_life_range_min": [
+          294,
+          1164
+        ],
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": "pmid:6111408",
+        "metabolite_mechanism_vs_parent": "scaled"
+      }
+    ],
+    "pharmacology": {
+      "binding": [
+        {
+          "target": "GABA-A benzodiazepine site (alpha1beta3gamma2)",
+          "ki_nm": 560.0,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "positiveAllostericModulator",
+          "species": "human",
+          "tissue_or_cell": "recombinant human GABA-A in L(tk-) cells",
+          "radioligand_or_probe": "[3H]Ro15-1788 (flumazenil)",
+          "reference": "doi:10.1021/jm0110789",
+          "confidence": "high"
+        }
+      ]
+    }
+  },
+  {
+    "name": "Clorazepate",
+    "metabolism": [
+      {
+        "enzyme": "non-enzymatic gastric decarboxylation",
+        "metabolite_name": "nordazepam (desmethyldiazepam)",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 5580,
+        "metabolite_half_life_range_min": [
+          1800,
+          12000
+        ],
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": 100,
+        "metabolite_potency_basis": "clinical",
+        "reference": "doi:10.1002/j.1552-4604.1988.tb03228.x",
+        "metabolite_mechanism_vs_parent": "scaled",
+        "metabolite_potency_target": "clinical-effect"
+      },
+      {
+        "enzyme": "CYP3A4 hydroxylation + glucuronidation",
+        "metabolite_name": "oxazepam",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 525,
+        "metabolite_half_life_range_min": [
+          294,
+          1164
+        ],
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": "pmid:6111408",
+        "metabolite_mechanism_vs_parent": "scaled"
+      }
+    ],
+    "pharmacology": {
+      "binding": [
+        {
+          "target": "GABA-A benzodiazepine site",
+          "ki_nm": 30.0,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "positiveAllostericModulator",
+          "species": "rat",
+          "tissue_or_cell": "rat whole-forebrain P2 membranes",
+          "radioligand_or_probe": "[3H]diazepam (1.9 nM)",
+          "reference": "doi:10.1016/0014-2999(78)90085-7",
+          "confidence": "medium"
+        }
+      ]
+    }
+  },
+  {
+    "name": "Alprazolam",
+    "parent_half_life_min": 672.0,
+    "parent_half_life_reference": "doi:10.2165/00003088-199324060-00003",
+    "parent_half_life_notes": "Greenblatt & Wright 1993 review reports 9-16h across studies after single 1mg oral doses; FDA/dailymed labeling (Xanax) cites mean 11.2h (range 6.3-26.9h) in healthy adults.",
+    "metabolism": [
+      {
+        "enzyme": "CYP3A4",
+        "metabolite_name": "4-hydroxyalprazolam",
+        "metabolite_active": true,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": 20,
+        "metabolite_potency_basis": "receptor_affinity",
+        "reference": "pmid:6121870",
+        "metabolite_mechanism_vs_parent": "scaled",
+        "metabolite_potency_target": "GABA-A"
+      },
+      {
+        "enzyme": "CYP3A4",
+        "metabolite_name": "alpha-hydroxyalprazolam",
+        "metabolite_active": true,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": 66,
+        "metabolite_potency_basis": "in_vitro",
+        "reference": "pmid:6121870",
+        "metabolite_mechanism_vs_parent": "scaled",
+        "metabolite_potency_target": "clinical-effect"
+      }
+    ]
+  },
+  {
+    "name": "Midazolam",
+    "parent_half_life_min": 180.0,
+    "parent_half_life_reference": "pmid:1611810",
+    "parent_half_life_notes": "Short-acting due to high hepatic CYP3A4/5 extraction; widely cited range 1.8-6.4h (mean ~3h) across FDA labeling and PK literature. Mandema et al 1992 (8 healthy volunteers, 4-way IV/oral crossover with the metabolite) is the primary source used here for the metabolite comparison below.",
+    "metabolism": [
+      {
+        "enzyme": "CYP3A4/5 (1'-hydroxylation)",
+        "metabolite_name": "1-hydroxymidazolam (alpha-hydroxymidazolam)",
+        "metabolite_active": true,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": 80,
+        "metabolite_potency_basis": "clinical",
+        "reference": "pmid:1611810",
+        "metabolite_mechanism_vs_parent": "scaled",
+        "metabolite_potency_target": "clinical-effect"
+      }
+    ]
+  },
+  {
+    "name": "Triazolam",
+    "parent_half_life_min": 138.0,
+    "parent_half_life_reference": "pmid:6109586",
+    "parent_half_life_notes": "Eberts et al 1981 (Clin Pharmacol Ther 29(1):81-93), 6 subjects, single 0.88mg oral radiolabeled dose: t1/2=2.3h. Broader literature cites a range of 1.8-5.9h.",
+    "metabolism": [
+      {
+        "enzyme": "CYP3A4 (alpha-hydroxylation)",
+        "metabolite_name": "alpha-hydroxytriazolam",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 234,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": 75,
+        "metabolite_potency_basis": "in_vitro",
+        "reference": "pmid:31483",
+        "metabolite_mechanism_vs_parent": "scaled",
+        "metabolite_potency_target": "GABA-A"
+      }
+    ]
+  },
+  {
+    "name": "Flunitrazepam",
+    "parent_half_life_min": 1320.0,
+    "parent_half_life_reference": "pmid:2096104",
+    "parent_half_life_notes": "Drouet-Coassolo et al 1990, single oral dose: healthy subjects 22+/-5h, hepatitis patients 25+/-10h, cirrhosis patients 20+/-6h (no significant inter-group difference); range here derived from mean+/-1SD in healthy subjects. Broader literature cites 18-26h.",
+    "metabolism": [
+      {
+        "enzyme": "CYP3A4 (N-demethylation)",
+        "metabolite_name": "norflunitrazepam",
+        "metabolite_active": true,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": "pmid:28403803",
+        "metabolite_mechanism_vs_parent": "scaled"
+      }
+    ]
+  },
+  {
+    "name": "Nitrazepam",
+    "parent_half_life_min": 1800.0,
+    "parent_half_life_reference": "pmid:7037262",
+    "parent_half_life_notes": "Kangas & Breimer 1981 review (Clin Pharmacokinet 6:346-366): ~30h in healthy young volunteers (range 18-57h cited elsewhere), prolonged to ~40h in elderly/ill patients. Nitrazepam has no clinically active metabolites -- it is metabolized via hepatic nitroreduction to 7-aminonitrazepam and subsequent acetylation to 7-acetamidonitrazepam, both considered pharmacologically inactive."
+  },
+  {
+    "name": "Bromazepam",
+    "parent_half_life_min": 1926.0,
+    "parent_half_life_reference": "pmid:14517708",
+    "parent_half_life_notes": "Oda et al 2003 (Eur J Clin Pharmacol), 8 healthy Japanese male volunteers, placebo arm: 32.1+/-9.3h (range derived from mean+/-1SD, not a directly reported range). Other studies/populations report shorter values (~11-22h), reflecting known methodology/population variability for this drug.",
+    "metabolism": [
+      {
+        "enzyme": "CYP3A4 (aromatic 3-hydroxylation)",
+        "metabolite_name": "3-hydroxybromazepam",
+        "metabolite_active": true,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": "doi:10.1002/jps.2600621108",
+        "metabolite_mechanism_vs_parent": "scaled"
+      }
+    ],
+    "pharmacology": {
+      "binding": [
+        {
+          "target": "GABA-A benzodiazepine site",
+          "ki_nm": 30.0,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "positiveAllostericModulator",
+          "species": "rat",
+          "tissue_or_cell": "rat whole-forebrain P2 membranes",
+          "radioligand_or_probe": "[3H]diazepam (1.9 nM)",
+          "reference": "doi:10.1016/0014-2999(78)90085-7",
+          "confidence": "medium"
+        }
+      ]
+    }
+  },
+  {
+    "name": "Etizolam",
+    "parent_half_life_min": 204.0,
+    "parent_half_life_reference": "doi:10.1007/BF00280074",
+    "parent_half_life_notes": "Fracasso et al 1991: single 0.5mg dose, mean t1/2=3.4h, minimal accumulation at steady state. Fukasawa et al 2005 (pmid:16261363) reports considerably longer values at steady state (repeated dosing), stratified by CYP2C19 phenotype: extensive metabolizers 10.5+/-3.9h, poor metabolizers 14.8+/-4.2h. The range field here uses the Fukasawa steady-state values (630-888 min = 10.5-14.8h); the discrepancy vs. the single-dose Fracasso point estimate likely reflects different dosing regimens/sampling windows and genotype distribution between the two cohorts -- both are genuine, real findings, not a data error.",
+    "metabolism": [
+      {
+        "enzyme": "CYP2C19/CYP3A4 (alpha-hydroxylation)",
+        "metabolite_name": "alpha-hydroxyetizolam",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 492,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": "doi:10.1007/BF00280074",
+        "metabolite_mechanism_vs_parent": "scaled"
+      }
+    ]
+  },
+  {
+    "name": "Clonazepam",
+    "parent_half_life_min": 2400.0,
+    "parent_half_life_reference": "pmid:16239362",
+    "parent_half_life_notes": "Multiple-dose oral PK study, 9 healthy volunteers (0.5mg TID x 7 days): mean elimination t1/2=40h. Commonly cited broader range 19-60h across populations/dosing regimens; FDA labeling states 30-40h.",
+    "metabolism": [
+      {
+        "enzyme": "nitroreduction (hepatic, partly gut-flora mediated) + acetylation",
+        "metabolite_name": "7-aminoclonazepam",
+        "metabolite_active": true,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "in_vitro",
+        "reference": "pmid:18435755",
+        "metabolite_mechanism_vs_parent": "divergent",
+        "mechanism_note": "7-Aminoclonazepam is a weak partial benzodiazepine-receptor agonist with much lower intrinsic efficacy (Emax ~38% vs ~170%) than clonazepam's full positive allosteric modulation, despite being toxicologically framed as 'inactive.'"
+      }
+    ]
+  },
+  {
+    "name": "Zolpidem",
+    "parent_half_life_min": 156.0,
+    "parent_half_life_reference": "doi:10.2165/00003088-199529030-00002",
+    "parent_half_life_notes": "Salva & Costa 1995 review (Clin Pharmacokinet 29(3):142-53); FDA/dailymed labeling reports mean t1/2=2.6h (range 1.4-4.5h) for 5mg tablets and 2.5h (1.4-3.8h) for 10mg tablets. Metabolized by CYP3A4 (~61%), CYP2C9 (~22%), CYP1A2 (~14%), CYP2D6 (~2.5%) to oxidized carboxylic-acid and hydroxy derivatives. Zolpidem has no pharmacologically active metabolites -- all identified metabolites are inactive and renally excreted."
+  },
+  {
+    "name": "Hydroxyzine",
+    "parent_half_life_min": 1200.0,
+    "parent_half_life_reference": "pmid:6141198",
+    "parent_half_life_notes": "Simons FE, Simons KJ, Frith EM 1984 (J Allergy Clin Immunol): single 0.7 mg/kg oral dose, n=7 healthy adults, mean t1/2 20.0 ± 4.1 h.",
+    "metabolism": [
+      {
+        "enzyme": "alcohol dehydrogenase (hepatic)",
+        "metabolite_name": "cetirizine",
+        "metabolite_active": true,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": "pmid:1685361",
+        "metabolite_mechanism_vs_parent": "divergent",
+        "mechanism_note": "Cetirizine is a peripherally restricted, minimally sedating H1 antagonist with limited CNS penetration, giving it an antihistamine-only clinical profile distinct from hydroxyzine's sedative/anxiolytic action despite sharing the H1 receptor target."
+      }
+    ]
+  },
+  {
+    "name": "Promethazine",
+    "parent_half_life_min": 1050.0,
+    "parent_half_life_reference": "pmid:10965395",
+    "parent_half_life_notes": "Strenkoski-Nix et al 2000 (Am J Health Syst Pharm): oral syrup and rectal suppository dosing in healthy subjects, mean t1/2 16-19 h."
+  },
+  {
+    "name": "Doxylamine",
+    "parent_half_life_min": 714.0,
+    "parent_half_life_reference": "pmid:4056080",
+    "parent_half_life_notes": "Single 25 mg oral dose, n=16 healthy male volunteers, GC-NPD assay; t1/2 11.9 h. Doxylamine undergoes N-dealkylation to N-desmethyl- and N,N-didesmethyldoxylamine (PMID 3673114 identifies these plus their N-acetyl conjugates in humans), but no source located reports quantified independent pharmacological activity, potency, or a metabolite-specific half-life for these dealkylated products, so no metabolism entry is included per the null-over-guess rule."
+  },
+  {
+    "name": "Chlorpheniramine",
+    "parent_half_life_min": 1200.0,
+    "parent_half_life_reference": "pmid:6383755",
+    "parent_half_life_notes": "Rumore MM 1984 (Drug Intell Clin Pharm), review: serum t1/2 ~20 h in adults, reported range 12-43 h across studies. Chlorpheniramine is extensively N-demethylated (mono- and di-desmethylchlorpheniramine account for ~23% and ~10% of a pediatric oral dose recovered in urine over 48 h, per PMID 6737232), but no source located establishes quantified independent H1-antagonist potency, formation fraction as percent of adult dose, or a metabolite-specific half-life, so no metabolism entry is included."
+  },
+  {
+    "name": "Diphenhydramine",
+    "parent_half_life_min": 504.0,
+    "parent_half_life_reference": "pmid:3760245",
+    "parent_half_life_notes": "Blyden GT, Greenblatt DJ, Scavone JM, Shader RI 1986 (J Clin Pharmacol): IV dosing, mean t1/2 8.4 h, Vd 4.5 L/kg, clearance 6.2 mL/min/kg.",
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6 (N-demethylation)",
+        "metabolite_name": "N-desmethyldiphenhydramine (nordiphenhydramine)",
+        "metabolite_active": true,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": "pmid:3760245",
+        "metabolite_mechanism_vs_parent": "scaled"
+      }
+    ]
+  },
+  {
+    "name": "Propranolol",
+    "parent_half_life_min": 210.0,
+    "parent_half_life_reference": "pmid:378502",
+    "parent_half_life_notes": "Routledge PA, Shand DG 1979 (Clin Pharmacokinet), review: dose-dependent t1/2 approximately 2-6 h (commonly cited as 3-4 h at usual doses).",
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6 (ring oxidation, first-pass)",
+        "metabolite_name": "4-hydroxypropranolol",
+        "metabolite_active": true,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": 9,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": "pmid:7351114",
+        "metabolite_mechanism_vs_parent": "scaled"
+      }
+    ]
+  },
+  {
+    "name": "Carisoprodol",
+    "parent_half_life_min": 120.0,
+    "parent_half_life_reference": "doi:10.3390/jcm11030858",
+    "parent_half_life_notes": "Single/multiple 350 mg dose PK-PD characterization in healthy volunteers, CYP2C19-phenotyped; Day 1 mean t1/2 2 ± 0.8 h.",
+    "metabolism": [
+      {
+        "enzyme": "CYP2C19",
+        "metabolite_name": "meprobamate",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 540,
+        "metabolite_half_life_range_min": [
+          385,
+          727
+        ],
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": 226,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "clinical",
+        "reference": "doi:10.3390/jcm11030858",
+        "metabolite_mechanism_vs_parent": "divergent",
+        "mechanism_note": "Meprobamate is a distinct, independently marketed GABA-A-related anxiolytic/sedative-hypnotic, not simply a scaled version of carisoprodol's own muscle-relaxant action."
+      }
+    ]
+  },
+  {
+    "name": "Memantine",
+    "parent_half_life_min": 4200.0,
+    "parent_half_life_reference": "pmid:16413248",
+    "parent_half_life_notes": "Periclou A, Ventura D, Rao N, Abramowitz W 2006 (Clin Pharmacol Ther): single 20 mg dose in subjects with normal/impaired renal function; terminal t1/2 approximately 60-80 h. Memantine is excreted predominantly (~48%) unchanged in urine; the minor metabolites formed (N-glucuronide conjugate, 6-hydroxymemantine, 1-nitroso-deaminated memantine) have minimal-to-no NMDA-receptor-antagonist activity and are not CYP450-mediated. No active metabolite is included per this well-established finding."
+  },
+  {
+    "name": "Atomoxetine",
+    "parent_half_life_min": 300.0,
+    "parent_half_life_reference": "pmid:12485958",
+    "parent_half_life_notes": "Sauer JM et al 2003 (Drug Metab Dispos, doi:10.1124/dmd.31.1.98): 20 mg 14C-atomoxetine, steady state. t1/2 ~5 h in CYP2D6 extensive metabolizers vs ~20 h in poor metabolizers — strongly genotype-dependent.",
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6 (minor: CYP1A2/2A6/2B6/2C9/2C19/2E1/3A4 in poor metabolizers)",
+        "metabolite_name": "4-hydroxyatomoxetine",
+        "metabolite_active": true,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": 100,
+        "metabolite_potency_basis": "receptor_affinity",
+        "reference": "pmid:12485958",
+        "metabolite_mechanism_vs_parent": "scaled",
+        "metabolite_potency_target": "NET"
+      }
+    ]
+  },
+  {
+    "name": "Pregabalin",
+    "parent_half_life_min": 378.0,
+    "parent_half_life_reference": "pmid:20147618",
+    "parent_half_life_notes": "Bockbrader HN et al 2010 (J Clin Pharmacol), review of 5 healthy-volunteer studies: t1/2 approximately 6.3 h, oral bioavailability ~90%, dose- and frequency-independent. Pregabalin is not hepatically metabolized (no CYP450 induction/inhibition) and ~98% of an administered dose is excreted unchanged in urine; its only identified metabolite (an N-methylated derivative) accounts for ~0.9% of the dose and has no established pharmacological activity. No active metabolite is included.",
+    "pharmacology": {
+      "binding": [
+        {
+          "target": "alpha2delta-1 (CACNA2D1)",
+          "ki_nm": null,
+          "ki_ci_nm": null,
+          "kd_nm": 6.0,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "blocker",
+          "species": "pig",
+          "tissue_or_cell": "recombinant porcine alpha2delta-1",
+          "radioligand_or_probe": "[3H]pregabalin (46 Ci/mmol, 1-125 nM)",
+          "reference": "doi:10.1016/j.ejphar.2011.05.054",
+          "confidence": "high"
+        },
+        {
+          "target": "alpha2delta-2 (CACNA2D2)",
+          "ki_nm": null,
+          "ki_ci_nm": null,
+          "kd_nm": 7.2,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "blocker",
+          "species": "human",
+          "tissue_or_cell": "recombinant human alpha2delta-2",
+          "radioligand_or_probe": "[3H]pregabalin",
+          "reference": "doi:10.1016/j.ejphar.2011.05.054",
+          "confidence": "high"
+        }
+      ]
+    }
+  },
+  {
+    "name": "Gabapentin",
+    "parent_half_life_min": 420.0,
+    "parent_half_life_reference": "pmid:8022536",
+    "parent_half_life_notes": "McLean MJ 1994 (Epilepsia review): elimination t1/2 approximately 5-9 h. Like pregabalin, gabapentin is not hepatically metabolized and is eliminated unchanged by the kidneys, with clearance proportional to creatinine clearance; no active metabolite is known. No active metabolite is included.",
+    "pharmacology": {
+      "binding": [
+        {
+          "target": "alpha2delta-1 (CACNA2D1)",
+          "ki_nm": null,
+          "ki_ci_nm": null,
+          "kd_nm": 16.0,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "blocker",
+          "species": "rabbit",
+          "tissue_or_cell": "COS-7 membranes transfected with recombinant rabbit skeletal-muscle alpha2delta",
+          "radioligand_or_probe": "[3H]gabapentin (57.7 Ci/mmol)",
+          "reference": "doi:10.1074/jbc.271.10.5768",
+          "confidence": "high"
+        }
+      ]
+    }
+  },
+  {
+    "name": "Cyclobenzaprine",
+    "parent_half_life_min": 1080.0,
+    "parent_half_life_reference": "pmid:11808825",
+    "parent_half_life_notes": "Winchell GA, King JD, Chavez-Eng CM, Constanzer ML, Korn SH 2002 (J Clin Pharmacol): multiple-dose study including age/gender/hepatic-impairment cohorts; ~4-fold accumulation on multiple dosing corresponding to an effective t1/2 of 18 h. This abstract does not mention norcyclobenzaprine.",
+    "metabolism": [
+      {
+        "enzyme": "CYP3A4/CYP1A2/CYP2D6 (N-demethylation)",
+        "metabolite_name": "norcyclobenzaprine",
+        "metabolite_active": true,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "receptor_affinity",
+        "reference": null,
+        "metabolite_mechanism_vs_parent": "scaled"
+      }
+    ]
+  },
+  {
+    "name": "Codeine",
+    "parent_half_life_min": 165.0,
+    "parent_half_life_reference": "doi:10.1038/sj.tpj.6500406",
+    "parent_half_life_notes": "Standard elimination half-life ~2.5-3h; not significantly altered by CYP2D6 phenotype itself (phenotype instead governs how much morphine is formed).",
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6",
+        "metabolite_name": "morphine",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 174,
+        "metabolite_half_life_range_min": [
+          120,
+          240
+        ],
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": 1000,
+        "metabolite_potency_basis": "clinical",
+        "reference": "doi:10.1038/sj.tpj.6500406",
+        "metabolite_mechanism_vs_parent": "scaled",
+        "metabolite_potency_target": "clinical-effect"
+      }
+    ],
+    "pharmacology": {
+      "binding": [
+        {
+          "target": "MOR (mu-opioid receptor)",
+          "ki_nm": null,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": 67,
+          "reference_agonist": "DAMGO",
+          "action": "agonist",
+          "species": "rat",
+          "tissue_or_cell": "C6 glioma cells stably expressing rat MOR (C6mu)",
+          "radioligand_or_probe": "[35S]GTPgammaS",
+          "reference": "doi:10.1124/jpet.105.094276",
+          "confidence": "high"
+        }
+      ]
+    }
+  },
+  {
+    "name": "Tramadol",
+    "parent_half_life_min": 336.0,
+    "parent_half_life_reference": "doi:10.2147/DDDT.S199574",
+    "parent_half_life_notes": "Tramadol itself is also pharmacologically active (weak MOR agonist + SNRI-like monoamine reuptake inhibition), so its own elimination kinetics matter clinically, not just M1's.",
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6",
+        "metabolite_name": "O-desmethyltramadol (M1)",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 402,
+        "metabolite_half_life_range_min": [
+          366,
+          444
+        ],
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": 20000,
+        "metabolite_potency_basis": "receptor_affinity",
+        "reference": "pmid:1309873",
+        "metabolite_mechanism_vs_parent": "divergent",
+        "metabolite_potency_target": "MOR",
+        "mechanism_note": "Tramadol acts as a weak MOR agonist combined with SNRI-like monoamine reuptake inhibition, while M1 is a comparatively pure, strong MOR agonist with little monoaminergic activity, so no single clinical scalar converts one into the other."
+      }
+    ],
+    "pharmacology": {
+      "binding": [
+        {
+          "target": "MOR (mu-opioid receptor)",
+          "ki_nm": null,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": 0,
+          "reference_agonist": "DAMGO",
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "CHO cells expressing hMOR",
+          "radioligand_or_probe": "[35S]GTPgammaS",
+          "reference": "doi:10.1007/s002100000266",
+          "confidence": "high",
+          "comparable_set": "gillen-2000-human-mor"
+        }
+      ]
+    }
+  },
+  {
+    "name": "Hydrocodone",
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6",
+        "metabolite_name": "hydromorphone",
+        "metabolite_active": true,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": 3300,
+        "metabolite_potency_basis": "receptor_affinity",
+        "reference": "pmid:1851921",
+        "metabolite_mechanism_vs_parent": "scaled",
+        "metabolite_potency_target": "MOR"
+      },
+      {
+        "enzyme": "CYP3A4",
+        "metabolite_name": "norhydrocodone",
+        "metabolite_active": false,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": "doi:10.1046/j.1365-2125.2003.02002.x",
+        "metabolite_mechanism_vs_parent": "unknown"
+      }
+    ]
+  },
+  {
+    "name": "Oxycodone",
+    "parent_half_life_min": 210.0,
+    "parent_half_life_reference": "doi:10.1016/j.clpt.2006.01.009",
+    "parent_half_life_notes": "IR apparent elimination half-life ~3.5h.",
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6",
+        "metabolite_name": "oxymorphone",
+        "metabolite_active": true,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": 11,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": 4000,
+        "metabolite_potency_basis": "receptor_affinity",
+        "reference": "pmid:1851921",
+        "metabolite_mechanism_vs_parent": "scaled",
+        "metabolite_potency_target": "MOR"
+      },
+      {
+        "enzyme": "CYP2D6",
+        "metabolite_name": "oxymorphone",
+        "metabolite_active": true,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": 11,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": 1000,
+        "metabolite_potency_basis": "clinical",
+        "reference": "doi:10.1016/j.clpt.2006.01.009",
+        "metabolite_mechanism_vs_parent": "scaled",
+        "metabolite_potency_target": "clinical-effect"
+      },
+      {
+        "enzyme": "CYP3A4",
+        "metabolite_name": "noroxycodone",
+        "metabolite_active": false,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": 45,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": "doi:10.1016/j.clpt.2006.01.009",
+        "metabolite_mechanism_vs_parent": "divergent",
+        "mechanism_note": "Noroxycodone behaves close to a MOR antagonist in vitro, in contrast to oxycodone's agonist activity, despite dominating the metabolic mass balance."
+      }
+    ]
+  },
+  {
+    "name": "Heroin",
+    "parent_half_life_min": 7.6,
+    "parent_half_life_reference": "doi:10.2165/00003088-200645040-00005",
+    "parent_half_life_notes": "Heroin itself has negligible direct MOR affinity; it functions almost entirely as a rapid, highly lipophilic prodrug for 6-MAM and morphine. Rook et al. 2006 population-PK estimate (7.6 min) is used here; other reviews cite a broader 2-6 min range depending on assay/matrix.",
+    "metabolism": [
+      {
+        "enzyme": "plasma/tissue esterases (butyrylcholinesterase, carboxylesterases)",
+        "metabolite_name": "6-monoacetylmorphine (6-MAM)",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 21.8,
+        "metabolite_half_life_range_min": [
+          15,
+          28
+        ],
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": "doi:10.2165/00003088-200645040-00005",
+        "metabolite_mechanism_vs_parent": "scaled"
+      },
+      {
+        "enzyme": "plasma/tissue esterases",
+        "metabolite_name": "morphine",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 174,
+        "metabolite_half_life_range_min": [
+          120,
+          240
+        ],
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": "doi:10.2165/00003088-200645040-00005",
+        "metabolite_mechanism_vs_parent": "scaled"
+      }
+    ],
+    "pharmacology": {
+      "binding": [
+        {
+          "target": "MOR (mu-opioid receptor)",
+          "ki_nm": null,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": 80,
+          "reference_agonist": "DAMGO",
+          "action": "agonist",
+          "species": "rat",
+          "tissue_or_cell": "rat thalamic membranes",
+          "radioligand_or_probe": "[35S]GTPgammaS",
+          "reference": "doi:10.1016/s0006-2952(01)00689-x",
+          "confidence": "medium"
+        }
+      ]
+    }
+  },
+  {
+    "name": "Morphine",
+    "parent_half_life_min": 174.0,
+    "parent_half_life_reference": "doi:10.1038/clpt.1990.2",
+    "metabolism": [
+      {
+        "enzyme": "UGT2B7",
+        "metabolite_name": "morphine-6-glucuronide (M6G)",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 192,
+        "metabolite_half_life_range_min": [
+          96,
+          288
+        ],
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": 10000,
+        "metabolite_potency_basis": "receptor_affinity",
+        "reference": "doi:10.1093/bja/aeu186",
+        "metabolite_mechanism_vs_parent": "scaled",
+        "metabolite_potency_target": "MOR"
+      },
+      {
+        "enzyme": "UGT2B7",
+        "metabolite_name": "morphine-3-glucuronide (M3G)",
+        "metabolite_active": true,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": "doi:10.1093/bja/aeu186",
+        "metabolite_mechanism_vs_parent": "divergent",
+        "mechanism_note": "M3G has essentially no MOR analgesic activity but produces neuroexcitatory effects (hyperalgesia, myoclonus, agitation, and at high accumulation seizures) via a distinct, non-analgesic mechanism, unlike morphine's own MOR-mediated analgesia."
+      }
+    ]
+  },
+  {
+    "name": "Buprenorphine",
+    "parent_half_life_min": 1560.0,
+    "parent_half_life_reference": "doi:10.1093/jat/20.6.369",
+    "parent_half_life_notes": "Reported terminal half-life is highly variable across studies/formulations (roughly 9-70h); plasma disposition is actually multi-compartmental (alpha/beta/gamma phases), and clinical duration is further extended by slow dissociation from MOR (receptor residence half-life ~173 min) independent of plasma kinetics.",
+    "metabolism": [
+      {
+        "enzyme": "CYP3A4",
+        "metabolite_name": "norbuprenorphine",
+        "metabolite_active": true,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": 32,
+        "metabolite_potency_basis": "in_vitro",
+        "reference": "pmid:11303059",
+        "metabolite_mechanism_vs_parent": "divergent",
+        "metabolite_potency_target": "clinical-effect",
+        "mechanism_note": "Norbuprenorphine has higher intrinsic efficacy (near-full MOR agonism) than buprenorphine's own partial agonism, and its real-world CNS/respiratory impact is further limited by P-glycoprotein-restricted brain penetration."
+      }
+    ],
+    "pharmacology": {
+      "binding": [
+        {
+          "target": "MOR (mu-opioid receptor)",
+          "ki_nm": null,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": 53,
+          "reference_agonist": "DAMGO",
+          "action": "partialAgonist",
+          "species": "human",
+          "tissue_or_cell": "HEK293 stably expressing hMOPr (high expression)",
+          "radioligand_or_probe": "[35S]GTPgammaS",
+          "reference": "doi:10.1124/mol.110.066613",
+          "confidence": "high"
+        }
+      ]
+    }
+  },
+  {
+    "name": "Dihydrocodeine",
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6",
+        "metabolite_name": "dihydromorphine",
+        "metabolite_active": true,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": "doi:10.1046/j.1365-2125.1998.00727.x",
+        "metabolite_mechanism_vs_parent": "unknown"
+      }
+    ]
+  },
+  {
+    "name": "Demerol",
+    "parent_half_life_min": 240.0,
+    "parent_half_life_reference": "doi:10.1080/00498254.2019.1599465",
+    "metabolism": [
+      {
+        "enzyme": "CYP2B6 / CYP3A4 / CYP2C19",
+        "metabolite_name": "normeperidine",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 1200,
+        "metabolite_half_life_range_min": [
+          900,
+          2040
+        ],
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": 50,
+        "metabolite_potency_basis": "clinical",
+        "reference": "doi:10.1097/00045391-200201000-00010",
+        "metabolite_mechanism_vs_parent": "divergent",
+        "metabolite_potency_target": "clinical-effect",
+        "mechanism_note": "Normeperidine has roughly half meperidine's analgesic potency but 2-3x its neurotoxic/proconvulsant potential, so its clinical significance is almost entirely toxicity rather than pain relief."
+      }
+    ]
+  },
+  {
+    "name": "Tapentadol",
+    "parent_half_life_min": 240.0,
+    "parent_half_life_reference": "doi:10.1007/BF03190478",
+    "parent_half_life_notes": "IR ~4h, PR (extended-release) ~5-6h. Tapentadol is metabolized ~70% by direct UGT1A9/UGT2B7 glucuronidation (inactive conjugates), ~13% by CYP2C9/2C19 to N-desmethyltapentadol, and only ~2% by CYP2D6 to hydroxytapentadol -- minimal CYP dependence relative to the other drugs on this list, and no metabolite is reported to contribute to analgesia. This is a clinically meaningful contrast with tramadol (its closest analog): tapentadol is not a CYP2D6-dependent prodrug and its effect is not materially altered by CYP2D6 phenotype.",
+    "pharmacology": {
+      "binding": [
+        {
+          "target": "MOR (mu-opioid receptor)",
+          "ki_nm": null,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": 88,
+          "reference_agonist": "morphine",
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "CHO-K1 expressing hMOR",
+          "radioligand_or_probe": "[35S]GTPgammaS",
+          "reference": "doi:10.1124/jpet.107.126052",
+          "confidence": "high"
+        }
+      ]
+    }
+  },
+  {
+    "name": "Methadone",
+    "parent_half_life_min": 1320.0,
+    "parent_half_life_reference": "doi:10.1002/cpdd.326",
+    "parent_half_life_notes": "Extremely wide, poorly predictable range (roughly 8-59h, mean ~22h) driven mainly by CYP2B6 genetic variability and large/variable volume of distribution -- this variability in the PARENT drug (not a metabolite) is the core mechanism behind methadone's characteristic accumulation/delayed-toxicity overdose risk during induction.",
+    "metabolism": [
+      {
+        "enzyme": "CYP2B6 (primary; also CYP3A4, CYP2C19, CYP2C9, CYP2D6)",
+        "metabolite_name": "EDDP (2-ethylidene-1,5-dimethyl-3,3-diphenylpyrrolidine)",
+        "metabolite_active": false,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": "doi:10.1002/cpdd.326",
+        "metabolite_mechanism_vs_parent": "divergent",
+        "mechanism_note": "EDDP is pharmacologically inactive and shares none of methadone's opioid receptor activity; methadone's danger profile comes entirely from the parent molecule's own slow, variable clearance."
+      }
+    ],
+    "pharmacology": {
+      "binding": [
+        {
+          "target": "MOR (mu-opioid receptor)",
+          "ki_nm": null,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": 123,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": 100,
+          "reference_agonist": "DAMGO",
+          "action": "agonist",
+          "species": "rat",
+          "tissue_or_cell": "C6 glioma cells stably expressing rat MOR (C6mu)",
+          "radioligand_or_probe": "[35S]GTPgammaS",
+          "reference": "doi:10.1124/jpet.105.094276",
+          "comparable_set": "thompson-2004-rat-mor-c6-gtpgs",
+          "confidence": "high"
+        }
+      ]
+    }
+  },
+  {
+    "name": "Fentanyl",
+    "parent_half_life_min": 210.0,
+    "parent_half_life_reference": "doi:10.1097/ADM.0000000000001185",
+    "parent_half_life_notes": "Highly context-dependent (redistribution from fat/muscle after prolonged dosing lengthens the effective/terminal half-life well beyond single-dose values; a secondary plasma peak ('fentanyl rebound') has been documented).",
+    "metabolism": [
+      {
+        "enzyme": "CYP3A4",
+        "metabolite_name": "norfentanyl",
+        "metabolite_active": false,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": 99,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": "doi:10.1097/ADM.0000000000001185",
+        "metabolite_mechanism_vs_parent": "divergent",
+        "mechanism_note": "Norfentanyl is pharmacologically inactive and does not share fentanyl's opioid receptor activity or toxicity."
+      }
+    ]
+  },
+  {
+    "name": "Ketamine",
+    "parent_half_life_min": 150.0,
+    "parent_half_life_reference": "doi:10.1016/j.bja.2020.06.067",
+    "parent_half_life_notes": "Beta (terminal) elimination half-life; distribution (alpha) half-life is much shorter (~2-4 min). Model-based population PK analysis in 20 healthy volunteers given IV racemic ketamine/esketamine.",
+    "metabolism": [
+      {
+        "enzyme": "CYP3A4/CYP2B6 (N-demethylation)",
+        "metabolite_name": "norketamine",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 300,
+        "metabolite_half_life_range_min": [
+          240,
+          360
+        ],
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": 33,
+        "metabolite_potency_basis": "receptor_affinity",
+        "reference": "pmid:9311667",
+        "metabolite_mechanism_vs_parent": "scaled",
+        "metabolite_potency_target": "NMDA"
+      },
+      {
+        "enzyme": "CYP-mediated hydroxylation of norketamine",
+        "metabolite_name": "(2R,6R)-hydroxynorketamine (HNK)",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 480,
+        "metabolite_half_life_range_min": [
+          456,
+          503
+        ],
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": 40,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": "doi:10.1002/cpt.3391",
+        "metabolite_mechanism_vs_parent": "divergent",
+        "mechanism_note": "(2R,6R)-HNK does not meaningfully block NMDA receptors the way ketamine does; its putative antidepressant activity instead appears to be AMPA-receptor-dependent and NMDA-independent, a mechanistically distinct role."
+      }
+    ]
+  },
+  {
+    "name": "Dextromethorphan",
+    "parent_half_life_min": 180.0,
+    "parent_half_life_reference": "doi:10.1097/00004714-199508000-00005",
+    "parent_half_life_notes": "Wide range reflects CYP2D6 phenotype dependence: roughly 2-4h in extensive metabolizers (EMs) vs. a reported 29.5h in poor metabolizers (PMs), for whom DXM was essentially undetectable-to-persistent in plasma because normal clearance is blocked. This is the single most harm-reduction-critical PK fact for this drug.",
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6 (O-demethylation)",
+        "metabolite_name": "dextrorphan",
+        "metabolite_active": true,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": "doi:10.1097/00004714-199508000-00005",
+        "metabolite_mechanism_vs_parent": "divergent",
+        "mechanism_note": "Dextrorphan is an NMDA receptor antagonist responsible for DXM's dissociative effects, whereas DXM itself acts mainly via serotonin reuptake inhibition and sigma-1 receptor activity -- distinct mechanisms rather than a scaled version of one another."
+      }
+    ]
+  },
+  {
+    "name": "Psilocybin",
+    "parent_half_life_min": 50.0,
+    "parent_half_life_reference": "doi:10.3390/pharmaceutics17040411",
+    "parent_half_life_notes": "PRODRUG: psilocybin itself is pharmacologically essentially inert; it is rapidly dephosphorylated (acidic gastric environment + alkaline phosphatase in gut/kidney/liver) to psilocin, which is the sole clinically relevant psychoactive species. The 50-min figure describes clearance of the prodrug, not any effect duration.",
+    "metabolism": [
+      {
+        "enzyme": "Alkaline phosphatase (dephosphorylation)",
+        "metabolite_name": "psilocin",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 150,
+        "metabolite_half_life_range_min": [
+          90,
+          240
+        ],
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": 120,
+        "metabolite_potency_vs_parent_pct": 100,
+        "metabolite_potency_basis": "clinical",
+        "reference": "doi:10.1002/cpt.2821",
+        "metabolite_mechanism_vs_parent": "scaled",
+        "metabolite_potency_target": "clinical-effect"
+      }
+    ]
+  },
+  {
+    "name": "4-AcO-DMT",
+    "metabolism": [
+      {
+        "enzyme": "Deacetylases/esterases (hydrolysis)",
+        "metabolite_name": "psilocin",
+        "metabolite_active": true,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": 70,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": 100,
+        "metabolite_potency_basis": "clinical",
+        "reference": "pmid:38264637",
+        "metabolite_mechanism_vs_parent": "scaled",
+        "metabolite_potency_target": "clinical-effect"
+      }
+    ]
+  },
+  {
+    "name": "Ibogaine",
+    "parent_half_life_min": 240.0,
+    "parent_half_life_reference": "doi:10.1080/17425255.2021.1944099",
+    "parent_half_life_notes": "Range reflects CYP2D6 genotype dependence (2-6h reported range across genotypes); ibogaine undergoes extensive CYP2D6-mediated first-pass O-demethylation to noribogaine, so CYP2D6 poor metabolizers are expected to retain higher/longer parent ibogaine exposure — relevant given ibogaine's cardiac (QTc) risk profile.",
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6 (O-demethylation)",
+        "metabolite_name": "noribogaine (12-hydroxyibogamine)",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 2280,
+        "metabolite_half_life_range_min": [
+          1680,
+          2940
+        ],
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": 150,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": "doi:10.1002/jcph.404",
+        "metabolite_mechanism_vs_parent": "divergent",
+        "mechanism_note": "Noribogaine shows prominent mu-opioid and serotonergic activity linked to anti-withdrawal/anti-craving effects, while ibogaine's acute hallucinogenic/oneirogenic effects are attributed to the parent compound itself -- mechanistically distinct roles."
+      }
+    ]
+  },
+  {
+    "name": "5-MeO-DMT",
+    "parent_half_life_min": 15.0,
+    "parent_half_life_reference": "doi:10.3389/fphar.2021.760671",
+    "parent_half_life_notes": "From a Phase 1 dose-ranging study of vaporized/inhaled pharmaceutical-grade 5-MeO-DMT (GH001) in healthy volunteers.",
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6 (O-demethylation)",
+        "metabolite_name": "bufotenine (5-HO-DMT)",
+        "metabolite_active": true,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": "doi:10.2174/138920010794233495",
+        "metabolite_mechanism_vs_parent": "unknown"
+      }
+    ]
+  },
+  {
+    "name": "THC",
+    "metabolism": [
+      {
+        "enzyme": "CYP2C9/CYP3A4 (11-hydroxylation)",
+        "metabolite_name": "11-hydroxy-THC (11-OH-THC)",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 1260,
+        "metabolite_half_life_range_min": [
+          1140,
+          1440
+        ],
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": "doi:10.1373/clinchem.2008.122119",
+        "metabolite_mechanism_vs_parent": "scaled",
+        "route": "oral",
+        "formation_fraction_pct": 50
+      },
+      {
+        "enzyme": "CYP2C9/CYP3A4 (11-hydroxylation)",
+        "metabolite_name": "11-hydroxy-THC (11-OH-THC)",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 1260,
+        "metabolite_half_life_range_min": [
+          1140,
+          1440
+        ],
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": "doi:10.1373/clinchem.2008.122119",
+        "metabolite_mechanism_vs_parent": "scaled",
+        "route": "inhaled",
+        "formation_fraction_pct": 5
+      }
+    ]
+  },
+  {
+    "name": "Cannabis",
+    "metabolism": [
+      {
+        "enzyme": "CYP2C9/CYP3A4 (11-hydroxylation)",
+        "metabolite_name": "11-hydroxy-THC (11-OH-THC)",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 1260,
+        "metabolite_half_life_range_min": [
+          1140,
+          1440
+        ],
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": "doi:10.1373/clinchem.2008.122119",
+        "metabolite_mechanism_vs_parent": "scaled",
+        "route": "oral",
+        "formation_fraction_pct": 50
+      },
+      {
+        "enzyme": "CYP2C9/CYP3A4 (11-hydroxylation)",
+        "metabolite_name": "11-hydroxy-THC (11-OH-THC)",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 1260,
+        "metabolite_half_life_range_min": [
+          1140,
+          1440
+        ],
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": "doi:10.1373/clinchem.2008.122119",
+        "metabolite_mechanism_vs_parent": "scaled",
+        "route": "inhaled",
+        "formation_fraction_pct": 5
+      }
+    ]
+  },
+  {
+    "name": "Mitragynine",
+    "metabolism": [
+      {
+        "enzyme": "CYP3A4",
+        "metabolite_name": "7-hydroxymitragynine",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 240,
+        "metabolite_half_life_range_min": [
+          102,
+          684
+        ],
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": 96,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": "doi:10.3390/molecules29050984",
+        "metabolite_mechanism_vs_parent": "scaled"
+      }
+    ],
+    "pharmacology": {
+      "binding": []
+    }
+  },
+  {
+    "name": "7-Hydroxymitragynine",
+    "parent_half_life_min": 240.0,
+    "parent_half_life_reference": "doi:10.3390/molecules29050984",
+    "parent_half_life_notes": "As measured in plasma after oral dried kratom leaf (i.e., formed in vivo from ingested mitragynine, not dosed as an isolated compound) — median terminal half-life ~4.0h (range 1.7-11.4h) at the highest single dose in a human dose-escalation study (Tanna et al. 2024). Isolated/concentrated 7-hydroxymitragynine products (increasingly sold separately from kratom leaf) have not been characterized in a comparable human PK study that we found; do not assume this figure transfers directly to those products."
+  },
+  {
+    "name": "DMT",
+    "parent_half_life_min": 12.0,
+    "parent_half_life_reference": "doi:10.1007/s40262-024-01450-8",
+    "parent_half_life_notes": "Very short and route/study dependent (IV bolus vs. vaporized); systematic review pooled range across studies. Predominant clearance is via MAO-A oxidation to indole-3-acetic acid (IAA), which is inactive."
+  },
+  {
+    "name": "Fluoxetine",
+    "parent_half_life_min": 2880.0,
+    "parent_half_life_reference": "Prozac (fluoxetine hydrochloride) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4b8fcce1-abfc-4631-9975-9d66e178dab6",
+    "parent_half_life_notes": "1-3 days (1440-4320 min) after acute/single dosing; 4-6 days (5760-8640 min) after chronic dosing. The prolongation with chronic use is because fluoxetine partially inhibits its own CYP2D6-mediated clearance.",
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6",
+        "metabolite_name": "norfluoxetine",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 12384,
+        "metabolite_half_life_range_min": [
+          10080,
+          21600
+        ],
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": 100,
+        "metabolite_potency_basis": "in_vitro",
+        "reference": "Prozac (fluoxetine hydrochloride) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4b8fcce1-abfc-4631-9975-9d66e178dab6",
+        "metabolite_mechanism_vs_parent": "scaled",
+        "metabolite_potency_target": "SERT"
+      }
+    ]
+  },
+  {
+    "name": "Sertraline",
+    "parent_half_life_min": 1560.0,
+    "parent_half_life_reference": "doi:10.2165/00003088-200241150-00002",
+    "parent_half_life_notes": "~26 hours; well-consolidated across FDA label and pharmacokinetic reviews.",
+    "metabolism": [
+      {
+        "enzyme": "CYP2C19/CYP2B6/CYP3A4",
+        "metabolite_name": "desmethylsertraline (norsertraline)",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 3960,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": 4,
+        "metabolite_potency_basis": "receptor_affinity",
+        "reference": "doi:10.1016/0024-3205(95)00209-o",
+        "metabolite_mechanism_vs_parent": "scaled",
+        "metabolite_potency_target": "SERT"
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2C19",
+        "CYP2D6"
+      ],
+      "phenotype_effects": "CYP2D6 takes part in sertraline metabolism, but it is CYP2C19 that carries the load and CYP2C19 phenotype that changes what a person is exposed to: poor metabolizers clear sertraline more slowly and reach higher levels, and side effects have been reported more often in them, while ultrarapid metabolizers gain only slightly. CPIC's SSRI guideline makes both points: \"Sertraline is metabolized by CYP2D6, CYP2C19 and other polymorphic cytochrome P450 enzymes, with pharmacokinetic data suggesting that CYP2C19 is the major metabolic pathway\", and \"Pharmacokinetic data show reduced oral clearance of sertraline in CYP2C19 poor metabolizers but only slightly increased metabolism in ultrarapid metabolizers. Side effects in CYP2C19 poor metabolizers have also been reported to be more frequent than in normal metabolizers\" (Hicks et al., CPIC guideline for CYP2D6 and CYP2C19 genotypes and dosing of selective serotonin reuptake inhibitors, Clin Pharmacol Ther 2015).",
+      "reference": "pmid:25974703"
+    }
+  },
+  {
+    "name": "Citalopram",
+    "parent_half_life_min": 2100.0,
+    "parent_half_life_reference": "Celexa (citalopram) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4259d9b1-de34-43a4-85a8-41dd214e9177",
+    "parent_half_life_notes": "~35 hours (FDA label); accumulation at steady state ~2.5x single-dose plasma levels.",
+    "metabolism": [
+      {
+        "enzyme": "CYP2C19/CYP3A4",
+        "metabolite_name": "desmethylcitalopram (N-desmethylcitalopram)",
+        "metabolite_active": true,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": "Celexa (citalopram) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4259d9b1-de34-43a4-85a8-41dd214e9177",
+        "metabolite_mechanism_vs_parent": "scaled"
+      },
+      {
+        "enzyme": "CYP2D6 (further N-demethylation of desmethylcitalopram)",
+        "metabolite_name": "didesmethylcitalopram",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 6000,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": "pmid:2365786",
+        "metabolite_mechanism_vs_parent": "scaled"
+      }
+    ]
+  },
+  {
+    "name": "Citalopram",
+    "parent_half_life_min": 1800.0,
+    "parent_half_life_reference": "Lexapro (escitalopram) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13bb8267-1cab-43e5-acae-55a4d957630a",
+    "parent_half_life_notes": "~27-32 hours (mean ~30h); increased ~50% in elderly subjects per FDA label.",
+    "metabolism": [
+      {
+        "enzyme": "CYP2C19/CYP3A4/CYP2D6",
+        "metabolite_name": "S-desmethylcitalopram",
+        "metabolite_active": true,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "clinical",
+        "reference": "Lexapro (escitalopram) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13bb8267-1cab-43e5-acae-55a4d957630a",
+        "metabolite_mechanism_vs_parent": "scaled"
+      }
+    ]
+  },
+  {
+    "name": "Venlafaxine",
+    "parent_half_life_min": 300.0,
+    "parent_half_life_reference": "Effexor (venlafaxine) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3423487c-80e3-6bff-e054-00144ff88e88",
+    "parent_half_life_notes": "~5 hours for immediate-release. Extended-release (XR) shows an apparently longer ~11-15h figure, but this reflects slower/sustained absorption (flip-flop kinetics), not a change in true elimination half-life.",
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6",
+        "metabolite_name": "desvenlafaxine",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 660,
+        "metabolite_half_life_range_min": [
+          540,
+          780
+        ],
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": 100,
+        "metabolite_potency_basis": "in_vitro",
+        "reference": "Effexor (venlafaxine) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3423487c-80e3-6bff-e054-00144ff88e88",
+        "metabolite_mechanism_vs_parent": "scaled",
+        "metabolite_potency_target": "SERT"
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2D6"
+      ],
+      "phenotype_effects": "CYP2D6 converts venlafaxine into O-desmethylvenlafaxine (ODV), and both the parent and the metabolite are potent serotonin and norepinephrine reuptake inhibitors, so CYP2D6 phenotype changes which of the two a person is mostly carrying rather than switching the drug on or off. Poor metabolizers accumulate venlafaxine itself and make less ODV; ultrarapid metabolizers sit at the other end of that same axis. The FDA label for Effexor XR states: \"In vitro studies indicate that the formation of ODV is catalyzed by CYP2D6; this has been confirmed in a clinical study showing that patients with low CYP2D6 levels (poor metabolizers) had increased levels of venlafaxine and reduced levels of ODV compared to people with normal CYP2D6 levels (extensive metabolizers)\".",
+      "reference": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c848a5d8-ba94-4c84-80e3-0bf35fb8e32e"
+    }
+  },
+  {
+    "name": "Desvenlafaxine",
+    "parent_half_life_notes": "Desvenlafaxine is itself the major active metabolite of venlafaxine, marketed independently (Pristiq). It is metabolized mainly by UGT-mediated conjugation (not CYP2D6-dependent, unlike venlafaxine), plus a minor CYP3A4 oxidative (N-demethylation) pathway accounting for <5% of the dose (forming N,O-didesmethylvenlafaxine). No clinically active downstream metabolite of desvenlafaxine itself has been established in the literature reviewed, so none is listed below."
+  },
+  {
+    "name": "Trazodone",
+    "parent_half_life_min": 420.0,
+    "parent_half_life_reference": "pmid:8372048",
+    "parent_half_life_notes": "Oral trazodone at steady state in psychiatric patients: \"t 1/2 = 7.0 +/- 1.2\" h (Nilsen et al. 1993), matching the 7.3 +/- 0.8 h terminal half-life the same group measured after a single 100 mg dose in healthy subjects.",
+    "metabolism": [
+      {
+        "enzyme": "CYP3A4",
+        "metabolite_name": "meta-chlorophenylpiperazine (mCPP)",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 840,
+        "metabolite_half_life_range_min": [
+          258,
+          1200
+        ],
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": 192,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "receptor_affinity",
+        "reference": "pmid:9616194",
+        "metabolite_mechanism_vs_parent": "divergent",
+        "mechanism_note": "mCPP is a 5-HT2C receptor agonist implicated in anxiety, dysphoria, and migraine-like headache, qualitatively different from trazodone's own 5-HT2A antagonist/weak SERT inhibitor profile."
+      }
+    ]
+  },
+  {
+    "name": "Mirtazapine",
+    "parent_half_life_min": 1800.0,
+    "parent_half_life_reference": "Remeron (mirtazapine) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=98ad1917-a094-44f5-a28f-a64a8cfcd887",
+    "parent_half_life_notes": "~20-40 hours (mean ~30h). Marketed as a racemate; the R(-)-enantiomer has the longer plasma half-life of the two.",
+    "metabolism": [
+      {
+        "enzyme": "CYP1A2/CYP2D6/CYP3A4",
+        "metabolite_name": "N-desmethylmirtazapine",
+        "metabolite_active": true,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": "Remeron (mirtazapine) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=98ad1917-a094-44f5-a28f-a64a8cfcd887",
+        "metabolite_mechanism_vs_parent": "scaled"
+      }
+    ]
+  },
+  {
+    "name": "Bupropion",
+    "parent_half_life_min": 1260.0,
+    "parent_half_life_reference": "Wellbutrin Sr (bupropion hydrochloride) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cbc8c074-f080-4489-a5ae-207b5fadeba3",
+    "parent_half_life_notes": "Mean ~21 hours (range widely cited as ~8-24h depending on formulation).",
+    "metabolism": [
+      {
+        "enzyme": "CYP2B6",
+        "metabolite_name": "hydroxybupropion",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 1200,
+        "metabolite_half_life_range_min": [
+          900,
+          1500
+        ],
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": 50,
+        "metabolite_potency_basis": "in_vitro",
+        "reference": "Wellbutrin Sr (bupropion hydrochloride) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cbc8c074-f080-4489-a5ae-207b5fadeba3",
+        "metabolite_mechanism_vs_parent": "scaled",
+        "metabolite_potency_target": "NET"
+      },
+      {
+        "enzyme": "11-beta-hydroxysteroid dehydrogenase / carbonyl reductase",
+        "metabolite_name": "threohydrobupropion",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 2220,
+        "metabolite_half_life_range_min": [
+          1440,
+          3000
+        ],
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": 20,
+        "metabolite_potency_basis": "in_vitro",
+        "reference": "Wellbutrin Sr (bupropion hydrochloride) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cbc8c074-f080-4489-a5ae-207b5fadeba3",
+        "metabolite_mechanism_vs_parent": "scaled",
+        "metabolite_potency_target": "NET"
+      },
+      {
+        "enzyme": "11-beta-hydroxysteroid dehydrogenase / carbonyl reductase",
+        "metabolite_name": "erythrohydrobupropion",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 1980,
+        "metabolite_half_life_range_min": [
+          1380,
+          2580
+        ],
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": 20,
+        "metabolite_potency_basis": "in_vitro",
+        "reference": "Wellbutrin Sr (bupropion hydrochloride) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cbc8c074-f080-4489-a5ae-207b5fadeba3",
+        "metabolite_mechanism_vs_parent": "scaled",
+        "metabolite_potency_target": "NET"
+      }
+    ]
+  },
+  {
+    "name": "Quetiapine",
+    "parent_half_life_min": 360.0,
+    "parent_half_life_reference": "doi:10.1089/cap.2007.0084",
+    "parent_half_life_notes": "Winter et al. 2008 (J Child Adolesc Psychopharmacol 18(1):81-98, PMID 18294091): mean terminal t1/2 ~6h in pediatric patients, ~5h in adults, both at steady state.",
+    "metabolism": [
+      {
+        "enzyme": "CYP3A4 (sulfoxidation/N-dealkylation)",
+        "metabolite_name": "norquetiapine (N-desalkylquetiapine)",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 630,
+        "metabolite_half_life_range_min": [
+          540,
+          720
+        ],
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": 10000,
+        "metabolite_potency_basis": "receptor_affinity",
+        "reference": "doi:10.1038/sj.npp.1301646",
+        "metabolite_mechanism_vs_parent": "divergent",
+        "metabolite_potency_target": "NET",
+        "mechanism_note": "Norquetiapine is a potent norepinephrine transporter inhibitor and 5-HT1A partial agonist -- activity quetiapine itself largely lacks -- believed to drive much of the antidepressant/anxiolytic effect, distinct from quetiapine's own D2/5-HT2A-mediated antipsychotic action."
+      }
+    ]
+  },
+  {
+    "name": "Risperidone",
+    "parent_half_life_min": 180.0,
+    "parent_half_life_reference": "Risperdal (risperidone) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7e117c7e-02fc-4343-92a1-230061dfc5e0",
+    "parent_half_life_notes": "Risperidone's OWN elimination half-life is ~3 hours in CYP2D6 extensive metabolizers, but up to ~20 hours in poor metabolizers (who convert little parent drug to its metabolite). The commonly quoted '~20-24 hour half-life' for risperidone found in many lay/clinical summaries is actually the combined ACTIVE-MOIETY (risperidone + 9-hydroxyrisperidone) washout — the FDA label explicitly separates the two, and this is one of the cases flagged as a frequent parent/metabolite conflation.",
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6",
+        "metabolite_name": "9-hydroxyrisperidone (paliperidone)",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 1260,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": 100,
+        "metabolite_potency_basis": "receptor_affinity",
+        "reference": "pmid:25943458",
+        "metabolite_mechanism_vs_parent": "scaled",
+        "metabolite_potency_target": "D2"
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2D6"
+      ],
+      "phenotype_effects": "CYP2D6 converts risperidone into 9-hydroxyrisperidone (which is paliperidone, and about as active as risperidone itself), so phenotype mainly shifts the balance between parent and metabolite rather than the total active drug. Poor metabolizers hold far more of the parent (apparent half-life about 20 hours versus about 3 hours) and less metabolite, while the combined level stays similar. The FDA label states: \"Although extensive metabolizers have lower risperidone and higher 9-hydroxyrisperidone concentrations than poor metabolizers, the pharmacokinetics of risperidone and 9-hydroxyrisperidone combined, after single and multiple doses, are similar in extensive and poor metabolizers.\" The Dutch Pharmacogenetics Working Group's 2024 systematic review (PMID 37002327) nonetheless found a higher rate of treatment failure among poor and ultrarapid metabolizers, but not intermediate metabolizers, than among normal metabolizers.",
+      "reference": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7e117c7e-02fc-4343-92a1-230061dfc5e0"
+    }
+  },
+  {
+    "name": "Aripiprazole",
+    "parent_half_life_min": 4500.0,
+    "parent_half_life_reference": "https://www.fda.gov/media/71096/download",
+    "parent_half_life_notes": "FDA label: mean t1/2 ~75h in CYP2D6 extensive metabolizers, ~146h in poor metabolizers. Mallikaarjun et al. 2004 (J Clin Pharmacol 44(2):179-187, doi:10.1177/0091270003261901, PMID 14747427) reported a somewhat shorter 47-68h range across ascending multiple oral doses in healthy volunteers; the FDA label's 75h figure (from a broader/more diverse dataset) is the more commonly cited value.",
+    "metabolism": [
+      {
+        "enzyme": "CYP3A4/CYP2D6",
+        "metabolite_name": "dehydro-aripiprazole (OPC-14857)",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 5640,
+        "metabolite_half_life_range_min": [
+          4860,
+          6360
+        ],
+        "formation_fraction_pct": 34,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": 100,
+        "metabolite_potency_basis": "receptor_affinity",
+        "reference": "https://www.fda.gov/media/71096/download",
+        "metabolite_mechanism_vs_parent": "scaled",
+        "metabolite_potency_target": "D2"
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2D6"
+      ],
+      "phenotype_effects": "CYP2D6 poor metabolizers clear aripiprazole about twice as slowly, so the same daily dose accumulates to higher steady-state levels of aripiprazole and its active metabolite dehydro-aripiprazole, and the Dutch Pharmacogenetics Working Group's 2024 systematic review (PMID 37002327) reported indications of a higher risk of adverse effects at that exposure. Intermediate and ultrarapid metabolizers shift exposure only to a limited degree, with insufficient evidence that this changes effect or side effects. The FDA label states: \"Elimination of aripiprazole is mainly through hepatic metabolism involving two P450 isozymes, CYP2D6 and CYP3A4. For CYP2D6 poor metabolizers, the mean elimination half-life for aripiprazole is about 146 hours\", against about 75 hours otherwise.",
+      "reference": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=02a4af27-c83c-4166-950c-7a1cb12d198d"
+    }
+  },
+  {
+    "name": "Amitriptyline",
+    "parent_half_life_min": 1020.0,
+    "parent_half_life_reference": "https://www.ncbi.nlm.nih.gov/books/NBK537225/",
+    "parent_half_life_notes": "Reported values vary considerably across sources: commonly cited as ~10-50 hours with a mean around 15-17 hours (StatPearls); wide inter-individual variability driven by CYP2D6/CYP2C19 genotype. This was the weakest-sourced parent half-life in this batch — no single FDA-label figure with an unambiguous point estimate was confirmed in this pass.",
+    "metabolism": [
+      {
+        "enzyme": "CYP2C19 (N-demethylation)",
+        "metabolite_name": "nortriptyline",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 1860,
+        "metabolite_half_life_range_min": [
+          1080,
+          5580
+        ],
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": "pmid:9400006",
+        "metabolite_mechanism_vs_parent": "divergent",
+        "mechanism_note": "Nortriptyline shifts the SERT:NET balance toward norepinephrine selectivity relative to amitriptyline's more balanced serotonin/norepinephrine profile, rather than being a simple stronger or weaker copy."
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2D6",
+        "CYP2C19"
+      ],
+      "phenotype_effects": "Amitriptyline is a tertiary amine that CYP2C19 demethylates into nortriptyline (an antidepressant in its own right, more noradrenergic than its parent), while CYP2D6 hydroxylates both molecules to less active compounds. The two enzymes therefore do different jobs: CYP2D6 phenotype sets how much drug is present overall, with poor metabolizers running high and ultrarapid metabolizers running low, and CYP2C19 phenotype sets how much of that total is amitriptyline versus nortriptyline, which shifts the serotonergic-to-noradrenergic character of the effect. CPIC's tricyclic guideline states that \"The tertiary amines (e.g., amitriptyline) are mainly metabolized by CYP2C19 to desmethyl metabolites … also referred to as secondary amines (e.g., nortriptyline)\", that \"Both the tertiary and secondary amines are metabolized by CYP2D6 to less active hydroxy metabolites\", and that \"CYP2C19 impacts the ratio of tertiary to secondary amine plasma concentrations but may have less influence on overall drug clearance than CYP2D6\"; on the clinical consequence it states that \"Adverse effects are more likely in CYP2D6 poor metabolizers due to elevated tricyclic plasma concentrations\" (Hicks et al., CPIC guideline for CYP2D6 and CYP2C19 genotypes and dosing of tricyclic antidepressants, Clin Pharmacol Ther 2013).",
+      "reference": "pmid:23486447"
+    }
+  },
+  {
+    "name": "Imipramine",
+    "parent_half_life_min": 960.0,
+    "parent_half_life_reference": "https://www.ncbi.nlm.nih.gov/books/NBK425164/",
+    "parent_half_life_notes": "~8-21 hours, mean ~16-17h (NCBI Medical Genetics Summaries / CYP2D6-CYP2C19 pharmacogenomic review).",
+    "metabolism": [
+      {
+        "enzyme": "CYP2C19 (N-demethylation)",
+        "metabolite_name": "desipramine",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 1500,
+        "metabolite_half_life_range_min": [
+          1320,
+          1680
+        ],
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": "pmid:9400006",
+        "metabolite_mechanism_vs_parent": "divergent",
+        "mechanism_note": "Desipramine is a highly selective norepinephrine reuptake inhibitor, a qualitatively more noradrenergic-selective mechanism than imipramine's balanced serotonin/norepinephrine reuptake inhibition."
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2D6",
+        "CYP2C19"
+      ],
+      "phenotype_effects": "Imipramine is a tertiary amine demethylated by CYP2C19 to desipramine, which is itself an antidepressant with a different clinical profile, and both molecules are then hydroxylated by CYP2D6 to less active compounds. So CYP2D6 phenotype scales total tricyclic exposure (high in poor metabolizers, low in ultrarapid metabolizers), while CYP2C19 phenotype changes the imipramine-to-desipramine balance rather than the total. The direct pharmacogenomic studies were done on amitriptyline and nortriptyline, and CPIC extends them to imipramine by pharmacokinetic analogy rather than by direct measurement: \"the desmethyl metabolites, nortriptyline as well as desipramine, are antidepressant drugs themselves with distinct clinical features that differ from the parent drugs amitriptyline and imipramine\", and \"the results of these studies may apply to other tricyclics because these drugs have comparable pharmacokinetic properties\" (Hicks et al., CPIC guideline for CYP2D6 and CYP2C19 genotypes and dosing of tricyclic antidepressants, Clin Pharmacol Ther 2013).",
+      "reference": "pmid:23486447"
+    }
+  },
+  {
+    "name": "Clomipramine",
+    "parent_half_life_min": 1350.0,
+    "parent_half_life_reference": "doi:10.2165/00003088-199120060-00002",
+    "parent_half_life_notes": "Sources conflict somewhat: commonly cited as ~17-28 hours, but a dedicated PK review reports 19-37 hours (mean ~32h) following a 150mg dose. Reported here as a range spanning both.",
+    "metabolism": [
+      {
+        "enzyme": "CYP1A2 (N-demethylation)",
+        "metabolite_name": "N-desmethylclomipramine",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 4140,
+        "metabolite_half_life_range_min": [
+          3240,
+          4620
+        ],
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": "doi:10.2165/00003088-199120060-00002",
+        "metabolite_mechanism_vs_parent": "divergent",
+        "mechanism_note": "N-desmethylclomipramine is predominantly noradrenergic (strong NET inhibition, weaker SERT activity) whereas clomipramine itself is fairly serotonin-selective, a qualitative shift rather than a scaled potency difference."
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2D6",
+        "CYP2C19"
+      ],
+      "phenotype_effects": "Clomipramine is a tertiary amine handled the way the class is handled: CYP2C19 demethylates it to its secondary-amine metabolite and CYP2D6 hydroxylates both to less active compounds, so CYP2D6 phenotype sets total exposure while CYP2C19 phenotype sets the parent-to-metabolite ratio. Predicted from the class rather than measured for clomipramine specifically: CPIC notes that \"Adverse effects are more likely in CYP2D6 poor metabolizers due to elevated tricyclic plasma concentrations\" and that \"CYP2D6 ultrarapid metabolizers have a higher probability of failing amitriptyline or nortriptyline pharmacotherapy due to subtherapeutic plasma concentrations\", then extends the finding on the grounds that \"the results of these studies may apply to other tricyclics because these drugs have comparable pharmacokinetic properties\" (Hicks et al., CPIC guideline for CYP2D6 and CYP2C19 genotypes and dosing of tricyclic antidepressants, Clin Pharmacol Ther 2013).",
+      "reference": "pmid:23486447"
+    }
+  },
+  {
+    "name": "Methamphetamine",
+    "parent_half_life_min": 606.0,
+    "parent_half_life_reference": "pmid:1362938",
+    "parent_half_life_notes": "Plasma elimination half-life after oral S-(+)-methamphetamine-d3: \"The average elimination half-life was 10.1 hr (range of 6.4-15.1 hr)\" (Cook et al. 1992). The urinary terminal half-life is longer, 23.6 ± 6.6 h (pmid:15570192), and is a different quantity.",
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6",
+        "metabolite_name": "amphetamine",
+        "metabolite_active": true,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": null,
+        "reference": "pmid:15570192",
+        "metabolite_mechanism_vs_parent": "scaled"
+      }
+    ]
+  },
+  {
+    "name": "Amphetamine",
+    "parent_half_life_min": 600.0,
+    "parent_half_life_reference": "Adderall Xr (dextroamphetamine sulfate, dextroamphetamine saccharate, amphetamine sulfate and amphetamine aspartate) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=aff45863-ffe1-4d4f-8acf-c7081512a6c0",
+    "parent_half_life_notes": "FDA Adderall XR label: mean d-amphetamine elimination half-life is 10 h in adults, 11 h in adolescents (13-17y), 9 h in children (6-12y); pH-dependent renal excretion (shorter in acidic urine). l-amphetamine is cleared more slowly (11-14 h) but is less pharmacologically relevant to the stimulant/euphoric profile than d-amphetamine.",
+    "metabolism": [
+      {
+        "enzyme": "Dopamine beta-hydroxylase (side-chain oxidation)",
+        "metabolite_name": "norephedrine",
+        "metabolite_active": true,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": null,
+        "metabolite_mechanism_vs_parent": "divergent",
+        "mechanism_note": "Norephedrine acts as a peripheral alpha/beta-adrenergic receptor agonist (like the ephedrine-class drug of the same name) rather than sharing amphetamine's central monoamine-releasing stimulant mechanism."
+      }
+    ]
+  },
+  {
+    "name": "Lisdexamfetamine",
+    "parent_half_life_min": 25,
+    "parent_half_life_reference": "doi:10.1177/0091270007310381",
+    "parent_half_life_notes": "Lisdexamfetamine itself is cleared very rapidly by RBC-mediated hydrolysis (essentially undetectable by ~6h post-dose); it has negligible independent pharmacological activity. This is the prodrug's own washout, not the active-drug duration -- see the d-amphetamine metabolite entry for the pharmacologically relevant kinetics.",
+    "metabolism": [
+      {
+        "enzyme": "Peptidase (erythrocyte-mediated hydrolysis, non-CYP)",
+        "metabolite_name": "d-amphetamine",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 581,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": 29.7,
+        "metabolite_tmax_min": 227,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": null,
+        "reference": "doi:10.1177/0091270007310381",
+        "metabolite_mechanism_vs_parent": "scaled",
+        "metabolite_potency_target": null,
+        "notes": "All three numbers here are Krishnan & Zhang 2008 (doi:10.1177/0091270007310381, n=18 adults, 70 mg, 3-way crossover, read in full), NOT the FDA label this row used to cite -- the label states none of them. Fasted-capsule arm: d-amphetamine t1/2 9.69 h (581 min) and Tmax 3.78 h (227 min); the fed and solution arms give t1/2 9.59 and 9.37 h. Do not replace 581 with a midpoint of the label's adult range (10-11.3 h): that range is a different summary from different studies, and a stated measurement outranks arithmetic over a stated range. formation_fraction_pct 29.7 is NOT measured -- it is the stoichiometric mass yield of complete conversion, MW d-amphetamine 135.21 / MW lisdexamfetamine dimesylate 455.60. Correct for a mass-based fold (70 mg delivers ~20.8 mg d-amphetamine), but nobody published it, and it must not be 'corrected' to 100% because completeness is what it already assumes. The measured signal points higher: Krishnan/Pennick/Stark 2008 recovered 41.5% of the dose in urine as d-amphetamine, but that paper is closed and its mass balance was not read."
+      }
+    ]
+  },
+  {
+    "name": "Methylphenidate",
+    "parent_half_life_min": 210.0,
+    "parent_half_life_reference": "doi:10.1111/j.1365-2125.1979.tb01046.x",
+    "parent_half_life_notes": "d-threo-methylphenidate (the active enantiomer/formulation) plasma t1/2 ~2-4h in adults and children (immediate-release).",
+    "metabolism": [
+      {
+        "enzyme": "CES1A1 (carboxylesterase 1)",
+        "metabolite_name": "ritalinic acid",
+        "metabolite_active": false,
+        "metabolite_half_life_min": 210,
+        "metabolite_half_life_range_min": [
+          180,
+          240
+        ],
+        "formation_fraction_pct": 70,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": 0,
+        "metabolite_potency_basis": "receptor_affinity",
+        "reference": "doi:10.1097/FPC.0000000000000376",
+        "metabolite_mechanism_vs_parent": "scaled",
+        "metabolite_potency_target": "DAT"
+      },
+      {
+        "enzyme": "Carboxylesterase (transesterification, requires concurrent ethanol)",
+        "metabolite_name": "Ethylphenidate",
+        "metabolite_active": true,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": 21,
+        "metabolite_potency_basis": "in_vitro",
+        "metabolite_potency_target": "DAT",
+        "reference": "pmid:10820132",
+        "metabolite_mechanism_vs_parent": "scaled",
+        "notes": "Formation quantified by Markowitz 2000 (pmid:10820132) in 6 healthy subjects given 20 mg oral methylphenidate plus 0.6 g/kg ethanol 30 min later: ethylphenidate AUC was 2.3 +/- 1.3% of methylphenidate's (1.2 +/- 0.7 vs 48 +/- 12 ng/ml/h). That is a systemic-exposure ratio, NOT a dose mass-balance formation fraction, which is why formation_fraction_pct is null here; the paper's other percentage (0.02 +/- 0.1% urinary recovery over 0-6 h) is a partial renal window with an SD larger than its mean, and neither figure is comparable to the ritalinic-acid row's clearance-based 70%. DAT potency is from Patrick 2005 (pmid:15828826), racemic vs racemic in the same HEK-hDAT uptake assay: ethylphenidate IC50 95 nM against methylphenidate's 19.9 nM, so 21%. Read that number with its enantiomer caveat: (+)-ethylphenidate is IC50 27 nM against (-)-ethylphenidate's 1730 nM, roughly 64-fold, and the metabolite this pathway actually produces in human plasma is enantioenriched toward the weak (-)-isomer -- so 21% probably overstates what forms."
+      }
+    ]
+  },
+  {
+    "name": "Cocaine",
+    "parent_half_life_min": 54.0,
+    "parent_half_life_reference": "pmid:12485948",
+    "parent_half_life_notes": "Cocaine's own elimination half-life is short (~0.7-1.5h) due to rapid esterase-mediated hydrolysis.",
+    "metabolism": [
+      {
+        "enzyme": "Carboxylesterase (transesterification, requires concurrent ethanol)",
+        "metabolite_name": "cocaethylene",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 150,
+        "metabolite_half_life_range_min": [
+          120,
+          180
+        ],
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": "pmid:12485948",
+        "metabolite_mechanism_vs_parent": "scaled"
+      },
+      {
+        "enzyme": "CYP3A4 (N-demethylation)",
+        "metabolite_name": "norcocaine",
+        "metabolite_active": true,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": null,
+        "metabolite_mechanism_vs_parent": "scaled"
+      }
+    ]
+  },
+  {
+    "name": "MDMA",
+    "parent_half_life_min": 492.0,
+    "parent_half_life_reference": "doi:10.1371/journal.pone.0150955",
+    "parent_half_life_notes": "R-MDMA t1/2 8.2 ± 2.4 h (extensive CYP2D6 metabolizers, placebo) to 10.3 ± 3.6 h (poor metabolizers); S-MDMA is cleared faster (4.5-5.1 h). Nonlinear/autoinhibitory kinetics at typical recreational doses (MDMA inhibits its own CYP2D6-mediated clearance) mean t1/2 lengthens somewhat at higher doses -- treat as approximate.",
+    "metabolism": [
+      {
+        "enzyme": "CYP2B6 / CYP1A2 / CYP3A4 (minor N-demethylation)",
+        "metabolite_name": "MDA (3,4-methylenedioxyamphetamine)",
+        "metabolite_active": true,
+        "metabolite_half_life_min": 552,
+        "metabolite_half_life_range_min": [
+          552,
+          636
+        ],
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "clinical",
+        "reference": "doi:10.1371/journal.pone.0150955",
+        "metabolite_mechanism_vs_parent": "divergent",
+        "mechanism_note": "MDA produces a more classically psychedelic/stimulant subjective profile compared to MDMA's prosocial empathogenic effects, reflecting a differing balance of monoamine-release and 5-HT2A-related activity rather than a simple scaled version of MDMA."
+      },
+      {
+        "enzyme": "CYP2D6 (O-demethylenation) + COMT (O-methylation)",
+        "metabolite_name": "HMMA (4-hydroxy-3-methoxymethamphetamine)",
+        "metabolite_active": false,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": 0,
+        "metabolite_potency_basis": "unknown",
+        "reference": "doi:10.1371/journal.pone.0150955",
+        "metabolite_mechanism_vs_parent": "unknown",
+        "metabolite_potency_target": "SERT"
+      }
+    ]
+  },
+  {
+    "name": "Mephedrone",
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6 (N-demethylation)",
+        "metabolite_name": "nor-mephedrone (4-methylcathinone)",
+        "metabolite_active": true,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "in_vitro",
+        "reference": "doi:10.1111/bph.13547",
+        "metabolite_mechanism_vs_parent": "scaled"
+      },
+      {
+        "enzyme": "Aldo-keto reductase (keto reduction)",
+        "metabolite_name": "dihydromephedrone",
+        "metabolite_active": true,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": 10,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "in_vitro",
+        "reference": "doi:10.1111/bph.13547",
+        "metabolite_mechanism_vs_parent": "scaled"
+      },
+      {
+        "enzyme": "CYP2D6 (ring hydroxylation)",
+        "metabolite_name": "4-hydroxytolylmephedrone",
+        "metabolite_active": true,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "in_vitro",
+        "reference": "doi:10.1111/bph.13547",
+        "metabolite_mechanism_vs_parent": "scaled"
+      },
+      {
+        "enzyme": "Oxidation + succinyl conjugation (Phase I+II)",
+        "metabolite_name": "N-succinyl-nor-mephedrone",
+        "metabolite_active": false,
+        "metabolite_half_life_min": 492,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": 0,
+        "metabolite_potency_basis": "unknown",
+        "reference": "doi:10.1208/s12248-017-0132-2",
+        "metabolite_mechanism_vs_parent": "divergent",
+        "metabolite_potency_target": "DAT/NET/SERT",
+        "mechanism_note": "N-succinyl-nor-mephedrone is not reported to be pharmacologically active and does not share mephedrone's monoamine-releasing activity; it functions only as a forensic clearance marker."
+      }
+    ]
+  },
+  {
+    "name": "3-MMC",
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6 (putative, N-demethylation)",
+        "metabolite_name": "desmethyl-3-MMC (nor-3-MMC)",
+        "metabolite_active": null,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": null,
+        "metabolite_mechanism_vs_parent": "unknown"
+      },
+      {
+        "enzyme": "Reduction (putative)",
+        "metabolite_name": "hydroxyl-3-MMC",
+        "metabolite_active": null,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": null,
+        "metabolite_mechanism_vs_parent": "unknown"
+      }
+    ]
+  },
+  {
+    "name": "MDPV",
+    "metabolism": [
+      {
+        "enzyme": "CYP-mediated O-demethylenation",
+        "metabolite_name": "3,4-dihydroxypyrovalerone (catechol-PV)",
+        "metabolite_active": null,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": "doi:10.1016/j.aca.2014.04.015",
+        "metabolite_mechanism_vs_parent": "unknown"
+      },
+      {
+        "enzyme": "COMT (O-methylation of catechol-PV)",
+        "metabolite_name": "4-hydroxy-3-methoxypyrovalerone",
+        "metabolite_active": null,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": "doi:10.1016/j.aca.2014.04.015",
+        "metabolite_mechanism_vs_parent": "unknown"
+      }
+    ]
+  },
+  {
+    "name": "Nicotine",
+    "parent_half_life_min": 150.0,
+    "parent_half_life_reference": "doi:10.1124/pr.57.1.3",
+    "parent_half_life_notes": "Hukkanen, Jacob & Benowitz 2005 (Pharmacol Rev), the standard nicotine PK review: plasma t1/2 ~2h, metabolized largely via CYP2A6.",
+    "metabolism": [
+      {
+        "enzyme": "CYP2A6",
+        "metabolite_name": "cotinine",
+        "metabolite_active": false,
+        "metabolite_half_life_min": 1020,
+        "metabolite_half_life_range_min": [
+          900,
+          1140
+        ],
+        "formation_fraction_pct": 70,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": 1,
+        "metabolite_potency_basis": "receptor_affinity",
+        "reference": "doi:10.3389/fphar.2022.668065",
+        "metabolite_mechanism_vs_parent": "divergent",
+        "metabolite_potency_target": "nAChR",
+        "mechanism_note": "Cotinine is a far weaker direct nAChR agonist than nicotine but also acts as a positive allosteric modulator at some nAChR subtypes -- a qualitatively different mode of action from nicotine's straightforward agonism -- contributing a persistent low-magnitude background effect between doses."
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2A6"
+      ],
+      "phenotype_effects": "Nicotine's clearance is set by the highly polymorphic CYP2A6 enzyme. Slow metabolizers (reduced- or loss-of-function CYP2A6, including the whole-gene deletion CYP2A6*4) clear nicotine more slowly, so each intake holds a higher and longer-lasting nicotine level; in smokers this tracks with fewer cigarettes per day and with a greater likelihood of quitting, while normal metabolizers turn nicotine over quickly and re-dose more often. Tanner and Tyndale's review states that \"Nicotine, the principle psychoactive component in cigarette smoke, is primarily metabolized by hepatic CYP2A6 (70–80%)\" and that \"slow nicotine metabolizers are more likely to quit smoking compared to normal metabolizers\".",
+      "reference": "pmid:29194389"
+    }
+  },
+  {
+    "name": "Ephedrine",
+    "parent_half_life_min": 360.0,
+    "parent_half_life_reference": "https://www.ncbi.nlm.nih.gov/books/NBK547661/",
+    "parent_half_life_notes": "Plasma elimination half-life ~6h (pH-dependent renal excretion -- shorter in acidic urine, longer in alkaline urine).",
+    "metabolism": [
+      {
+        "enzyme": "N-demethylation",
+        "metabolite_name": "norephedrine (phenylpropanolamine)",
+        "metabolite_active": true,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": 10,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": "https://www.ncbi.nlm.nih.gov/books/NBK547661/",
+        "metabolite_mechanism_vs_parent": "scaled"
+      }
+    ]
+  },
+  {
+    "name": "Pseudoephedrine",
+    "parent_half_life_min": 300.0,
+    "parent_half_life_reference": "https://www.ncbi.nlm.nih.gov/books/NBK547661/",
+    "parent_half_life_notes": "Mean elimination half-life 4-6h at typical urine pH, but this is markedly pH-dependent -- reported range spans 1.9h (acidic urine, pH<6) to 21h (alkaline urine, pH>8), an unusually wide clinically relevant range worth flagging for harm-reduction context (e.g. concurrent use of urine-alkalinizing substances/antacids can meaningfully prolong exposure).",
+    "metabolism": [
+      {
+        "enzyme": "N-demethylation",
+        "metabolite_name": "norpseudoephedrine (cathine)",
+        "metabolite_active": true,
+        "metabolite_half_life_min": null,
+        "metabolite_half_life_range_min": null,
+        "formation_fraction_pct": null,
+        "metabolite_tmax_min": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "metabolite_potency_basis": "unknown",
+        "reference": null,
+        "metabolite_mechanism_vs_parent": "scaled"
+      }
+    ]
+  }
+]

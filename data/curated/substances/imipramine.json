@@ -1,0 +1,33 @@
+{
+  "name": "Imipramine",
+  "aliases": [
+    "Tofranil",
+    "Janimine"
+  ],
+  "category": "Antidepressant",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "First TCA developed — reduces depressive symptoms",
+    "Also used for nocturnal enuresis in children, panic disorder",
+    "Strong anticholinergic and sedating effects",
+    "Orthostatic hypotension, QTc prolongation",
+    "Cardiotoxic in overdose — among most dangerous TCAs in overdose",
+    "Metabolized to desipramine (active)"
+  ],
+  "halfLifeMinutes": 1080,
+  "sources": [
+    "https://www.accessdata.fda.gov/drugsatfda_docs/label/2014/012449s069lbl.pdf",
+    "https://en.wikipedia.org/wiki/Imipramine",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/3696"
+  ],
+  "tags": [
+    "antidepressant",
+    "TCA",
+    "prescription-only",
+    "serotonin-syndrome-risk",
+    "anticholinergic",
+    "QTc-prolongation-risk",
+    "overdose-risk"
+  ]
+}

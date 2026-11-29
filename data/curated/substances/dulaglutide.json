@@ -1,0 +1,95 @@
+{
+  "name": "Dulaglutide",
+  "aliases": [
+    "Trulicity"
+  ],
+  "category": "Peptide",
+  "defaultRoute": "subcutaneous",
+  "routes": [
+    {
+      "route": "subcutaneous",
+      "unit": "mg",
+      "durationOfAction": {
+        "min": 7,
+        "max": 10,
+        "unit": "days"
+      }
+    },
+    {
+      "route": "subcutaneous",
+      "unit": "mg",
+      "doses": {},
+      "protocolDosing": {
+        "lowAmount": 0.75,
+        "highAmount": 4.5,
+        "frequency": "once weekly",
+        "titration": [
+          {
+            "amount": 0.75,
+            "label": "starting dose"
+          },
+          {
+            "amount": 1.5,
+            "label": "step up"
+          },
+          {
+            "amount": 3.0,
+            "label": "step up"
+          },
+          {
+            "amount": 4.5,
+            "label": "maximum"
+          }
+        ],
+        "notes": "Trulicity prefilled pen; 14 days room-temp stability"
+      },
+      "durationOfAction": {
+        "min": 7,
+        "max": 10,
+        "unit": "days"
+      }
+    }
+  ],
+  "effects": [
+    "GLP-1 receptor agonist — weekly injection, Fc-fusion prolongs half-life to ~5 days",
+    "HbA1c reduction in T2DM; modest weight loss (~3 kg at 4.5 mg)",
+    "Proven cardiovascular benefit — REWIND trial: reduced major adverse cardiovascular events",
+    "Nausea, diarrhea, vomiting common on initiation; generally well tolerated long-term",
+    "Pancreatitis, gallbladder disease risk; thyroid C-cell tumor concern",
+    "Auto-injector pen — no reconstitution required"
+  ],
+  "halfLifeMinutes": 7200,
+  "halfLifeSource": "DailyMed: Trulicity (dulaglutide) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=463050bd-2b1c-40f5-b3c3-0a04bb433309",
+  "halfLifeEvidence": {
+    "quote": "The elimination half-life of dulaglutide was approximately 5 days.",
+    "section": "12.3 Pharmacokinetics",
+    "identity": "active ingredient names 'Dulaglutide' as whole words",
+    "value": "5 days",
+    "accessed": "2026-10-30",
+    "via": "haiku-assisted 2026-10-30"
+  },
+  "sources": [
+    "Trulicity (dulaglutide) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=463050bd-2b1c-40f5-b3c3-0a04bb433309",
+    "https://en.wikipedia.org/wiki/Dulaglutide",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/90487791"
+  ],
+  "tags": [
+    "peptide",
+    "GLP-1-agonist",
+    "prescription-only",
+    "anti-diabetic"
+  ],
+  "molarMass": 59700,
+  "peptideProfile": {
+    "sequence": "Two GLP-1(7-37) analog chains linked to a modified human IgG4 Fc (~58 kDa fusion protein)",
+    "suppliedForm": "solution",
+    "typicalVialMg": null,
+    "reconstitutionSolvent": null,
+    "storage": {
+      "temperature": "refrigerate",
+      "lightSensitive": true,
+      "reconstitutedStabilityDays": 14
+    },
+    "iuPerMg": null
+  }
+}

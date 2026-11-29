@@ -1,0 +1,39 @@
+{
+  "name": "Nefiracetam",
+  "aliases": [
+    "DM-9384",
+    "Translon"
+  ],
+  "category": "Nootropic",
+  "defaultRoute": "oral",
+  "routes": [
+    {
+      "route": "oral",
+      "unit": "mg",
+      "duration": {
+        "peak": {
+          "min": 60,
+          "max": 240
+        },
+        "offset": {
+          "min": 120,
+          "max": 240
+        }
+      }
+    }
+  ],
+  "effects": [
+    "GABAergic and cholinergic racetam",
+    "Studied in post-stroke depression",
+    "Testicular toxicity observed in beagles at high doses — caution"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Nefiracetam",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/4444"
+  ],
+  "tags": [
+    "racetam",
+    "nootropic",
+    "GABAergic"
+  ]
+}

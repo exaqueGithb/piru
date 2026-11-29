@@ -1,0 +1,29 @@
+{
+  "name": "Nizatidine",
+  "aliases": [
+    "Axid",
+    "Tazac"
+  ],
+  "category": "Antihistamine",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Reduces gastric acid secretion",
+    "GERD and peptic ulcer relief",
+    "Similar efficacy to ranitidine",
+    "No significant CYP450 inhibition",
+    "No anticholinergic or CNS effects"
+  ],
+  "halfLifeMinutes": 90,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Nizatidine",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/4497"
+  ],
+  "tags": [
+    "antihistamine",
+    "H2-antagonist",
+    "acid-reducer",
+    "non-sedating",
+    "OTC"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "GHB",
+  "aliases": [
+    "γ-羟基丁酸",
+    "γ-羥基丁酸"
+  ],
+  "combinations": [
+    {
+      "severity": "danger",
+      "name": "Alcohol",
+      "description": "The most common factor in GHB emergencies. GHB's dose curve is already the steepest in common use, and a single drink can turn a fine dose into unrousable sleep. Do not combine."
+    },
+    {
+      "severity": "danger",
+      "name": "Opioids",
+      "description": "Two separate brakes on breathing, pressed at once. GHB comes on fast, so the gap between fine and unresponsive is minutes. Do not combine."
+    },
+    {
+      "severity": "danger",
+      "name": "Benzodiazepines",
+      "description": "Deep sedation and slowed breathing on top of GHB's steep curve, with no way to titrate. Do not combine."
+    },
+    {
+      "severity": "caution",
+      "name": "Other depressants",
+      "description": "Gabapentinoids, sedating antihistamines, sleep aids: anything sedating narrows GHB's already-thin margin. If you can't avoid it, cut the GHB dose sharply and never dose alone."
+    }
+  ]
+}

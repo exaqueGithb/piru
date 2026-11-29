@@ -1,0 +1,23 @@
+{
+  "name": "Alpha-GPC",
+  "aliases": [
+    "Choline alfoscerate",
+    "L-Alpha glycerylphosphorylcholine"
+  ],
+  "category": "Nootropic",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "High-bioavailability choline source",
+    "ACh precursor — supports cholinergic neurotransmission",
+    "Used as racetam adjunct to prevent cholinergic headache"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Alpha-GPC"
+  ],
+  "tags": [
+    "nootropic",
+    "cholinergic",
+    "supplement"
+  ]
+}

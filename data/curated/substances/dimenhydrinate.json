@@ -1,0 +1,33 @@
+{
+  "name": "Dimenhydrinate",
+  "aliases": [
+    "Dramamine",
+    "Gravol",
+    "Driminate"
+  ],
+  "category": "Deliriant",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Antiemetic and antivertigo",
+    "Motion sickness prevention",
+    "Sedation",
+    "Prodrug: 55% diphenhydramine — shares deliriant potential at high doses",
+    "At doses >700 mg: hallucinations, delirium, anticholinergic toxidrome"
+  ],
+  "halfLifeMinutes": 540,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Dimenhydrinate",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/441211"
+  ],
+  "tags": [
+    "antihistamine",
+    "H1-antagonist",
+    "first-gen-antihistamine",
+    "sedating",
+    "anticholinergic",
+    "deliriant",
+    "antiemetic",
+    "OTC"
+  ]
+}

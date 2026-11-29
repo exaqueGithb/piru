@@ -1,0 +1,50 @@
+{
+  "name": "Prochlorperazine",
+  "aliases": [
+    "Compazine",
+    "Compro",
+    "Stemetil"
+  ],
+  "category": "Gastrointestinal",
+  "defaultRoute": "oral",
+  "routes": [
+    {
+      "route": "oral",
+      "unit": "mg",
+      "duration": {
+        "peak": {
+          "min": 60,
+          "max": 180
+        },
+        "offset": {
+          "min": 240,
+          "max": 480
+        }
+      }
+    }
+  ],
+  "effects": [
+    "Phenothiazine antipsychotic at high doses; dopamine antagonist",
+    "Anti-nausea and antivertigo at low doses",
+    "Extrapyramidal symptoms, sedation",
+    "Akathisia (intense restlessness) — a significant and underrecognized effect",
+    "QT prolongation; orthostatic hypotension",
+    "Anticholinergic side effects at higher doses"
+  ],
+  "halfLifeMinutes": 510,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Prochlorperazine",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/4917"
+  ],
+  "tags": [
+    "antiemetic",
+    "dopamine-antagonist",
+    "D2-antagonist",
+    "phenothiazine",
+    "EPS-risk",
+    "QT-prolonging",
+    "prescription-only"
+  ],
+  "halfLifeSource": "pmid:1768559",
+  "halfLifeNotes": "Single-dose terminal t½ in healthy young males: 9 ± 1 h IV and 8 ± 2 h oral; the same study measured 18 ± 4 h after 14 days of 25 mg twice-daily dosing, so the previous 18 h value was the steady-state accumulation figure."
+}

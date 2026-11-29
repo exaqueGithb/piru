@@ -1,0 +1,91 @@
+{
+  "name": "Olanzapine",
+  "aliases": [
+    "Zyprexa",
+    "Zyprexa Zydis",
+    "Zyprexa Relprevv"
+  ],
+  "category": "Antipsychotic",
+  "defaultRoute": "oral",
+  "routes": [
+    {
+      "route": "oral",
+      "unit": "mg",
+      "duration": {
+        "onset": {
+          "min": 30,
+          "max": 60
+        },
+        "peak": {
+          "min": 180,
+          "max": 360
+        },
+        "offset": {
+          "min": 480,
+          "max": 960
+        },
+        "total": {
+          "min": 720,
+          "max": 1440
+        }
+      }
+    },
+    {
+      "route": "intramuscular",
+      "unit": "mg",
+      "duration": {
+        "onset": {
+          "min": 15,
+          "max": 45
+        },
+        "peak": {
+          "min": 30,
+          "max": 90
+        },
+        "offset": {
+          "min": 120,
+          "max": 360
+        },
+        "total": {
+          "min": 360,
+          "max": 720
+        }
+      }
+    }
+  ],
+  "effects": [
+    "Broad receptor antagonism: D2, 5HT2A, H1, muscarinic, alpha-1",
+    "Greatest metabolic burden of any atypical: weight gain, diabetes, dyslipidemia",
+    "Strong sedation — used off-label for insomnia and agitation",
+    "Low EPS risk at therapeutic doses",
+    "Minimal hyperprolactinemia",
+    "Post-injection delirium/sedation syndrome risk with depot IM formulation",
+    "Orthostatic hypotension at initiation"
+  ],
+  "halfLifeMinutes": 1980,
+  "halfLifeSource": "Wikipedia: Olanzapine (revision 1380176204); https://en.wikipedia.org/w/index.php?title=Olanzapine&oldid=1380176204",
+  "halfLifeEvidence": {
+    "quote": "Elimination half-life: 33 hours, 51.8 hours (elderly)",
+    "section": "Infobox",
+    "identity": "Wikidata sitelink of InChIKey KVWDHTXUZHCGIO-UHFFFAOYSA-N",
+    "value": "33 hours",
+    "accessed": "2026-10-30",
+    "via": "haiku-assisted 2026-10-30"
+  },
+  "sources": [
+    "Zyprexa (olanzapine) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0e986037-41c9-431e-b007-0e7764523fdd",
+    "https://en.wikipedia.org/wiki/Olanzapine",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/135398745"
+  ],
+  "tags": [
+    "antipsychotic",
+    "atypical-antipsychotic",
+    "D2-antagonist",
+    "5HT2A-antagonist",
+    "muscarinic-antagonist",
+    "H1-antagonist",
+    "alpha1-blocker",
+    "prescription-only",
+    "thienobenzodiazepine"
+  ]
+}

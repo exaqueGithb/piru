@@ -1,0 +1,45 @@
+{
+  "name": "L-Tyrosine",
+  "aliases": [
+    "Tyrosine",
+    "4-Hydroxyphenylalanine",
+    "N-Acetyl-L-Tyrosine",
+    "NALT"
+  ],
+  "category": "Supplement",
+  "defaultRoute": "oral",
+  "routes": [
+    {
+      "route": "oral",
+      "unit": "mg",
+      "duration": {
+        "offset": {
+          "min": 180,
+          "max": 360
+        }
+      }
+    }
+  ],
+  "effects": [
+    "Dopamine and norepinephrine precursor (via DOPA)",
+    "Thyroid hormone (T3/T4) synthesis substrate",
+    "Improves cognitive performance under stress and sleep deprivation",
+    "Most effective when catecholamines are depleted (stress, cold, stimulant comedown)",
+    "Caution with MAOIs (tyrosine pressor response)",
+    "Caution with thyroid medications — may amplify effect"
+  ],
+  "halfLifeMinutes": 165,
+  "sources": [
+    "https://pubchem.ncbi.nlm.nih.gov/compound/6057",
+    "https://en.wikipedia.org/wiki/Tyrosine",
+    "https://examine.com/supplements/l-tyrosine/"
+  ],
+  "tags": [
+    "supplement",
+    "nootropic",
+    "OTC",
+    "amino-acid",
+    "dopamine-precursor",
+    "catecholamine-precursor"
+  ]
+}

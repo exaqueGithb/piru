@@ -1,0 +1,26 @@
+{
+  "name": "Methoxphenidine",
+  "aliases": [
+    "MXP",
+    "2-MeO-Diphenidine"
+  ],
+  "category": "Dissociative",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Diarylethylamine (not arylcyclohexylamine) — distinct chemical scaffold",
+    "Multiple fatalities reported, often with co-administered depressants",
+    "Long duration increases redose-overdose risk"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Methoxphenidine",
+    "https://psychonautwiki.org/wiki/Methoxphenidine"
+  ],
+  "tags": [
+    "diarylethylamine",
+    "NMDA-antagonist",
+    "research-chemical",
+    "designer-dissociative",
+    "fatalities-reported"
+  ]
+}

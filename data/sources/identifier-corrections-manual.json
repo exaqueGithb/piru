@@ -1,0 +1,274 @@
+{
+  "_comment": "Curated identifier corrections — hand-verified against PubChem for substances the automated reconciler (reconcile_identifiers_pubchem.py) flagged because neither DB field corroborated and CAS couldn't arbitrate. Applied by apply_identifier_reconciliation AFTER the auto snapshot (manual wins), and the reconciler skips these names so they don't reappear as flagged. Keyed by canonical_name. Four entries added 2026-08-01 by the structural-duplicate audit: three tryptamines (5-BR-DMT, alpha-N,N-trimethyltryptamine, 4-HO-PiPT) had the indole nitrogen written as aromatic `n` instead of `[nH]`, so the SMILES did not sanitize in RDKit at all and the row keyed off its counterion;. Berberine added 2026-08-02: the nps-datahub dump wrote the isoquinolinium nitrogen as an aliphatic `[N+]` inside an otherwise-aromatic ring system, so the whole molecule failed kekulization — replaced with PubChem CID 2353's own SMILES. The build now refuses to store any SMILES RDKit cannot parse (see reject_unparseable_smiles). Cathine added the same day: the curated file pins the (1S,2S) freebase InChIKey, but the curated schema carries no `smiles` field, so a source back-filled the racemic HCl written with the `.[H+]` bare-proton malformation — a different molecule from the one the row's own InChIKey claims. Doip: the stored InChIKey GYEHYVZVTYSXPS resolves to nothing on PubChem while the row's SMILES recomputes to SPKSLAUXKHSASF = 1-(2,5-dimethoxy-4-propan-2-ylphenyl)propan-2-amine (DOiP, CID 44265275) — here the SMILES was right and the identifier was the fabrication, so the key was replaced, not the structure. Nine phenethylamine/NBOMe/benzofuran entries added 2026-08-07 (25B-NBOMe, 2C-B-FLY, 2C-IP, AM-694, DOB, DOC, DOM, TMA-2, TMA-6): each row's freebase InChIKey is PubChem-verified, but the SMILES carried a `.Cl` hydrochloride counterion (AM-694 instead used non-Kekulé `:` aromatic bonds obabel rejects), so the stored key disagreed with its own SMILES — replaced with each freebase's PubChem SMILES (CIDs 9977044/10265873/57474311/9889172/62065/542036/85875/31014/31015). Four entries added 2026-08-19 by the DrugBank cross-check audit (audit/compare_to_drugbank.py): Sildenafil, Haloperidol, and Arecoline stored their marketed salt/ester's identity (citrate CID 62853, decanoate CID 52919, hydrobromide CID 9301) under the parent drug's name, and Naloxone's stored key RGPDIGOSVORSAK-XLHCXOCISA-N resolves to nothing on PubChem while its CAS was the hydrochloride's - all four replaced with the parent compound's PubChem identity (CIDs 135398744, 3559, 2230, 5284596), formula included per the theobromine lesson in apply_identifier_reconciliation. Sixteen entries added or replaced 2026-09-11 from the dose.wiki chemistry comparison (Specs/evidence/dosewiki/chem-findings.md), each re-read against PubChem the same day: Morphine stored isomorphine (CID 5324287, the 7-epimer) for morphine (CID 5288826); Pregabalin stored the (R) enantiomer (CID 125889) for the (S) drug (CID 5486971); Lisdexamfetamine stored the (2R)-amphetamine diastereomer (CID 71771784) for L-lysine-d-amphetamine (CID 11597698); Tapentadol stored 'tapentadol impurity A' (CID 23654757) for the (2R,3R) drug (CID 9838022); U-47700 stored the cis diastereomer where the drug is trans (CID 71719125); 2-Chloro-Ephenidine put the chlorine on the carbinamine ring (CID 61030258, no synonyms) instead of the benzyl ring (CID 43489092, UNII H6G56R5EWK); 4-HO-MCPT's earlier entry here pinned a keto tautomer two hydrogens short of the 4-hydroxyindole and is replaced by CID 155253443; CDP-Choline stored the net-anionic ion (CID 25202509) for the neutral zwitterion (CID 13804); 4-AcO-MET held 4-AcO-MiPT's structure, formula and CAS because the automated PubChem name lookup resolved '4-AcO-MET' to CID 46783587 (the MiPT) and the earlier entry here repeated the MiPT formula — the row now carries the MET (CID 71308138) and the previously empty 4-AcO-MiPT row carries the MiPT; six CAS numbers pointed at another compound: Butyrfentanyl (fentanyl HCl's), Deschloroketamine (a synthesis intermediate's), 4-Fluorophenibut (phenibut's), Methylmethaqualone (mecloqualone's), 4-HO-MiPT (4-HO-MET's), 4-Methoxybutyrfentanyl (unregistered) — each replaced by the number PubChem lists on the compound's own record. PSID families stay pinned by name (data/curated/substance-ids.json is derive-once), so 4-AcO-MET's uid still reads the MiPT block until someone re-pins on purpose. IHCH-7113 added 2026-10-18: the NPS DataHub row it joins carries C12H15NO5S3, while its SMILES is C14H19N3. N-Ethylpentedrone's CID 205593 is pinned because a rebuild dropped it although every snapshot still carries it.",
+  "IHCH-7113": {
+    "formula": "C14H19N3"
+  },
+  "N-Ethylpentedrone": {
+    "cid": 205593
+  },
+  "Theobromine": {
+    "inchikey": "YAPQBXQYLJRXSA-UHFFFAOYSA-N",
+    "smiles": "CN1C=NC2=C1C(=O)NC(=O)N2C"
+  },
+  "Busulfan": {
+    "inchikey": "COVZYZSDYWQREU-UHFFFAOYSA-N",
+    "smiles": "CS(=O)(=O)OCCCCOS(=O)(=O)C",
+    "formula": "C6H14O6S2"
+  },
+  "L-Tryptophan": {
+    "inchikey": "QIVBCDIJIAJPQS-VIFPVBQESA-N",
+    "smiles": "C1=CC=C2C(=C1)C(=CN2)C[C@@H](C(=O)O)N"
+  },
+  "4-HO-MCPT": {
+    "inchikey": "GFVJBFIXZYLVPO-UHFFFAOYSA-N",
+    "smiles": "CN(CCC1=CNC2=C1C(=CC=C2)O)C3CC3",
+    "formula": "C14H18N2O",
+    "cid": 155253443
+  },
+  "5-MeO-EiPT": {
+    "inchikey": "VVEQXDHSGNBFLZ-UHFFFAOYSA-N",
+    "smiles": "CCN(CCC1=CNC2=C1C=C(C=C2)OC)C(C)C"
+  },
+  "Serdexmethylphenidate": {
+    "inchikey": "UBZPNQRBUOBBLN-PWRODBHTSA-N",
+    "smiles": "COC(=O)[C@@H]([C@H]1CCCCN1C(=O)OC[N+]2=CC=CC(=C2)C(=O)N[C@@H](CO)C(=O)[O-])C3=CC=CC=C3"
+  },
+  "MXiPr": {
+    "inchikey": "FTQIVDGNGXPEKP-UHFFFAOYSA-N",
+    "smiles": "CC(C)NC1(CCCCC1=O)C2=CC(=CC=C2)OC"
+  },
+  "Salvinorin B": {
+    "inchikey": "BLTMVAIOAAGYAR-CEFSSPBYSA-N",
+    "smiles": "C[C@@]12CC[C@H]3C(=O)O[C@@H](C[C@@]3([C@H]1C(=O)[C@H](C[C@H]2C(=O)OC)O)C)C4=COC=C4"
+  },
+  "Tianeptine": {
+    "inchikey": "JICJBGPOMZQUBB-UHFFFAOYSA-N",
+    "smiles": "CN1C2=CC=CC=C2C(C3=C(S1(=O)=O)C=C(C=C3)Cl)NCCCCCCC(=O)O",
+    "cas": "66981-73-5",
+    "formula": "C21H25ClN2O4S"
+  },
+  "5-BR-DMT": {
+    "inchikey": "ATEYZYQLBQUZJE-UHFFFAOYSA-N",
+    "smiles": "CN(C)CCc1c[nH]c2ccc(Br)cc12"
+  },
+  "alpha-N,N-trimethyltryptamine": {
+    "inchikey": "XQFCCTPWINMCQJ-UHFFFAOYSA-N",
+    "smiles": "CC(Cc1c[nH]c2ccccc12)N(C)C"
+  },
+  "4-HO-PiPT": {
+    "inchikey": "CUTUPKOZXNFVHK-UHFFFAOYSA-N",
+    "smiles": "CCCN(CCc1c[nH]c2cccc(O)c12)C(C)C"
+  },
+  "Berberine": {
+    "inchikey": "YBHILYKTIRIUTE-UHFFFAOYSA-N",
+    "smiles": "COC1=C(C2=C[N+]3=C(C=C2C=C1)C4=CC5=C(C=C4CC3)OCO5)OC"
+  },
+  "Doip": {
+    "inchikey": "SPKSLAUXKHSASF-UHFFFAOYSA-N",
+    "smiles": "CC(C)C1=C(C=C(C(=C1)OC)CC(C)N)OC"
+  },
+  "1Cp-LSD": {
+    "inchikey": "RAFUPYYDHPFASC-DYESRHJHSA-N",
+    "smiles": "CCN(CC)C(=O)[C@H]1CN([C@@H]2CC3=CN(C4=CC=CC(=C34)C2=C1)C(=O)C5CC5)C",
+    "formula": "C24H29N3O2"
+  },
+  "Furanylfentanyl": {
+    "inchikey": "FZJVHWISUGFFQV-UHFFFAOYSA-N",
+    "smiles": "C1CN(CCC1N(C2=CC=CC=C2)C(=O)C3=CC=CO3)CCC4=CC=CC=C4",
+    "formula": "C24H26N2O2"
+  },
+  "Protonitazene": {
+    "inchikey": "SJHUJFHOXYDSJY-UHFFFAOYSA-N",
+    "smiles": "CCCOC1=CC=C(C=C1)CC2=NC3=C(N2CCN(CC)CC)C=CC(=C3)[N+](=O)[O-]",
+    "formula": "C23H30N4O3"
+  },
+  "RTI-55": {
+    "inchikey": "SIIICDNNMDMWCI-YJNKXOJESA-N",
+    "smiles": "CN1[C@H]2CC[C@@H]1[C@H]([C@H](C2)C3=CC=C(C=C3)I)C(=O)OC",
+    "formula": "C16H20INO2"
+  },
+  "Varenicline": {
+    "inchikey": "JQSHBVHOMNKWFT-DTORHVGOSA-N",
+    "smiles": "C1[C@@H]2CNC[C@H]1C3=CC4=NC=CN=C4C=C23",
+    "formula": "C13H13N3"
+  },
+  "Seletracetam": {
+    "formula": "C10H14F2N2O2"
+  },
+  "Febuxostat": {
+    "formula": "C16H16N2O3S"
+  },
+  "4-AcO-MET": {
+    "inchikey": "OMDKHOOGGJRLLX-UHFFFAOYSA-N",
+    "smiles": "CCN(C)CCC1=CNC2=C1C(=CC=C2)OC(=O)C",
+    "cas": "1445751-40-5",
+    "formula": "C15H20N2O2",
+    "cid": 71308138
+  },
+  "4-Chloromethamphetamine": {
+    "formula": "C10H14ClN"
+  },
+  "MMB-2201": {
+    "formula": "C20H27FN2O3"
+  },
+  "H4CBD": {
+    "formula": "C21H34O2"
+  },
+  "PRL-8-53": {
+    "formula": "C18H22ClNO2"
+  },
+  "Valproate": {
+    "formula": "C8H16O2"
+  },
+  "4-Methylphenmetrazine": {
+    "inchikey": "NWNCIXFIIDVRKE-UHFFFAOYSA-N",
+    "cas": "1094649-71-4",
+    "formula": "C12H17NO"
+  },
+  "4-FPM": {
+    "inchikey": "CLXPYTBRAZHUFD-UHFFFAOYSA-N",
+    "smiles": "CC1C(OCCN1)C2=CC=C(C=C2)F",
+    "formula": "C11H14FNO"
+  },
+  "2C-B-FLY": {
+    "inchikey": "YZDFADGMVOSVIX-UHFFFAOYSA-N",
+    "smiles": "C1COC2=C(C3=C(C(=C21)CCN)OCC3)Br"
+  },
+  "2C-IP": {
+    "inchikey": "XUGPCRRUMVWELT-UHFFFAOYSA-N",
+    "smiles": "CC(C)C1=C(C=C(C(=C1)OC)CCN)OC"
+  },
+  "AM-694": {
+    "inchikey": "LFFIIZFINPPEMC-UHFFFAOYSA-N",
+    "smiles": "C1=CC=C2C(=C1)C(=CN2CCCCCF)C(=O)C3=CC=CC=C3I"
+  },
+  "DOB": {
+    "inchikey": "FXMWUTGUCAKGQL-UHFFFAOYSA-N",
+    "smiles": "CC(CC1=CC(=C(C=C1OC)Br)OC)N"
+  },
+  "DOC": {
+    "inchikey": "ACRITBNCBMTINK-UHFFFAOYSA-N",
+    "smiles": "CC(CC1=CC(=C(C=C1OC)Cl)OC)N"
+  },
+  "DOM": {
+    "inchikey": "NTJQREUGJKIARY-UHFFFAOYSA-N",
+    "smiles": "CC1=CC(=C(C=C1OC)CC(C)N)OC"
+  },
+  "TMA-2": {
+    "inchikey": "TVSIMAWGATVNGK-UHFFFAOYSA-N",
+    "smiles": "CC(CC1=CC(=C(C=C1OC)OC)OC)N"
+  },
+  "TMA-6": {
+    "inchikey": "DDGNOUVDFKXADP-UHFFFAOYSA-N",
+    "smiles": "CC(CC1=C(C=C(C=C1OC)OC)OC)N"
+  },
+  "Sildenafil": {
+    "inchikey": "BNRNXUUZRGQAQC-UHFFFAOYSA-N",
+    "smiles": "CCCC1=NN(C2=C1N=C(NC2=O)C3=C(C=CC(=C3)S(=O)(=O)N4CCN(CC4)C)OCC)C",
+    "cas": "139755-83-2",
+    "formula": "C22H30N6O4S"
+  },
+  "Naloxone": {
+    "inchikey": "UZHSEJADLWPNLE-GRGSLBFTSA-N",
+    "smiles": "C=CCN1CC[C@]23[C@@H]4C(=O)CC[C@]2([C@H]1CC5=C3C(=C(C=C5)O)O4)O",
+    "cas": "465-65-6",
+    "formula": "C19H21NO4"
+  },
+  "Haloperidol": {
+    "inchikey": "LNEPOXFFQSENCJ-UHFFFAOYSA-N",
+    "smiles": "C1CN(CCC1(C2=CC=C(C=C2)Cl)O)CCCC(=O)C3=CC=C(C=C3)F",
+    "cas": "52-86-8",
+    "formula": "C21H23ClFNO2"
+  },
+  "Arecoline": {
+    "inchikey": "HJJPJSXJAXAIPN-UHFFFAOYSA-N",
+    "smiles": "CN1CCC=C(C1)C(=O)OC",
+    "cas": "63-75-2",
+    "formula": "C8H13NO2"
+  },
+  "L-Theanine": {
+    "inchikey": "DATAGRPVKZEWHA-YFKPBYRVSA-N",
+    "smiles": "CCNC(=O)CC[C@@H](C(=O)O)N",
+    "cas": "3081-61-6",
+    "formula": "C7H14N2O3"
+  },
+  "4,4-DMAR": {
+    "inchikey": "NPILLHMQNMXXTL-UHFFFAOYSA-N",
+    "smiles": "CC1C(OC(=N1)N)C2=CC=C(C=C2)C",
+    "formula": "C11H14N2O"
+  },
+  "4-Chlorobuphedrone": {
+    "inchikey": "HLWONOFMIINPKV-UHFFFAOYSA-N",
+    "smiles": "CCC(C(=O)C1=CC=C(C=C1)Cl)NC",
+    "formula": "C11H14ClNO"
+  },
+  "Morphine": {
+    "inchikey": "BQJCRHHNABKAKU-KBQPJGBKSA-N",
+    "smiles": "CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)O)O[C@H]3[C@H](C=C4)O",
+    "cid": 5288826
+  },
+  "Pregabalin": {
+    "inchikey": "AYXYPKUFHZROOJ-ZETCQYMHSA-N",
+    "smiles": "CC(C)C[C@@H](CC(=O)O)CN",
+    "cid": 5486971
+  },
+  "Lisdexamfetamine": {
+    "inchikey": "VOBHXZCDAVEXEY-JSGCOSHPSA-N",
+    "smiles": "C[C@@H](CC1=CC=CC=C1)NC(=O)[C@H](CCCCN)N",
+    "cid": 11597698
+  },
+  "Tapentadol": {
+    "inchikey": "KWTWDQCKEHXFFR-SMDDNHRTSA-N",
+    "smiles": "CC[C@@H](C1=CC(=CC=C1)O)[C@@H](C)CN(C)C",
+    "cid": 9838022
+  },
+  "U-47700": {
+    "inchikey": "JGPNMZWFVRQNGU-GJZGRUSLSA-N",
+    "smiles": "CN(C)[C@H]1CCCC[C@@H]1N(C)C(=O)C2=CC(=C(C=C2)Cl)Cl",
+    "cid": 71719125
+  },
+  "2-Chloro-Ephenidine": {
+    "inchikey": "CIZLUPKWIPWOID-UHFFFAOYSA-N",
+    "smiles": "CCNC(CC1=CC=CC=C1Cl)C2=CC=CC=C2",
+    "cas": "1153123-60-4",
+    "formula": "C16H18ClN",
+    "cid": 43489092
+  },
+  "CDP-Choline": {
+    "inchikey": "RZZPDXZPRHQOCG-OJAKKHQRSA-N",
+    "smiles": "C[N+](C)(C)CCOP(=O)([O-])OP(=O)(O)OC[C@@H]1[C@H]([C@H]([C@@H](O1)N2C=CC(=NC2=O)N)O)O",
+    "formula": "C14H26N4O11P2",
+    "cid": 13804
+  },
+  "4-AcO-MiPT": {
+    "inchikey": "CIDMXLOVFPIHDS-UHFFFAOYSA-N",
+    "smiles": "CC(C)N(C)CCC1=CNC2=C1C(=CC=C2)OC(=O)C",
+    "cas": "1024612-25-6",
+    "formula": "C16H22N2O2",
+    "cid": 46783587
+  },
+  "Butyrfentanyl": {
+    "cas": "1169-70-6",
+    "cid": 621174
+  },
+  "Deschloroketamine": {
+    "cas": "7063-30-1",
+    "cid": 437168
+  },
+  "4-Fluorophenibut": {
+    "cas": "52237-19-1",
+    "cid": 103611
+  },
+  "Methylmethaqualone": {
+    "cas": "1915-80-6",
+    "cid": 63382
+  },
+  "4-HO-MiPT": {
+    "cas": "77872-43-6",
+    "cid": 10082683
+  },
+  "4-Methoxybutyrfentanyl": {
+    "cas": "2088842-68-4",
+    "cid": 118796493
+  }
+}

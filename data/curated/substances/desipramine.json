@@ -1,0 +1,31 @@
+{
+  "name": "Desipramine",
+  "aliases": [
+    "Norpramin",
+    "Pertofrane"
+  ],
+  "category": "Antidepressant",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Active metabolite of imipramine — primarily noradrenergic reuptake inhibition",
+    "Least sedating TCA (minimal H1 and muscarinic activity)",
+    "Used for ADHD adjunct, neuropathic pain, cocaine use disorder (research)",
+    "QTc prolongation — cardiac monitoring required",
+    "Cardiotoxic in overdose",
+    "Orthostatic hypotension"
+  ],
+  "halfLifeMinutes": 1620,
+  "sources": [
+    "https://www.accessdata.fda.gov/drugsatfda_docs/label/2014/011835s065lbl.pdf",
+    "https://en.wikipedia.org/wiki/Desipramine",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/2995"
+  ],
+  "tags": [
+    "antidepressant",
+    "TCA",
+    "prescription-only",
+    "QTc-prolongation-risk",
+    "overdose-risk"
+  ]
+}

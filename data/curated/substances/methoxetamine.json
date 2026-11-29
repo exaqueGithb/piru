@@ -1,0 +1,29 @@
+{
+  "name": "Methoxetamine",
+  "aliases": [
+    "MXE",
+    "3-MeO-2-Oxo-PCE"
+  ],
+  "category": "Dissociative",
+  "defaultRoute": "insufflation",
+  "routes": [],
+  "effects": [
+    "Long-acting designer dissociative",
+    "Cerebellar toxicity reported with chronic use",
+    "Chronic use linked to ulcerative cystitis (extrapolated from ketamine)",
+    "Compulsive redose risk reported",
+    "Linked to fatalities — long duration prevents reliable redose timing"
+  ],
+  "halfLifeMinutes": 300,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Methoxetamine",
+    "https://psychonautwiki.org/wiki/Methoxetamine"
+  ],
+  "tags": [
+    "arylcyclohexylamine",
+    "NMDA-antagonist",
+    "research-chemical",
+    "designer-dissociative",
+    "fatalities-reported"
+  ]
+}

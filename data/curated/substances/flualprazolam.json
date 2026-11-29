@@ -1,0 +1,26 @@
+{
+  "name": "Flualprazolam",
+  "aliases": [
+    "Flualp"
+  ],
+  "category": "Benzodiazepine",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Long-duration; serial-dosing risk leading to multi-day blackouts and dependence.",
+    "Fluorinated alprazolam analog",
+    "Frequently mixed with opioids in counterfeit pills — fatal respiratory depression",
+    "DEA-scheduled Schedule IV 2022"
+  ],
+  "halfLifeMinutes": 1080,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Flualprazolam",
+    "https://www.deadiversion.usdoj.gov/drug_chem_info/flualprazolam.pdf"
+  ],
+  "tags": [
+    "designer-benzo",
+    "triazolobenzodiazepine",
+    "fatalities-reported",
+    "US-Schedule-IV"
+  ]
+}

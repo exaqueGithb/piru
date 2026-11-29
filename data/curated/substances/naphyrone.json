@@ -1,0 +1,23 @@
+{
+  "name": "Naphyrone",
+  "aliases": [
+    "NRG-1",
+    "Naphthylpyrovalerone"
+  ],
+  "category": "Stimulant",
+  "defaultRoute": "insufflation",
+  "routes": [],
+  "effects": [
+    "Strong DAT/NET inhibitor — pyrovalerone-class",
+    "Long duration with compulsive redose risk",
+    "Cardiovascular strain"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Naphyrone"
+  ],
+  "tags": [
+    "cathinone",
+    "pyrrolidinophenone",
+    "research-chemical"
+  ]
+}

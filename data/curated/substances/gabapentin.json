@@ -1,0 +1,20 @@
+{
+  "name": "Gabapentin",
+  "aliases": [
+    "加巴喷丁",
+    "加巴噴丁"
+  ],
+  "category": "GABAergic",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Gabapentin"
+  ],
+  "tags": [
+    "gabapentinoid",
+    "alpha2-delta-ligand",
+    "prescription-only",
+    "anticonvulsant"
+  ]
+}

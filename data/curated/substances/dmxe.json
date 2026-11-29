@@ -1,0 +1,25 @@
+{
+  "name": "DMXE",
+  "aliases": [
+    "3D-MXE",
+    "Deoxymethoxetamine"
+  ],
+  "category": "Dissociative",
+  "defaultRoute": "insufflation",
+  "routes": [],
+  "effects": [
+    "Methoxetamine-related designer dissociative",
+    "Shorter duration than MXE",
+    "Chronic use linked to ulcerative cystitis (extrapolated from ketamine)"
+  ],
+  "sources": [
+    "https://psychonautwiki.org/wiki/DMXE",
+    "https://www.emcdda.europa.eu/publications/eu-drug-markets/nps_en"
+  ],
+  "tags": [
+    "arylcyclohexylamine",
+    "NMDA-antagonist",
+    "research-chemical",
+    "designer-dissociative"
+  ]
+}

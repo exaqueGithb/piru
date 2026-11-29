@@ -1,0 +1,30 @@
+{
+ "name": "Aniracetam",
+ "aliases": [
+  "Draganon",
+  "Sarpul",
+  "Ampamet",
+  "Memodrin",
+  "Ro 13-5057"
+ ],
+ "category": "AMPAkine",
+ "defaultRoute": "oral",
+ "routes": [],
+ "effects": [
+  "AMPA receptor positive allosteric modulator",
+  "Anxiolytic and pro-cognitive effects reported",
+  "Fat-soluble — take with dietary fat",
+  "Mild stimulation with reduced anxiety"
+ ],
+ "halfLifeMinutes": 90,
+ "sources": [
+  "https://en.wikipedia.org/wiki/Aniracetam",
+  "https://pubchem.ncbi.nlm.nih.gov/compound/2196"
+ ],
+ "tags": [
+  "AMPA-PAM",
+  "racetam",
+  "nootropic"
+ ],
+ "citationNotes": "Citation removed: this value was attributed to pmid:14744474, which is NET downregulation by chronic desipramine/paroxetine in rats. Verified against PubMed/Crossref in the 2026-08-01 topicality audit. The number is retained but is now unsourced — treat as unverified."
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Adrafinil",
+  "aliases": [
+    "Olmifon",
+    "CRL-40,028"
+  ],
+  "category": "Eugeroic",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Prodrug to modafinil — slower onset",
+    "Wakefulness promotion",
+    "Hepatic metabolism — long-term liver enzyme monitoring advised",
+    "Withdrawn from European market 2011",
+    "Dose ladder deliberately not curated — PsychonautWiki, TripSit and FreeOD Wiki agree (common 250–400 mg) and outrank any figure we could invent"
+  ],
+  "halfLifeMinutes": 60,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Adrafinil",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/3033"
+  ],
+  "tags": [
+    "eugeroic",
+    "prodrug",
+    "hepatotoxic-potential",
+    "afinil"
+  ]
+}

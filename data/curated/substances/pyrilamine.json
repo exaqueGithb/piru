@@ -1,0 +1,30 @@
+{
+  "name": "Pyrilamine",
+  "aliases": [
+    "Mepyramine",
+    "Neo-Synephrine Nighttime (component)",
+    "PBZ"
+  ],
+  "category": "Antihistamine",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Sedation",
+    "Allergic rhinitis relief",
+    "Anticholinergic: dry mouth, blurred vision",
+    "Short half-life relative to other first-gen agents"
+  ],
+  "halfLifeMinutes": 150,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Mepyramine",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/4931"
+  ],
+  "tags": [
+    "antihistamine",
+    "H1-antagonist",
+    "first-gen-antihistamine",
+    "sedating",
+    "anticholinergic",
+    "OTC"
+  ]
+}

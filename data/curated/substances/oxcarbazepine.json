@@ -1,0 +1,28 @@
+{
+  "name": "Oxcarbazepine",
+  "aliases": [
+    "Trileptal",
+    "Oxtellar XR"
+  ],
+  "category": "Anticonvulsant",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Sodium channel blocker — keto-analog of carbamazepine",
+    "Mood stabilization, anticonvulsant, neuropathic pain",
+    "Sedation, dizziness, diplopia",
+    "Hyponatremia risk (more common than carbamazepine)",
+    "Less drug-drug interaction than carbamazepine"
+  ],
+  "halfLifeMinutes": 570,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Oxcarbazepine",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/34312"
+  ],
+  "tags": [
+    "anticonvulsant",
+    "mood-stabilizer",
+    "sodium-channel-blocker",
+    "prescription-only"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "_comment": "Curated stereoisomer fold map — the fold data the build consumes (Specs/stereoisomer-and-release-form-axes.md Stage A). Each variant folds into its `parent` as one substance with an isomer selector (e.g. Ketamine is one entry; Esketamine is its S-isomer, not a separate row). Auto-derived by pipeline/audit/overlay_lib.py isomer_families() from InChIKey connectivity-block clusters, then hand-vetted. `isomer` = stored stereo code (drives dedup); `displayName` = the recognized name shown in the picker title. Read at build time by Build.fold_isomer_families() (via collision_registry.fold_families()): it folds each variant under the parent, tags the moved dose/duration rows with the isomer code, and keeps variant names + brands as aliases. `synonyms` = non-brand spellings of the SAME enantiomer (INN, chemical or historical names — 'Levmetamfetamine', 'S-(+)-amphetamine', 'l-desoxyephedrine'); they get the isomer facet exactly like the variant name, but are excluded from brand-kind seeding so display never leads with a name nobody markets. Only the `name` field drives the substance fold, so brands/synonyms can never mint a row.",
+  "families": [
+    { "parent": "Ketamine",       "variants": [
+      { "name": "Esketamine", "isomer": "S", "displayName": "Esketamine", "brands": ["Spravato", "Ketanest S"], "synonyms": ["S-(-)-ketamine"] },
+      { "name": "Arketamine", "isomer": "R", "displayName": "Arketamine" } ] },
+    { "parent": "MDMA",           "variants": [
+      { "name": "S-(+)-MDMA", "isomer": "S", "displayName": "S(+)-MDMA" },
+      { "name": "R-(-)-MDMA", "isomer": "R", "displayName": "R(−)-MDMA" } ] },
+    { "parent": "Methamphetamine", "variants": [
+      { "name": "D-methamphetamine", "isomer": "D", "displayName": "Dextromethamphetamine" },
+      { "name": "L-methamphetamine", "isomer": "L", "displayName": "Levomethamphetamine", "synonyms": ["Levmetamfetamine", "L-metamphetamine", "l-desoxyephedrine"] } ] },
+    { "parent": "Amphetamine",    "variants": [
+      { "name": "Dextroamphetamine", "isomer": "D", "displayName": "Dextroamphetamine", "brands": ["Dexedrine", "Dexedrine Spansule", "Dextrostat", "ProCentra", "Xelstrym", "Zenzedi"], "synonyms": ["Dexamfetamine", "S-(+)-amphetamine"] } ] },
+    { "parent": "Methylphenidate", "variants": [
+      { "name": "Dexmethylphenidate", "isomer": "D", "displayName": "Dexmethylphenidate", "brands": ["Focalin"], "synonyms": ["d-threo-methylphenidate"] } ] },
+    { "parent": "Modafinil",      "variants": [
+      { "name": "Armodafinil", "isomer": "R", "displayName": "Armodafinil", "brands": ["Nuvigil"] } ] },
+    { "parent": "Citalopram",     "variants": [
+      { "name": "Escitalopram", "isomer": "S", "displayName": "Escitalopram", "brands": ["Lexapro", "Cipralex"] } ] },
+    { "parent": "Zopiclone",      "variants": [
+      { "name": "Eszopiclone", "isomer": "S", "displayName": "Eszopiclone", "brands": ["Lunesta"] } ] },
+    { "parent": "Milnacipran",    "variants": [
+      { "name": "Levomilnacipran", "isomer": "L", "displayName": "Levomilnacipran", "brands": ["Fetzima"] } ] },
+    { "parent": "Etiracetam",     "variants": [
+      { "name": "Levetiracetam", "isomer": "S", "displayName": "Levetiracetam", "brands": ["Keppra"] } ] }
+  ],
+  "excluded": [
+    { "cluster": ["Dextromethorphan", "Levomethorphan"], "reason": "Genuine enantiomers. The shared-key corruption is fixed in Stage 0.0a (Dextromethorphan -> MKXZASYAUGDDCJ-NJAFHUGGSA-N, Levomethorphan keeps -CGTJXYLNSA-N), but they stay EXCLUDED from folding: they are clinically distinct drugs (antitussive vs opioid) with no racemic parent row, so they remain separate substances (classified 'distinct' in inchikey-collisions.json), not one folded family." },
+    { "cluster": ["Serotonin", "Serotonin(1+)"], "reason": "Protonation states (charge layer N vs O), not stereoisomers. Serotonin(1+) is the cation, not a chiral variant; likely chemistry-noise that should not be a separate row." },
+    { "cluster": ["Mescaline", "4-D", "beta-D"], "reason": "Mescaline is achiral (no stereocenter); the '4-D'/'beta-D' rows are truncated/garbled names carrying spurious stereo layers. Investigate the names, not a fold." },
+    { "cluster": ["LY-404187", "LY-451646"], "reason": "Obscure AMPAkine research compounds; relationship (enantiomer vs regioisomer) unconfirmed. Needs a human call before folding." }
+  ]
+}

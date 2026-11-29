@@ -1,0 +1,3949 @@
+[
+  {
+    "name": "Cannabis",
+    "aliases_added": [
+      "Delta-9-THC",
+      "Δ9-THC",
+      "THC",
+      "dronabinol"
+    ],
+    "iupac_name": "(6aR,10aR)-6,6,9-trimethyl-3-pentyl-6a,7,8,10a-tetrahydrobenzo[c]chromen-1-ol",
+    "smiles": "CCCCCc1cc(O)c2c(c1)OC(C)(C)[C@@H]1CCC(C)=C[C@@H]21",
+    "inchikey": "CYQFCXCEBYINGO-IAGOWNOFSA-N",
+    "cas": "1972-08-3",
+    "pubchem_cid": null,
+    "class_context_id": "cannabinoids-mixed",
+    "pharmacology": {
+      "primary_targets": [
+        "CB1",
+        "CB2",
+        "GPR55",
+        "PPARγ",
+        "TRPV2",
+        "TRPA1"
+      ],
+      "binding": [],
+      "functional": [
+        {
+          "target": "CB1",
+          "readout": "GTPγS binding",
+          "ec50_nm": 250,
+          "emax_pct": 35,
+          "reference_agonist": "CP55,940",
+          "species": "human",
+          "cell_system": "CHO-hCB1",
+          "reference": "pmid:15489124"
+        }
+      ],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [
+        {
+          "complex": "CB1/D2 heteromer (striatum)",
+          "evidence": "BRET",
+          "functional_consequence": "Switches CB1 Gi coupling to Gs; implicated in addiction-related signalling",
+          "reference": "doi:10.1074/jbc.M414260200"
+        }
+      ],
+      "downstream_signalling": "Δ9-THC, as a partial CB1 agonist, inhibits adenylyl cyclase via Gαi/o (lower Emax than full agonists like JWH-018 or CP55,940), recruits β-arrestin-2 weakly, activates ERK1/2. CB1 partial agonism = ceiling on intoxication and key reason THC does not cause the seizures/AKI/MI seen with full synthetic agonists.",
+      "neuroimaging": [
+        {
+          "modality": "PET",
+          "finding": "Acute Δ9-THC reduces [11C]OMAR (CB1 antagonist) binding by ~30% in cortex, confirming target engagement at recreational doses",
+          "reference": "doi:10.1038/mp.2011.184"
+        },
+        {
+          "modality": "fMRI BOLD",
+          "finding": "Increased BOLD in striatum/ACC during reward and salience tasks; decreased in DLPFC during working memory",
+          "reference": null
+        }
+      ]
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "smoked",
+          "bioavailability_pct": 30,
+          "cmax_ng_per_ml": 152,
+          "tmax_min": 10,
+          "auc_0_inf_ng_h_per_ml": null,
+          "half_life_min": 1800,
+          "vd_l_per_kg": 3.4,
+          "clearance_ml_per_min_per_kg": 17,
+          "protein_binding_pct": 97,
+          "dose_in_study_mg": 34,
+          "subject_n": 6,
+          "subject_demographics": "occasional cannabis users",
+          "reference": "pmid:17712819",
+          "notes": "Vd corrected 10 -> 3.4 L/kg on 2026-08-28, from the same review this row already cites. Huestis 2007 (pmid:17712819) gives both figures one sentence apart and says which supersedes which: 'The distribution volume (Vd) of THC is large, ca. 10 l/kg, despite the fact that it is 95-99% protein-bound in plasma' and then 'More recently, with the benefit of advanced analytical techniques, the steady state Vd value of THC was estimated to be 3.4 l/kg'. The row was carrying the superseded number. Lucas 2018 (doi:10.1111/bcp.13710) independently reports the same value and pins its derivation to this route: 'Vdss 3.4 l kg-1 (calculated following inhaled administration)'. Do not restore 10 L/kg -- it is the older estimate from this very paper, not a competing measurement. Note the quantity is Vdss; CBN's 50 L/kg row is a Vd(gamma) after IV dosing and CBD's published ~32 L/kg is a Vd(beta), so none of the three are directly comparable."
+        },
+        {
+          "route": "oral",
+          "bioavailability_pct": 6,
+          "cmax_ng_per_ml": 4.4,
+          "tmax_min": 90,
+          "auc_0_inf_ng_h_per_ml": null,
+          "half_life_min": 1500,
+          "vd_l_per_kg": null,
+          "clearance_ml_per_min_per_kg": null,
+          "protein_binding_pct": 97,
+          "dose_in_study_mg": 20,
+          "subject_n": 11,
+          "subject_demographics": "healthy adult volunteers",
+          "reference": "pmid:6250760"
+        }
+      ],
+      "concentration_effect": [
+        {
+          "effect": "psychomotor and cognitive impairment (critical tracking, stop signal, Tower of London)",
+          "concentration_unit": "ng/mL",
+          "threshold": 2,
+          "peak_effect": 30,
+          "reference": "pmid:16723194"
+        }
+      ]
+    },
+    "metabolism": [
+      {
+        "enzyme": null,
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": null,
+        "metabolite_active": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "reference": null
+      },
+      {
+        "enzyme": "CYP3A4",
+        "fraction_of_clearance_pct": 30,
+        "metabolite_name": "8β-OH-THC",
+        "metabolite_active": true,
+        "metabolite_potency_vs_parent_pct": 20,
+        "reference": "pmid:38583809"
+      },
+      {
+        "enzyme": null,
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": null,
+        "metabolite_active": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "reference": null
+      }
+    ],
+    "drug_interactions_pk": [
+      {
+        "with": null,
+        "mechanism": null,
+        "ki_um": null,
+        "clinical_effect": null,
+        "reference": null
+      },
+      {
+        "with": null,
+        "mechanism": null,
+        "ki_um": null,
+        "clinical_effect": null,
+        "reference": null
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2C9"
+      ],
+      "phenotype_effects": "CYP2C9*3/*3 carriers show ~3× higher THC AUC than *1/*1; clinically relevant for medical cannabis dosing.",
+      "reference": "pmid:19005461"
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": "Cortical CB1 receptors are downregulated in chronic daily cannabis smokers (~20% lower [18F]FMPEP-d2 binding, correlating with years of use) and return to normal levels after ~4 weeks of monitored abstinence (Hirvonen 2012).",
+      "cross_tolerance": [
+        "synthetic cannabinoids (JWH-018, AMB-FUBINACA)",
+        "nabilone"
+      ],
+      "withdrawal_syndrome": "Onset 24-48h, peak 2-6 days, resolves 1-2 weeks. Irritability, anxiety, sleep disturbance with vivid dreams, decreased appetite, sweating.",
+      "reference": "pmid:21747398"
+    },
+    "off_targets": [
+      {
+        "target": "GPR55",
+        "ki_or_ic50_nm": 8,
+        "concern_level": "low",
+        "clinical_consequence": "Putative role in pain processing; clinical significance unclear",
+        "reference": "pmid:17876302"
+      },
+      {
+        "target": "PPARγ",
+        "ki_or_ic50_nm": null,
+        "concern_level": "low",
+        "clinical_consequence": "May contribute to metabolic effects and anti-inflammatory action",
+        "reference": null
+      }
+    ],
+    "demographic_differences": {
+      "sex": "Women show 1.7× higher peak plasma Δ9-THC than men at same per-kg dose; possibly due to higher adipose redistribution.",
+      "age": "Elderly show slower clearance and greater sensitivity to cognitive/cardiovascular effects.",
+      "weight": "Higher BMI → larger Vd → longer detection window but delayed Cmax",
+      "renal_or_hepatic": "Hepatic impairment significantly prolongs half-life; renal clearance minimal."
+    },
+    "tags_to_add": [
+      "partial-agonist-CB1",
+      "CYP2C9-substrate",
+      "CYP3A4-substrate",
+      "long-detection-window"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "definitive Bmax data in human living brain for CB1 downregulation"
+    ],
+    "references_consulted": [
+      "pmid:8632377",
+      "pmid:11444969",
+      "doi:10.1124/jpet.114.214155"
+    ]
+  },
+  {
+    "name": "Cannabichromene",
+    "aliases_added": [
+      "(±)-CBC",
+      "(−)-CBC"
+    ],
+    "iupac_name": "2-methyl-2-(4-methylpent-3-enyl)-7-pentyl-5-chromenol",
+    "smiles": "CCCCCC1=CC(O)=C2C=CC(C)(CCC=C(C)C)OC2=C1",
+    "inchikey": "UVOLYTDXHDXWJU-UHFFFAOYSA-N",
+    "cas": "20675-51-8",
+    "pubchem_cid": null,
+    "class_context_id": "cannabinoids-mixed",
+    "pharmacology": {
+      "primary_targets": [
+        "CB2",
+        "TRPA1",
+        "TRPV1",
+        "TRPV2",
+        "TRPV3",
+        "TRPV4"
+      ],
+      "binding": [
+        {
+          "target": "CB1",
+          "ki_nm": 713,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": "CP55,940",
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "CHO-hCB1 membranes",
+          "radioligand_or_probe": "[3H]-CP55,940",
+          "reference": "pmid:25311884"
+        },
+        {
+          "target": "CB2",
+          "ki_nm": 100,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": "CP55,940",
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "CHO-hCB2 membranes",
+          "radioligand_or_probe": null,
+          "reference": "doi:10.1089/can.2023.0212"
+        },
+        {
+          "target": "TRPA1",
+          "ki_nm": null,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": 90,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": 119,
+          "reference_agonist": "AITC 100 µM",
+          "action": "agonist",
+          "species": "rat",
+          "tissue_or_cell": "HEK293 expressing rTRPA1",
+          "radioligand_or_probe": "calcium flux",
+          "reference": "pmid:21175579"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Primary actions via TRP channel activation (TRPA1>>TRPV1) producing calcium influx; weak partial CB2 agonism contributes to anti-inflammatory effects.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6/CYP3A4",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "hydroxylated CBC species",
+        "metabolite_active": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "reference": null
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [
+      {
+        "target": "AEA reuptake",
+        "ki_or_ic50_nm": null,
+        "concern_level": "low",
+        "clinical_consequence": "Increases endogenous anandamide tone: may contribute to indirect endocannabinoid effects",
+        "reference": "pmid:21175579"
+      }
+    ],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "non-intoxicating",
+      "TRPA1-agonist",
+      "weak-CB2-agonist"
+    ],
+    "tags_to_remove": [],
+    "confidence": "medium",
+    "data_gaps_remaining": [
+      "human PK",
+      "in vivo TRPA1 contribution to subjective effects"
+    ],
+    "references_consulted": [
+      "pmid:25311884",
+      "doi:10.1089/can.2023.0212"
+    ]
+  },
+  {
+    "name": "Cannabidiolic acid",
+    "aliases_added": [
+      "CBDA"
+    ],
+    "iupac_name": "2,4-dihydroxy-3-[(1R,6R)-3-methyl-6-(prop-1-en-2-yl)cyclohex-2-en-1-yl]-6-pentylbenzoic acid",
+    "smiles": "CCCCCc1cc(O)c(C(=O)O)c(c1)[C@@H]1CC(=CC[C@H]1C(=C)C)C",
+    "inchikey": "WBEMVGXGDXHGMV-ZWKOTPCHSA-N",
+    "cas": "1244-58-2",
+    "pubchem_cid": null,
+    "class_context_id": "cannabinoids-mixed",
+    "pharmacology": {
+      "primary_targets": [
+        "COX-2",
+        "5-HT1A",
+        "TRPM8"
+      ],
+      "binding": [
+        {
+          "target": "5-HT1A",
+          "ki_nm": null,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": "8-OH-DPAT",
+          "action": "agonist",
+          "species": "rat",
+          "tissue_or_cell": "CHO-r5HT1A and brain membranes",
+          "radioligand_or_probe": "[3H]-8-OH-DPAT",
+          "reference": null
+        },
+        {
+          "target": "COX-2",
+          "ki_nm": null,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": 2000,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "enzymeInhibitor",
+          "species": "human",
+          "tissue_or_cell": "recombinant human COX-2",
+          "radioligand_or_probe": null,
+          "reference": "pmid:18556441"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "5-HT1A activation → Gi → decreased cAMP and neuronal hyperpolarisation (anti-nausea, anti-anxiety); COX-2 selective inhibition.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "non-enzymatic decarboxylation (heat)",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "CBD",
+        "metabolite_active": true,
+        "metabolite_potency_vs_parent_pct": null,
+        "reference": "doi:10.1089/can.2016.0017"
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [
+      {
+        "target": "TRPM8",
+        "ki_or_ic50_nm": null,
+        "concern_level": "low",
+        "clinical_consequence": "Antagonist; potential anti-inflammatory mechanism",
+        "reference": "pmid:21175579"
+      }
+    ],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "non-intoxicating",
+      "COX-2-selective",
+      "5-HT1A-agonist",
+      "carboxylic-acid-pharmacophore"
+    ],
+    "tags_to_remove": [],
+    "confidence": "medium",
+    "data_gaps_remaining": [
+      "human PK data",
+      "absolute Ki at 5-HT1A"
+    ],
+    "references_consulted": [
+      "pmid:18556441",
+      "doi:10.1089/can.2016.0017"
+    ]
+  },
+  {
+    "name": "Cannabigerol",
+    "aliases_added": [
+      "CBG"
+    ],
+    "iupac_name": "2-[(2E)-3,7-dimethylocta-2,6-dien-1-yl]-5-pentylbenzene-1,3-diol",
+    "smiles": "CCCCCc1cc(O)c(C/C=C(\\C)CCC=C(C)C)c(O)c1",
+    "inchikey": "QXACEHWTBCFNSA-SFQUDFHCSA-N",
+    "cas": "25654-31-3",
+    "pubchem_cid": null,
+    "class_context_id": "cannabinoids-mixed",
+    "pharmacology": {
+      "primary_targets": [
+        "α2-adrenoceptor",
+        "5-HT1A",
+        "CB1",
+        "CB2"
+      ],
+      "binding": [
+        {
+          "target": "α2-adrenoceptor",
+          "ki_nm": 0.2,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": 100,
+          "reference_agonist": "clonidine",
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "CHO-hα2A membranes",
+          "radioligand_or_probe": "[3H]-rauwolscine",
+          "reference": "pmid:20002104",
+          "comparable_set": "cascio-2010-human-5ht1a"
+        },
+        {
+          "target": "5-HT1A",
+          "ki_nm": 51800,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": "5-HT",
+          "action": "antagonist",
+          "species": "rat",
+          "tissue_or_cell": "rat brainstem membranes",
+          "radioligand_or_probe": "[3H]-8-OH-DPAT",
+          "reference": "pmid:20002104",
+          "comparable_set": "cascio-2010-rat-5ht1a"
+        },
+        {
+          "target": "CB1",
+          "ki_nm": 380,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": "CP55,940",
+          "action": "partialAgonist",
+          "species": "mouse",
+          "tissue_or_cell": "MF1 mouse whole-brain membranes",
+          "radioligand_or_probe": "[3H]-CP55,940",
+          "reference": "doi:10.1111/j.1476-5381.2009.00515.x",
+          "comparable_set": "cascio-2010-mouse-cb1"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "α2-adrenergic Gi signalling → decreased cAMP → reduced noradrenergic outflow (sedation, hypotension).",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "non-intoxicating",
+      "alpha2-agonist",
+      "potential-hypotension"
+    ],
+    "tags_to_remove": [],
+    "confidence": "medium",
+    "data_gaps_remaining": [
+      "human PK",
+      "clinical CV monitoring data for high-dose CBG"
+    ],
+    "references_consulted": [
+      "pmid:20002104"
+    ]
+  },
+  {
+    "name": "CBDV",
+    "aliases_added": [
+      "GWP42006",
+      "Cannabidivarin"
+    ],
+    "iupac_name": "2-[(1R,6R)-3-methyl-6-(prop-1-en-2-yl)cyclohex-2-en-1-yl]-5-propylbenzene-1,3-diol",
+    "smiles": "CCCc1cc(O)c([C@H]2CC(=CC[C@H]2C(=C)C)C)c(O)c1",
+    "inchikey": "ORIYPICUSOGUOA-HOTGVXAUSA-N",
+    "cas": "24274-48-4",
+    "pubchem_cid": null,
+    "class_context_id": "cannabinoids-mixed",
+    "pharmacology": {
+      "primary_targets": [
+        "TRPV1",
+        "TRPV2",
+        "TRPA1",
+        "DAGL-α"
+      ],
+      "binding": [
+        {
+          "target": "TRPV1",
+          "ki_nm": null,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": 7300,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": 80,
+          "reference_agonist": "capsaicin",
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "HEK293 expressing hTRPV1",
+          "radioligand_or_probe": "calcium flux",
+          "reference": "doi:10.1021/cn5000524"
+        },
+        {
+          "target": "TRPA1",
+          "ki_nm": null,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": 420,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": 105,
+          "reference_agonist": "AITC 100 µM",
+          "action": "agonist",
+          "species": "rat",
+          "tissue_or_cell": "HEK293 expressing rTRPA1",
+          "radioligand_or_probe": "Ca2+ fluorimetry (Fluo-4)",
+          "reference": "pmid:21175579"
+        },
+        {
+          "target": "DAGL-α",
+          "ki_nm": null,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": 16000,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "enzymeInhibitor",
+          "species": "human",
+          "tissue_or_cell": "human recombinant DAGL-alpha (COS cell expression)",
+          "radioligand_or_probe": null,
+          "reference": "pmid:21175579"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "TRPV1/TRPA1 activation followed by Ca2+-dependent desensitisation reduces neuronal hyperexcitability: anticonvulsant in PTZ and audiogenic seizure models.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "bioavailability_pct": null,
+          "cmax_ng_per_ml": null,
+          "tmax_min": 240,
+          "auc_0_inf_ng_h_per_ml": null,
+          "half_life_min": 1200,
+          "vd_l_per_kg": null,
+          "clearance_ml_per_min_per_kg": null,
+          "protein_binding_pct": null,
+          "dose_in_study_mg": 800,
+          "subject_n": 60,
+          "subject_demographics": "GWP42006 Phase 1 healthy volunteers",
+          "reference": "pmid:35364618"
+        }
+      ],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "non-intoxicating",
+      "TRPV1-agonist",
+      "TRPA1-agonist",
+      "anticonvulsant-mechanism"
+    ],
+    "tags_to_remove": [],
+    "confidence": "medium",
+    "data_gaps_remaining": [
+      "definitive human PK parameters",
+      "drug interaction data"
+    ],
+    "references_consulted": [
+      "doi:10.1021/cn5000524"
+    ]
+  },
+  {
+    "name": "CBN",
+    "aliases_added": [
+      "Cannabinol"
+    ],
+    "iupac_name": "6,6,9-trimethyl-3-pentyl-6H-benzo[c]chromen-1-ol",
+    "smiles": "CCCCCc1cc(O)c2c(c1)OC(C)(C)c1ccc(C)cc12",
+    "inchikey": "VBGLYOIFKLUMQG-UHFFFAOYSA-N",
+    "cas": "521-35-7",
+    "pubchem_cid": null,
+    "class_context_id": "cannabinoids-mixed",
+    "pharmacology": {
+      "primary_targets": [
+        "CB2",
+        "CB1",
+        "TRPA1"
+      ],
+      "binding": [
+        {
+          "target": "CB1",
+          "ki_nm": 211.2,
+          "ki_ci_nm": [
+            176.2,
+            246.2
+          ],
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": "CP55,940",
+          "action": "partialAgonist",
+          "species": "human",
+          "tissue_or_cell": "COS-7 expressing hCB1",
+          "radioligand_or_probe": "[3H]-CP55,940",
+          "reference": "pmid:25311884"
+        },
+        {
+          "target": "CB2",
+          "ki_nm": 126.4,
+          "ki_ci_nm": [
+            100.4,
+            152.4
+          ],
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": "CP55,940",
+          "action": "partialAgonist",
+          "species": "human",
+          "tissue_or_cell": "COS-7 expressing hCB2",
+          "radioligand_or_probe": "[3H]-CP55,940",
+          "reference": "pmid:25311884"
+        },
+        {
+          "target": "CB1",
+          "ki_nm": 13.0,
+          "comparable_set": "jnatprod-2019-human-cb",
+          "species": "human",
+          "reference": "doi:10.1021/acs.jnatprod.8b00874",
+          "confidence": "LOW",
+          "action": "partialAgonist"
+        },
+        {
+          "target": "CB2",
+          "ki_nm": 16.0,
+          "comparable_set": "jnatprod-2019-human-cb",
+          "species": "human",
+          "reference": "doi:10.1021/acs.jnatprod.8b00874",
+          "confidence": "LOW",
+          "action": "partialAgonist"
+        },
+        {
+          "target": "CB1",
+          "ki_nm": 285.0,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "partialAgonist",
+          "species": "human",
+          "tissue_or_cell": "HEK293 P2 membranes stably expressing human CB1",
+          "radioligand_or_probe": "[3H]CP-55,940 (~1 nM)",
+          "reference": "doi:10.1016/j.pnpbp.2024.110984",
+          "confidence": "high"
+        },
+        {
+          "target": "CB2",
+          "ki_nm": 163.0,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "partialAgonist",
+          "species": "human",
+          "tissue_or_cell": "HEK293 P2 membranes stably expressing human CB2",
+          "radioligand_or_probe": "[3H]CP-55,940",
+          "reference": "doi:10.1016/j.pnpbp.2024.110984",
+          "confidence": "high"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Weak CB1/CB2 partial agonism; relatively non-psychoactive. Recent J Med Chem (Hill 2025) shows CBN metabolites have distinct receptor interactions.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "intravenous",
+          "bioavailability_pct": 100,
+          "cmax_ng_per_ml": null,
+          "tmax_min": null,
+          "auc_0_inf_ng_h_per_ml": null,
+          "half_life_min": 1920,
+          "vd_l_per_kg": 50,
+          "clearance_ml_per_min_per_kg": 19.1,
+          "protein_binding_pct": null,
+          "dose_in_study_mg": 20,
+          "subject_n": 6,
+          "subject_demographics": "cannabis users",
+          "reference": "pmid:2960395"
+        }
+      ],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP2C9",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "11-OH-CBN",
+        "metabolite_active": true,
+        "metabolite_potency_vs_parent_pct": null,
+        "reference": "pmid:17303175"
+      },
+      {
+        "enzyme": "CYP3A4",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "8β-OH-CBN",
+        "metabolite_active": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "reference": "pmid:17303175"
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2C9"
+      ],
+      "phenotype_effects": "CYP2C9 poor metabolisers likely show prolonged exposure.",
+      "reference": "pmid:17303175"
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "Δ9-THC"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "weak-CB1-partial-agonist",
+      "CYP2C9-substrate"
+    ],
+    "tags_to_remove": [],
+    "confidence": "medium",
+    "data_gaps_remaining": [
+      "claimed sedation/sleep effects have weak human RCT support"
+    ],
+    "references_consulted": [
+      "pmid:25311884",
+      "pmid:17303175"
+    ]
+  },
+  {
+    "name": "CBNA",
+    "aliases_added": [
+      "Cannabinolic acid",
+      "CBN-A"
+    ],
+    "iupac_name": "1-hydroxy-6,6,9-trimethyl-3-pentyl-6H-benzo[c]chromene-2-carboxylic acid",
+    "smiles": null,
+    "inchikey": null,
+    "cas": "2808-39-1",
+    "pubchem_cid": null,
+    "class_context_id": "cannabinoids-mixed",
+    "pharmacology": {
+      "primary_targets": [],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Effectively no in vitro receptor pharmacology characterised; assumed pharmacologically silent like other carboxylic-acid cannabinoid precursors.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "non-enzymatic decarboxylation",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "CBN",
+        "metabolite_active": true,
+        "metabolite_potency_vs_parent_pct": null,
+        "reference": null
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "non-intoxicating",
+      "minor-cannabinoid"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "essentially all primary pharmacology data — no Ki at CB1/CB2 published",
+      "human PK",
+      "any clinical reports"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "JWH-018",
+    "aliases_added": [
+      "1-pentyl-3-(1-naphthoyl)indole"
+    ],
+    "iupac_name": "naphthalen-1-yl(1-pentyl-1H-indol-3-yl)methanone",
+    "smiles": "CCCCCn1cc(C(=O)c2cccc3ccccc23)c2ccccc12",
+    "inchikey": "JDNLPKCAXICMBW-UHFFFAOYSA-N",
+    "cas": "209414-07-3",
+    "pubchem_cid": null,
+    "class_context_id": "cannabinoids-synthetic",
+    "pharmacology": {
+      "primary_targets": [
+        "CB1",
+        "CB2"
+      ],
+      "binding": [
+        {
+          "target": "CB1",
+          "intrinsic_activity_pct": 103.0,
+          "reference_agonist": "JWH-018 (self, = 100% by definition of the normalization)",
+          "comparable_set": "dta-2024-hhc-jwh018-normalised",
+          "species": "human",
+          "reference": "doi:10.1002/dta.3750",
+          "confidence": "HIGH",
+          "action": "agonist"
+        }
+      ],
+      "functional": [
+        {
+          "target": "CB1",
+          "readout": "cAMP / β-arrestin recruitment",
+          "ec50_nm": 102,
+          "emax_pct": 100,
+          "reference_agonist": "CP55,940",
+          "species": "human",
+          "cell_system": "HEK293-hCB1",
+          "reference": "doi:10.1021/acschemneuro.5b00107"
+        }
+      ],
+      "biased_agonism": [
+        {
+          "target": "CB1",
+          "pathways_compared": [
+            "Gαi",
+            "β-arrestin-2"
+          ],
+          "bias_factor_log": null,
+          "bias_reference_compound": "CP55,940",
+          "interpretation": "Synthetic cannabinoids including JWH-018 show modest β-arrestin bias relative to THC; arrestin recruitment correlates with tachycardia and seizure liability",
+          "reference": null
+        }
+      ],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Full CB1 Gi-cAMP inhibition; potent β-arrestin recruitment; large internalisation: explains rapid tolerance and withdrawal severity in heavy users.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "smoked",
+          "bioavailability_pct": null,
+          "cmax_ng_per_ml": null,
+          "tmax_min": null,
+          "auc_0_inf_ng_h_per_ml": null,
+          "half_life_min": null,
+          "vd_l_per_kg": null,
+          "clearance_ml_per_min_per_kg": null,
+          "protein_binding_pct": null,
+          "dose_in_study_mg": null,
+          "subject_n": null,
+          "subject_demographics": "case-series only",
+          "reference": null
+        }
+      ],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": null,
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": null,
+        "metabolite_active": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "reference": null
+      },
+      {
+        "enzyme": null,
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": null,
+        "metabolite_active": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "reference": null
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2C9"
+      ],
+      "phenotype_effects": "Limited data; expected slower clearance in CYP2C9 PMs.",
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": "Rapid CB1 internalisation (hours); robust desensitisation within days. Heavy users develop severe physical dependence with prolonged withdrawal compared to cannabis.",
+      "cross_tolerance": [
+        "THC",
+        "other SCRAs"
+      ],
+      "withdrawal_syndrome": "Onset within 24 h, peak 2-7 d, can persist 2-4 weeks. Anxiety, tachycardia, hypertension, sweating, tremor, GI distress, severe insomnia, craving. More severe than cannabis withdrawal.",
+      "reference": null
+    },
+    "off_targets": [
+      {
+        "target": "5-HT2B",
+        "ki_or_ic50_nm": null,
+        "concern_level": null,
+        "clinical_consequence": null,
+        "reference": null
+      }
+    ],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "full-agonist-CB1",
+      "high-toxicity",
+      "seizure-risk",
+      "AKI-risk"
+    ],
+    "tags_to_remove": [
+      "no-human-data"
+    ],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "controlled human PK"
+    ],
+    "references_consulted": [
+      "pmid:11020385",
+      "doi:10.1021/acschemneuro.5b00107",
+      "doi:10.1124/dmd.111.038596",
+      "doi:10.1016/j.drugalcdep.2014.07.027"
+    ]
+  },
+  {
+    "name": "JWH-073",
+    "aliases_added": [
+      "1-butyl-3-(1-naphthoyl)indole"
+    ],
+    "iupac_name": "(1-butyl-1H-indol-3-yl)(naphthalen-1-yl)methanone",
+    "smiles": "CCCCn1cc(C(=O)c2cccc3ccccc23)c2ccccc12",
+    "inchikey": "VCHHHSMPMLNVGS-UHFFFAOYSA-N",
+    "cas": "208987-48-8",
+    "pubchem_cid": null,
+    "class_context_id": "cannabinoids-synthetic",
+    "pharmacology": {
+      "primary_targets": [
+        "CB1",
+        "CB2"
+      ],
+      "binding": [
+        {
+          "target": "CB1",
+          "ki_nm": 8.9,
+          "ki_ci_nm": [
+            7.1,
+            10.7
+          ],
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "agonist",
+          "species": "mixed",
+          "tissue_or_cell": "rat cerebellum / hCB1-CHO",
+          "radioligand_or_probe": "[3H]-CP55,940",
+          "reference": "pmid:10940540"
+        },
+        {
+          "target": "CB2",
+          "ki_nm": 38,
+          "ki_ci_nm": [
+            14,
+            62
+          ],
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": null,
+          "radioligand_or_probe": "[3H]-CP55,940",
+          "reference": "pmid:10940540"
+        },
+        {
+          "target": "CB1",
+          "ki_nm": 12.9,
+          "ec50_nm": 276.5,
+          "intrinsic_activity_pct": 104,
+          "reference_agonist": "CP 55,940",
+          "action": "agonist",
+          "species": "mouse",
+          "tissue_or_cell": "mouse brain homogenate",
+          "radioligand_or_probe": "[35S]GTPγS",
+          "reference": "doi:10.1016/j.bcp.2012.01.004",
+          "comparable_set": "brents-2012-mouse-cb1-gtpgs-cp55940"
+        },
+        {
+          "target": "CB2",
+          "action": "agonist",
+          "intrinsic_activity_pct": 93,
+          "reference_agonist": "CP 55,940",
+          "comparable_set": "rajasekaran-2013-human-cb2-ac-cp55940",
+          "species": "human",
+          "tissue_or_cell": "CHO expressing human CB2",
+          "reference": "doi:10.1016/j.taap.2013.03.012",
+          "notes": "adenylyl cyclase inhibition assay"
+        },
+        {
+          "target": "CB2",
+          "action": "partialAgonist",
+          "intrinsic_activity_pct": 42,
+          "reference_agonist": "CP 55,940",
+          "comparable_set": "rajasekaran-2013-human-cb2-gtpgs-cp55940",
+          "species": "human",
+          "tissue_or_cell": "CHO expressing human CB2",
+          "radioligand_or_probe": "[35S]GTPγS",
+          "reference": "doi:10.1016/j.taap.2013.03.012"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Full CB1 agonist (104% of CP 55,940 in GTPγS, Brents 2012).",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": null,
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": null,
+        "metabolite_active": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "reference": null
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "JWH-018",
+        "THC"
+      ],
+      "withdrawal_syndrome": "Similar to JWH-018, slightly less severe in animal models.",
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "full-agonist-CB1"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "human PK"
+    ],
+    "references_consulted": [
+      "pmid:11020385",
+      "doi:10.1124/dmd.111.038596",
+      "doi:10.2174/0929867323666160124144329"
+    ]
+  },
+  {
+    "name": "AM-2201",
+    "aliases_added": [
+      "1-(5-fluoropentyl)-3-(1-naphthoyl)indole"
+    ],
+    "iupac_name": "[1-(5-fluoropentyl)-1H-indol-3-yl](naphthalen-1-yl)methanone",
+    "smiles": "FCCCCCn1cc(C(=O)c2cccc3ccccc23)c2ccccc12",
+    "inchikey": "ALQFAGFPQCBPED-UHFFFAOYSA-N",
+    "cas": "335161-24-5",
+    "pubchem_cid": null,
+    "class_context_id": "cannabinoids-synthetic",
+    "pharmacology": {
+      "primary_targets": [
+        "CB1",
+        "CB2"
+      ],
+      "binding": [
+        {
+          "target": "CB1",
+          "ki_nm": 1.0,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": 38,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": 111,
+          "reference_agonist": "WIN 55,212-2",
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "AtT20-hCB1",
+          "radioligand_or_probe": "fluorometric membrane potential",
+          "reference": "pmid:25921407",
+          "comparable_set": "banister-2015a-human-cb-flipr-win55212"
+        },
+        {
+          "target": "CB2",
+          "ki_nm": 2.6,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": 58,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": 102,
+          "reference_agonist": "WIN 55,212-2",
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "AtT20-hCB2",
+          "radioligand_or_probe": "fluorometric membrane potential",
+          "reference": "pmid:25921407",
+          "comparable_set": "banister-2015a-human-cb-flipr-win55212"
+        },
+        {
+          "target": "CB1",
+          "intrinsic_activity_pct": 105.8,
+          "reference_agonist": "CP55,940",
+          "comparable_set": "acscn-2023-cb1-gi-cp55940-normalised",
+          "action": "agonist",
+          "species": "human",
+          "reference": "doi:10.1021/acschemneuro.3c00530",
+          "confidence": "HIGH"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Full CB1 agonist; high arrestin recruitment.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP2C9/3A4 + CES",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "5-hydroxypentyl-JWH-018",
+        "metabolite_active": true,
+        "metabolite_potency_vs_parent_pct": null,
+        "reference": null
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "JWH-018",
+        "THC"
+      ],
+      "withdrawal_syndrome": "Severe; case reports of dependence with sustained use.",
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "full-agonist-CB1",
+      "high-toxicity"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "controlled human PK"
+    ],
+    "references_consulted": [
+      "doi:10.1002/dta.1326"
+    ]
+  },
+  {
+    "name": "AB-FUBINACA",
+    "aliases_added": [
+      "ab-fub"
+    ],
+    "iupac_name": "N-[(2S)-1-amino-3-methyl-1-oxobutan-2-yl]-1-[(4-fluorophenyl)methyl]-1H-indazole-3-carboxamide",
+    "smiles": "CC(C)[C@H](NC(=O)c1nn(Cc2ccc(F)cc2)c2ccccc12)C(N)=O",
+    "inchikey": "AKOOIMKXADOPDA-KRWDZBQOSA-N",
+    "cas": "1185282-01-2",
+    "pubchem_cid": null,
+    "class_context_id": "cannabinoids-synthetic",
+    "pharmacology": {
+      "primary_targets": [
+        "CB1",
+        "CB2"
+      ],
+      "binding": [
+        {
+          "target": "CB1",
+          "ki_nm": null,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": 1.8,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": 108,
+          "reference_agonist": "CP 55,940",
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "AtT20-hCB1",
+          "radioligand_or_probe": "fluorometric membrane potential",
+          "reference": "pmid:26134475",
+          "comparable_set": "banister-2015b-human-cb-flipr-cp55940"
+        },
+        {
+          "target": "CB2",
+          "ki_nm": null,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": 3.2,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": 95,
+          "reference_agonist": "CP 55,940",
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "AtT20-hCB2",
+          "radioligand_or_probe": "fluorometric membrane potential",
+          "reference": "pmid:26134475",
+          "comparable_set": "banister-2015b-human-cb-flipr-cp55940"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Full CB1 agonist with high efficacy at both receptors.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CES1/CYP3A4",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "AB-FUBINACA carboxylic acid",
+        "metabolite_active": false,
+        "metabolite_potency_vs_parent_pct": null,
+        "reference": null
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "other SCRAs"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "full-agonist-CB1",
+      "high-toxicity"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "human PK"
+    ],
+    "references_consulted": [
+      "pmid:25755108"
+    ]
+  },
+  {
+    "name": "Ab-fubinaca",
+    "aliases_added": [],
+    "iupac_name": "see AB-FUBINACA",
+    "smiles": null,
+    "inchikey": null,
+    "cas": "1185282-01-2",
+    "pubchem_cid": null,
+    "class_context_id": "cannabinoids-synthetic",
+    "pharmacology": {
+      "primary_targets": [
+        "CB1",
+        "CB2"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "See AB-FUBINACA entry — duplicate record in source list.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "duplicate-of:AB-FUBINACA"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [],
+    "references_consulted": []
+  },
+  {
+    "name": "Ab-chminaca",
+    "aliases_added": [
+      "AB-CHMINACA"
+    ],
+    "iupac_name": "N-[(2S)-1-amino-3-methyl-1-oxobutan-2-yl]-1-(cyclohexylmethyl)-1H-indazole-3-carboxamide",
+    "smiles": "CC(C)[C@H](NC(=O)c1nn(CC2CCCCC2)c2ccccc12)C(N)=O",
+    "inchikey": "KJNZIEGLNLCWTQ-KRWDZBQOSA-N",
+    "cas": "1185887-21-1",
+    "pubchem_cid": null,
+    "class_context_id": "cannabinoids-synthetic",
+    "pharmacology": {
+      "primary_targets": [
+        "CB1",
+        "CB2"
+      ],
+      "binding": [
+        {
+          "target": "CB1",
+          "ki_nm": 0.78,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": 7.4,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": 165,
+          "reference_agonist": "CP 55,940",
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "CHO-hCB1 membranes",
+          "radioligand_or_probe": "[35S]GTPγS",
+          "reference": "pmid:26105953",
+          "comparable_set": "wiley-2015-human-cb-gtpgs-cp55940"
+        },
+        {
+          "target": "CB2",
+          "ki_nm": 0.45,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": 232.4,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": 56,
+          "reference_agonist": "CP 55,940",
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "CHO-hCB2 membranes",
+          "radioligand_or_probe": "[35S]GTPγS",
+          "reference": "pmid:26105953",
+          "comparable_set": "wiley-2015-human-cb-gtpgs-cp55940"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Full CB1 agonist with super-Emax in some assays (>100% vs CP55,940).",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "other SCRAs"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "full-agonist-CB1",
+      "ultrapotent",
+      "high-toxicity",
+      "synthetic-cannabinoid"
+    ],
+    "tags_to_remove": [
+      "tentative"
+    ],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "human PK"
+    ],
+    "references_consulted": [
+      "pmid:26105953"
+    ]
+  },
+  {
+    "name": "ADB-PINACA",
+    "aliases_added": [],
+    "iupac_name": "N-(1-amino-3,3-dimethyl-1-oxobutan-2-yl)-1-pentyl-1H-indazole-3-carboxamide",
+    "smiles": "CCCCCn1nc(C(=O)N[C@H](C(C)(C)C)C(N)=O)c2ccccc12",
+    "inchikey": "FWTARAXQGJRQKN-INIZCTEOSA-N",
+    "cas": "1633766-73-0",
+    "pubchem_cid": null,
+    "class_context_id": "cannabinoids-synthetic",
+    "pharmacology": {
+      "primary_targets": [
+        "CB1",
+        "CB2"
+      ],
+      "binding": [
+        {
+          "target": "CB1",
+          "ki_nm": null,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": 0.52,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": 117,
+          "reference_agonist": "CP 55,940",
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "AtT20-hCB1",
+          "radioligand_or_probe": "fluorometric membrane potential",
+          "reference": "pmid:26134475",
+          "comparable_set": "banister-2015b-human-cb-flipr-cp55940"
+        },
+        {
+          "target": "CB2",
+          "ki_nm": null,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": 0.88,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": 107,
+          "reference_agonist": "CP 55,940",
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "AtT20-hCB2",
+          "radioligand_or_probe": "fluorometric membrane potential",
+          "reference": "pmid:26134475",
+          "comparable_set": "banister-2015b-human-cb-flipr-cp55940"
+        },
+        {
+          "target": "CB1",
+          "ki_nm": 0.59,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "CHO membranes expressing human CB1 (Cerep/Eurofins)",
+          "radioligand_or_probe": "[3H]CP-55,940",
+          "reference": "doi:10.1007/s00213-016-4237-6",
+          "confidence": "medium"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Full CB1 agonist; high efficacy.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP3A4",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "ADB-PINACA amide-hydrolysis metabolite",
+        "metabolite_active": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "reference": "doi:10.1021/acschemneuro.7b00116"
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "other SCRAs"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "full-agonist-CB1",
+      "ultrapotent",
+      "post-K2"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "human PK"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "ADB-PINACA isomer 2",
+    "aliases_added": [],
+    "iupac_name": null,
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "cannabinoids-synthetic",
+    "pharmacology": {
+      "primary_targets": [
+        "CB1",
+        "CB2"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Positional isomer of ADB-PINACA (likely 1H-indazol-2-yl regio). Pharmacology not separately characterised in the open literature.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "regio-isomer",
+      "presumed-CB1-agonist",
+      "structurally-related-to-ADB-PINACA"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "No primary Ki/EC50 data for the isomer",
+      "no confirmed structure in literature",
+      "could be 2H- vs 1H-indazole regio-isomer"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "ADB-BUTINACA",
+    "aliases_added": [
+      "ADMB-BUTINACA"
+    ],
+    "iupac_name": "N-[(2S)-1-amino-3,3-dimethyl-1-oxobutan-2-yl]-1-butyl-1H-indazole-3-carboxamide",
+    "smiles": "CCCCn1nc(C(=O)N[C@H](C(C)(C)C)C(N)=O)c2ccccc12",
+    "inchikey": "GPWADXHYJAZPAX-HNNXBMFYSA-N",
+    "cas": "2682867-55-4",
+    "pubchem_cid": null,
+    "class_context_id": "cannabinoids-synthetic",
+    "pharmacology": {
+      "primary_targets": [
+        "CB1",
+        "CB2"
+      ],
+      "binding": [
+        {
+          "target": "CB1",
+          "ki_nm": 0.29,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": 6.36,
+          "ic50_nm": null,
+          "reference_agonist": "CP55,940",
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "AequoScreen-hCB1",
+          "radioligand_or_probe": null,
+          "reference": "doi:10.1007/s00204-025-04082-4",
+          "emax_pct": 118,
+          "assay_system": "AequoScreen Ca2+, CHO-K1"
+        },
+        {
+          "target": "CB2",
+          "ki_nm": 0.91,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "reference_agonist": "CP55,940",
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": null,
+          "radioligand_or_probe": null,
+          "reference": "doi:10.1007/s00204-025-04082-4",
+          "emax_pct": 118,
+          "assay_system": "AequoScreen Ca2+, CHO-K1"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Full CB1 agonist with sub-nM affinity.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP3A4/CES1",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "ADB-BUTINACA amide-hydrolysis metabolite",
+        "metabolite_active": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "reference": "pmid:34811926"
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "other SCRAs"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "full-agonist-CB1",
+      "ultrapotent"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "human PK",
+      "prevalence data"
+    ],
+    "references_consulted": [
+      "doi:10.1007/s00204-025-04082-4",
+      "pmid:34811926"
+    ]
+  },
+  {
+    "name": "ADB-HEXINACA",
+    "aliases_added": [
+      "ADB-HINACA"
+    ],
+    "iupac_name": "(S)-N-(1-amino-3,3-dimethyl-1-oxobutan-2-yl)-1-hexyl-1H-indazole-3-carboxamide",
+    "smiles": "CCCCCCn1nc(C(=O)N[C@H](C(C)(C)C)C(N)=O)c2ccccc12",
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "cannabinoids-synthetic",
+    "pharmacology": {
+      "primary_targets": [
+        "CB1",
+        "CB2"
+      ],
+      "binding": [
+        {
+          "target": "CB1",
+          "ki_nm": null,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": null,
+          "radioligand_or_probe": null,
+          "reference": "doi:10.1002/dta.3657"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Full CB1 agonism.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP3A4",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "ADB-HEXINACA amide-hydrolysis metabolite",
+        "metabolite_active": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "reference": "doi:10.1002/dta.3657"
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "other SCRAs"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "full-agonist-CB1"
+    ],
+    "tags_to_remove": [],
+    "confidence": "medium",
+    "data_gaps_remaining": [
+      "explicit Ki",
+      "explicit EC50",
+      "human PK"
+    ],
+    "references_consulted": [
+      "doi:10.1002/dta.3657"
+    ]
+  },
+  {
+    "name": "ADB-INACA",
+    "aliases_added": [],
+    "iupac_name": "N-(1-amino-3,3-dimethyl-1-oxobutan-2-yl)-1H-indazole-3-carboxamide",
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "cannabinoids-synthetic",
+    "pharmacology": {
+      "primary_targets": [
+        "CB1"
+      ],
+      "binding": [
+        {
+          "target": "CB1",
+          "ki_nm": null,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": null,
+          "radioligand_or_probe": null,
+          "reference": "pmid:37903509"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Markedly reduced CB1 activity (vs parent ADB-PINACA). Alkyl tail is critical for CB1 affinity per Aung SAR.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "weak-CB1-activity"
+    ],
+    "tags_to_remove": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "definitive structure (is the indazole N1 truly unsubstituted?)",
+      "Ki/EC50"
+    ],
+    "references_consulted": [
+      "pmid:37903509"
+    ]
+  },
+  {
+    "name": "ADBICA",
+    "aliases_added": [
+      "ADB-PICA"
+    ],
+    "iupac_name": "N-(1-amino-3,3-dimethyl-1-oxobutan-2-yl)-1-pentyl-1H-indole-3-carboxamide",
+    "smiles": "CCCCCn1cc(C(=O)N[C@H](C(C)(C)C)C(N)=O)c2ccccc12",
+    "inchikey": "IXUYMXAKKYWKRG-KRWDZBQOSA-N",
+    "cas": "1445583-20-9",
+    "pubchem_cid": null,
+    "class_context_id": "cannabinoids-synthetic",
+    "pharmacology": {
+      "primary_targets": [
+        "CB1",
+        "CB2"
+      ],
+      "binding": [
+        {
+          "target": "CB1",
+          "ki_nm": null,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": 0.69,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": 98,
+          "reference_agonist": "CP 55,940",
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "AtT20-hCB1",
+          "radioligand_or_probe": "fluorometric membrane potential",
+          "reference": "pmid:26134475",
+          "comparable_set": "banister-2015b-human-cb-flipr-cp55940"
+        },
+        {
+          "target": "CB2",
+          "ki_nm": null,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": 1.8,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": 94,
+          "reference_agonist": "CP 55,940",
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "AtT20-hCB2",
+          "radioligand_or_probe": "fluorometric membrane potential",
+          "reference": "pmid:26134475",
+          "comparable_set": "banister-2015b-human-cb-flipr-cp55940"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Full CB1/CB2 agonist; sub-nM functional potency.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "other SCRAs"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "full-agonist-CB1",
+      "indole-carboxamide"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "human PK"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "4F-MDMB-BINACA",
+    "aliases_added": [
+      "4F-MDMB-BUTINACA",
+      "MDMB-4F-BINACA"
+    ],
+    "iupac_name": "methyl (2S)-2-{[1-(4-fluorobutyl)-1H-indazole-3-carbonyl]amino}-3,3-dimethylbutanoate",
+    "smiles": "COC(=O)[C@@H](NC(=O)c1nn(CCCCF)c2ccccc12)C(C)(C)C",
+    "inchikey": "GZGKSDAMWRWYOZ-MRXNPFEDSA-N",
+    "cas": "2390036-46-9",
+    "pubchem_cid": null,
+    "class_context_id": "cannabinoids-synthetic",
+    "pharmacology": {
+      "primary_targets": [
+        "CB1",
+        "CB2"
+      ],
+      "binding": [
+        {
+          "target": "CB1",
+          "ki_nm": 14.3,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": 0.2,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": 68,
+          "reference_agonist": "CP55,940",
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "CHO-hCB1",
+          "radioligand_or_probe": "[3H]-CP55,940",
+          "reference": "doi:10.1021/acschemneuro.0c00644"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Full CB1 agonist (~70% Emax).",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP3A4/CES1",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "methyl ester hydrolysis to free carboxylic acid (M7)",
+        "metabolite_active": false,
+        "metabolite_potency_vs_parent_pct": null,
+        "reference": "pmid:33236189"
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "other SCRAs"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "full-agonist-CB1",
+      "ultrapotent",
+      "fatalities-reported"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "controlled human PK"
+    ],
+    "references_consulted": [
+      "doi:10.1021/acschemneuro.0c00644"
+    ]
+  },
+  {
+    "name": "4F-MDMB-BUTINACA",
+    "aliases_added": [
+      "4F-MDMB-BINACA"
+    ],
+    "iupac_name": "see 4F-MDMB-BINACA — same compound (alternative IUPAC nomenclature)",
+    "smiles": "COC(=O)[C@@H](NC(=O)c1nn(CCCCF)c2ccccc12)C(C)(C)C",
+    "inchikey": "GZGKSDAMWRWYOZ-MRXNPFEDSA-N",
+    "cas": "2390036-46-9",
+    "pubchem_cid": null,
+    "class_context_id": "cannabinoids-synthetic",
+    "pharmacology": {
+      "primary_targets": [
+        "CB1",
+        "CB2"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Same compound as 4F-MDMB-BINACA — duplicate name in source list. Some literature uses BUTINACA (butyl-indazole carboxamide) versus BINACA (butyl-indazole carboxamide) interchangeably.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "duplicate-of:4F-MDMB-BINACA"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [],
+    "references_consulted": []
+  },
+  {
+    "name": "5F-MDMB-PICA",
+    "aliases_added": [
+      "5F-MDMB-2201",
+      "5F-MMB-PICA"
+    ],
+    "iupac_name": "methyl (2S)-2-{[1-(5-fluoropentyl)-1H-indole-3-carbonyl]amino}-3,3-dimethylbutanoate",
+    "smiles": "COC(=O)[C@@H](NC(=O)c1cn(CCCCCF)c2ccccc12)C(C)(C)C",
+    "inchikey": "CHSUEEBESACQDV-GOSISDBHSA-N",
+    "cas": "1971007-92-1",
+    "pubchem_cid": null,
+    "class_context_id": "cannabinoids-synthetic",
+    "pharmacology": {
+      "primary_targets": [
+        "CB1",
+        "CB2"
+      ],
+      "binding": [
+        {
+          "target": "CB1",
+          "ki_nm": 1.24,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": 1.46,
+          "ic50_nm": null,
+          "reference_agonist": "CP55,940",
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "CHO-hCB1",
+          "radioligand_or_probe": "[3H]-CP55,940",
+          "reference": "doi:10.1038/s41386-021-01227-8",
+          "emax_pct": 113,
+          "assay_system": "[35S]GTPgS, recombinant"
+        },
+        {
+          "target": "CB1",
+          "intrinsic_activity_pct": 142.1,
+          "reference_agonist": "CP55,940",
+          "comparable_set": "acscn-2023-cb1-gi-cp55940-normalised",
+          "action": "agonist",
+          "species": "human",
+          "reference": "doi:10.1021/acschemneuro.3c00530",
+          "confidence": "HIGH"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Full CB1 agonist.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CES1/CYP3A4",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "5F-MDMB-PICA ester-hydrolysis metabolite (M1)",
+        "metabolite_active": false,
+        "metabolite_potency_vs_parent_pct": 0,
+        "reference": "pmid:31461219"
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "other SCRAs"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "full-agonist-CB1",
+      "ultrapotent",
+      "fatalities-reported"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "controlled human PK"
+    ],
+    "references_consulted": [
+      "doi:10.1038/s41386-021-01227-8",
+      "pmid:31461219"
+    ]
+  },
+  {
+    "name": "MDMB-4en-PINACA",
+    "aliases_added": [],
+    "iupac_name": "methyl (2S)-3,3-dimethyl-2-{[1-(pent-4-en-1-yl)-1H-indazole-3-carbonyl]amino}butanoate",
+    "smiles": "COC(=O)[C@@H](NC(=O)c1nn(CCCC=C)c2ccccc12)C(C)(C)C",
+    "inchikey": null,
+    "cas": "2390036-31-2",
+    "pubchem_cid": null,
+    "class_context_id": "cannabinoids-synthetic",
+    "pharmacology": {
+      "primary_targets": [
+        "CB1",
+        "CB2"
+      ],
+      "binding": [
+        {
+          "target": "CB1",
+          "ki_nm": 0.28,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": 2.47,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": 280,
+          "reference_agonist": "JWH-018 = 100%",
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "HEK293-hCB1",
+          "radioligand_or_probe": "β-arrestin-2 recruitment",
+          "reference": "pmid:33787091"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Super-agonist at CB1 (Emax >> reference); high β-arrestin recruitment likely contributes to severe toxicity.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP3A4",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "hydroxy-MDMB-4en-PINACA",
+        "metabolite_active": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "reference": null
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "other SCRAs"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "full-agonist-CB1",
+      "super-agonist",
+      "high-mortality"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "controlled human PK"
+    ],
+    "references_consulted": [
+      "pmid:33787091",
+      "doi:10.3390/toxics11080697"
+    ]
+  },
+  {
+    "name": "MMB-2201",
+    "aliases_added": [
+      "5F-AMB-PICA",
+      "MMB-5F-PICA",
+      "5F-MMB-PICA"
+    ],
+    "iupac_name": "methyl (2S)-2-{[1-(5-fluoropentyl)-1H-indole-3-carbonyl]amino}-3-methylbutanoate",
+    "smiles": "COC(=O)[C@@H](NC(=O)c1cn(CCCCCF)c2ccccc12)C(C)C",
+    "inchikey": null,
+    "cas": "1971007-91-0",
+    "pubchem_cid": null,
+    "class_context_id": "cannabinoids-synthetic",
+    "pharmacology": {
+      "primary_targets": [
+        "CB1",
+        "CB2"
+      ],
+      "binding": [
+        {
+          "target": "CB1",
+          "ki_nm": 6.45,
+          "ec50_nm": 27.0,
+          "intrinsic_activity_pct": 295,
+          "reference_agonist": "basal",
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "HEK293 membranes expressing hCB1",
+          "radioligand_or_probe": "[35S]GTPγS",
+          "reference": "doi:10.1016/j.pbb.2022.173467",
+          "comparable_set": "marusich-2022-human-cb-gtpgs"
+        },
+        {
+          "target": "CB2",
+          "ki_nm": 3.4,
+          "ec50_nm": 8.19,
+          "intrinsic_activity_pct": 78,
+          "reference_agonist": "basal",
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "HEK293 membranes expressing hCB2",
+          "radioligand_or_probe": "[35S]GTPγS",
+          "reference": "doi:10.1016/j.pbb.2022.173467",
+          "comparable_set": "marusich-2022-human-cb-gtpgs"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Full CB1 agonist (295% of basal in GTPγS, Marusich 2022); partial at CB2 (78% of basal).",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "other SCRAs"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "full-agonist-CB1"
+    ],
+    "tags_to_remove": [],
+    "confidence": "medium",
+    "data_gaps_remaining": [
+      "human PK",
+      "explicit Ki"
+    ],
+    "references_consulted": [
+      "doi:10.1021/acschemneuro.5b00107"
+    ]
+  },
+  {
+    "name": "5F-MDMB-PICA",
+    "aliases_added": [],
+    "iupac_name": null,
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "cannabinoids-synthetic",
+    "pharmacology": {
+      "primary_targets": [],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Duplicate entry name; see 5F-MDMB-PICA entry above.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [],
+    "references_consulted": []
+  },
+  {
+    "name": "5f-akb48",
+    "aliases_added": [
+      "5F-APINACA",
+      "5F-AKB-48",
+      "5F-AKB48"
+    ],
+    "iupac_name": "N-[(adamantan-1-yl)]-1-(5-fluoropentyl)-1H-indazole-3-carboxamide",
+    "smiles": "C1C2CC3CC1CC(C2)(C3)NC(=O)c1nn(CCCCCF)c2ccccc12",
+    "inchikey": "UCMFSGVIEPXYIV-UHFFFAOYSA-N",
+    "cas": "1400742-13-3",
+    "pubchem_cid": null,
+    "class_context_id": "cannabinoids-synthetic",
+    "pharmacology": {
+      "primary_targets": [
+        "CB1",
+        "CB2"
+      ],
+      "binding": [
+        {
+          "target": "CB1",
+          "ki_nm": 1.94,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": 31.0,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": 182,
+          "reference_agonist": "basal",
+          "action": "agonist",
+          "species": "mouse",
+          "tissue_or_cell": "mouse whole brain membranes",
+          "radioligand_or_probe": "[35S]GTPγS",
+          "reference": "doi:10.1016/j.pbb.2020.172949"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Full CB1 agonist; >2× THC at CB1, 265× THC at CB2.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP3A4/CYP2C9",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "hydroxyadamantyl-5F-AKB48",
+        "metabolite_active": true,
+        "metabolite_potency_vs_parent_pct": null,
+        "reference": "pmc:7415729"
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "other SCRAs"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "full-agonist-CB1",
+      "CB2-selective"
+    ],
+    "tags_to_remove": [
+      "tentative"
+    ],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "human PK"
+    ],
+    "references_consulted": [
+      "pmc:7415729"
+    ]
+  },
+  {
+    "name": "5f-pb-22",
+    "aliases_added": [
+      "5F-PB-22",
+      "5F-QUPIC"
+    ],
+    "iupac_name": "quinolin-8-yl 1-(5-fluoropentyl)-1H-indole-3-carboxylate",
+    "smiles": "O=C(Oc1cccc2cccnc12)c1cn(CCCCCF)c2ccccc12",
+    "inchikey": "MBOCMBFDYVSGLJ-UHFFFAOYSA-N",
+    "cas": "1400742-17-7",
+    "pubchem_cid": null,
+    "class_context_id": "cannabinoids-synthetic",
+    "pharmacology": {
+      "primary_targets": [
+        "CB1",
+        "CB2"
+      ],
+      "binding": [
+        {
+          "target": "CB1",
+          "ki_nm": 0.13,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": 2.8,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": 108,
+          "reference_agonist": "WIN 55,212-2",
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "AtT20-hCB1",
+          "radioligand_or_probe": "fluorometric membrane potential",
+          "reference": "pmid:25921407",
+          "comparable_set": "banister-2015a-human-cb-flipr-win55212"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Full CB1 agonist (108% of WIN 55,212-2 in FLIPR/GIRK).",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "carboxylesterase/CES1",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "5F-pentylindole-3-carboxylic acid",
+        "metabolite_active": false,
+        "metabolite_potency_vs_parent_pct": 0,
+        "reference": "pmid:24518903"
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "other SCRAs"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "full-agonist-CB1",
+      "fatalities-reported"
+    ],
+    "tags_to_remove": [
+      "tentative"
+    ],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "human PK"
+    ],
+    "references_consulted": [
+      "doi:10.1021/acschemneuro.5b00107"
+    ]
+  },
+  {
+    "name": "AM-1248",
+    "aliases_added": [],
+    "iupac_name": "adamantan-1-yl{1-[(1-methylpiperidin-2-yl)methyl]-1H-indol-3-yl}methanone",
+    "smiles": "CN1CCCCC1Cn1cc(C(=O)C23CC4CC(CC(C4)C2)C3)c2ccccc12",
+    "inchikey": "JRECAXBHMULNJQ-UHFFFAOYSA-N",
+    "cas": "335160-66-2",
+    "pubchem_cid": null,
+    "class_context_id": "cannabinoids-synthetic",
+    "pharmacology": {
+      "primary_targets": [
+        "CB1",
+        "CB2"
+      ],
+      "binding": [
+        {
+          "target": "CB1",
+          "ki_nm": 103.78,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": "CP55,940",
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "HEK-293 expressing human CB1R",
+          "radioligand_or_probe": "[3H]-CP55,940",
+          "reference": "pmid:38844801"
+        },
+        {
+          "target": "CB2",
+          "ki_nm": 4.8,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": "CP55,940",
+          "action": "agonist",
+          "species": "rat",
+          "tissue_or_cell": "rat spleen membranes",
+          "radioligand_or_probe": "[3H]-CP55,940",
+          "reference": "pmid:25220897"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Moderate-potency CB1/CB2 agonist.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "moderate-CB1-agonist",
+      "adamantoyl-indole"
+    ],
+    "tags_to_remove": [],
+    "confidence": "medium",
+    "data_gaps_remaining": [
+      "human Ki",
+      "human PK",
+      "in vivo data"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "AMB-CHMICA",
+    "aliases_added": [
+      "MDMB-CHMICA"
+    ],
+    "iupac_name": "methyl (2S)-2-{[1-(cyclohexylmethyl)-1H-indole-3-carbonyl]amino}-3,3-dimethylbutanoate",
+    "smiles": "COC(=O)[C@@H](NC(=O)c1cn(CC2CCCCC2)c2ccccc12)C(C)(C)C",
+    "inchikey": "SRJKCVHWIDFUBO-HXUWFJFHSA-N",
+    "cas": "1971007-95-4",
+    "pubchem_cid": null,
+    "class_context_id": "cannabinoids-synthetic",
+    "pharmacology": {
+      "primary_targets": [
+        "CB1",
+        "CB2"
+      ],
+      "binding": [
+        {
+          "target": "CB1",
+          "ki_nm": null,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": 94,
+          "reference_agonist": "CP55,940",
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "HEK293-hCB1",
+          "radioligand_or_probe": "β-arrestin recruitment",
+          "reference": "pmid:32296768"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Full CB1 agonist (94% Emax).",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CES1",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "AMB-CHMICA ester-hydrolysis metabolite",
+        "metabolite_active": false,
+        "metabolite_potency_vs_parent_pct": 0,
+        "reference": "pmid:35788413"
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "other SCRAs"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "full-agonist-CB1",
+      "ultrapotent",
+      "fatalities-reported"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "human PK"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "AMB-FUBINACA (AMB) — augmentation plan and justifications BEFORE JSON changes",
+    "aliases_added": [
+      "AMB-FUBINACA"
+    ],
+    "iupac_name": "methyl (2S)-2-{[1-(4-fluorobenzyl)-1H-indazole-3-carbonyl]amino}-3-methylbutanoate",
+    "smiles": "COC(=O)[C@@H](NC(=O)c1nn(Cc2ccc(F)cc2)c2ccccc12)C(C)C",
+    "inchikey": "FRFFLYJQPCIIQB-SFHVURJKSA-N",
+    "cas": "1715016-75-3",
+    "pubchem_cid": null,
+    "class_context_id": "cannabinoids-synthetic",
+    "pharmacology": {
+      "primary_targets": [
+        "CB1",
+        "CB2"
+      ],
+      "binding": [
+        {
+          "target": "CB1",
+          "ki_nm": 10.04,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": 100,
+          "reference_agonist": "CP55,940",
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "CHO-hCB1",
+          "radioligand_or_probe": "[3H]-CP55,940",
+          "reference": "doi:10.1056/NEJMoa1610300"
+        },
+        {
+          "target": "CB2",
+          "ki_nm": 0.786,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": 100,
+          "reference_agonist": "CP55,940",
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "CHO-hCB2",
+          "radioligand_or_probe": "[3H]-CP55,940",
+          "reference": "doi:10.1056/NEJMoa1610300"
+        }
+      ],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Full CB1 agonist with strong sedative/cataleptic phenotype.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "smoked",
+          "bioavailability_pct": null,
+          "cmax_ng_per_ml": null,
+          "tmax_min": null,
+          "auc_0_inf_ng_h_per_ml": null,
+          "half_life_min": null,
+          "vd_l_per_kg": null,
+          "clearance_ml_per_min_per_kg": null,
+          "protein_binding_pct": null,
+          "dose_in_study_mg": null,
+          "subject_n": 8,
+          "subject_demographics": "Brooklyn 'zombie' cluster victims (case series)",
+          "reference": "doi:10.1056/NEJMoa1610300"
+        }
+      ],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CES1",
+        "fraction_of_clearance_pct": 80,
+        "metabolite_name": "AMB-FUBINACA carboxylic acid (AMB-FUBINACA-COOH)",
+        "metabolite_active": false,
+        "metabolite_potency_vs_parent_pct": 0,
+        "reference": "doi:10.1007/s11419-022-00649-3"
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CES1"
+      ],
+      "phenotype_effects": "CES1 variants (e.g., G143E) may slow ester hydrolysis, prolonging exposure.",
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "other SCRAs"
+      ],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "full-agonist-CB1",
+      "mass-poisoning-history",
+      "zombie-cluster-Brooklyn-2016"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "controlled human PK"
+    ],
+    "references_consulted": [
+      "doi:10.1056/NEJMoa1610300",
+      "doi:10.1007/s11419-022-00649-3"
+    ]
+  },
+  {
+    "name": "4f-neb",
+    "aliases_added": [],
+    "iupac_name": null,
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "data-error",
+    "pharmacology": {
+      "primary_targets": [],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": null,
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "MISCLASSIFICATION",
+      "actually-cathinone-or-stimulant-not-cannabinoid"
+    ],
+    "tags_to_remove": [
+      "synthetic-cannabinoid"
+    ],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "Cannot identify the actual compound 4F-NEB; no literature matches a cannabinoid"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "4f-php",
+    "aliases_added": [
+      "4F-α-PHP",
+      "4F-alpha-PHP"
+    ],
+    "iupac_name": "1-(4-fluorophenyl)-2-(pyrrolidin-1-yl)hexan-1-one",
+    "smiles": "CCCCC(N1CCCC1)C(=O)c1ccc(F)cc1",
+    "inchikey": null,
+    "cas": "13415-86-6",
+    "pubchem_cid": null,
+    "class_context_id": "data-error",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT",
+        "NET"
+      ],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Synthetic cathinone (pyrrolidinophenone class); inhibits monoamine reuptake.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6/CYP3A4",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "2''-oxo-4F-PHP",
+        "metabolite_active": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "reference": "pmc:7796222"
+      }
+    ],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2D6"
+      ],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [
+        "α-PVP",
+        "α-PHP",
+        "MDPV"
+      ],
+      "withdrawal_syndrome": "Stimulant withdrawal: anhedonia, fatigue, dysphoria.",
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "MISCLASSIFICATION",
+      "actually-synthetic-cathinone",
+      "pyrrolidinophenone",
+      "stimulant"
+    ],
+    "tags_to_remove": [
+      "synthetic-cannabinoid"
+    ],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "specific DAT/NET Ki for 4F-α-PHP"
+    ],
+    "references_consulted": [
+      "pmc:7796222"
+    ]
+  },
+  {
+    "name": "MADAM-6",
+    "aliases_added": [
+      "6-methyl-MDMA",
+      "2,N-dimethyl-4,5-methylenedioxyamphetamine"
+    ],
+    "iupac_name": "N-methyl-1-(6-methylbenzo[d][1,3]dioxol-5-yl)propan-2-amine",
+    "smiles": "CC(NC)Cc1cc2OCOc2cc1C",
+    "inchikey": null,
+    "cas": "97-32-5",
+    "pubchem_cid": null,
+    "class_context_id": "data-error",
+    "pharmacology": {
+      "primary_targets": [],
+      "binding": [],
+      "functional": [],
+      "biased_agonism": [],
+      "receptor_oligomerisation": [],
+      "downstream_signalling": "Shulgin reports inactive at oral doses up to 280 mg (PIHKAL #99). Pharmacology essentially unknown.",
+      "neuroimaging": []
+    },
+    "human_pk": {
+      "routes": [],
+      "concentration_effect": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [],
+    "pharmacogenetics": {
+      "relevant_genes": [],
+      "phenotype_effects": null,
+      "reference": null
+    },
+    "tolerance_and_dependence": {
+      "receptor_downregulation_half_time": null,
+      "cross_tolerance": [],
+      "withdrawal_syndrome": null,
+      "reference": null
+    },
+    "off_targets": [],
+    "demographic_differences": {
+      "sex": null,
+      "age": null,
+      "weight": null,
+      "renal_or_hepatic": null
+    },
+    "tags_to_add": [
+      "MISCLASSIFICATION",
+      "phenethylamine-MDxx",
+      "PIHKAL-inactive"
+    ],
+    "tags_to_remove": [
+      "synthetic-cannabinoid"
+    ],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "any binding affinity data — Shulgin only tested behavioural effects"
+    ],
+    "references_consulted": [
+      "pihkal:99"
+    ]
+  },
+  {
+    "is_class_context": true,
+    "class_context_id": "cannabinoids-mixed",
+    "class_name": "Phytocannabinoids (mixed CB1 partial agonists, NAMs, and TRP modulators)",
+    "shared_mechanism": "Plant-derived cannabinoids act through a constellation of targets: CB1/CB2 cannabinoid receptors (THC = partial agonist; CBN = weaker partial agonist; CBG/CBC = weak), GPCR allosterism (CBD = CB1 negative allosteric modulator), serotonergic (CBD = 5-HT1A agonist; CBDA = stronger 5-HT1A agonist; CBG = 5-HT1A antagonist), adrenergic (CBG = potent α2 agonist), TRP channels (CBC/CBD/CBDV/CBG → TRPV1/TRPV2/TRPA1 desensitisation), and enzyme inhibition (CBDA = COX-2; CBD = FAAH and major CYP isoforms). The CB1 partial agonism of THC (intrinsic activity ~15-30% vs full agonists) is the single pharmacological feature that prevents lethal overdose: there is a CEILING on receptor activation regardless of dose. Recent (Laprairie 2015) finding that CBD is a CB1 NAM means CBD reduces CB1-mediated effects of THC while having its own multi-target pharmacology.",
+    "shared_pk_summary": "Highly lipophilic, large Vd (~10 L/kg), high protein binding (>95% albumin/lipoproteins). Smoked bioavailability 18-50%; oral 4-12% with marked food effect (3-5× fed:fasted). Hepatic metabolism by CYP2C9/CYP3A4/CYP2C19 with hydroxylation and glucuronidation. Active metabolite 11-OH-THC ≥ parent in potency (drives delayed/prolonged edible effects). CBD additionally inhibits CYP2C19 (potent) and CYP3A4: clinically significant for clobazam, warfarin, mTOR inhibitors. Terminal half-lives are long (>24 h) due to deep adipose redistribution.",
+    "shared_safety": "Natural cannabinoids: cannabis itself has not produced confirmed fatal overdose due to partial CB1 agonism. Major risks: tachycardia/dose-related anxiety/psychosis, cannabinoid hyperemesis syndrome with chronic use, withdrawal (mild compared to synthetics). CBD-specific: hepatotoxicity (5-15% AST/ALT elevation in Epidiolex trials, doi:10.1056/NEJMoa1611618), drug interactions via CYP2C19/3A4. CBG-specific: hypotension/bradycardia from α2 agonism.",
+    "sar_summary": "Pentyl side chain (C5) is optimal for CB1 binding: propyl analogues (THCV, CBDV) are weaker; heptyl (THCP) is dramatically more potent (Ki 1.2 nM vs 40 nM for THC). Carboxylated precursors (THCA, CBDA, CBGA) are pharmacologically distinct from decarboxylated forms: CBDA is more potent at 5-HT1A and selectively inhibits COX-2 due to the carboxylate. Δ8 vs Δ9 vs Δ10 isomers: Δ8 has ~2× weaker CB1 affinity than Δ9 but qualitatively similar pharmacology. Free phenolic OH at C-1 critical for CB1 binding.",
+    "key_references": [
+      "pmid:8632377",
+      "doi:10.1111/bph.13250",
+      "pmid:20002104",
+      "pmid:18556441",
+      "pmid:17828291"
+    ]
+  },
+  {
+    "is_class_context": true,
+    "class_context_id": "cannabinoids-synthetic",
+    "class_name": "Synthetic cannabinoid receptor agonists (SCRAs / 'Spice' / 'K2')",
+    "shared_mechanism": "SCRAs are typically FULL agonists at CB1 (intrinsic activity = 100% or 'super-Emax' >100% vs CP55,940) with affinities in the sub-nanomolar to low-nM range: 10-1000× more potent than Δ9-THC, which is a partial agonist (~25% efficacy). The combination of high affinity AND full intrinsic activity is the single most important toxicological fact: there is no receptor-level ceiling on activation, unlike THC. The dominant chemotypes are: (1) aminoalkylindoles (JWH-018, JWH-073, AM-2201): early-generation; (2) indazole-3-carboxamides (AB/ADB/AMB/MDMB-PINACA/-BUTINACA/-FUBINACA series): post-2014 ultrapotent; (3) indole-3-carboxamides (5F-MDMB-PICA, ADBICA); (4) adamantoylindoles (AM-1248, APICA); (5) cumyl/PINACA hybrids; (6) ester-linked quinolinyl indoles (PB-22, 5F-PB-22). Functional CB1 signalling: full Gαi/o → adenylyl cyclase inhibition; strong β-arrestin-2 recruitment correlates with seizure/cardiotoxicity. CB2 affinity is variable.",
+    "shared_pk_summary": "Smoked or vaporised in herbal mixtures; controlled human PK essentially non-existent: only post-mortem and ER concentrations. Highly lipophilic, large Vd. Major metabolism: CYP3A4/CYP2C9/CYP1A2 hydroxylation (ω, ω-1, indole 6/7 positions); CES1 hydrolysis of methyl ester groups (5F-MDMB-PICA, 4F-MDMB-BINACA, AMB-FUBINACA) producing INACTIVE free carboxylic acids: short half-life of parent. Glucuronidation by UGT2B7/UGT1A3 produces urinary metabolites. Hydroxylated metabolites of aminoalkylindoles often retain CB1 affinity; some are neutral antagonists.",
+    "shared_safety": "Severe and frequent: seizures (status epilepticus reported), acute kidney injury (especially XLR-11, MDMB-CHMICA, ADB-PINACA), myocardial infarction, ischaemic stroke, agitated delirium, severe vomiting, hyperthermia/rhabdomyolysis, acute psychosis, dependence/withdrawal more severe than cannabis. Mass-poisoning events: AMB-FUBINACA Brooklyn July 2016 (33 cases, NEJM); MDMB-CHMICA Europe 2014-2016 (29 deaths, 9 countries); ADB-PINACA Colorado 2013; MDMB-4en-PINACA multiple recent fatalities. Naloxone DOES NOT reverse: supportive care + benzodiazepines for agitation/seizures. Cannabinoid CB1 antagonists (rimonabant; withdrawn from clinical use; CB1 NAMs in development per Laprairie 2024 ITCM) are not clinically available as antidotes.",
+    "sar_summary": "Aung 2000 SAR: minimum 3-carbon N-alkyl chain for CB1 affinity; pentyl (C5) optimal. ω-fluorination of pentyl (5F-) increases CB1 affinity AND metabolic stability vs parent. Substituting pentyl with cyclohexylmethyl (CHM) or 4-fluorobenzyl (FUB) maintains or enhances CB1 affinity. Head group SAR (Banister 2015-2021): tert-leucine (MDMB) > valine (AMB) > leucine (AB) > glycine for both potency and Emax. Indazole core often more potent than indole (PINACA > PICA). Ester linkages (PB-22, 5F-PB-22) give very high potency but rapid CES1 hydrolysis. Designer evasion 2019-: replacement of fluoropentyl with pent-4-enyl (MDMB-4en-PINACA), hexyl (ADB-HEXINACA), or 4-fluorobutyl (4F-MDMB-BINACA) to circumvent analogue laws.",
+    "key_references": [
+      "pmid:11020385",
+      "doi:10.1021/acschemneuro.5b00107",
+      "pmid:26105953",
+      "doi:10.1056/NEJMoa1610300",
+      "doi:10.1021/acschemneuro.0c00644",
+      "pmid:33787091",
+      "doi:10.1016/j.drugalcdep.2014.07.027"
+    ]
+  },
+  {
+    "is_class_context": true,
+    "class_context_id": "data-error",
+    "class_name": "Data integrity issues in source list",
+    "shared_mechanism": "Three entries in the source list (4F-NEB, 4F-PHP, MADAM-6) are tagged 'synthetic-cannabinoid' but are NOT cannabinoids: 4F-PHP is a pyrrolidinophenone synthetic cathinone (stimulant, monoamine reuptake inhibitor); MADAM-6 is a Shulgin phenethylamine (6-methyl-MDMA, reported inactive); 4F-NEB does not match any known cannabinoid in the literature. The 'synthetic-cannabinoid' tags should be removed from the source data.",
+    "shared_pk_summary": "Not applicable — these are not cannabinoids.",
+    "shared_safety": "If users encounter these substances expecting cannabinoid-like effects (because the database labels them as such), they may misjudge dose and route. Especially dangerous for 4F-α-PHP (cathinone stimulant) — recreational doses are mg-range, not hundreds-of-mg.",
+    "sar_summary": "N/A — class mislabelling.",
+    "key_references": [
+      "pmc:7796222"
+    ]
+  },
+  {
+    "name": "THC",
+    "pharmacology": {
+      "binding": [
+        {
+          "target": "CB1",
+          "ki_nm": 18.0,
+          "comparable_set": "jnatprod-2015-human-cb",
+          "species": "human",
+          "reference": "doi:10.1021/acs.jnatprod.5b00065",
+          "confidence": "HIGH",
+          "action": "partialAgonist"
+        },
+        {
+          "target": "CB2",
+          "ki_nm": 42.0,
+          "comparable_set": "jnatprod-2015-human-cb",
+          "species": "human",
+          "reference": "doi:10.1021/acs.jnatprod.5b00065",
+          "confidence": "HIGH",
+          "action": "partialAgonist"
+        },
+        {
+          "target": "CB1",
+          "ki_nm": 39.0,
+          "comparable_set": "ejmech-2024-cb1",
+          "species": "human",
+          "reference": "doi:10.1016/j.ejmech.2024.116164",
+          "confidence": "MEDIUM",
+          "action": "partialAgonist"
+        },
+        {
+          "target": "CB1",
+          "intrinsic_activity_pct": 36.1,
+          "reference_agonist": "CP55,940",
+          "comparable_set": "acscn-2023-cb1-gi-cp55940-normalised",
+          "action": "partialAgonist",
+          "species": "human",
+          "assay_system": "BRET Gi1 dissociation, HEK293T",
+          "reference": "doi:10.1021/acschemneuro.3c00530",
+          "confidence": "HIGH",
+          "notes": "Y-axis cutoff at highest concentration, not fitted Emax (curve did not plateau)"
+        },
+        {
+          "target": "CB1",
+          "intrinsic_activity_pct": 27.2,
+          "reference_agonist": "CP55,940",
+          "action": "partialAgonist",
+          "species": "mouse",
+          "assay_system": "[35S]GTPgS, whole brain membranes",
+          "reference": "pmid:9384246",
+          "confidence": "HIGH",
+          "notes": "37% stimulation over basal vs CP-55,940 136%; EC50 70.9 nM vs 61.7 nM"
+        },
+        {
+          "target": "CB1",
+          "intrinsic_activity_pct": 25.9,
+          "reference_agonist": "CP55,940",
+          "action": "partialAgonist",
+          "species": "rat",
+          "assay_system": "[35S]GTPgS, cerebellar membranes",
+          "reference": "pmid:9642247",
+          "confidence": "HIGH",
+          "notes": "Normalized to levonantradol=100%; CP-55,940 81%, THC 21%"
+        }
+      ]
+    }
+  },
+  {
+    "name": "Delta-8-THC",
+    "pharmacology": {
+      "binding": [
+        {
+          "target": "CB1",
+          "ki_nm": 78.0,
+          "comparable_set": "jnatprod-2015-human-cb",
+          "species": "human",
+          "reference": "doi:10.1021/acs.jnatprod.5b00065",
+          "confidence": "MEDIUM",
+          "action": "partialAgonist"
+        },
+        {
+          "target": "CB2",
+          "ki_nm": 12.0,
+          "comparable_set": "jnatprod-2015-human-cb",
+          "species": "human",
+          "reference": "doi:10.1021/acs.jnatprod.5b00065",
+          "confidence": "MEDIUM",
+          "action": "partialAgonist"
+        },
+        {
+          "target": "CB1",
+          "ki_nm": 36.0,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "partialAgonist",
+          "species": "human",
+          "tissue_or_cell": "HEK293 P2 membranes stably expressing human CB1",
+          "radioligand_or_probe": "[3H]CP-55,940 (~1 nM)",
+          "reference": "doi:10.1016/j.pnpbp.2024.110984",
+          "confidence": "high"
+        },
+        {
+          "target": "CB2",
+          "ki_nm": 69.0,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "partialAgonist",
+          "species": "human",
+          "tissue_or_cell": "HEK293 P2 membranes stably expressing human CB2",
+          "radioligand_or_probe": "[3H]CP-55,940",
+          "reference": "doi:10.1016/j.pnpbp.2024.110984",
+          "confidence": "high"
+        }
+      ]
+    }
+  },
+  {
+    "name": "HHC",
+    "pharmacology": {
+      "binding": [
+        {
+          "target": "CB1",
+          "intrinsic_activity_pct": 64.0,
+          "reference_agonist": "JWH-018",
+          "comparable_set": "dta-2024-hhc-jwh018-normalised",
+          "species": "human",
+          "reference": "doi:10.1002/dta.3750",
+          "confidence": "HIGH",
+          "action": "partialAgonist"
+        },
+        {
+          "target": "CB1",
+          "intrinsic_activity_pct": 68.0,
+          "reference_agonist": "JWH-018",
+          "comparable_set": "dta-2024-hhc-jwh018-normalised",
+          "species": "human",
+          "reference": "doi:10.1002/dta.3750",
+          "confidence": "HIGH",
+          "action": "partialAgonist"
+        }
+      ]
+    }
+  },
+  {
+    "name": "HHCP",
+    "pharmacology": {
+      "binding": [
+        {
+          "target": "CB1",
+          "intrinsic_activity_pct": 61.0,
+          "reference_agonist": "JWH-018",
+          "comparable_set": "dta-2024-hhc-jwh018-normalised",
+          "species": "human",
+          "reference": "doi:10.1002/dta.3750",
+          "confidence": "HIGH",
+          "action": "partialAgonist"
+        },
+        {
+          "target": "CB1",
+          "intrinsic_activity_pct": 66.0,
+          "reference_agonist": "JWH-018",
+          "comparable_set": "dta-2024-hhc-jwh018-normalised",
+          "species": "human",
+          "reference": "doi:10.1002/dta.3750",
+          "confidence": "HIGH",
+          "action": "partialAgonist"
+        }
+      ]
+    }
+  },
+  {
+    "name": "HHC-O",
+    "pharmacology": {
+      "binding": [
+        {
+          "target": "CB1",
+          "intrinsic_activity_pct": 27.0,
+          "reference_agonist": "JWH-018",
+          "comparable_set": "dta-2024-hhc-jwh018-normalised",
+          "species": "human",
+          "reference": "doi:10.1002/dta.3750",
+          "confidence": "LOW",
+          "action": "partialAgonist"
+        }
+      ]
+    }
+  },
+  {
+    "name": "CBD",
+    "pharmacology": {
+      "binding": [
+        {
+          "target": "CB1",
+          "ki_nm": 1459.0,
+          "comparable_set": "jnatprod-2019-human-cb",
+          "species": "human",
+          "reference": "doi:10.1021/acs.jnatprod.8b00874",
+          "confidence": "LOW",
+          "action": "negativeAllostericModulator"
+        },
+        {
+          "target": "CB2",
+          "ki_nm": 372.0,
+          "comparable_set": "jnatprod-2019-human-cb",
+          "species": "human",
+          "reference": "doi:10.1021/acs.jnatprod.8b00874",
+          "confidence": "LOW",
+          "action": "modulator"
+        }
+      ]
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP2C19",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "7-OH-CBD",
+        "metabolite_active": true,
+        "metabolite_potency_vs_parent_pct": null,
+        "reference": "pmid:21704641",
+        "notes": "\"The correlation and inhibition studies also showed that CBD 6α-hydroxylation was mainly catalyzed by CYP3A4 and CYP2C19, whereas CBD 7-hydroxylation was predominantly catalyzed by CYP2C19.\" (Jiang 2011, Life Sci 89:165-70 — abstract; full text closed). The metabolite's activity is stated by the Epidiolex FDA label: \"Based on two mouse models of acute seizure, the 7-OH-CBD metabolite is anticonvulsant in both models and 7-COOH-CBD is anticonvulsant in one model.\" (setid 8bf27097-4870-43fb-94f0-f3d0871d1eec, Clinical Pharmacology)"
+      },
+      {
+        "enzyme": "CYP3A4",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "6β-hydroxy-CBD and 4″-hydroxy-CBD",
+        "metabolite_active": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "reference": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8bf27097-4870-43fb-94f0-f3d0871d1eec",
+        "notes": "\"Cannabidiol is metabolized in the liver and the gut (primarily in the liver) by CYP2C19 and CYP3A4 enzymes, and UGT1A7, UGT1A9, and UGT2B7 isoforms.\" (Epidiolex FDA label, Clinical Pharmacology). The metabolites CYP3A4 forms are named by Jiang 2011: \"The correlations between CYP isoform-specific activities and CBD oxidative activities in 16 individual HLMs indicated that 6β-OH- and 4″-OH-CBDs were mainly formed by CYP3A4, which was supported by inhibition studies using ketoconazole and an anti-CYP3A4 antibody.\" (pmid:21704641, abstract)"
+      },
+      {
+        "enzyme": "UGT1A7/UGT1A9/UGT2B7",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": null,
+        "metabolite_active": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "reference": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8bf27097-4870-43fb-94f0-f3d0871d1eec",
+        "notes": "\"Cannabidiol is metabolized in the liver and the gut (primarily in the liver) by CYP2C19 and CYP3A4 enzymes, and UGT1A7, UGT1A9, and UGT2B7 isoforms.\" (Epidiolex FDA label, Clinical Pharmacology)"
+      }
+    ]
+  },
+  {
+    "name": "CBG",
+    "pharmacology": {
+      "binding": [
+        {
+          "target": "CB1",
+          "ki_nm": 897.0,
+          "comparable_set": "jnatprod-2019-human-cb",
+          "species": "human",
+          "reference": "doi:10.1021/acs.jnatprod.8b00874",
+          "confidence": "LOW",
+          "action": "partialAgonist"
+        },
+        {
+          "target": "CB2",
+          "ki_nm": 153.0,
+          "comparable_set": "jnatprod-2019-human-cb",
+          "species": "human",
+          "reference": "doi:10.1021/acs.jnatprod.8b00874",
+          "confidence": "LOW",
+          "action": "modulator"
+        }
+      ]
+    }
+  },
+  {
+    "name": "Dronabinol",
+    "pharmacology": {
+      "binding": [
+        {
+          "target": "CB1",
+          "ki_nm": 20.0,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "partialAgonist",
+          "species": "human",
+          "tissue_or_cell": "HEK293 P2 membranes stably expressing human CB1",
+          "radioligand_or_probe": "[3H]CP-55,940 (~1 nM)",
+          "reference": "doi:10.1016/j.pnpbp.2024.110984",
+          "confidence": "high"
+        },
+        {
+          "target": "CB2",
+          "ki_nm": 52.0,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "partialAgonist",
+          "species": "human",
+          "tissue_or_cell": "HEK293 P2 membranes stably expressing human CB2",
+          "radioligand_or_probe": "[3H]CP-55,940",
+          "reference": "doi:10.1016/j.pnpbp.2024.110984",
+          "confidence": "high"
+        }
+      ]
+    }
+  },
+  {
+    "name": "THCV",
+    "pharmacology": {
+      "binding": [
+        {
+          "target": "CB1",
+          "ki_nm": 17.0,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "partialAgonist",
+          "species": "human",
+          "tissue_or_cell": "HEK293 P2 membranes stably expressing human CB1",
+          "radioligand_or_probe": "[3H]CP-55,940 (~1 nM)",
+          "reference": "doi:10.1016/j.pnpbp.2024.110984",
+          "confidence": "high"
+        },
+        {
+          "target": "CB2",
+          "ki_nm": 47.0,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "partialAgonist",
+          "species": "human",
+          "tissue_or_cell": "HEK293 P2 membranes stably expressing human CB2",
+          "radioligand_or_probe": "[3H]CP-55,940",
+          "reference": "doi:10.1016/j.pnpbp.2024.110984",
+          "confidence": "high"
+        }
+      ]
+    }
+  },
+  {
+    "name": "Delta-10-THC",
+    "pharmacology": {
+      "binding": [
+        {
+          "target": "CB1",
+          "ki_nm": 63.0,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "partialAgonist",
+          "species": "human",
+          "tissue_or_cell": "HEK293 P2 membranes stably expressing human CB1",
+          "radioligand_or_probe": "[3H]CP-55,940 (~1 nM)",
+          "reference": "doi:10.1016/j.pnpbp.2024.110984",
+          "confidence": "high"
+        },
+        {
+          "target": "CB2",
+          "ki_nm": 28.0,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "partialAgonist",
+          "species": "human",
+          "tissue_or_cell": "HEK293 P2 membranes stably expressing human CB2",
+          "radioligand_or_probe": "[3H]CP-55,940",
+          "reference": "doi:10.1016/j.pnpbp.2024.110984",
+          "confidence": "high"
+        }
+      ]
+    }
+  },
+  {
+    "name": "THCP",
+    "pharmacology": {
+      "binding": [
+        {
+          "target": "CB1",
+          "ki_nm": 1.2,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "purified human CB1 (Eurofins/Cerep)",
+          "radioligand_or_probe": "[3H]CP-55,940 (2 nM, Kd 2.4 nM)",
+          "reference": "doi:10.1038/s41598-019-56785-1",
+          "confidence": "high"
+        },
+        {
+          "target": "CB2",
+          "ki_nm": 6.2,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "purified human CB2",
+          "radioligand_or_probe": "[3H]WIN 55,212-2 (0.8 nM, Kd 1.5 nM)",
+          "reference": "doi:10.1038/s41598-019-56785-1",
+          "confidence": "high"
+        }
+      ]
+    }
+  },
+  {
+    "name": "Nabilone",
+    "pharmacology": {
+      "binding": [
+        {
+          "target": "CB1",
+          "ki_nm": 2.19,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "human CB1 (radioligand binding)",
+          "radioligand_or_probe": "[3H]CP-55,940",
+          "reference": "doi:10.1016/0960-894X(95)00573-C",
+          "confidence": "medium"
+        },
+        {
+          "target": "CB2",
+          "ki_nm": 1.84,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "human CB2 (radioligand binding)",
+          "radioligand_or_probe": "[3H]CP-55,940",
+          "reference": "doi:10.1016/0960-894X(95)00573-C",
+          "confidence": "medium"
+        }
+      ]
+    }
+  },
+  {
+    "name": "H4CBD",
+    "pharmacology": {
+      "binding": [
+        {
+          "target": "CB1",
+          "ki_nm": 145.0,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "agonist",
+          "species": "rat",
+          "tissue_or_cell": "rat brain synaptosomal membranes",
+          "radioligand_or_probe": "[3H]HU-243 (Kd 45 pM)",
+          "reference": "doi:10.1021/jm050709m",
+          "confidence": "medium"
+        }
+      ]
+    }
+  },
+  {
+    "name": "APICA",
+    "pharmacology": {
+      "binding": [
+        {
+          "target": "CB1",
+          "ki_nm": 6.52,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "CHO membranes expressing human CB1",
+          "radioligand_or_probe": "[3H]CP-55,940 (0.1 nM)",
+          "reference": "doi:10.1007/s11419-016-0320-2",
+          "confidence": "medium"
+        },
+        {
+          "target": "CB2",
+          "ki_nm": 1.22,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "CHO membranes expressing human CB2",
+          "radioligand_or_probe": "[3H]CP-55,940",
+          "reference": "doi:10.1007/s11419-016-0320-2",
+          "confidence": "high"
+        }
+      ]
+    }
+  },
+  {
+    "name": "STS-135",
+    "pharmacology": {
+      "binding": [
+        {
+          "target": "CB1",
+          "ki_nm": 2.51,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "CHO membranes expressing human CB1",
+          "radioligand_or_probe": "[3H]CP-55,940",
+          "reference": "doi:10.1007/s11419-016-0320-2",
+          "confidence": "high"
+        },
+        {
+          "target": "CB2",
+          "ki_nm": 0.794,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "CHO membranes expressing human CB2",
+          "radioligand_or_probe": "[3H]CP-55,940",
+          "reference": "doi:10.1007/s11419-016-0320-2",
+          "confidence": "high"
+        }
+      ]
+    }
+  },
+  {
+    "name": "THJ-018",
+    "pharmacology": {}
+  },
+  {
+    "name": "THJ-2201",
+    "pharmacology": {}
+  },
+  {
+    "name": "5F-ADB-PINACA",
+    "pharmacology": {
+      "binding": [
+        {
+          "target": "CB1",
+          "ki_nm": 1.29,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "HEK293 membranes expressing human CB1",
+          "radioligand_or_probe": "[3H]CP-55,940",
+          "reference": "doi:10.1021/acschemneuro.2c00034",
+          "confidence": "high"
+        },
+        {
+          "target": "CB2",
+          "ki_nm": 0.32,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "HEK293 membranes expressing human CB2",
+          "radioligand_or_probe": "[3H]CP-55,940",
+          "reference": "doi:10.1021/acschemneuro.2c00034",
+          "confidence": "high"
+        }
+      ]
+    }
+  }
+]

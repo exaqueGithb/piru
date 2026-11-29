@@ -1,0 +1,41 @@
+{
+  "name": "Risperidone",
+  "aliases": [
+    "Risperdal",
+    "Risperdal Consta"
+  ],
+  "category": "Antipsychotic",
+  "defaultRoute": "oral",
+  "routes": [
+    {
+      "route": "intramuscular",
+      "unit": "mg",
+      "durationOfAction": {
+        "min": 56,
+        "max": 84,
+        "unit": "days"
+      }
+    }
+  ],
+  "effects": [
+    "D2 and 5HT2A antagonism — reduces positive symptoms",
+    "Highest hyperprolactinemia risk among atypicals",
+    "EPS risk at doses above 6 mg/day",
+    "Moderate metabolic burden: weight gain, dyslipidemia",
+    "Sedation especially at initiation",
+    "Long-acting injectable (Risperdal Consta) dosed every 2 weeks"
+  ],
+  "sources": [
+    "Risperdal (risperidone) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7e117c7e-02fc-4343-92a1-230061dfc5e0",
+    "https://en.wikipedia.org/wiki/Risperidone",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/5073"
+  ],
+  "tags": [
+    "antipsychotic",
+    "atypical-antipsychotic",
+    "D2-antagonist",
+    "5HT2A-antagonist",
+    "prescription-only",
+    "long-acting-injectable"
+  ]
+}

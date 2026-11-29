@@ -1,0 +1,374 @@
+import SwiftData
+import SwiftUI
+
+// MARK: - Time-of-day groups
+
+/// The derived time-of-day buckets of the My Meds hub:
+/// a med's reminder times slot it into
+/// Morning/Afternoon/Evening/Night automatically — no named containers to
+/// create. Meds without times are "Anytime"; PRN meds get their own group.
+enum MedTimeGroup: Int, CaseIterable, Identifiable {
+    case morning
+    case afternoon
+    case evening
+    case night
+    case anytime
+    case asNeeded
+
+    var id: Int {
+        rawValue
+    }
+
+    static func group(forMinutes minutes: Int) -> MedTimeGroup {
+        switch minutes {
+        case ..<720: .morning
+        case ..<1_020: .afternoon
+        case ..<1_260: .evening
+        default: .night
+        }
+    }
+
+    var label: LocalizedStringResource {
+        switch self {
+        case .morning: "Morning"
+        case .afternoon: "Afternoon"
+        case .evening: "Evening"
+        case .night: "Night"
+        case .anytime: "Anytime"
+        case .asNeeded: "As Needed"
+        }
+    }
+
+    /// The clock range a time-of-day group covers, in the device's clock
+    /// format; `nil` for the groups without one, whose name already says it.
+    var rangeLabel: String? {
+        switch self {
+        case .morning: String(localized: "before \(Self.clockText(720))")
+        case .afternoon: "\(Self.clockText(720)) – \(Self.clockText(1_020))"
+        case .evening: "\(Self.clockText(1_020)) – \(Self.clockText(1_260))"
+        case .night: String(localized: "after \(Self.clockText(1_260))")
+        case .anytime, .asNeeded: nil
+        }
+    }
+
+    /// Minutes from midnight as a time of day in the device's clock format.
+    static func clockText(_ minutes: Int) -> String {
+        let date = Calendar.current.date(
+            bySettingHour: minutes / 60, minute: minutes % 60, second: 0, of: .now,
+        ) ?? .now
+        return date.formatted(date: .omitted, time: .shortened)
+    }
+
+    var symbol: String {
+        switch self {
+        case .morning: "sunrise"
+        case .afternoon: "sun.max"
+        case .evening: "sunset"
+        case .night: "moon"
+        case .anytime: "pills"
+        case .asNeeded: "cross.vial"
+        }
+    }
+
+    /// Stable string id — rides in notification anchors, deep links
+    /// (`piru://quicklog?routine=morning`), and QuickLog group pills.
+    var slug: String {
+        switch self {
+        case .morning: "morning"
+        case .afternoon: "afternoon"
+        case .evening: "evening"
+        case .night: "night"
+        case .anytime: "anytime"
+        case .asNeeded: "as-needed"
+        }
+    }
+
+    init?(slug: String) {
+        guard let match = Self.allCases.first(where: { $0.slug == slug }) else { return nil }
+        self = match
+    }
+
+    /// Whether a med shows in this group: PRN meds live in `asNeeded`, meds
+    /// without times in `anytime`, and a multi-time med appears in every
+    /// group it has a time in.
+    static func belongs(_ item: DailyDoseItem, to group: MedTimeGroup) -> Bool {
+        if item.isAsNeeded {
+            return group == .asNeeded
+        }
+        let times = item.reminderTimesMinutes
+        guard !times.isEmpty else { return group == .anytime }
+        return times.contains { Self.group(forMinutes: $0) == group }
+    }
+
+    /// The one slot of a med with no set time: any dose that day fills it.
+    private static let anytimeSlotMinutes = 0
+
+    /// The members of `group` a reminder stages in quick log: every member
+    /// except a scheduled med whose slots in this group today's doses already
+    /// satisfy, by the rule My Meds ticks slots off with
+    /// (``ToleranceStore/takenSlots(_:doses:)``). An as-needed med always
+    /// stays. `todayEntries` are the doses of today's journal day.
+    static func membersToStage(
+        of group: MedTimeGroup, items: [DailyDoseItem], todayEntries: [DoseEntry], calendar: Calendar = .current,
+    ) -> [DailyDoseItem] {
+        let products = CustomSubstanceStore.shared.productMeds
+        return items.filter { item in
+            guard belongs(item, to: group) else { return false }
+            guard !item.isAsNeeded else { return true }
+            let doses = todayEntries
+                .filter { AdherenceCalculator.entryMatches(entry: $0, item: item, products: products) }
+                .map { entry in
+                    let parts = calendar.dateComponents([.hour, .minute], from: entry.timestamp)
+                    return (minutes: (parts.hour ?? 0) * 60 + (parts.minute ?? 0), slot: entry.medSlotMinutes)
+                }
+            let times = item.reminderTimesMinutes
+            let slots = times.isEmpty ? [anytimeSlotMinutes] : times
+            let slotsInGroup = times.isEmpty ? slots : times.filter { Self.group(forMinutes: $0) == group }
+            let taken = ToleranceStore.takenSlots(slots, doses: doses)
+            return !slotsInGroup.allSatisfy(taken.contains)
+        }
+    }
+}
+
+// MARK: - Hub
+
+/// The one front door for everything a user takes on a schedule — replaces
+/// the Routines screen. Meds auto-group by time of day. The hub is a *place*:
+/// it pushes med details onto whatever stack hosts it (the Journal tab stack,
+/// or the sheet's own bound stack when opened via `.dailyDoseSettings`); only
+/// the add/edit *task* is modal.
+struct MyMedsHubView: View {
+    @Environment(\.appNavigator) private var navigator
+    @Environment(\.opensRecordsBesideList) private var opensRecordsBesideList
+    @Query(sort: \DailyDoseItem.sortOrder) private var items: [DailyDoseItem]
+    @Query private var substanceColors: [SubstanceColor]
+
+    @State private var showingAddMed = false
+    /// A saved product no med names yet, opened in the add form to become one.
+    @State private var adoptingProduct: CustomSubstanceEntry?
+
+    private var groups: [(group: MedTimeGroup, items: [DailyDoseItem])] {
+        MedTimeGroup.allCases.compactMap { group in
+            let members = items.filter { belongs($0, to: group) }
+            return members.isEmpty ? nil : (group, members)
+        }
+    }
+
+    var body: some View {
+        List {
+            if items.isEmpty {
+                emptyState
+            } else {
+                let colorMap = substanceColors.colorMap
+                ForEach(groups, id: \.group) { group, members in
+                    Section {
+                        ForEach(members) { item in
+                            MedRow(
+                                item: item,
+                                group: group,
+                                color: SubstancePalette.color(for: item.substance, colorMap: colorMap),
+                            ) {
+                                navigator.openRecord(
+                                    .medDetail(identityKey: item.identityKey, sortOrder: item.sortOrder),
+                                    besideList: opensRecordsBesideList,
+                                )
+                            }
+                        }
+                    } header: {
+                        HStack(alignment: .firstTextBaseline, spacing: Spacing.sm) {
+                            Text(group.label)
+                            if let range = group.rangeLabel {
+                                Text(range)
+                                    .font(.caption2.monospacedDigit())
+                                    .textCase(nil)
+                                    .foregroundStyle(Theme.secondaryLabel)
+                            }
+                        }
+                    }
+                    .listRowBackground(CardBackground())
+                }
+
+                Section {
+                    NavigationLink {
+                        NotificationSettingsView()
+                    } label: {
+                        Label("Notification Settings", systemImage: "bell.badge")
+                    }
+                }
+                .listRowBackground(CardBackground())
+            }
+
+            UnlistedProductsSection(items: items) { product in
+                adoptingProduct = product
+            }
+        }
+        .themedPage()
+        .navigationTitle("My Meds")
+        .largeNavigationTitle()
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Button {
+                    showingAddMed = true
+                } label: {
+                    Image(systemName: "plus")
+                }
+                .accessibilityLabel("Add a Med")
+            }
+        }
+        .sheet(isPresented: $showingAddMed) {
+            MedFormView()
+        }
+        .sheet(item: $adoptingProduct) { product in
+            MedFormView(product: product)
+        }
+    }
+
+    private var emptyState: some View {
+        Section {
+            VStack(spacing: Spacing.xxl) {
+                ContentUnavailableView(
+                    "No Meds Yet",
+                    systemImage: "pills",
+                    description: Text("Keep track of what you take and when, with gentle reminders set up in one tap. Prescriptions, supplements, vitamins: anything on a schedule."),
+                )
+                addMedButton
+            }
+        }
+        .listRowBackground(CardBackground())
+    }
+
+    private var addMedButton: some View {
+        GlassPillButton(title: "Add a Med") {
+            showingAddMed = true
+        }
+    }
+
+    private func belongs(_ item: DailyDoseItem, to group: MedTimeGroup) -> Bool {
+        MedTimeGroup.belongs(item, to: group)
+    }
+}
+
+// MARK: - Unlisted products
+
+/// The combination products no med names, such as one whose med was deleted.
+/// Tapping one opens the add form on it, so it becomes an As needed med with
+/// its own pill.
+private struct UnlistedProductsSection: View {
+    let items: [DailyDoseItem]
+    let onAdopt: (CustomSubstanceEntry) -> Void
+
+    @State private var store = CustomSubstanceStore.shared
+
+    private var unlisted: [CustomSubstanceEntry] {
+        let products = store.productMeds
+        let named = Set(items.compactMap { products[$0.substance.lowercased()]?.name })
+        return store.all.filter { $0.isCombination && !named.contains($0.name) }
+    }
+
+    var body: some View {
+        let products = unlisted
+        if !products.isEmpty {
+            Section {
+                ForEach(products) { product in
+                    Button {
+                        onAdopt(product)
+                    } label: {
+                        HStack(spacing: Spacing.xl) {
+                            VStack(alignment: .leading, spacing: Spacing.xxs) {
+                                Text(product.resolvedDisplayName)
+                                    .foregroundStyle(.primary)
+                                if let listing = product.componentsListing {
+                                    Text(listing)
+                                        .font(.subheadline)
+                                        .foregroundStyle(Theme.secondaryLabel)
+                                        .lineLimit(2)
+                                }
+                            }
+                            Spacer()
+                            Image(systemName: "plus.circle")
+                                .foregroundStyle(Theme.accent)
+                                .accessibilityHidden(true)
+                        }
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityHint("Adds it to My Meds")
+                }
+            } header: {
+                Text("Your Products")
+            } footer: {
+                Text("Products you made, ready to add as a med.")
+            }
+            .listRowBackground(CardBackground())
+        }
+    }
+}
+
+// MARK: - Row
+
+/// One med in one group. A multi-time med appears once per group it has a
+/// time in, showing that group's time first and the others as "also …".
+private struct MedRow: View {
+    let item: DailyDoseItem
+    let group: MedTimeGroup
+    /// The substance's color, for the leading dot.
+    let color: Color
+    let onTap: () -> Void
+
+    var body: some View {
+        Button(action: onTap) {
+            HStack(spacing: Spacing.xl) {
+                Circle()
+                    .fill(color)
+                    .frame(width: 10, height: 10)
+                    .accessibilityHidden(true)
+
+                VStack(alignment: .leading, spacing: Spacing.xxs) {
+                    Text(item.productName ?? CustomSubstanceStore.shared.displayName(for: item.substance))
+                        .font(.body)
+                        .foregroundStyle(.primary)
+                    Text(subtitle)
+                        .font(.subheadline)
+                        .foregroundStyle(Theme.secondaryLabel)
+                }
+
+                Spacer()
+
+                Image(systemName: item.remind && !item.reminderTimesMinutes.isEmpty ? "bell.fill" : "bell.slash")
+                    .font(.caption)
+                    .foregroundStyle(item.remind && !item.reminderTimesMinutes.isEmpty ? Theme.accent : Theme.secondaryLabel)
+                    .accessibilityLabel(item.remind && !item.reminderTimesMinutes.isEmpty ? "Reminders on" : "Reminders off")
+                Image(systemName: "chevron.right")
+                    .font(.caption)
+                    .foregroundStyle(Theme.tertiaryLabel)
+                    .accessibilityHidden(true)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var subtitle: String {
+        let dose = item.doseLabel
+        if item.isAsNeeded {
+            if let limit = item.maxPerDay {
+                return "\(dose) · \(String(localized: "up to \(limit)× daily"))"
+            }
+            return dose
+        }
+        let times = item.reminderTimesMinutes
+        guard !times.isEmpty else {
+            return "\(dose) · \(String(localized: "anytime"))"
+        }
+        let inGroup = times.filter { MedTimeGroup.group(forMinutes: $0) == group }
+        let others = times.filter { MedTimeGroup.group(forMinutes: $0) != group }
+        var text = "\(dose) · \(inGroup.map(MedTimeGroup.clockText).joined(separator: " · "))"
+        if !others.isEmpty {
+            text += " · \(String(localized: "also \(others.map(MedTimeGroup.clockText).joined(separator: ", "))"))"
+        }
+        if item.frequency != .daily {
+            text += " · \(item.frequencyShortLabel)"
+        }
+        return text
+    }
+}

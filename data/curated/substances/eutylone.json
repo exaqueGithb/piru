@@ -1,0 +1,25 @@
+{
+  "name": "Eutylone",
+  "aliases": [
+    "bk-EBDB",
+    "N-Ethylbutylone"
+  ],
+  "category": "Stimulant",
+  "defaultRoute": "insufflation",
+  "routes": [],
+  "effects": [
+    "MDMA-substitute cathinone — much less empathogenic, more stimulating",
+    "Linked to fatalities when sold as MDMA",
+    "Test before consuming any 'molly' purchased post-2020"
+  ],
+  "sources": [
+    "https://www.emcdda.europa.eu/publications/eu-drug-markets/nps_en",
+    "https://en.wikipedia.org/wiki/Eutylone"
+  ],
+  "tags": [
+    "cathinone",
+    "research-chemical",
+    "MDMA-analog",
+    "fatalities-reported"
+  ]
+}

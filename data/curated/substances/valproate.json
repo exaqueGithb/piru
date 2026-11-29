@@ -1,0 +1,45 @@
+{
+  "name": "Valproate",
+  "aliases": [
+    "Depakote",
+    "Depakene",
+    "Depacon",
+    "Valproic Acid",
+    "Divalproex",
+    "Epilim"
+  ],
+  "category": "Anticonvulsant",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Enhances GABA activity; blocks sodium and calcium channels",
+    "Mood stabilization, anticonvulsant, migraine prophylaxis",
+    "Sedation, weight gain, hair loss, tremor",
+    "Teratogenic — neural tube defects (major contraindication in pregnancy)",
+    "Hepatotoxicity and pancreatitis risk",
+    "Narrow therapeutic index — blood level monitoring required"
+  ],
+  "halfLifeMinutesMin": 540,
+  "halfLifeMinutesMax": 960,
+  "halfLifeSource": "Wikipedia: Valproate (revision 1381593312); https://en.wikipedia.org/w/index.php?title=Valproate&oldid=1381593312",
+  "halfLifeEvidence": {
+    "quote": "Elimination half-life 9–16 hours",
+    "section": "Infobox",
+    "identity": "the source is about this substance",
+    "value": "9-16 hours",
+    "accessed": "2026-10-31",
+    "via": "hand"
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Valproate",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/3121"
+  ],
+  "tags": [
+    "anticonvulsant",
+    "mood-stabilizer",
+    "GABA-modulator",
+    "narrow-therapeutic-index",
+    "teratogenic",
+    "prescription-only"
+  ]
+}

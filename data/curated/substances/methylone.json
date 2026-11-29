@@ -1,0 +1,30 @@
+{
+  "name": "Methylone",
+  "aliases": [
+    "MDMC",
+    "bk-MDMA",
+    "M1",
+    "3,4-Methylenedioxymethcathinone"
+  ],
+  "category": "Stimulant",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "β-keto MDMA — entactogen with less empathy and more stimulation",
+    "Cardiovascular strain at high doses",
+    "Linked to serotonin syndrome with MAOIs"
+  ],
+  "halfLifeMinutes": 384,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Methylone",
+    "https://psychonautwiki.org/wiki/Methylone"
+  ],
+  "tags": [
+    "cathinone",
+    "MDMA-analog",
+    "empathogen-adjacent",
+    "research-chemical"
+  ],
+  "halfLifeSource": "pmid:36498963",
+  "halfLifeNotes": "6.4 h, the middle of four measured doses in the only controlled human study: 5.8 h at 50 mg, 6.4 at 100, 6.9 at 150, 6.4 at 200 (348-414 min), which the paper summarises as 6-7 h. The 90 min this replaced was uncited and is almost certainly the 1.5 h Tmax read as a t1/2."
+}

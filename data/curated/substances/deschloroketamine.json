@@ -1,0 +1,28 @@
+{
+  "name": "Deschloroketamine",
+  "aliases": [
+    "DCK",
+    "DXE",
+    "O-PCM",
+    "2-Oxo-PCM"
+  ],
+  "category": "Dissociative",
+  "defaultRoute": "insufflation",
+  "routes": [],
+  "effects": [
+    "Ketamine analog lacking the 2-chloro substituent",
+    "Longer duration than ketamine, slower onset",
+    "Chronic use linked to ulcerative cystitis (extrapolated from ketamine)",
+    "Less recreational ceiling than ketamine — higher serial-dosing risk"
+  ],
+  "sources": [
+    "https://psychonautwiki.org/wiki/Deschloroketamine",
+    "https://en.wikipedia.org/wiki/Deschloroketamine"
+  ],
+  "tags": [
+    "arylcyclohexylamine",
+    "NMDA-antagonist",
+    "research-chemical",
+    "designer-dissociative"
+  ]
+}

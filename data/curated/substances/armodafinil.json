@@ -1,0 +1,29 @@
+{
+  "name": "Armodafinil",
+  "aliases": [
+    "Nuvigil",
+    "R-modafinil",
+    "(R)-modafinil"
+  ],
+  "category": "Eugeroic",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Wakefulness promotion",
+    "Improved focus and motivation",
+    "Longer half-life than modafinil",
+    "Possible Stevens-Johnson syndrome (rare)"
+  ],
+  "halfLifeMinutes": 900,
+  "sources": [
+    "Nuvigil (armodafinil) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10f918f7-4782-470e-a50e-35c7c66bfd79",
+    "https://en.wikipedia.org/wiki/Armodafinil",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/9690109"
+  ],
+  "tags": [
+    "eugeroic",
+    "prescription-only",
+    "US-Schedule-IV",
+    "afinil"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "name": "Flubromazolam",
+  "aliases": [
+    "FBZ"
+  ],
+  "category": "Benzodiazepine",
+  "defaultRoute": "oral",
+  "routes": [
+    {
+      "route": "oral",
+      "unit": "mg",
+      "duration": {
+        "peak": {
+          "min": 60,
+          "max": 240
+        },
+        "offset": {
+          "min": 600,
+          "max": 1200
+        }
+      }
+    }
+  ],
+  "effects": [
+    "Long-duration; serial-dosing risk leading to multi-day blackouts and dependence.",
+    "Extreme potency and very long half-life",
+    "Case report of 28-day intoxication after 3 mg dose",
+    "Volumetric dosing required"
+  ],
+  "halfLifeMinutes": 1800,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Flubromazolam",
+    "https://psychonautwiki.org/wiki/Flubromazolam"
+  ],
+  "tags": [
+    "designer-benzo",
+    "triazolobenzodiazepine",
+    "extreme-potency",
+    "fatalities-reported"
+  ]
+}

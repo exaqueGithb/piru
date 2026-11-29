@@ -1,0 +1,118 @@
+# Cardiovascular — 38 substances (sorted by popularity)
+# fields: NAME [display] {aliases} <display_class> dose | #tags | also-categorized
+
+  Amlodipine  <medical_rx>
+      aka: Norvasc
+      #antihypertensive  #calcium channel blocker, dihydropyridine
+  Propranolol  <dual_use>  — intravenous mg: common 2-10, heavy 20
+      aka: Anaprilin|Avlocardyl|Bedranol SR|Ciplar|Deralin|Dociton|Hemangeol|Hemangiol|Inderal|Inderal IR|Inderal LA|Inderal XL|Inderalici|InnoPran XL|LA & XR|Sumial|innopran
+      #CYP1A2-substrate  #CYP2D6-MBI  #anti-anxiety-physical  #antihypertensive  #beta-1 & beta-2 non-selective  #beta-blocker  #non-selective-beta-blocker  #prescription-only  #rebound-risk
+      also: Depressant
+  Losartan  (STUB)  <medical_rx>
+      aka: Cozaar|Losortan Potassium
+      #angiotensin-ii receptor blocker  #antihypertensive
+  Lisinopril  (STUB)  <medical_rx>
+      aka: Lisinopril 2.5mg|Prinivil|Qbrelis|Zestril
+      #ace inhibitor  #antihypertensive
+  Furosemide  <medical_rx>
+      aka: Lasix
+      #antihypertensive  #loop diuretic
+  Guanfacine  <medical_rx>
+      aka: Intuniv|Tenex
+      #ADHD  #alpha2-agonist  #antihypertensive  #anxiolytic  #prescription-only
+  Hydrochlorothiazide  <medical_rx>
+      aka: Microzide
+      #antihypertensive  #thiazide diuretic
+  Bisoprolol  <medical_rx>
+      aka: Concor|Zebeta
+      #antihypertensive  #beta-1 selective  #beta-1-selective  #beta-blocker  #prescription-only
+  Carvedilol  <medical_rx>
+      aka: Coreg|Coreg CR
+      #alpha-1 blocker  #alpha1-blocker  #antihypertensive  #beta-1 & beta-2 non-selective  #beta-blocker  #non-selective  #prescription-only
+  Metoprolol  <medical_rx>
+      aka: Kapspargo|Lopressor|Toprol XL|Toprol-XL
+      #antihypertensive  #beta-1 selective  #beta-1-selective  #beta-blocker  #prescription-only
+  Valsartan  <medical_rx>
+      aka: Diovan
+      #angiotensin-ii receptor blocker  #antihypertensive
+  Prazosin  <medical_rx>
+      aka: Minipress
+      #PTSD-nightmares  #alpha1-blocker  #antihypertensive  #non-selective alpha-1 blocker  #prescription-only
+  Diltiazem  <medical_rx>
+      aka: Cardizem|Cartia XT|Dilt-XR|Matzim LA|Taztia XT|Tiadylt ER|Tiazac
+      #antianginal  #antiarrhythmic, class iv  #antihypertensive  #calcium channel blocker, nondihydropyridine
+  Labetalol  <medical_rx>
+      aka: Normodyne|Trandate
+      #alpha-1 blocker  #alpha1-blocker  #antihypertensive  #beta-1 & beta-2 non-selective  #beta-blocker  #non-selective  #prescription-only
+  Nifedipine  <medical_rx>
+      aka: Adalat CC|Procardia|Procardia XL
+      #antihypertensive  #calcium channel blocker, dihydropyridine
+  Ramipril  (STUB)  <medical_rx>
+      aka: Altace
+      #ace inhibitor  #antihypertensive
+  Atenolol  <medical_rx>
+      aka: Tenormin
+      #antihypertensive  #beta-1 selective  #beta-1-selective  #beta-blocker  #prescription-only
+  Verapamil  (STUB)  <medical_rx>
+      aka: Calan SR|Verelan|Verelan PM
+      #antianginal  #antiarrhythmic, class iv  #antihypertensive  #calcium channel blocker, nondihydropyridine
+  Nebivolol  (STUB)  <medical_rx>
+      aka: Bystolic
+      #beta-1 selective  #beta-blocker  #nitric oxide-dependent vasodilator
+  Olmesartan  <medical_rx>
+      aka: Benicar
+      #angiotensin-ii receptor blocker  #antihypertensive
+  Enalapril  (STUB)  <medical_rx>
+      aka: Vasotec
+      #ace inhibitor  #antihypertensive
+  Bumetanide  <medical_rx>
+      aka: Bumex
+      #antihypertensive  #loop diuretic
+  Chlorthalidone  (STUB)  <medical_rx>
+      aka: Thalitone
+      #antihypertensive  #thiazide diuretic
+  Torsemide  <medical_rx>
+      aka: Demadex
+      #antihypertensive  #loop diuretic
+  Sotalol  <medical_rx>  — oral mg: common 120-160, heavy 320
+      aka: Betapace|Sorine|Sotylize
+      #QT-prolonging  #antiarrhythmic  #antihypertensive  #beta-blocker  #non-selective  #prescription-only
+  Irbesartan  <medical_rx>
+      aka: Avapro
+      #angiotensin-ii receptor blocker  #antihypertensive
+  Indapamide  <medical_rx>
+      aka: Lozol
+      #antihypertensive  #thiazide diuretic
+  Methyldopa  <medical_rx>  — oral mg: common 500-1000, heavy 3000
+      aka: Aldomet|Dopamet
+      #alpha2-agonist  #antihypertensive  #prescription-only  #sedating
+  Metolazone  <medical_rx>
+      aka: Zaroxolyn
+      #antihypertensive  #thiazide diuretic
+  Benazepril  (STUB)  <medical_rx>
+      aka: Lotensin
+      #ace inhibitor  #antihypertensive
+  Felodipine  (STUB)  <medical_rx>
+      aka: Plendil
+      #antihypertensive  #calcium channel blocker, dihydropyridine
+  Pindolol  (STUB)  <medical_rx>
+      aka: Visken
+      #beta-1 & beta-2 non-selective  #beta-blocker
+  Nadolol  <medical_rx>
+      aka: Corgard
+      #antihypertensive  #beta-1 & beta-2 non-selective  #beta-blocker  #non-selective  #prescription-only
+  Lofexidine  <medical_rx>  — oral mg: common 0.54-1.08, heavy 2.88
+      aka: BritLofex|Lucemyra
+      #QT-prolonging  #alpha2-agonist  #antihypertensive  #opioid-withdrawal  #prescription-only
+  Chlorothiazide  <medical_rx>
+      aka: Diuril
+      #antihypertensive  #thiazide diuretic
+  Quinapril  (STUB)  <medical_rx>
+      aka: Accupril
+      #ace inhibitor  #antihypertensive
+  Ethacrynic acid  (STUB)  <medical_rx>
+      aka: Edecrin
+      #antihypertensive  #loop diuretic
+  Midodrine  <medical_rx>
+      aka: Amatine|Desglymidodrine|Gutron|Orvaten|ProAmatine|ST-1059|米多君
+      #alpha-agonist  #orthostatic-hypotension  #prescription  #vasopressor

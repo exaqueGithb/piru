@@ -1,0 +1,40 @@
+{
+  "name": "Venlafaxine",
+  "aliases": [
+    "Effexor",
+    "Effexor XR"
+  ],
+  "category": "Antidepressant",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Reduces depressive, anxious, and neuropathic symptoms over 2–6 weeks",
+    "NE reuptake inhibition becomes meaningful at ≥150 mg/day",
+    "Dose-dependent blood pressure elevation — monitor BP at higher doses",
+    "Nausea, sexual dysfunction, diaphoresis",
+    "Severe discontinuation syndrome — taper very slowly (worst among SNRIs)",
+    "Risk of serotonin syndrome with other serotonergic agents"
+  ],
+  "halfLifeMinutes": 300,
+  "halfLifeSource": "DailyMed: Effexor XR (venlafaxine) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c848a5d8-ba94-4c84-80e3-0bf35fb8e32e",
+  "halfLifeEvidence": {
+    "quote": "The apparent elimination half-life is 5 ± 2 hours for venlafaxine",
+    "section": "Elimination",
+    "identity": "active ingredient names 'Venlafaxine' as whole words",
+    "value": "5 ± 2 hours",
+    "accessed": "2026-10-30",
+    "via": "haiku-assisted 2026-10-30"
+  },
+  "sources": [
+    "Effexor (venlafaxine) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3423487c-80e3-6bff-e054-00144ff88e88",
+    "https://en.wikipedia.org/wiki/Venlafaxine",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/39​44"
+  ],
+  "tags": [
+    "antidepressant",
+    "SNRI",
+    "prescription-only",
+    "serotonin-syndrome-risk",
+    "hypertension-risk"
+  ]
+}

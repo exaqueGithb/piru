@@ -1,0 +1,33 @@
+{
+  "name": "Brexpiprazole",
+  "aliases": [
+    "Rexulti"
+  ],
+  "category": "Antipsychotic",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "D2/D3 partial agonist with lower intrinsic activity than aripiprazole — less activating",
+    "5HT1A partial agonist; 5HT2A antagonist; alpha1/2 antagonist",
+    "Lower akathisia risk than aripiprazole",
+    "MDD adjunct and schizophrenia indication; Alzheimer's agitation (2023)",
+    "Moderate weight gain; minimal QTc effect",
+    "Favorable vs aripiprazole for restlessness-sensitive patients"
+  ],
+  "halfLifeMinutes": 5760,
+  "sources": [
+    "Rexulti (brexpiprazole) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2d301358-6291-4ec1-bd87-37b4ad9bd850",
+    "https://en.wikipedia.org/wiki/Brexpiprazole",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/9811558"
+  ],
+  "tags": [
+    "antipsychotic",
+    "atypical-antipsychotic",
+    "D2-partial-agonist",
+    "D3-partial-agonist",
+    "5HT1A-partial-agonist",
+    "5HT2A-antagonist",
+    "alpha1-blocker",
+    "prescription-only"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Tianeptine sodium",
+  "aliases": [],
+  "category": "Antidepressant",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Mu-opioid activity; addiction and overdose risk. Banned in several US states.",
+    "Immediate-release sodium salt — standard pharmaceutical form",
+    "Severe withdrawal mimicking opioid withdrawal"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Tianeptine"
+  ],
+  "tags": [
+    "antidepressant",
+    "mu-opioid-agonist",
+    "nootropic",
+    "high-dependence-risk"
+  ],
+  "extraCategories": [
+    "Opioid"
+  ]
+}

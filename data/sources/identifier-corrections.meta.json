@@ -1,0 +1,98 @@
+{
+  "source": "PubChem name→(InChIKey, SMILES); corroborated vs stored key & obabel(SMILES)",
+  "computed_at": "2026-10-18T00:20:35+00:00",
+  "counts": {
+    "checked": 914,
+    "consistent": 788,
+    "fix_inchikey": 1,
+    "fix_smiles": 1,
+    "fix_both_via_cas": 0,
+    "name_collision_left": 27,
+    "flag_ambiguous": 10,
+    "flag_not_in_pubchem": 0,
+    "carried_over": 227
+  },
+  "flagged": [
+    {
+      "name": "2-MAPB",
+      "reason": "ambiguous_no_cas_arbiter",
+      "stored_ik": "MEDMUZZETVRTFG-UHFFFAOYSA-N",
+      "obabel_smiles_ik": "MEDMUZZETVRTFG-UHFFFAOYSA-N",
+      "pubchem_name_ik": "ANJIDHKQUCZNQY-UHFFFAOYSA-N",
+      "cas": null
+    },
+    {
+      "name": "2C-EF",
+      "reason": "ambiguous_no_cas_arbiter",
+      "stored_ik": "KXPMRPNOYIOXFY-UHFFFAOYSA-N",
+      "obabel_smiles_ik": "KXPMRPNOYIOXFY-UHFFFAOYSA-N",
+      "pubchem_name_ik": "UHCBBWUQDAVSMS-UHFFFAOYSA-N",
+      "cas": null
+    },
+    {
+      "name": "2C-T-9",
+      "reason": "ambiguous_no_cas_arbiter",
+      "stored_ik": "PSVDMTZXLJTPNX-UHFFFAOYSA-N",
+      "obabel_smiles_ik": null,
+      "pubchem_name_ik": "LGUVDOBGXUFUAJ-UHFFFAOYSA-N",
+      "cas": null
+    },
+    {
+      "name": "4-MBC",
+      "reason": "ambiguous_no_cas_arbiter",
+      "stored_ik": "KWHZRPBDEAQYDE-UHFFFAOYSA-N",
+      "obabel_smiles_ik": "KWHZRPBDEAQYDE-UHFFFAOYSA-N",
+      "pubchem_name_ik": "HEOCBCNFKCOKBX-SDNWHVSQSA-N",
+      "cas": "1336911-92-2"
+    },
+    {
+      "name": "AHN 1-055",
+      "reason": "ambiguous_no_cas_arbiter",
+      "stored_ik": null,
+      "obabel_smiles_ik": "RTNJZVHUESOIBP-GAOSQQNJSA-N",
+      "pubchem_name_ik": "MHNSOBBJZCWUGS-RTBURBONSA-N",
+      "cas": null
+    },
+    {
+      "name": "AMB-CHMICA",
+      "reason": "ambiguous_no_cas_arbiter",
+      "stored_ik": "SRJKCVHWIDFUBO-HXUWFJFHSA-N",
+      "obabel_smiles_ik": "SRJKCVHWIDFUBO-HXUWFJFHSA-N",
+      "pubchem_name_ik": "ROWZIXRLVUOMCJ-UHFFFAOYSA-N",
+      "cas": "1971007-95-4"
+    },
+    {
+      "name": "MPPP",
+      "reason": "ambiguous_no_cas_arbiter",
+      "stored_ik": "APSJUNFBAXIXLK-UHFFFAOYSA-N",
+      "obabel_smiles_ik": "APSJUNFBAXIXLK-UHFFFAOYSA-N",
+      "pubchem_name_ik": "BCQMRZRAWHNSBF-UHFFFAOYSA-N",
+      "cas": "5588-26-1"
+    },
+    {
+      "name": "Mephtetramine",
+      "reason": "ambiguous_no_cas_arbiter",
+      "stored_ik": "YIORJSVFDCPMMT-UHFFFAOYSA-N",
+      "obabel_smiles_ik": "YIORJSVFDCPMMT-UHFFFAOYSA-N",
+      "pubchem_name_ik": "FTRWLSZFQILOOD-UHFFFAOYSA-N",
+      "cas": null
+    },
+    {
+      "name": "N-Pyrrolidino-metonitazene",
+      "reason": "ambiguous_no_cas_arbiter",
+      "stored_ik": "UAGSDSVSMJHTLT-UHFFFAOYSA-N",
+      "obabel_smiles_ik": "UAGSDSVSMJHTLT-UHFFFAOYSA-N",
+      "pubchem_name_ik": "JTTDZHBAEQTIPA-UHFFFAOYSA-N",
+      "cas": null
+    },
+    {
+      "name": "Pfbt",
+      "reason": "ambiguous_no_cas_arbiter",
+      "stored_ik": null,
+      "obabel_smiles_ik": "YXDFSLSXLYAAPF-STQMWFEESA-N",
+      "pubchem_name_ik": "UVAMFBJPMUMURT-UHFFFAOYSA-N",
+      "cas": "10384-22-2"
+    }
+  ],
+  "note": "Only auto-corrects when PubChem corroborates exactly one DB field, pinpointing the wrong one. 'flagged' need manual review (name collision, both fields wrong, or not in PubChem)."
+}

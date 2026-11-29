@@ -1,0 +1,30 @@
+{
+  "name": "Tianeptine",
+  "aliases": [
+    "Stablon",
+    "Coaxil"
+  ],
+  "category": "Antidepressant",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Mu-opioid activity; addiction and overdose risk. Banned in several US states.",
+    "Atypical antidepressant — glutamate modulator",
+    "Therapeutic dose 37.5 mg/day — abuse doses are 10-100x higher",
+    "Severe withdrawal mimicking opioid withdrawal"
+  ],
+  "halfLifeMinutes": 150,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Tianeptine",
+    "https://www.fda.gov/consumers/consumer-updates/tianeptine-products-linked-serious-harm-overdoses-death"
+  ],
+  "tags": [
+    "antidepressant",
+    "mu-opioid-agonist",
+    "nootropic",
+    "high-dependence-risk"
+  ],
+  "extraCategories": [
+    "Opioid"
+  ]
+}

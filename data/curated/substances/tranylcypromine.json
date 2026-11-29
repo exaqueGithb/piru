@@ -1,0 +1,32 @@
+{
+  "name": "Tranylcypromine",
+  "aliases": [
+    "Parnate"
+  ],
+  "category": "Antidepressant",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Irreversible non-selective MAO-A/B inhibitor — reduces treatment-resistant depression and atypical depression",
+    "Tyramine dietary restriction MANDATORY — aged cheeses, cured meats, fermented foods, tap beer, certain wines: hypertensive crisis risk (can be fatal)",
+    "Activating/stimulating (amphetamine-like structure) — insomnia, restlessness",
+    "Orthostatic hypotension",
+    "Requires 14-day washout before/after other serotonergic drugs to avoid serotonin syndrome",
+    "Risk of hypertensive crisis with sympathomimetics, tyramine-rich foods, or indirect sympathomimetics"
+  ],
+  "halfLifeMinutes": 130,
+  "sources": [
+    "https://www.accessdata.fda.gov/drugsatfda_docs/label/2013/010894s042lbl.pdf",
+    "https://en.wikipedia.org/wiki/Tranylcypromine",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/441233"
+  ],
+  "tags": [
+    "antidepressant",
+    "MAOI",
+    "irreversible-MAOI",
+    "prescription-only",
+    "serotonin-syndrome-risk",
+    "dietary-restriction",
+    "hypertensive-crisis-risk"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Nifoxipam",
+  "aliases": [
+    "3-Hydroxydesmethylflunitrazepam"
+  ],
+  "category": "Benzodiazepine",
+  "defaultRoute": "oral",
+  "effects": [
+    "Flunitrazepam metabolite sold standalone",
+    "Long half-life",
+    "Sedative-hypnotic profile"
+  ],
+  "sources": [
+    "https://psychonautwiki.org/wiki/Nifoxipam"
+  ],
+  "tags": [
+    "designer-benzo",
+    "metabolite-as-drug"
+  ]
+}

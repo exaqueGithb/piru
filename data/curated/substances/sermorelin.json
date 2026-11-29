@@ -1,0 +1,98 @@
+{
+  "name": "Sermorelin",
+  "aliases": [
+    "GRF 1-29",
+    "GHRH(1-29)",
+    "Geref"
+  ],
+  "category": "Peptide",
+  "defaultRoute": "subcutaneous",
+  "routes": [
+    {
+      "route": "subcutaneous",
+      "unit": "µg",
+      "doses": {
+        "threshold": 100,
+        "light": {
+          "lower": 100,
+          "upper": 200
+        },
+        "common": {
+          "lower": 200,
+          "upper": 400
+        },
+        "strong": {
+          "lower": 400,
+          "upper": 600
+        },
+        "heavy": 1000
+      },
+      "duration": {
+        "onset": {
+          "min": 10,
+          "max": 30
+        },
+        "peak": {
+          "min": 30,
+          "max": 90
+        },
+        "offset": {
+          "min": 60,
+          "max": 180
+        },
+        "total": {
+          "min": 90,
+          "max": 360
+        }
+      }
+    },
+    {
+      "route": "subcutaneous",
+      "unit": "mcg",
+      "doses": {},
+      "protocolDosing": {
+        "lowAmount": 100,
+        "highAmount": 300,
+        "frequency": "once daily before sleep",
+        "notes": "GHRH analog; t½ ~10-20 min; historically FDA-approved (Geref), now compounded"
+      }
+    }
+  ],
+  "effects": [
+    "First 29 amino acids of GHRH — directly stimulates pituitary GH secretion",
+    "Previously FDA-approved for pediatric GH deficiency (Geref); discontinued 2008 (commercial reasons)",
+    "Now compounded off-label for adult anti-aging / GH optimization",
+    "Short half-life ~10–20 min; stimulates physiological GH pulsatility",
+    "Increases IGF-1; improves body composition and sleep quality over months",
+    "Better side-effect profile than exogenous GH — cannot cause acromegaly",
+    "Flushing, headache, transient injection site reactions common",
+    "Sourced from compounding pharmacies or research-chemical suppliers — verify sterility"
+  ],
+  "halfLifeMinutes": 15,
+  "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/8999953/",
+    "https://en.wikipedia.org/wiki/Sermorelin",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/25136849"
+  ],
+  "tags": [
+    "peptide",
+    "GHRH-analogue",
+    "GH-secretagogue",
+    "grey-market",
+    "research-chemical",
+    "anti-aging"
+  ],
+  "molarMass": 3357.9,
+  "peptideProfile": {
+    "sequence": "Tyr-Ala-Asp-Ala-Ile-Phe-Thr-Asn-Ser-Tyr-Arg-Lys-Val-Leu-Gly-Gln-Leu-Ser-Ala-Arg-Lys-Leu-Leu-Gln-Asp-Ile-Met-Ser-Arg-NH2 (GHRH(1-29)-NH2, YADAIFTNSYRKVLGQLSARKLLQDIMSR-NH2)",
+    "suppliedForm": "lyophilized_vial",
+    "typicalVialMg": null,
+    "reconstitutionSolvent": "Bacteriostatic water",
+    "storage": {
+      "temperature": "refrigerate",
+      "lightSensitive": true,
+      "reconstitutedStabilityDays": null
+    },
+    "iuPerMg": null
+  }
+}

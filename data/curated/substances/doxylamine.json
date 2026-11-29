@@ -1,0 +1,57 @@
+{
+  "name": "Doxylamine",
+  "aliases": [
+    "Unisom SleepTabs",
+    "NyQuil (component)",
+    "Diclegis (with B6)",
+    "Bonjesta"
+  ],
+  "category": "Deliriant",
+  "defaultRoute": "oral",
+  "routes": [
+    {
+      "route": "oral",
+      "unit": "mg",
+      "doses": {
+        "threshold": 6.25,
+        "light": {
+          "lower": 12.5,
+          "upper": 12.5
+        },
+        "common": {
+          "lower": 25,
+          "upper": 25
+        },
+        "strong": {
+          "lower": 25,
+          "upper": 75
+        },
+        "heavy": 75
+      }
+    }
+  ],
+  "effects": [
+    "Potent sedation and hypnosis — primary OTC sleep aid use",
+    "Antiemetic — used for pregnancy-related nausea (with pyridoxine)",
+    "Anticholinergic: dry mouth, constipation, urinary retention, blurred vision",
+    "At doses >150 mg: disorientation, visual hallucinations, delirium",
+    "At doses >300 mg: anticholinergic toxidrome, tachycardia, hyperthermia — life-threatening"
+  ],
+  "halfLifeMinutes": 630,
+  "sources": [
+    "Diclegis (doxylamine succinate and pyridoxine hydrochloride) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8bde08f6-e8bd-4e90-baa7-82e01876a86a",
+    "https://en.wikipedia.org/wiki/Doxylamine",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/3162"
+  ],
+  "tags": [
+    "antihistamine",
+    "H1-antagonist",
+    "first-gen-antihistamine",
+    "sedating",
+    "anticholinergic",
+    "deliriant",
+    "OTC",
+    "sleep-aid",
+    "antiemetic"
+  ]
+}

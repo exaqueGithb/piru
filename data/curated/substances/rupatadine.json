@@ -1,0 +1,31 @@
+{
+  "name": "Rupatadine",
+  "aliases": [
+    "Rupafin",
+    "Rinialer",
+    "Rupa"
+  ],
+  "category": "Antihistamine",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "H1 and PAF antagonism — dual mechanism",
+    "Reduces allergic rhinitis and chronic urticaria",
+    "Mild sedation possible at higher doses",
+    "Not approved in the US; used widely in Europe and Canada"
+  ],
+  "halfLifeMinutes": 360,
+  "sources": [
+    "https://www.ema.europa.eu/en/documents/product-information/rupafin-epar-product-information_en.pdf",
+    "https://en.wikipedia.org/wiki/Rupatadine",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/129651"
+  ],
+  "tags": [
+    "antihistamine",
+    "H1-antagonist",
+    "second-gen-antihistamine",
+    "non-sedating",
+    "PAF-antagonist",
+    "prescription-only"
+  ]
+}

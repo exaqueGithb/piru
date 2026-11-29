@@ -1,0 +1,74 @@
+{
+  "name": "Cannabis",
+  "defaultRoute": "inhalation",
+  "activeIngredient": "THC",
+  "aliases": [
+    "大麻",
+    "大麻草"
+  ],
+  "popularAliases": [
+    "Weed",
+    "Marijuana",
+    "Pot",
+    "Ganja"
+  ],
+  "routes": [
+    {
+      "route": "inhalation",
+      "unit": "mg THC",
+      "doses": {
+        "threshold": 0.4,
+        "light": {
+          "lower": 0.4,
+          "upper": 2
+        },
+        "common": {
+          "lower": 2,
+          "upper": 4
+        },
+        "strong": {
+          "lower": 4,
+          "upper": 10
+        },
+        "heavy": 10
+      },
+      "notes": "Doses are mg of Δ9-THC, not flower weight. Flower needed ≈ desired THC ÷ strain %THC; smoking loses ~50–80% to combustion, so real flower amounts run higher.",
+      "doseReason": "Ladder is mg of Δ9-THC; the upstream ladders carry the same numbers as bare mg, which reads as flower weight."
+    },
+    {
+      "route": "oral",
+      "unit": "mg THC",
+      "doses": {
+        "threshold": 1,
+        "light": {
+          "lower": 2.5,
+          "upper": 5
+        },
+        "common": {
+          "lower": 5,
+          "upper": 10
+        },
+        "strong": {
+          "lower": 10,
+          "upper": 25
+        },
+        "heavy": 25
+      },
+      "notes": "Doses are mg of Δ9-THC (edibles/oils). Oral THC has low, variable bioavailability and converts to stronger 11-OH-THC; wait ≥2 h before any redose.",
+      "doseReason": "Ladder is mg of Δ9-THC; the upstream ladders carry the same numbers as bare mg, which reads as flower weight."
+    }
+  ],
+  "combinations": [
+    {
+      "severity": "caution",
+      "name": "CNS depressants",
+      "description": "Alcohol, benzodiazepines, opioids: sedation adds up. With alcohol especially, dizziness and nausea multiply into 'the spins', and drinking first raises THC absorption. Keep one of them light."
+    },
+    {
+      "severity": "note",
+      "name": "Psychedelics",
+      "description": "Cannabis reliably strengthens LSD and psilocybin, and a normal dose mid-trip can restart the peak. It's the most common factor in difficult trips. If you add it, use a fraction of your usual amount.",
+      "note": "intensifies"
+    }
+  ]
+}

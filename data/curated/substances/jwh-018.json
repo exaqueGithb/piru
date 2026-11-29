@@ -1,0 +1,25 @@
+{
+  "name": "JWH-018",
+  "aliases": [
+    "Spice",
+    "K2"
+  ],
+  "category": "Cannabinoid",
+  "defaultRoute": "inhalation",
+  "routes": [],
+  "effects": [
+    "Unpredictable potency between batches; seizures and AKI reported. Do NOT substitute for cannabis — pharmacology is fundamentally different.",
+    "John W. Huffman aminoalkylindole cannabinoid",
+    "Original 'Spice' active ingredient (2008-2011)",
+    "DEA Schedule I"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/JWH-018"
+  ],
+  "tags": [
+    "synthetic-cannabinoid",
+    "aminoalkylindole",
+    "high-risk",
+    "US-Schedule-I"
+  ]
+}

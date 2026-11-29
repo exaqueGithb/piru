@@ -1,0 +1,32 @@
+{
+  "name": "Fluvoxamine",
+  "aliases": [
+    "Luvox",
+    "Fevarin"
+  ],
+  "category": "Antidepressant",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Reduces OCD and depressive symptoms over 2–6 weeks",
+    "Significant CYP1A2 and CYP3A4 inhibitor — broad drug interaction profile (affects clozapine, theophylline, caffeine, warfarin levels)",
+    "Nausea, sedation, anorexia",
+    "Sigma-1 receptor agonism studied for immunomodulatory effects (COVID-19 research)",
+    "Discontinuation syndrome on abrupt stop",
+    "Risk of serotonin syndrome with other serotonergic agents"
+  ],
+  "halfLifeMinutes": 900,
+  "sources": [
+    "https://www.accessdata.fda.gov/drugsatfda_docs/label/2008/019842s034lbl.pdf",
+    "https://en.wikipedia.org/wiki/Fluvoxamine",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/5324346"
+  ],
+  "tags": [
+    "antidepressant",
+    "SSRI",
+    "prescription-only",
+    "serotonin-syndrome-risk",
+    "CYP1A2-inhibitor",
+    "sigma1-agonist"
+  ]
+}

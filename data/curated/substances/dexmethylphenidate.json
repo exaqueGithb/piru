@@ -1,0 +1,31 @@
+{
+  "name": "Dexmethylphenidate",
+  "aliases": [
+    "Focalin",
+    "Focalin XR",
+    "Dexmethylphenidate Hydrochloride Extended-release"
+  ],
+  "category": "Stimulant",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Pure d-enantiomer of methylphenidate — twice the potency per mg",
+    "Dopamine and norepinephrine reuptake inhibitor",
+    "Improved focus, reduced hyperactivity, decreased impulsivity",
+    "Appetite suppression, insomnia, elevated heart rate and blood pressure",
+    "Growth suppression with long-term pediatric use"
+  ],
+  "halfLifeMinutes": 135,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Dexmethylphenidate",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/135398513"
+  ],
+  "tags": [
+    "stimulant",
+    "ADHD",
+    "DAT-inhibitor",
+    "NET-inhibitor",
+    "US-Schedule-II",
+    "prescription-only"
+  ]
+}

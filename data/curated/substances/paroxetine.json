@@ -1,0 +1,45 @@
+{
+  "name": "Paroxetine",
+  "aliases": [
+    "Paxil",
+    "Seroxat",
+    "Paxil CR",
+    "Brisdelle"
+  ],
+  "category": "Antidepressant",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Reduces depressive, anxious, and OCD symptoms over 2–6 weeks",
+    "Most anticholinergic SSRI — dry mouth, constipation, blurred vision, urinary retention",
+    "Significant weight gain with long-term use",
+    "Sedation (antihistamine activity)",
+    "Strong potent CYP2D6 inhibitor",
+    "Worst discontinuation syndrome among SSRIs — taper slowly",
+    "Teratogenicity risk (Category D) — associated with neonatal cardiac defects",
+    "Risk of serotonin syndrome with other serotonergic agents"
+  ],
+  "halfLifeMinutes": 1260,
+  "halfLifeSource": "DailyMed: PAXIL (paroxetine) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ef3b5cbe-f9e1-c1ac-79da-cfe14e3a7e7e",
+  "halfLifeEvidence": {
+    "quote": "The mean elimination half-life is approximately 21 hours",
+    "section": "12.3 Pharmacokinetics",
+    "identity": "active ingredient names 'Paroxetine' as whole words",
+    "value": "21 hours",
+    "accessed": "2026-10-30",
+    "via": "haiku-assisted 2026-10-30"
+  },
+  "sources": [
+    "Paxil (paroxetine hydrochloride) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ef3b5cbe-f9e1-c1ac-79da-cfe14e3a7e7e",
+    "https://en.wikipedia.org/wiki/Paroxetine",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/43815"
+  ],
+  "tags": [
+    "antidepressant",
+    "SSRI",
+    "prescription-only",
+    "serotonin-syndrome-risk",
+    "CYP2D6-inhibitor",
+    "anticholinergic"
+  ]
+}

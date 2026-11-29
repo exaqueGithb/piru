@@ -1,0 +1,32 @@
+{
+  "name": "Mirtazapine",
+  "aliases": [
+    "Remeron",
+    "Remeron SolTab"
+  ],
+  "category": "Antidepressant",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Reduces depressive and anxious symptoms via alpha-2 antagonism and 5-HT2A/5-HT3 blockade",
+    "Paradox: MORE sedating at lower doses (15 mg) due to dominant H1 antihistamine effect; higher doses (30–45 mg) are activating due to noradrenergic increase",
+    "Significant appetite stimulation and weight gain — useful in anorexic/cachectic patients",
+    "Effective antiemetic (5-HT3 antagonism) — sometimes used in palliative care",
+    "Minimal sexual dysfunction and GI side effects",
+    "Agranulocytosis (rare but serious — monitor for infection symptoms)",
+    "Sedation makes it useful as a hypnotic"
+  ],
+  "halfLifeMinutes": 1500,
+  "sources": [
+    "Remeron (mirtazapine) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=98ad1917-a094-44f5-a28f-a64a8cfcd887",
+    "https://en.wikipedia.org/wiki/Mirtazapine",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/4205"
+  ],
+  "tags": [
+    "antidepressant",
+    "NaSSA",
+    "prescription-only",
+    "alpha2-antagonist",
+    "antihistamine"
+  ]
+}

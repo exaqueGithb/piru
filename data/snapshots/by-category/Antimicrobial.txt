@@ -1,0 +1,81 @@
+# Antimicrobial — 26 substances (sorted by popularity)
+# fields: NAME [display] {aliases} <display_class> dose | #tags | also-categorized
+
+  Doxycycline  <non_recreational>
+      aka: Acticlate|Adoxa|Doxycyclate Hyclate|Doxycycline Hyclate|Vibramycin
+      #tetracycline antibiotic
+  Metronidazole  (STUB)  <non_recreational>
+      aka: Flagyl
+      #antibiotic
+  Azithromycin  <non_recreational>
+      aka: Zithromax
+      #macrolide antibiotic
+  Ciprofloxacin  <non_recreational>
+      aka: Cipro
+      #fluoroquinolone antibiotic
+  Amoxicillin  <non_recreational>
+      aka: Amoxil
+      #aminopenicillin  #beta-lactam antibiotic
+  Cephalexin  <non_recreational>
+      aka: Daxbia|Keflex
+      #1st generation cephalosporin  #beta-lactam antibiotic
+  Nitrofurantoin  <non_recreational>
+      aka: Macrobid|Macrodantin|Nitrofurantoin Monohydrate/macrocrystalline|Nitrofurantoin Monohydrate/macrocrystals|nitrofurantoin/nitrofurantoin
+      #antibiotic
+  Clindamycin  <non_recreational>
+      aka: Benzaclin|Cleocin|Clindacin P|Clindamax Lotion|Neuac|Veltin|clindamycin/benzoyl peroxide|clindamycin/tretinoin
+      #lincosamide antibiotic
+  Fluconazole  <non_recreational>  — intravenous mg: common 100-200, heavy 400
+      aka: Diflucan|FLZ|Fluconazol|Fluconazole sodium|Fluconazolum
+      #antifungal  #class:Triazole antifungal
+  Oseltamivir  (STUB)  <non_recreational>
+      aka: Tamiflu
+      #antiviral  #neuraminidase inhibitor
+  Acyclovir  (STUB)  <non_recreational>
+      aka: Zovirax
+      #antiviral
+  Valacyclovir  (STUB)  <non_recreational>
+      aka: Valtrex
+      #antiviral
+  Levofloxacin  <non_recreational>
+      aka: Levaquin
+      #fluoroquinolone antibiotic
+  Amoxicillin-Clavulanate  (STUB)  <non_recreational>
+      aka: Augmentin
+      #aminopenicillin  #beta-lactam antibiotic
+  Cefdinir  (STUB)  <non_recreational>
+      aka: Omnicef
+      #3rd generation cephalosporin  #beta-lactam antibiotic
+  Clarithromycin  <non_recreational>
+      aka: Biaxin
+      #macrolide antibiotic
+  Sulfamethoxazole-Trimethoprim  (STUB)  <non_recreational>
+      aka: Bactrim
+      #sulfonamide antibiotic
+  Cefuroxime  <non_recreational>
+      aka: Ceftin
+      #2nd generation cephalosporin  #beta-lactam antibiotic
+  Minocycline  (STUB)  <non_recreational>
+      aka: Minocin
+      #tetracycline antibiotic
+  Cefadroxil  <non_recreational>
+      aka: Duricef
+      #1st generation cephalosporin  #beta-lactam antibiotic
+  Baloxavir  (STUB)  <non_recreational>
+      aka: Xofluza
+      #antiviral  #endonuclease inhibitor
+  Tinidazole  (STUB)  <non_recreational>
+      aka: Tindamax
+      #antibiotic
+  Zanamivir  <non_recreational>
+      aka: Relenza
+      #antiviral  #neuraminidase inhibitor
+  Famciclovir  <non_recreational>
+      aka: Famvir
+      #antiviral
+  Cefprozil  <non_recreational>
+      aka: Cefzil
+      #2nd generation cephalosporin  #beta-lactam antibiotic
+  Penicillin V Potassium  (STUB)  <non_recreational>
+      aka: Pen VK
+      #beta-lactam antibiotic  #natural penicillin

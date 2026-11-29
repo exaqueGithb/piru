@@ -1,0 +1,30 @@
+{
+  "name": "2-Fluorodeschloroketamine",
+  "aliases": [
+    "2-F-DCK",
+    "Canket",
+    "Fluoroketamine",
+    "Fluorexetamine"
+  ],
+  "category": "Dissociative",
+  "defaultRoute": "insufflation",
+  "routes": [],
+  "effects": [
+    "Fluorine analog of DCK — slightly less potent than ketamine",
+    "Confirmed fatalities in EU NPS market — extreme caution",
+    "Chronic use linked to ulcerative cystitis (extrapolated from ketamine)",
+    "Long elimination half-life increases redose risk"
+  ],
+  "sources": [
+    "https://psychonautwiki.org/wiki/2F-DCK",
+    "https://www.emcdda.europa.eu/publications/risk-assessments/2f-dck_en"
+  ],
+  "tags": [
+    "arylcyclohexylamine",
+    "NMDA-antagonist",
+    "research-chemical",
+    "designer-dissociative",
+    "fatalities-reported"
+  ],
+  "displayName": "2-FDCK"
+}

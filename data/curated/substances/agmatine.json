@@ -1,0 +1,24 @@
+{
+  "name": "Agmatine",
+  "aliases": [
+    "Agmatine sulfate",
+    "Decarboxylated L-arginine"
+  ],
+  "category": "Nootropic",
+  "defaultRoute": "oral",
+  "effects": [
+    "Polyamine arginine metabolite",
+    "Imidazoline I1/I2 receptor activity, NMDA-antagonism",
+    "Used as opioid tolerance reducer",
+    "Anxiolytic and antidepressant-like effects in rodents"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Agmatine"
+  ],
+  "tags": [
+    "nootropic",
+    "supplement",
+    "NMDA-antagonist",
+    "imidazoline"
+  ]
+}

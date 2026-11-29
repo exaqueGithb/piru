@@ -1,0 +1,35 @@
+{
+  "name": "Ketotifen",
+  "aliases": [
+    "Zaditor",
+    "Alaway",
+    "Zaditen",
+    "Ketof"
+  ],
+  "category": "Antihistamine",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Mast cell stabilization — prevents histamine release",
+    "H1 antagonism",
+    "Allergic conjunctivitis relief (ophthalmic form)",
+    "Sedation with oral form",
+    "Used systemically for chronic asthma prophylaxis (not US)",
+    "Appetite stimulation with long-term use"
+  ],
+  "halfLifeMinutes": 1320,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Ketotifen",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/3827"
+  ],
+  "tags": [
+    "antihistamine",
+    "H1-antagonist",
+    "first-gen-antihistamine",
+    "sedating",
+    "anticholinergic",
+    "mast-cell-stabilizer",
+    "ophthalmic",
+    "OTC"
+  ]
+}

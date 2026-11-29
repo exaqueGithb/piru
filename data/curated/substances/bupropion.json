@@ -1,0 +1,37 @@
+{
+  "name": "Bupropion",
+  "aliases": [
+    "Wellbutrin",
+    "Wellbutrin SR",
+    "Wellbutrin XL",
+    "Zyban",
+    "Aplenzin",
+    "Forfivo XL"
+  ],
+  "category": "Antidepressant",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Reduces depressive symptoms; used for smoking cessation (Zyban) and seasonal affective disorder",
+    "Activating — improves energy and motivation; may worsen anxiety",
+    "Dose-dependent seizure risk — contraindicated in eating disorders, seizure history; never exceed 450 mg/day; no single dose >150 mg (IR) or >200 mg (SR)",
+    "Minimal sexual dysfunction (advantageous vs SSRIs)",
+    "No significant serotonergic activity — low serotonin syndrome risk",
+    "Mild CYP2D6 inhibitor",
+    "Agitation, insomnia, dry mouth, headache",
+    "Weight-neutral to weight-reducing"
+  ],
+  "halfLifeMinutes": 1260,
+  "sources": [
+    "Wellbutrin Sr (bupropion hydrochloride) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cbc8c074-f080-4489-a5ae-207b5fadeba3",
+    "https://en.wikipedia.org/wiki/Bupropion",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/444"
+  ],
+  "tags": [
+    "antidepressant",
+    "NDRI",
+    "prescription-only",
+    "seizure-risk",
+    "smoking-cessation"
+  ]
+}

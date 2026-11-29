@@ -1,0 +1,27 @@
+{
+  "name": "Ketamine",
+  "defaultRoute": "insufflation",
+  "aliases": [
+    "氯胺酮",
+    "K粉",
+    "K他命",
+    "克他命"
+  ],
+  "popularAliases": [
+    "Ket",
+    "K",
+    "Special K"
+  ],
+  "combinations": [
+    {
+      "severity": "caution",
+      "name": "Alcohol & CNS depressants",
+      "description": "Sedation and slowed breathing add up, and ketamine's dissociation hides both. Vomiting is likelier too, which is dangerous if you can't protect your airway. Keep both doses low, and don't dose alone."
+    },
+    {
+      "severity": "caution",
+      "name": "Stimulants",
+      "description": "A stimulant hides ketamine's sedation, so a heavy dose can feel manageable until the stimulant fades first and the full dose lands at once. Judge the ketamine as if the stimulant weren't there."
+    }
+  ]
+}

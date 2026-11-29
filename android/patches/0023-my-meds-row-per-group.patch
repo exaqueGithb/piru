@@ -1,0 +1,51 @@
+Opening My Meds crashed on Android once a med had times in two groups: the hub's list is one LazyColumn, which takes a key once, so rows are keyed by group and med
+
+diff --git a/Piru/Views/Journal/DailyDose/MyMedsHubView.swift b/Piru/Views/Journal/DailyDose/MyMedsHubView.swift
+index eaea496d..7b2cca61 100644
+--- a/Piru/Views/Journal/DailyDose/MyMedsHubView.swift
++++ b/Piru/Views/Journal/DailyDose/MyMedsHubView.swift
+@@ -133,6 +133,22 @@ struct MyMedsHubView: View {
+                 let colorMap = substanceColors.colorMap
+                 ForEach(groups, id: \.group) { group, members in
+                     Section {
++                        #if os(Android)
++                            // The list is one LazyColumn, which takes a key once: a med with times in
++                            // two groups is keyed per group, or opening the hub crashes.
++                            ForEach(members.map { MedGroupRow(group: group, item: $0) }) { row in
++                                MedRow(
++                                    item: row.item,
++                                    group: group,
++                                    color: SubstancePalette.color(for: row.item.substance, colorMap: colorMap),
++                                ) {
++                                    navigator.openRecord(
++                                        .medDetail(identityKey: row.item.identityKey, sortOrder: row.item.sortOrder),
++                                        besideList: opensRecordsBesideList,
++                                    )
++                                }
++                            }
++                        #else
+                         ForEach(members) { item in
+                             MedRow(
+                                 item: item,
+@@ -145,6 +161,7 @@ struct MyMedsHubView: View {
+                                 )
+                             }
+                         }
++                        #endif
+                     } header: {
+                         HStack(alignment: .firstTextBaseline, spacing: Spacing.sm) {
+                             Text(group.label)
+@@ -345,3 +362,13 @@ private struct MedRow: View {
+         return text
+     }
+ }
++
++#if os(Android)
++    /// A med as one group's row, identified by both.
++    private struct MedGroupRow: Identifiable {
++        let group: MedTimeGroup
++        let item: DailyDoseItem
++
++        var id: String { "\(group)/\(item.id)" }
++    }
++#endif

@@ -1,0 +1,134 @@
+# Nootropic — 42 substances (sorted by popularity)
+# fields: NAME [display] {aliases} <display_class> dose | #tags | also-categorized
+
+  Methylene blue  <recreational>  — oral mg: common 4-8, heavy 20
+      aka: MB|MTC|Methylthioninium chloride|basic blue 9
+      #G6PD-caution  #MAO-A-potent-reversible  #MAOI-A  #mitochondrial  #mitochondrial-electron-carrier  #nootropic  #prescription-OTC-mixed  #serotonin-syndrome-risk
+  Phenethylamine  <recreational>  — oral mg: common 300-500, heavy 500
+      aka: 2-Phenethylamine|2-Phenylethylamine|2-phenylethanamine|Benzeneethanamine|PEA|Phenylethylamine|beta-Phenylethylamine|beta-aminoethylbenzene|beta-phenethylamine|β-PEA|β-Phenethylamine|β-aminoethylbenzene
+      #MAO-substrate  #PIHKAL  #endogenous-TAAR1-agonist  #no-human-data  #orally-inactive  #phenethylamine
+      also: Other, Psychedelic
+  Bromantane  <recreational>  — oral mg: common 75-100, heavy 200
+      aka: ADK-709|Bromantan|Bromontan|Ladasten|布罗曼坦
+      #TH-upregulator  #WADA-banned  #atypical-stimulant  #class:adamantanes  #non-releasing  #nootropic  #research-chemical  #stimulant
+      also: Stimulant
+  Varenicline  <recreational>
+      aka: CP-526555|Champix|Chantix
+      #FDA-approved-smoking-cessation  #alpha4beta2-partial-agonist-subnanomolar  #nAChR-partial-agonist  #nootropic  #partial nicotine agonist  #prescription-only  #renally-cleared  #smoking-cessation
+  Piracetam  <recreational>  — oral mg: common 1600-4800, heavy 9600
+      aka: Avigilen|Cerebroforte|Cerebrospan|Cetam|Dinagen|Encefalux|Encetrop|Euvifor|Gabacet|Genogris|Geratam|Lucetam|Memo-Puren|Memotopil|Nootron|Nootrop|Nootropil|Nootropyl|Normabrain|Norzetam|Pirroxil|Psycotron|Stimucortex|UCB-6215|biotropil|breinox|noostan|oikamid|吡拉西坦
+      #AMPA-modulator  #century-old-mechanism-unknown  #cholinergic  #membrane-fluidity-modulator-proposed  #nootropic  #racetam  #renal-eliminated
+  Phenylpiracetam  <recreational>  — oral mg: common 100-200, heavy 600
+      aka: 4-Phenylpiracetam|Carphedon|Fonturacetam|Phenotropil|苯基吡拉西坦
+      #DAT-inhibitor  #WADA-banned  #nootropic  #racetam  #research-chemical  #stimulant-adjacent
+      also: Stimulant
+  SAM-e  <recreational>  — oral mg: common 800-1200, heavy 1600
+      aka: Methylguanidoacetic Acid|S-Adenosyl Methionine
+      #class:nitrogenous organic acid
+  Sulforaphane  <recreational>  — oral mg: common 25-50, heavy 120
+      aka: SFN
+      #Keap1-cysteine-modifier  #Nrf2-activator  #Nrf2-activator-covalent  #myrosinase-dependent  #nootropic  #supplement
+  Galantamine  <recreational>  — oral mg: common 8-16, heavy 32
+      aka: Galamer|Galanthamine|Nivalin|Razadyne|Reminyl|加兰他敏
+      #AChE-inhibitor  #CYP2D6-substrate  #CYP3A4-substrate  #cholinergic  #class:benzazepine  #nootropic  #prescription-only
+  Cytisine  <recreational>  — oral mg: common 1.5-3, heavy 9
+      aka: Baphitoxine|Cytisinicline|Desmoxan|Tabex
+      #alpha4beta2-low-efficacy-partial-agonist  #nAChR-partial-agonist  #natural  #natural-product  #nootropic  #smoking-cessation
+  Huperzine A  <recreational>  — insufflation µg: common 75-150, heavy 150
+      aka: HupA|Huperzine-a|Selagine|h-a
+      #AChE-inhibitor  #AChE-inhibitor-potent-reversible  #NMDA-antagonist  #NMDA-weak-clinically-negligible  #cholinergic  #donepezil-equivalent-mechanism  #nootropic  #tentative
+  Agmatine  <recreational>  — oral mg: common 250-1000, heavy 2000
+      aka: AGM|AGS|Decarboxylated L-arginine|Decarboxylated arginine|胍丁胺
+      #NMDA-antagonist  #imidazoline  #imidazoline-agonist  #nootropic  #polyamine-derivative  #supplement  #weak-NMDA-antagonist
+  Noopept  <recreational>  — insufflation mg: common 5-10, heavy 10
+      aka: DVD-111|GVS-111|Omberacetam|SGS-111|Ноопепт
+      #AMPA-PAM-indirect  #Russian-clinical-only  #glutamate-modulator  #nootropic  #peptide  #prodrug-of-cPG  #racetam-adjacent  #research-chemical
+  Alpha-GPC  <recreational>  — oral mg: common 300-600, heavy 1500
+      aka: Choline Alfoscerate|GPC|L-Alpha Glycerylphosphorylcholine|L-α-glycerylphosphorylcholine|α-GPC
+      #ACh-precursor  #TMAO-precursor  #choline-donor  #cholinergic  #class:choline derivative  #nootropic  #supplement
+  DMAE  <recreational>  — oral mg: common 350-750, heavy 1500
+      aka: Deanol|Dimethylethanolamine
+      #cholinergic  #efficacy-questionable  #miscategorized  #nootropic  #nootropic-supplement  #supplement
+  9-Me-BC  <recreational>  — insufflation mg: common 5-15, heavy 25
+      aka: 9-MBC|9-MeBC
+      #BDNF-upregulator-astrocytic  #MAO-A-moderate-selective  #MAOI-A-weak  #beta-carboline  #class:β-Carboline alkaloid  #no-human-data  #nootropic  #research-chemical
+  Vinpocetine  <recreational>  — oral mg: common 10-30, heavy 60
+      aka: Cavinton|Ethyl apovincaminate|RGH-4405
+      #PDE1-inhibitor  #cerebral-vasodilator  #low-oral-bioavailability  #nootropic  #pregnancy-contraindicated  #vasodilator
+  Picamilon  <recreational>  — oral mg: common 200-300, heavy 500
+      aka: N-Nicotinoyl-GABA|Pikamilon|Pycamilon
+      #GABA-prodrug  #GABAergic  #habit-forming  #nootropic  #vasodilator  #vasodilator-niacin
+      also: Depressant
+  Sulbutiamine  <recreational>  — oral mg: common 200-400, heavy 400
+      aka: Arcalion|Bisibutiamine|Enerion|bisibuthiamine|isobutyryl-thiamine disulfide|sulbut|youvitan
+      #D1-upregulation-chronic  #habit-forming  #habit-forming-anecdotal  #nootropic  #tentative  #thiamine-derivative  #thiamine-prodrug-lipophilic
+      also: Stimulant
+  PRL-8-53  <recreational>  — oral mg: common 5-10, heavy 20
+      aka: prl853
+      #investigational  #nootropic  #research-chemical  #single-trial-1978  #tentative  #unknown-mechanism  #unreplicated
+  Pterostilbene  <recreational>  — oral mg: common 100-250, heavy 500
+      #BBB-permeable  #PPAR-alpha-activator  #nootropic  #resveratrol-analog-improved-bioavailability  #sirtuin-activator  #supplement
+  Choline bitartrate  <recreational>  — oral mg: common 250-1000, heavy 2000
+      aka: Choline|胆碱|酒石酸氢胆碱
+      #class:ammonium salt
+  NSI-189  <recreational>  — oral mg: common 40-80, heavy 160
+      aka: amdiglurax
+      #failed-phase-2-MDD-primary-endpoint  #investigational  #long-half-life  #neurogenesis  #nootropic  #research-chemical  #unknown-receptor
+  Oxiracetam  <recreational>  — oral mg: common 800-1600, heavy 3000
+      aka: CGP-21690E|CT-848|Hydroxypiracetam|ISF 2522|ISF-2522|Neuractiv|Neuromet|Oxiracetamum|奥拉西坦
+      #HACU-upregulator  #cholinergic  #italy-approved  #nootropic  #racetam  #renal-eliminated
+      also: Other, Stimulant
+  Idebenone  <recreational>  — oral mg: common 180-360, heavy 900
+      aka: Catena|Raxone|Sovrima
+      #NQO1-dependent  #antioxidant  #complex-I-bypass  #low-oral-bioavailability  #mitochondrial  #nootropic
+  Centrophenoxine  <recreational>  — oral mg: common 750-1500, heavy 2500
+      aka: ANP-235|Lucidril|Meclofenoxate|centrophenoxin
+      #DMAE-prodrug  #cholinergic  #nootropic  #old-pharmaceutical  #tentative
+      also: Stimulant
+  Pramiracetam  <recreational>  — oral mg: common 400-800, heavy 1500
+      aka: CI-879|Neupramir|Pramistar|普拉西坦
+      #HACU-enhancer  #brain-penetrant  #cholinergic  #lipophilic  #lipophilic-racetam  #nootropic  #racetam
+  Fasoracetam  <recreational>  — oral mg: common 20-50, heavy 200
+      aka: LAM-105|NS-105
+      #GABA-B-agonist  #mGluR-modulator  #nootropic  #racetam  #research-chemical  #tentative
+  Nefiracetam  <recreational>  — oral mg: common 300-600, heavy 1200
+      aka: DM-9384|Translon|nerfiracetam
+      #Ca-channel-modulator  #GABAergic  #Japan-only  #PKA-dependent  #nAChR-potentiator  #nootropic  #racetam  #research-chemical  #tentative
+  Methylliberine  <recreational>  — oral mg: common 100-200, heavy 400
+      aka: Dynamine
+      #adenosine-antagonist  #caffeine-PK-prolonging  #fast-onset  #nootropic  #purine-alkaloid  #supplement
+  Sabroxy  <recreational>  — oral mg: common 200-400, heavy 800
+      aka: Oroxylin A
+      #GABA-A-NAM  #flavone  #flavonoid  #miscategorized  #nootropic
+  Coluracetam  <recreational>  — insufflation mg: common 5-10, heavy 10
+      aka: BCI-540|MKC-231|考拉西坦
+      #CHT1-modulator-proposed  #HACU-enhancer  #cholinergic  #nootropic  #preclinical-only  #racetam  #research-chemical
+  Hydergine  <recreational>  — oral mg: common 3-6, heavy 12
+      aka: Dihydroergotoxine|Ergoloid mesylates
+      #alpha-antagonist  #ergot-derivative  #ergot-mixture  #nootropic
+  Phenylpiracetam hydrazide  (STUB)  <recreational>
+      aka: Fonturacetam hydrazide
+      #BBB-penetrant  #anticonvulsant-original-purpose  #mechanism-unknown  #no-human-data  #racetam  #research-chemical
+  J-147  (STUB)  <recreational>
+      aka: J147
+      #AMPK-activator-indirect  #ATP-synthase-modulator  #investigational  #neuroprotective  #nootropic  #preclinical-mostly  #research-chemical
+  Pyritinol  <recreational>  — oral mg: common 600-1200, heavy 2400
+      aka: Cerbon 6|Encephabol|Pyridoxine disulfide|pyrithioxine
+      #B6-derivative  #B6-disulfide  #cholinergic  #hepatotoxicity-risk  #nootropic  #old-pharmaceutical
+  Etiracetam  <recreational>
+      aka: UCB-6474
+      #(S)-enantiomer-active  #SV2A-racemate  #investigational  #racetam  #research-chemical  #superseded-by-levetiracetam
+  Seletracetam  <recreational>
+      aka: UCB-44212
+      #SV2A-high-affinity  #SV2A-ligand  #discontinued-development  #investigational  #racetam  #research-chemical
+  Encenicline  (STUB)  <recreational>
+      aka: EVP-6124|MT-4666
+      #GI-safety-signal  #alpha7-nAChR-agonist  #alpha7-partial-agonist  #failed-phase-3  #investigational  #nootropic  #research-chemical
+  4'-DMA-7,8-DHF  <recreational>
+      aka: 4'-DMA-DHF
+      #BDNF  #TrkB-agonist  #flavonoid  #neurotrophic  #nootropic  #research-chemical
+  Polygala tenuifolia  <recreational>  — oral mg: common 400-800, heavy 1500
+      aka: Chinese senega|Radix Polygalae|Yuan zhi
+      #BACE1-inhibitor-weak  #TCM  #TCM-herb  #herb  #nootropic  #saponin-mixture
+  RGPU-95  <recreational>  — oral mg: common 10-20, heavy 40
+      aka: 对氯苯基吡拉西坦

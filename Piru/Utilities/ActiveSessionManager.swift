@@ -1,0 +1,454 @@
+import Foundation
+import SwiftData
+
+/// Tracks which substances are currently active (being metabolized),
+/// independent of whether the iOS Live Activity widget is running.
+///
+/// This is the source of truth for the tab bar session accessory.
+/// `LiveActivityManager` reads from this manager for Live Activity updates.
+@MainActor
+@Observable
+final class ActiveSessionManager {
+    static let shared = ActiveSessionManager()
+
+    private(set) var activeEntries: [(snapshot: DoseSnapshot, duration: DurationProfile?, tint: P3Color)] = [] {
+        didSet { statesMemo = nil }
+    }
+    /// Substance → color, refreshed alongside `activeEntries`. `private(set)`
+    /// like its siblings so an external write can't invalidate accessory
+    /// consumers out from under the manager (all writers are internal).
+    private(set) var cachedColorMap: [String: P3Color] = [:] {
+        didSet { statesMemo = nil }
+    }
+
+    /// ``activeSubstanceStates`` for the current `activeEntries` × `cachedColorMap`
+    /// × body weight. Building the states runs a library resolve and a
+    /// zero-order-kinetics DB read per active dose, and the journal list reads
+    /// the property once per body pass — so it is built once per change, not
+    /// per pass. Cleared by the two `didSet`s above; the weight is part of the
+    /// key because it feeds the states and has its own store.
+    @ObservationIgnored private var statesMemo: (weightKg: Double, states: [ActiveSubstanceState])?
+
+    private var pruneTask: Task<Void, Never>?
+
+    private init() {}
+
+    // MARK: - Computed State
+
+    /// Whether any tracked substances are still within their duration window.
+    var hasActiveSession: Bool {
+        let now = Date.now
+        return activeEntries.contains { item in
+            guard let duration = item.duration else { return false }
+            let endTime = item.snapshot.timestamp.addingTimeInterval(duration.estimatedTotalMinutes * 60)
+            return now <= endTime
+        }
+    }
+
+    /// The session the newest still-running dose belongs to, read from
+    /// `context` (the active profile's store), or `nil` with nothing running.
+    func liveSession(in context: ModelContext) -> Session? {
+        let now = Date.now
+        let running = activeEntries.filter { item in
+            guard let duration = item.duration else { return false }
+            return now <= item.snapshot.timestamp.addingTimeInterval(duration.estimatedTotalMinutes * 60)
+        }
+        let ids = running.sorted { $0.snapshot.timestamp > $1.snapshot.timestamp }.compactMap(\.snapshot.id)
+        guard !ids.isEmpty else { return nil }
+        let descriptor = FetchDescriptor<DoseEntry>(
+            predicate: #Predicate { ids.contains($0.id) },
+            sortBy: [SortDescriptor(\.timestamp, order: .reverse)],
+        )
+        return (try? context.fetch(descriptor))?.lazy.compactMap(\.session).first
+    }
+
+    /// Active substance states for UI display (e.g. session accessory view).
+    var activeSubstanceStates: [ActiveSubstanceState] {
+        let weightKg = UserProfileStore.shared.effectiveWeightKg
+        if let statesMemo, statesMemo.weightKg == weightKg { return statesMemo.states }
+        let states = buildSubstanceStates(colorMap: cachedColorMap)
+        statesMemo = (weightKg, states)
+        return states
+    }
+
+    // MARK: - Session Recovery
+
+    /// Recover an active session on app launch.
+    ///
+    /// **SwiftData is authoritative.** The store is checked first; the Live
+    /// Activity is only a fallback for when the store yields nothing, and it is
+    /// a lossy one: its snapshots carry no `DoseEntry.id` (so
+    /// `removeDose`/`updateDose` degrade to substance + timestamp matching) and
+    /// no resolved ``DoseTitle``. An `.ended` activity's state is frozen at the
+    /// moment it ended, so consulting it unconditionally would resurrect the
+    /// same long-dead dose list on every cold launch. See
+    /// ``LiveActivityManager/recoverEntriesFromActivity()``.
+    func recoverSession(container: ModelContainer) {
+        guard activeEntries.isEmpty else { return }
+        defer {
+            // A Live Activity that outlived the process has had no update
+            // source since it was pushed; give it the recovered session now.
+            LiveActivityManager.shared.resumeIfRunning()
+        }
+
+        if recoverFromStore(container: container) { return }
+
+        // Nothing in the store — fall back to a running Live Activity.
+        guard let recoveredEntries = LiveActivityManager.shared.recoverEntriesFromActivity() else { return }
+        activeEntries = recoveredEntries
+        pruneCompleted()
+    }
+
+    /// Rebuild the live session from SwiftData. Returns whether any dose was
+    /// recovered, so the caller knows if the Live Activity fallback is needed.
+    private func recoverFromStore(container: ModelContainer) -> Bool {
+        let context = ModelContext(container)
+        // Look back exactly as far as a dose can still be drawing a curve.
+        // ``Substance/maxAcuteTimelineMinutes`` is the hard ceiling on any
+        // timeline duration, so this window provably contains every dose that
+        // could still be active — which is what lets the store be authoritative
+        // over the Live Activity rather than merely a fallback.
+        // The forward bound keeps today's deliberately future-dated doses;
+        // `pruneCompleted()` drops whatever has already run out.
+        let lookbackStart = Date.now.addingTimeInterval(-Substance.maxAcuteTimelineMinutes * 60)
+        // Calendar day math, not +86_400 s: a DST transition makes the day 23 or
+        // 25 hours long, and a fixed-seconds bound would clip or leak an hour.
+        let dayStart = Calendar.current.sessionDayStart(for: .now)
+        let endOfDay = Calendar.current.date(byAdding: .day, value: 1, to: dayStart) ?? dayStart.addingTimeInterval(86_400)
+
+        let descriptor = FetchDescriptor<DoseEntry>(
+            predicate: #Predicate { entry in
+                entry.timestamp >= lookbackStart && entry.timestamp < endOfDay
+            },
+            sortBy: [SortDescriptor(\.timestamp)],
+        )
+
+        guard let entries = try? context.fetch(descriptor), !entries.isEmpty else { return false }
+
+        let colorDescriptor = FetchDescriptor<SubstanceColor>()
+        let colors = (try? context.fetch(colorDescriptor)) ?? []
+        let colorMap = Self.buildColorMap(from: colors)
+        cachedColorMap = colorMap
+
+        activeEntries = entries.map { entry in
+            let snapshot = DoseSnapshot(entry: entry)
+            let matchedSubstance = SubstanceLibrary.lookup(snapshot.substance)
+            let duration = Self.resolveDuration(substance: matchedSubstance, entry: entry)
+            let tint = colorMap[snapshot.substance.lowercased()] ?? SubstancePalette.fallback(for: snapshot.substance)
+            return (snapshot: snapshot, duration: duration, tint: tint)
+        }
+
+        pruneCompleted()
+        // The fetch found doses but every one had run out (or carries no curve):
+        // still a successful read of the authoritative source, so don't fall
+        // through to a Live Activity claiming otherwise.
+        return true
+    }
+
+    // MARK: - Add / Remove
+
+    func addDose(
+        entry: DoseEntry,
+        substance: Substance?,
+        tint: P3Color,
+        allColors: [SubstanceColor],
+    ) {
+        let snapshot = DoseSnapshot(entry: entry)
+        let duration = Self.resolveDuration(substance: substance, entry: entry)
+        activeEntries.append((snapshot: snapshot, duration: duration, tint: tint))
+
+        let colorMap = Self.buildColorMap(from: allColors)
+        cachedColorMap = colorMap
+
+        pruneCompleted()
+
+        if !activeEntries.isEmpty {
+            LiveActivityManager.shared.sessionDidChange()
+        }
+    }
+
+    func addDoses(
+        entries: [(entry: DoseEntry, substance: Substance?)],
+        allColors: [SubstanceColor],
+    ) {
+        let colorMap = Self.buildColorMap(from: allColors)
+        cachedColorMap = colorMap
+
+        for (entry, substance) in entries {
+            let snapshot = DoseSnapshot(entry: entry)
+            let tint = colorMap[snapshot.substance.lowercased()] ?? SubstancePalette.fallback(for: snapshot.substance)
+            let duration = Self.resolveDuration(substance: substance, entry: entry)
+            activeEntries.append((snapshot: snapshot, duration: duration, tint: tint))
+        }
+
+        pruneCompleted()
+
+        if !activeEntries.isEmpty {
+            LiveActivityManager.shared.sessionDidChange()
+        }
+    }
+
+    /// Remove a tracked dose, matched by its stable `id`. The substance name +
+    /// timestamp serve only the fallback for snapshots recovered from a running
+    /// Live Activity, which carry no id (see ``DoseSnapshot/id``).
+    func removeDose(
+        id: UUID,
+        substanceName: String,
+        timestamp: Date,
+        allColors: [SubstanceColor],
+    ) {
+        activeEntries.removeAll { item in
+            if let snapshotID = item.snapshot.id {
+                return snapshotID == id
+            }
+            return item.snapshot.substance == substanceName &&
+                abs(item.snapshot.timestamp.timeIntervalSince(timestamp)) < 1
+        }
+
+        let colorMap = Self.buildColorMap(from: allColors)
+        cachedColorMap = colorMap
+
+        if activeEntries.isEmpty {
+            pruneTask?.cancel()
+            pruneTask = nil
+            LiveActivityManager.shared.sessionCleared()
+        } else {
+            scheduleNextPrune()
+            LiveActivityManager.shared.sessionDidChange()
+        }
+    }
+
+    /// Update a tracked dose after the user edits its `DoseEntry`.
+    ///
+    /// The dose is matched by the entry's stable `id`, which survives edits to
+    /// every field. The pre-edit name and timestamp are the fallback for
+    /// snapshots recovered from a Live Activity, which carry no id (see
+    /// ``DoseSnapshot/id``). With no match (an expired, pruned dose edited back
+    /// into an active window) the refreshed snapshot is appended. Newly expired
+    /// results are pruned, so the accessory and Live Activity stay in sync with
+    /// SwiftData.
+    func updateDose(
+        previousSubstanceName: String,
+        previousTimestamp: Date,
+        entry: DoseEntry,
+        substance: Substance?,
+        tint: P3Color,
+        allColors: [SubstanceColor],
+    ) {
+        let colorMap = Self.buildColorMap(from: allColors)
+        cachedColorMap = colorMap
+
+        let snapshot = DoseSnapshot(entry: entry)
+        let duration = Self.resolveDuration(substance: substance, entry: entry)
+        let tint = colorMap[snapshot.substance.lowercased()] ?? tint
+        let updated = (snapshot: snapshot, duration: duration, tint: tint)
+
+        if let index = activeEntries.firstIndex(where: { item in
+            if let snapshotID = item.snapshot.id {
+                return snapshotID == entry.id
+            }
+            return item.snapshot.substance == previousSubstanceName &&
+                abs(item.snapshot.timestamp.timeIntervalSince(previousTimestamp)) < 1
+        }) {
+            activeEntries[index] = updated
+        } else {
+            activeEntries.append(updated)
+        }
+
+        pruneCompleted()
+
+        if activeEntries.isEmpty {
+            pruneTask?.cancel()
+            pruneTask = nil
+            LiveActivityManager.shared.sessionCleared()
+        } else {
+            LiveActivityManager.shared.sessionDidChange()
+        }
+    }
+
+    /// Rebuild session from a set of existing day entries (e.g. after restart from SessionDetailView).
+    func restartFromEntries(
+        _ doseEntries: [DoseEntry],
+        allColors: [SubstanceColor],
+    ) {
+        let colorMap = Self.buildColorMap(from: allColors)
+        cachedColorMap = colorMap
+
+        activeEntries = doseEntries.map { entry in
+            let snapshot = DoseSnapshot(entry: entry)
+            let matchedSubstance = SubstanceLibrary.lookup(snapshot.substance)
+            let duration = Self.resolveDuration(substance: matchedSubstance, entry: entry)
+            let tint = colorMap[snapshot.substance.lowercased()] ?? SubstancePalette.fallback(for: snapshot.substance)
+            return (snapshot: snapshot, duration: duration, tint: tint)
+        }
+
+        pruneCompleted()
+    }
+
+    /// Prune expired entries and stop timer if empty. Call on scene phase changes.
+    func refresh() {
+        pruneCompleted()
+    }
+
+    /// Re-read `SubstanceColor` records and patch every active entry's stored
+    /// `tint` (plus `cachedColorMap`) so newly-picked colors are reflected
+    /// in the live activity and bottom session accessory without waiting for
+    /// the next `addDose` call. Used by `SubstanceColorStore` after a color
+    /// changes for a substance that already has a tracked dose.
+    func applyColorUpdates(allColors: [SubstanceColor]) {
+        let colorMap = Self.buildColorMap(from: allColors)
+        cachedColorMap = colorMap
+        activeEntries = activeEntries.map { item in
+            let newTint = colorMap[item.snapshot.substance.lowercased()] ?? item.tint
+            return (snapshot: item.snapshot, duration: item.duration, tint: newTint)
+        }
+        if !activeEntries.isEmpty {
+            LiveActivityManager.shared.sessionDidChange()
+        }
+    }
+
+    /// Clear all tracked entries (e.g. when user explicitly ends session).
+    func clearSession() {
+        activeEntries.removeAll()
+        pruneTask?.cancel()
+        pruneTask = nil
+    }
+
+    // MARK: - State Building
+
+    func buildSubstanceStates(colorMap: [String: P3Color]) -> [ActiveSubstanceState] {
+        let weightKg = UserProfileStore.shared.effectiveWeightKg
+        return activeEntries.compactMap { item in
+            let tint = colorMap[item.snapshot.substance.lowercased()] ?? item.tint
+            let substance = SubstanceLibrary.lookup(item.snapshot.substance)
+            let intensity = ActiveSubstanceState.computeDoseIntensity(
+                dose: substance?.quantity(item.snapshot.amount, unit: item.snapshot.unit),
+                ladder: substance?.scalingLadder(for: item.snapshot.route),
+            )
+            return ActiveSubstanceState(
+                // The snapshot's resolved title (the brand as logged), never the
+                // canonical substance name.
+                name: item.snapshot.title,
+                canonicalName: substance?.name ?? item.snapshot.substance,
+                tint: tint,
+                timestamp: item.snapshot.timestamp,
+                amount: item.snapshot.amount,
+                unit: item.snapshot.unit,
+                routeDisplayName: item.snapshot.route.displayName,
+                duration: item.duration,
+                category: substance?.category,
+                doseIntensity: intensity,
+                weightKg: weightKg,
+                zeroOrderKinetics: substance.flatMap {
+                    SubstanceStore.shared.zeroOrderKinetics(forSubstanceName: $0.name, weightKg: weightKg)
+                },
+            )
+        }
+    }
+
+    #if os(iOS)
+        func buildContentState(colorMap: [String: P3Color]) -> PiruActivityAttributes.ContentState {
+            PiruActivityAttributes.ContentState(
+                activeSubstances: buildSubstanceStates(colorMap: colorMap),
+                lastUpdated: .now,
+            )
+        }
+    #endif
+
+    // MARK: - Private
+
+    static func resolveDuration(substance: Substance?, entry: DoseEntry) -> DurationProfile? {
+        // A depot administration (an injectable ester; a formulation flagged depot)
+        // is not acutely active — it releases over days-to-weeks — so it opens no
+        // live-session window and never appears in the dock accessory with an acute
+        // countdown. It is "just there," tracked by the Injection Levels tool and the
+        // body-load readout, not the quick-log dock. See PKResolver.isDepot.
+        if PKResolver.isDepot(entry: entry) { return nil }
+        // A named ER product (Concerta, Adderall XR) opens its active-session window
+        // from its own authored envelope rather than getting no window at all.
+        if let productDuration = entry.productDuration { return entry.applyingMeal(to: productDuration) }
+        return entry.applyingMeal(
+            to: resolveDuration(substance: substance, route: entry.route, namesUnmodeledForm: entry.namesUnmodeledForm),
+        )
+    }
+
+    static func resolveDuration(
+        substance: Substance?,
+        route: RouteOfAdministration,
+        namesUnmodeledForm: Bool,
+    ) -> DurationProfile? {
+        // A dose naming a form we don't model gets no window at all, matching the
+        // timeline. The base profile is the wrong answer here in a way that shows:
+        // a Concerta dose would open an active session counting down Ritalin's
+        // ~3h24m, and the accessory would say so to the minute.
+        guard !namesUnmodeledForm else { return nil }
+        // `timelineDuration` (not `resolveDuration`) so a long-acting maintenance
+        // med — bupropion, an SSRI, a weekly GLP-1 — never spawns a multi-day
+        // "active session" with a flat countdown in the tab-bar accessory.
+        return substance?.timelineDuration(for: route)
+    }
+
+    static func buildColorMap(from allColors: [SubstanceColor]) -> [String: P3Color] {
+        allColors.tintMap
+    }
+
+    /// Drop everything this manager can no longer speak for: doses that have run
+    /// out, and doses that never had a curve to run out of.
+    ///
+    /// The `nil` duration case is **membership, not expiry**. A durationless dose
+    /// is one ``resolveDuration(substance:entry:)`` declined to model: a
+    /// substance with no acute curve on any route (supplements like Omega-3), or
+    /// a dose naming an unmodeled release form. Keeping it would open an "active
+    /// session" counting down a curve the app has deliberately refused to draw.
+    /// The journal still renders those doses — as a timestamp marker, and in the
+    /// body-load readout — because the timeline is a wider claim than the live
+    /// session accessory this drives.
+    ///
+    /// "Long-acting" alone does **not** mean durationless: memantine's winning
+    /// source resolves a real ~18 h profile, inside
+    /// ``Substance/maxAcuteTimelineMinutes``, so it is a legitimate member.
+    ///
+    /// Expiry is the one way a dose leaves the session without a user action,
+    /// so this is also where the Live Activity learns the session shrank or
+    /// ended. Without that push the activity keeps the last state it was
+    /// given: a curve that has run its course stays on the Lock Screen, still
+    /// labeled with the phase it was in when the app was last awake, until the
+    /// user swipes it away or ActivityKit expires it hours later.
+    private func pruneCompleted() {
+        let now = Date.now
+        let countBefore = activeEntries.count
+        activeEntries.removeAll { item in
+            guard let duration = item.duration else { return true }
+            let endTime = item.snapshot.timestamp.addingTimeInterval(duration.estimatedTotalMinutes * 60)
+            return now > endTime
+        }
+        scheduleNextPrune()
+
+        guard activeEntries.count < countBefore else { return }
+        if activeEntries.isEmpty {
+            LiveActivityManager.shared.sessionCleared()
+        } else {
+            LiveActivityManager.shared.sessionDidChange()
+        }
+    }
+
+    /// Sleep until the earliest entry expires, then prune and re-schedule.
+    private func scheduleNextPrune() {
+        pruneTask?.cancel()
+        pruneTask = nil
+
+        let now = Date.now
+        guard let nextExpiry = activeEntries.compactMap({ item -> Date? in
+            guard let duration = item.duration else { return nil }
+            let end = item.snapshot.timestamp.addingTimeInterval(duration.estimatedTotalMinutes * 60)
+            return end > now ? end : nil
+        }).min() else { return }
+
+        let delay = nextExpiry.timeIntervalSince(now)
+        pruneTask = Task {
+            try? await Task.sleep(for: .seconds(delay))
+            guard !Task.isCancelled else { return }
+            pruneCompleted()
+        }
+    }
+}

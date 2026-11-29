@@ -1,0 +1,35 @@
+{
+  "name": "Phenelzine",
+  "aliases": [
+    "Nardil"
+  ],
+  "category": "Antidepressant",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Irreversible non-selective MAO-A/B inhibitor — effective for atypical depression, social anxiety, PTSD",
+    "Tyramine dietary restriction MANDATORY — hypertensive crisis risk (can be fatal)",
+    "GABA-B agonist properties may contribute to anxiolytic effect",
+    "Sedation, weight gain, orthostatic hypotension, edema",
+    "Pyridoxine (B6) antagonism — may require B6 supplementation",
+    "Requires 14-day washout before/after serotonergic drugs",
+    "Hepatotoxic (rare but serious)"
+  ],
+  "halfLifeMinutes": 696,
+  "sources": [
+    "https://www.accessdata.fda.gov/drugsatfda_docs/label/2014/009768s055lbl.pdf",
+    "https://en.wikipedia.org/wiki/Phenelzine",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/3675"
+  ],
+  "tags": [
+    "antidepressant",
+    "MAOI",
+    "irreversible-MAOI",
+    "prescription-only",
+    "serotonin-syndrome-risk",
+    "dietary-restriction",
+    "hypertensive-crisis-risk"
+  ],
+  "halfLifeSource": "FDA label for Nardil (phenelzine sulfate), Clinical Pharmacology - Pharmacokinetics, Elimination",
+  "halfLifeNotes": "Single 30 mg dose; multiple-dose kinetics have never been studied in humans, and because phenelzine irreversibly inactivates MAO the 11.6 h plasma t½ is unrelated to the roughly two-week duration of enzyme inhibition."
+}

@@ -1,0 +1,43 @@
+{
+  "name": "Ziprasidone",
+  "aliases": [
+    "Geodon"
+  ],
+  "category": "Antipsychotic",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Requires administration with food (2x higher absorption) — critical for efficacy",
+    "Most QTc prolongation risk among atypicals — baseline ECG recommended",
+    "Favorable metabolic profile: weight-neutral, minimal dyslipidemia",
+    "5HT reuptake inhibition and 5HT1A partial agonism confer antidepressant-like effects",
+    "Low EPS risk",
+    "Hyperprolactinemia less pronounced than risperidone"
+  ],
+  "halfLifeMinutesMin": 420,
+  "halfLifeMinutesMax": 600,
+  "halfLifeSource": "Wikipedia: Ziprasidone (revision 1368778199); https://en.wikipedia.org/w/index.php?title=Ziprasidone&oldid=1368778199",
+  "halfLifeEvidence": {
+    "quote": "Elimination half-life 7–10 hours",
+    "section": "Infobox",
+    "identity": "the source is about this substance",
+    "value": "7-10 hours",
+    "note": "The stored value was 6.5 hours, below the whole of the stated range.",
+    "accessed": "2026-10-31",
+    "via": "hand"
+  },
+  "sources": [
+    "Geodon (ziprasidone) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a2b4cc65-6a6d-49c4-adfc-a4458562a167",
+    "https://en.wikipedia.org/wiki/Ziprasidone",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/60854"
+  ],
+  "tags": [
+    "antipsychotic",
+    "atypical-antipsychotic",
+    "D2-antagonist",
+    "5HT2A-antagonist",
+    "prescription-only",
+    "QTc-risk",
+    "benzisothiazole"
+  ]
+}

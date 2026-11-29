@@ -1,0 +1,135 @@
+import Foundation
+import Testing
+@testable import Piru
+
+@Suite("DoseIntensity")
+struct DoseIntensityTests {
+    // MARK: - Helpers
+
+    /// DXM-shaped reference: threshold 75, light 100-200, common 200-400,
+    /// strong 400-700, heavy 700.
+    private let dxmLike = DoseRange(
+        threshold: 75,
+        light: 100 ... 200,
+        common: 200 ... 400,
+        strong: 400 ... 700,
+        heavy: 700,
+    )
+
+    /// Alcohol-shaped reference (PsychonautWiki): threshold 10, heavy 40.
+    /// Used for the canonical "17g vs 34g" differentiation case from user feedback.
+    private let alcoholLike = DoseRange(
+        threshold: 10,
+        light: 10 ... 20,
+        common: 20 ... 30,
+        strong: 30 ... 40,
+        heavy: 40,
+    )
+
+    private func intensity(_ amount: Double, _ range: DoseRange) -> Double {
+        ActiveSubstanceState.computeDoseIntensity(
+            dose: DoseQuantity(amount, unit: "mg"), ladder: DoseLadder(range: range, unit: "mg"),
+        )
+    }
+
+    // MARK: - The user-requested behaviors (PsychonautWiki visual style)
+
+    @Test
+    func `Within substance: intensity scales proportionally with amount`() {
+        // The canonical case from user feedback: 17g alcohol should render at
+        // ~half the height of 34g alcohol. Without this the graph looks like
+        // every dose is the same size.
+        let small = intensity(17, alcoholLike)
+        let big = intensity(34, alcoholLike)
+        // 17/40 = 0.425, 34/40 = 0.85. Ratio small/big ≈ 0.5.
+        let ratio = small / big
+        #expect(
+            ratio >= 0.45 && ratio <= 0.55,
+            "17g/34g alcohol height ratio should be ≈0.5, got \(ratio)",
+        )
+    }
+
+    @Test
+    func `Plat-1 DXM (light) renders much shorter than 75g alcohol (overshoot heavy)`() {
+        // twten's example: "plat 1 or 2 DXM is represented as much less than
+        // the 75 grams of alcohol, as they provided different amounts of
+        // intensity."
+        let plat1DXM = intensity(150, dxmLike) // 150/700 ≈ 0.21
+        let heavyAlcohol = intensity(75, alcoholLike) // 75/40 clamped to 1.0
+        #expect(heavyAlcohol >= 0.95)
+        #expect(plat1DXM <= 0.35)
+        #expect(heavyAlcohol - plat1DXM >= 0.60) // 60%+ of graph height apart
+    }
+
+    @Test
+    func `Heavy-overdose saturates at 1.0`() {
+        #expect(intensity(10_000, dxmLike) == 1.0)
+        #expect(intensity(200, alcoholLike) == 1.0) // 5× heavy
+    }
+
+    @Test
+    func `Monotonic with amount — always`() {
+        let values = [50, 100, 150, 250, 400, 550, 700, 1_000].map { intensity(Double($0), dxmLike) }
+        for i in 1 ..< values.count {
+            #expect(
+                values[i] >= values[i - 1],
+                "Non-monotonic at index \(i): \(values[i - 1]) → \(values[i])",
+            )
+        }
+    }
+
+    // MARK: - Boundaries
+
+    @Test
+    func `Floor at 0.05 so tiny doses still show a visible nub`() {
+        #expect(intensity(0, dxmLike) >= 0.05 - 0.0001)
+        #expect(intensity(0, dxmLike) <= 0.05 + 0.0001)
+    }
+
+    @Test
+    func `Nil dose range returns neutral mid-common, not full height`() {
+        let result = ActiveSubstanceState.computeDoseIntensity(dose: DoseQuantity(100, unit: "mg"), ladder: nil)
+        #expect(result >= 0.50)
+        #expect(result <= 0.70)
+    }
+
+    @Test
+    func `A dose in another mass unit scales the same as in the ladder's`() {
+        let ladder = DoseLadder(range: dxmLike, unit: "mg")
+        let inGrams = ActiveSubstanceState.computeDoseMagnitude(dose: DoseQuantity(0.15, unit: "g"), ladder: ladder)
+        let inMilligrams = ActiveSubstanceState.computeDoseMagnitude(dose: DoseQuantity(150, unit: "mg"), ladder: ladder)
+        #expect(inGrams == inMilligrams)
+    }
+
+    @Test
+    func `A dose the ladder's unit can't read is unknown, never trivial`() {
+        // Read across units, 5 mL on a gram ladder is 5 g, and 0.02 g on a mg
+        // ladder is 0.02 mg — which floors at the trivial magnitude and lets the
+        // interaction checker suppress a real warning.
+        let grams = DoseLadder(range: alcoholLike, unit: "g")
+        let magnitude = ActiveSubstanceState.computeDoseMagnitude(dose: DoseQuantity(5, unit: "mL"), ladder: grams)
+        #expect(magnitude == ActiveSubstanceState.unknownIntensity)
+        let heroin = DoseLadder(range: DoseRange(common: 10 ... 20, strong: 20 ... 50, heavy: 50), unit: "mg")
+        let small = ActiveSubstanceState.computeDoseMagnitude(dose: DoseQuantity(0.02, unit: "g"), ladder: heroin)
+        #expect(small > ActiveSubstanceState.minimumIntensity)
+        #expect(abs(small - 0.4) < 1e-12)
+    }
+
+    // MARK: - Partial-data fallbacks
+
+    @Test
+    func `Falls back to strong upper when heavy is missing`() {
+        let noHeavy = DoseRange(common: 200 ... 400, strong: 400 ... 700) // no heavy
+        let mid = intensity(550, noHeavy)
+        #expect(mid >= 0.70) // 550/700 ≈ 0.785
+        #expect(mid <= 0.90)
+    }
+
+    @Test
+    func `Falls back to common × 1.5 when only common is defined`() {
+        let onlyCommon = DoseRange(common: 10 ... 20) // reference becomes 30
+        let mid = intensity(15, onlyCommon) // 15/30 = 0.5
+        #expect(mid >= 0.45)
+        #expect(mid <= 0.55)
+    }
+}

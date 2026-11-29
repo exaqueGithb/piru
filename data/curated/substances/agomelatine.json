@@ -1,0 +1,33 @@
+{
+  "name": "Agomelatine",
+  "aliases": [
+    "Valdoxan",
+    "Melitor",
+    "Thymanax"
+  ],
+  "category": "Antidepressant",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "MT1/MT2 melatonin agonist + 5-HT2C antagonist — unique non-monoamine-reuptake mechanism",
+    "Resynchronizes circadian rhythm — take at bedtime",
+    "Not approved in the US (approved in EU, Australia); available off-label via compounding or import",
+    "Hepatotoxicity risk — LFT monitoring required at baseline, 6, 12, 24 weeks",
+    "Minimal sexual dysfunction, weight-neutral, no discontinuation syndrome",
+    "No serotonin syndrome risk (no SERT inhibition)",
+    "Extensively metabolized by CYP1A2 — contraindicated with fluvoxamine"
+  ],
+  "halfLifeMinutes": 90,
+  "sources": [
+    "https://www.ema.europa.eu/en/documents/product-information/valdoxan-epar-product-information_en.pdf",
+    "https://en.wikipedia.org/wiki/Agomelatine",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/82148"
+  ],
+  "tags": [
+    "antidepressant",
+    "melatonergic-antidepressant",
+    "MT1-MT2-agonist",
+    "prescription-only",
+    "hepatotoxicity-risk"
+  ]
+}

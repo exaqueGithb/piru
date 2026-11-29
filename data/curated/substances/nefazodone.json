@@ -1,0 +1,32 @@
+{
+  "name": "Nefazodone",
+  "aliases": [
+    "Serzone"
+  ],
+  "category": "Antidepressant",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "SARI mechanism similar to trazodone — 5-HT2A antagonism + SERT inhibition",
+    "Brand name Serzone withdrawn due to hepatotoxicity; generic available",
+    "BLACK BOX WARNING: life-threatening hepatic failure (risk ~1 in 250,000 patient-years)",
+    "Minimal sexual dysfunction and sedation vs SSRIs",
+    "Potent CYP3A4 inhibitor — significant drug interaction potential (simvastatin, triazolam, etc.)",
+    "Risk of serotonin syndrome with other serotonergic agents"
+  ],
+  "halfLifeMinutes": 180,
+  "sources": [
+    "https://www.accessdata.fda.gov/drugsatfda_docs/label/2013/020152s018lbl.pdf",
+    "https://en.wikipedia.org/wiki/Nefazodone",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/4432"
+  ],
+  "tags": [
+    "antidepressant",
+    "SARI",
+    "prescription-only",
+    "serotonin-syndrome-risk",
+    "hepatotoxicity-risk",
+    "CYP3A4-inhibitor",
+    "black-box-warning"
+  ]
+}

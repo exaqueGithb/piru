@@ -1,0 +1,27 @@
+{
+  "name": "3-MeO-PCP",
+  "aliases": [
+    "3-Methoxyphencyclidine"
+  ],
+  "category": "Dissociative",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Unique psychosis/agitation risk compared to ketamine-class",
+    "Long duration — high redose-overdose risk",
+    "Mu-opioid activity contributes to respiratory depression",
+    "Implicated in multiple fatalities"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/3-MeO-PCP",
+    "https://psychonautwiki.org/wiki/3-MeO-PCP"
+  ],
+  "tags": [
+    "arylcyclohexylamine",
+    "NMDA-antagonist",
+    "research-chemical",
+    "designer-dissociative",
+    "fatalities-reported",
+    "PCP-analog"
+  ]
+}

@@ -1,0 +1,275 @@
+import SwiftUI
+
+/// Educational explainer behind the **Tolerance** tool — what the cards *mean*. Frames tolerance as one
+/// thing (the brain adapting to a repeated input — an allostatic / predictive view, not the 2000s
+/// "receptors used up" picture), explains the three timescales that the engine models, cross-tolerance,
+/// and the conditioned/novel-setting danger, then gives each ``ReceptorClasses`` mechanism a one-line
+/// character and recovery timescale, with the literature the copy draws on listed last. Copy is
+/// mechanism-first and matches the redesigned cards.
+struct ToleranceExplainerView: View {
+    var body: some View {
+        List {
+            Group {
+                frameSection
+                timescalesSection
+                crossToleranceSection
+                effectSelectiveSection
+                conditionedSection
+                modelBoundarySection
+                mechanismSection
+                sourcesSection
+            }
+            .listRowBackground(CardBackground())
+        }
+        .insetGroupedListStyle()
+        .themedPage()
+        .appNavigationBar("How tolerance works")
+    }
+
+    // MARK: - The idea
+
+    private var frameSection: some View {
+        Section {
+            concept(
+                icon: "brain.head.profile",
+                tint: .accentColor,
+                title: "Your brain adapts to what you keep giving it",
+                body: "Use a drug repeatedly and your brain learns to expect it, then pushes back to cancel the effect, so the same dose does less. That push-back is tolerance. Stop, and it relaxes back. It's not the drug \u{201C}running out\u{201D}; it's your system re-balancing around it.",
+            )
+            concept(
+                icon: "arrow.uturn.backward",
+                tint: .teal,
+                title: "Why stopping can feel like the opposite",
+                body: "When you stop, that push-back is briefly left unopposed, which is why withdrawal or a comedown often feels like the mirror of the drug's effects (a stimulant's flatness, an opioid's aches).",
+            )
+        } header: {
+            Text("The Idea")
+        }
+    }
+
+    // MARK: - Three timescales
+
+    private var timescalesSection: some View {
+        Section {
+            concept(
+                icon: "clock.arrow.circlepath",
+                tint: .teal,
+                title: "Within a session",
+                body: "A second dose soon after the first has a weaker effect because the fast-releasing pool has been reduced (tachyphylaxis). It refills overnight, so this differs from the slower tolerance below.",
+            )
+            concept(
+                icon: "chart.line.downtrend.xyaxis",
+                tint: .accentColor,
+                title: "Over days to weeks",
+                body: "Receptors and enzymes adjust, and your baseline shifts down. This is the tolerance most people mean, and what the bar on each card shows. It returns once you stop, at a pace set by the receptor.",
+            )
+            concept(
+                icon: "gauge.with.dots.needle.33percent",
+                tint: .orange,
+                title: "With heavy, prolonged use",
+                body: "This can entrench a deeper change that takes months to relax. It shows up only well past everyday or therapeutic doses.",
+            )
+        } header: {
+            Text("Three Timescales")
+        }
+    }
+
+    // MARK: - Cross-tolerance
+
+    private var crossToleranceSection: some View {
+        Section {
+            concept(
+                icon: "arrow.triangle.branch",
+                tint: .purple,
+                title: "Tolerance is shared by receptor, not by name",
+                body: "Two different drugs that hit the same receptor share tolerance. Recent LSD blunts a mushroom trip because both work at 5-HT2A; one benzodiazepine carries to another; one opioid to the next. That's why tolerance is tracked per receptor here, and why a \u{201C}new\u{201D} drug in the same family can still feel weak.",
+            )
+        } header: {
+            Text("Cross-Tolerance")
+        }
+    }
+
+    // MARK: - Effect-selective tolerance (the ladder's "why")
+
+    private var effectSelectiveSection: some View {
+        Section {
+            concept(
+                icon: "slider.horizontal.below.square.filled.and.square",
+                tint: .blue,
+                title: "Some effects fade, others don't",
+                body: "For most drugs every effect tolerizes together. Benzodiazepines are the exception: sedation fades almost completely in about two weeks, while the anxiety relief, memory impairment and loss of coordination barely change. That's why the benzodiazepine card shows an effect ladder instead of one bar.",
+            )
+            concept(
+                icon: "circle.hexagongrid",
+                tint: .purple,
+                title: "Why: the receptor comes in subtypes",
+                body: "GABA-A is built from several \u{03B1}-subtypes that adapt at different rates. \u{03B1}1 carries sedation and desensitizes (it uncouples, then the receptors are pulled from the synapse); \u{03B1}5 is required for that sedative tolerance to develop at all; \u{03B1}2 and \u{03B1}3, which carry the anxiety relief, don't adapt. So the dose that no longer makes you sleepy impairs your memory and coordination exactly as much as it did on day one, which is how tolerance quietly drives the dose up.",
+            )
+        } header: {
+            Text("Effect-Selective Tolerance")
+        }
+    }
+
+    // MARK: - Conditioned / novel-setting
+
+    private var conditionedSection: some View {
+        Section {
+            concept(
+                icon: "mappin.and.ellipse",
+                tint: .orange,
+                title: "Your body learns when to brace",
+                body: "When a drug is taken repeatedly in the same place, with the same ritual, the body learns to pre-compensate. It starts pushing back before the dose even arrives. That conditioned response is a real part of tolerance: you feel less, partly because your system saw the cues and braced for it.",
+            )
+            concept(
+                icon: "location.slash",
+                tint: .red,
+                title: "Change the setting, lose the bracing",
+                body: "In a new place, the conditioned push-back doesn't fire, and the same dose hits as if tolerance were lower. Heroin-tolerant rats given a familiar dose in a novel environment died at markedly higher rates than ones dosed in their usual cage. The pharmacology was the same, the conditioning was not (Siegel et al., Science 1982).",
+            )
+            concept(
+                icon: "arrow.uturn.backward",
+                tint: .teal,
+                title: "The cues alone can produce the opposite",
+                body: "Once the compensatory response is conditioned, presenting the cues without the drug leaves the push-back running unopposed. The result feels like the drug's mirror: a stimulant's familiar setting without the stimulant can produce fatigue, an opioid's without the opioid can produce aches. This is one route into situational withdrawal.",
+            )
+            concept(
+                icon: "fork.knife",
+                tint: .purple,
+                title: "Some tolerance only develops if you experience the effect",
+                body: "Tolerance to amphetamine's appetite suppression does not build at all unless food is available while intoxicated. The tolerance is an instrumental response, not a receptor count (Carlton & Wolgin 1971). This means tolerance to one effect of a drug can exist while tolerance to another has never started.",
+            )
+        } header: {
+            Text("The Learned Part of Tolerance")
+        }
+    }
+
+    // MARK: - Model boundary
+
+    private var modelBoundarySection: some View {
+        Section {
+            concept(
+                icon: "ruler",
+                tint: Theme.secondaryLabel,
+                title: "What this number does not include",
+                body: "Every layer above is computed from your dose log and the clock. Much of real tolerance is associative: it attaches to the setting, the ritual and the cues around a dose. That is why tolerance in a familiar context can be much higher than in an unfamiliar one, and why the cues without the dose can produce the opposite of the drug's effect. Piru does not record where you were or what you were doing, so treat the shift as a pharmacological estimate, not a total.",
+            )
+        } header: {
+            Text("Model Boundary")
+        }
+    }
+
+    // MARK: - Per-mechanism reference
+
+    private var mechanismSection: some View {
+        Section {
+            ForEach(orderedClasses, id: \.self) { cls in
+                mechanismRow(cls)
+            }
+        } header: {
+            Text("By Mechanism")
+        }
+    }
+
+    private func mechanismRow(_ cls: ReceptorClasses.ReceptorClass) -> some View {
+        let parameters = ReceptorClasses.parameters(for: cls)
+        return VStack(alignment: .leading, spacing: Spacing.sm) {
+            Text(cls.displayName)
+                .sectionLabel()
+            Label(recoveryDescriptor(parameters), systemImage: "clock.arrow.circlepath")
+                .font(.caption2)
+                .foregroundStyle(Theme.secondaryLabel)
+            Text(meaning(cls))
+                .captionSecondary()
+        }
+        .padding(.vertical, Spacing.xs)
+    }
+
+    // MARK: - Sources
+
+    /// The literature the copy above draws on, one row per topic.
+    private var sourcesSection: some View {
+        Section("Sources") {
+            Group {
+                Text("Benzodiazepine effect kinetics: Vinkers & Olivier 2012; Piot & Jovanovic 2026.")
+                Text("Conditioned tolerance: Siegel 1976; Siegel, Hinson, Krank & McCully 1982; Weise-Kelly & Siegel 2001; Carlton & Wolgin 1971.")
+            }
+            .font(.caption2)
+            .foregroundStyle(Theme.secondaryLabel)
+        }
+    }
+
+    // MARK: - Class copy
+
+    /// Classes in a teaching order (the everyday-tolerance ones first, then the rebound-hosting
+    /// adrenergics last — they barely tolerize), `.unknown` omitted.
+    private var orderedClasses: [ReceptorClasses.ReceptorClass] {
+        [
+            .psychedelic5HT2A, .muOpioid, .gaba, .nmdaAntagonist, .cannabinoidCB1, .adenosine,
+            .catecholamineStimulant, .serotonergicReleaser, .nicotinic, .alpha2Delta, .alpha2Agonist, .betaBlocker,
+        ]
+    }
+
+    /// A qualitative recovery timescale from the class's adaptive layer — the days–weeks baseline
+    /// shift that dominates how long sensitivity takes to return.
+    private func recoveryDescriptor(_ parameters: ReceptorClasses.Parameters) -> LocalizedStringResource {
+        let tauDays = parameters.tauAdaptiveMinutes / (60 * 24)
+        switch tauDays {
+        case ..<2: return "Recovers in days"
+        case ..<8: return "Recovers over ~a week"
+        case ..<20: return "Recovers over weeks"
+        case ..<70: return "Recovers over a month+"
+        default: return "Recovers over months"
+        }
+    }
+
+    private func meaning(_ cls: ReceptorClasses.ReceptorClass) -> LocalizedStringResource {
+        switch cls {
+        case .psychedelic5HT2A:
+            "Strong and fast: a repeat exposure soon after has much less effect. Resets within a few days."
+        case .muOpioid:
+            "Real tolerance that drops after a break or a change of setting, which is exactly what makes returning to an old dose dangerous."
+        case .gaba:
+            "Tolerance plus physical dependence; stopping abruptly after heavy regular use can be dangerous."
+        case .nmdaAntagonist:
+            "Builds its own tolerance, and can also slow opioid tolerance when taken together."
+        case .cannabinoidCB1:
+            "Fast and real, but recovers fairly quickly once you stop."
+        case .adenosine:
+            "Clean, predictable tolerance: the caffeine case."
+        case .catecholamineStimulant:
+            "A fast within-session fade, plus a modest, slower shift with heavy use. The effect on the heart fades far less than the felt effect."
+        case .serotonergicReleaser:
+            "Runs down with use and returns over weeks. MDMA-type use is slower because it dents serotonin supply as well as the receptors."
+        case .nicotinic:
+            "Mostly fast receptor desensitization that recovers between uses rather than a lasting change."
+        case .alpha2Delta:
+            "Sedative tolerance builds; dependence can develop within weeks of daily use. Phenibut withdrawal is among the most severe."
+        case .alpha2Agonist:
+            "Barely builds tolerance; stopping suddenly can make blood pressure rebound hard."
+        case .betaBlocker:
+            "Barely builds tolerance; stopping suddenly can make heart rate and blood pressure rebound."
+        case .unknown:
+            "Generic class-default kinetics at the lowest confidence."
+        }
+    }
+
+    // MARK: - Concept card
+
+    private func concept(icon: String, tint: Color, title: LocalizedStringKey, body: LocalizedStringKey) -> some View {
+        HStack(alignment: .top, spacing: Spacing.xl) {
+            Image(systemName: icon)
+                .font(.piru(.title3))
+                .foregroundStyle(tint)
+                .frame(width: 28)
+                .padding(.top, Spacing.xxs)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: Spacing.xs) {
+                Text(title)
+                    .sectionLabel()
+                Text(body)
+                    .captionSecondary()
+            }
+        }
+        .padding(.vertical, Spacing.xs)
+    }
+}

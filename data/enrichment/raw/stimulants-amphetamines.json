@@ -1,0 +1,4133 @@
+[
+  {
+    "is_class_context": true,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "class_name": "Amphetamine-type monoamine releasers (TAAR1 + reverse transport at DAT/NET/SERT + VMAT2 reverse transport)",
+    "shared_mechanism": "Amphetamine-type stimulants act on three converging substrates: (1) they are TAAR1 full agonists, with TAAR1 activation desensitising DAT via PKA/PKC and slowing dopamine neuron firing; (2) they are substrates for DAT/NET/SERT (depending on substituent pattern), entering the cytosol and causing reverse transport ('non-exocytotic release') by reversing the Na+/Cl- electrochemical gradient the transporters normally use; (3) inside the cytosol they are weak bases that collapse the proton gradient across vesicular VMAT2, displacing monoamines from synaptic vesicles into the cytosol where they can be reverse-transported out. The relative ratio of DAT:NET:SERT substrate activity is set by ring substituents; unsubstituted/N-methyl/2-fluoro favour DA+NE, 4-halogen shifts toward SERT, 4-methylthio/4-methoxy make the compound SERT-dominant. Rothman & Baumann's synaptosomal release-assay EC50 values (PMID 11071707, PMID 18307294) are the canonical reference.",
+    "shared_pk_summary": "Most amphetamines are well absorbed orally (F = 70–100%), have small-to-moderate Vd (3–6 L/kg), low protein binding (15–40%), and are eliminated by a combination of CYP2D6 hydroxylation (para-hydroxylation, then COMT/SULT), N-demethylation (CYP2D6/CYP3A4), deamination (FMO3, DBH), and direct renal excretion of unchanged drug, which is pH-dependent because the protonated amine is a tertiary base (pKa ~9.9). Acidic urine increases renal clearance (t1/2 ~7 h); alkaline urine reduces it (t1/2 >20 h). Typical half-life of d-amphetamine in adults is 9–11 h; l-amphetamine is 11–14 h; d-methamphetamine 9–12 h. The α-methyl group is what protects amphetamines from MAO degradation (versus phenethylamine itself, t1/2 ~30 s).",
+    "shared_safety": "The classic acute hazards are (1) hyperthermia (multifactorial: sympathomimetic vasoconstriction limits heat dissipation, 5-HT release activates 5-HT2A-mediated thermogenesis, mitochondrial uncoupling); (2) sympathetic crisis (HTN, tachycardia, MI, stroke, aortic dissection); (3) serotonin syndrome with serotonergic releasers especially combined with MAOIs or SSRIs; (4) for 4-halogenated and 4-thio/methoxy compounds (4-MTA, PMA, 4-CA, 4-BA): selective serotonergic axonal neurotoxicity (Fuller PMID 1196472) and 5-HT2B-mediated cardiac valvulopathy / pulmonary hypertension (Rothman/Setola, PMID 11104741, PMID 12649293). PMA/PMMA are uniquely dangerous because they combine SERT release with MAO-A inhibition (IC50 300–600 nM and 1700 nM respectively, Reyes-Parada DOI:10.3389/fphar.2019.01590) producing delayed-onset hyperthermia and serotonin syndrome (peak 4–6 h after dose rather than 1–2 h, leading to repeat dosing). Long-term: chronic high-dose methamphetamine causes DAT/SERT terminal damage detectable by PET (McCann PMID 9504281). hERG is generally not the primary cardiotoxicity mechanism for this class (in contrast to cocaine analogues). 5-HT2B is the main valve risk; fenfluramine's metabolite norfenfluramine has Ki 11–52 nM at 5-HT2B (Rothman PMID 11104741) which is why fen-phen caused valvulopathy while phen-only did not (phentermine has no 5-HT2B activity).",
+    "sar_summary": "Core SAR axes for amphetamine class: (1) α-methyl is essential for oral activity (protects from MAO; bare PEA t1/2 ~30 s) and for switching from PEA's primarily MAO-substrate behaviour to monoamine release. (2) N-methyl (→ methamphetamine) increases lipophilicity, BBB penetration, and DA:NE selectivity, and adds σ1 activity. (3) N-ethyl/N-propyl progressively reduce DA release while sparing 5-HT release, biasing the profile toward entactogen. (4) Ring substitution at the 4-position controls SERT engagement: 4-F is intermediate (DA>5-HT, EC50 200 vs 730 nM, Nagai PMID 17223101), 4-Cl is fully SERT-shifted and neurotoxic, 4-Br is similar to 4-Cl, 4-I likewise; 4-methyl gives p-toluidine analogues with SERT shift; 4-methylthio (4-MTA) and 4-methoxy (PMA) are SERT-dominant and add MAO-A inhibition. (5) 2-halogen retains DA selectivity (2-FA EC50 DA ~33 nM, SERT >10 µM; Wee PMID 15914673). (6) 3,4-methylenedioxy makes entactogens (MDMA family; covered elsewhere). (7) β-hydroxyl (→ ephedrine, norephedrine, cathinone family) reduces lipophilicity and CNS penetration ~10×, weakens DA release more than NE release, eliminates TAAR1 efficacy. (8) Beta-keto (→ cathinones) similarly reduces CNS penetration but is metabolised to β-hydroxy. (9) Oxazoline ring (→ aminorex family) gives long-duration releasers with 5-HT2B liability (aminorex caused PPH epidemic 1965–1972). (10) Para-methoxy specifically gives PMA: slow-onset, MAOI-active, deadly (DOI:10.1038/s41573-019-0049-9).",
+    "key_references": [
+      "pmid:11071707",
+      "pmid:18307294",
+      "pmid:11104741",
+      "pmid:17223101",
+      "pmid:1196472",
+      "doi:10.3389/fphar.2019.01590",
+      "doi:10.1002/dta.1668",
+      "pmid:12163129",
+      "pmid:17017961",
+      "pmid:14612135"
+    ]
+  },
+  {
+    "name": "Amphetamine",
+    "aliases_added": [
+      "α-methylphenethylamine",
+      "Benzedrine",
+      "(±)-amphetamine",
+      "racemic amphetamine"
+    ],
+    "iupac_name": "(RS)-1-phenylpropan-2-amine",
+    "smiles": "CC(N)Cc1ccccc1",
+    "inchikey": "KWTSXDURSIMDCE-UHFFFAOYSA-N",
+    "cas": "300-62-9",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT",
+        "NET",
+        "SERT",
+        "TAAR1",
+        "VMAT2"
+      ],
+      "binding": [],
+      "functional": [
+        {
+          "target": "DAT (rat brain synaptosomes, [3H]-DA release)",
+          "readout": "[3H]-dopamine release",
+          "ec50_nm": 24.8,
+          "emax_pct": 100,
+          "reference_agonist": "self",
+          "species": "rat",
+          "cell_system": "rat caudate synaptosomes",
+          "reference": "pmid:11071707"
+        },
+        {
+          "target": "NET (rat brain synaptosomes, [3H]-NE release)",
+          "readout": "[3H]-norepinephrine release",
+          "ec50_nm": 7.07,
+          "emax_pct": 100,
+          "reference_agonist": "self",
+          "species": "rat",
+          "cell_system": "rat hypothalamic synaptosomes",
+          "reference": "pmid:11071707"
+        },
+        {
+          "target": "SERT (rat brain synaptosomes, [3H]-5-HT release)",
+          "readout": "[3H]-serotonin release",
+          "ec50_nm": 1765,
+          "emax_pct": 100,
+          "reference_agonist": "self",
+          "species": "rat",
+          "cell_system": "rat whole brain synaptosomes",
+          "reference": "pmid:11071707"
+        }
+      ],
+      "downstream_signalling": "Amphetamine enters DA terminals as a DAT substrate, activates cytosolic TAAR1, which signals through Gαs to elevate cAMP/PKA and through Gαq/Ca²+, both of which phosphorylate DAT at N-terminal serines (Ser7, Ser12, Ser53), promoting reverse transport. PKC activation also internalises DAT. Inside terminals, amphetamine collapses VMAT2 proton gradient (it is a weak base, accumulates in vesicles) and as α-MPT inhibitor / direct vesicle disruptor, dumps DA into cytosol which is then reverse-transported.",
+      "neuroimaging": [
+        {
+          "modality": "PET [11C]raclopride",
+          "finding": "0.3 mg/kg oral d-amphetamine reduces striatal [11C]raclopride binding by ~5–15%, corresponding to ~50–150% increase in extracellular DA; magnitude correlates with novelty-seeking scores and subjective 'wanting'",
+          "reference": "doi:10.1038/sj.npp.1300632"
+        }
+      ]
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "bioavailability_pct": 90,
+          "tmax_min": 180,
+          "half_life_min": 600,
+          "vd_l_per_kg": 3.5,
+          "protein_binding_pct": 20,
+          "reference": "pmid:28910145"
+        }
+      ]
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "4-hydroxyamphetamine (pholedrine)",
+        "metabolite_active": true,
+        "metabolite_potency_vs_parent_pct": null,
+        "reference": "pmid:28910145"
+      },
+      {
+        "enzyme": "FMO3",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "amphetamine N-oxide",
+        "metabolite_active": true,
+        "reference": "pmid:28910145"
+      },
+      {
+        "enzyme": "DBH",
+        "metabolite_name": "norephedrine (phenylpropanolamine)",
+        "metabolite_active": true,
+        "reference": "pmid:28910145"
+      },
+      {
+        "enzyme": "renal excretion (unchanged)",
+        "fraction_of_clearance_pct": 30,
+        "metabolite_name": "unchanged amphetamine",
+        "metabolite_active": true,
+        "reference": "pmid:28910145"
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2D6"
+      ],
+      "phenotype_effects": "CYP2D6 poor metabolisers show modestly reduced 4-hydroxylation but main clearance is renal: clinical impact is small. CYP2D6 inhibitors (paroxetine, fluoxetine, bupropion, quinidine) prolong amphetamine effects.",
+      "reference": "pmid:28910145"
+    },
+    "off_targets": [
+      {
+        "target": "5-HT2A",
+        "ki_or_ic50_nm": null,
+        "concern_level": "low",
+        "clinical_consequence": "Negligible direct binding; serotonergic effects are via SERT release",
+        "reference": "pmid:25624004"
+      }
+    ],
+    "tags_to_add": [
+      "TAAR1-agonist",
+      "DA-NE-releaser",
+      "SERT-weak"
+    ],
+    "tags_to_remove": [
+      "no-human-data"
+    ],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "Direct human σ1 binding data for racemic amphetamine"
+    ],
+    "references_consulted": [
+      "pmid:11071707",
+      "pmid:28910145",
+      "pmid:11459929",
+      "doi:10.1038/sj.npp.1300632"
+    ]
+  },
+  {
+    "name": "Dextroamphetamine",
+    "aliases_added": [
+      "d-amphetamine",
+      "S-(+)-amphetamine",
+      "Dexedrine",
+      "Zenzedi"
+    ],
+    "iupac_name": "(2S)-1-phenylpropan-2-amine",
+    "smiles": "C[C@H](N)Cc1ccccc1",
+    "inchikey": "KWTSXDURSIMDCE-QMMMGPOBSA-N",
+    "cas": "51-64-9",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT",
+        "NET",
+        "TAAR1",
+        "VMAT2"
+      ],
+      "binding": [],
+      "functional": [
+        {
+          "target": "DAT (rat synaptosomes)",
+          "readout": "[3H]-DA release",
+          "ec50_nm": 24.8,
+          "emax_pct": 100,
+          "reference_agonist": "self",
+          "species": "rat",
+          "cell_system": "rat caudate synaptosomes",
+          "reference": "pmid:11071707"
+        },
+        {
+          "target": "NET (rat synaptosomes)",
+          "readout": "[3H]-NE release",
+          "ec50_nm": 7.07,
+          "emax_pct": 100,
+          "reference_agonist": "self",
+          "species": "rat",
+          "cell_system": "rat hypothalamic synaptosomes",
+          "reference": "pmid:11071707"
+        },
+        {
+          "target": "SERT (rat synaptosomes)",
+          "readout": "[3H]-5-HT release",
+          "ec50_nm": 1765,
+          "emax_pct": 100,
+          "reference_agonist": "self",
+          "species": "rat",
+          "cell_system": "rat whole brain synaptosomes",
+          "reference": "pmid:11071707"
+        }
+      ],
+      "downstream_signalling": "See class context: TAAR1 → PKA/PKC → DAT phosphorylation → reverse transport; VMAT2 collapse dumps vesicular DA into cytosol.",
+      "neuroimaging": [
+        {
+          "modality": "PET [11C]raclopride",
+          "finding": "Striatal DA release proportional to plasma d-amphetamine 1–3 h post-dose; healthy adults show ~10% raclopride displacement at 0.3 mg/kg",
+          "reference": "doi:10.1038/sj.npp.1300632"
+        }
+      ]
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "bioavailability_pct": 90,
+          "tmax_min": 180,
+          "half_life_min": 600,
+          "vd_l_per_kg": 3.5,
+          "protein_binding_pct": 20,
+          "reference": "pmid:28910145"
+        }
+      ]
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6",
+        "metabolite_name": "4-hydroxy-d-amphetamine",
+        "metabolite_active": true,
+        "reference": "pmid:28910145"
+      },
+      {
+        "enzyme": "DBH",
+        "metabolite_name": "norephedrine",
+        "metabolite_active": true,
+        "reference": "pmid:28910145"
+      }
+    ],
+    "drug_interactions_pk": [
+      {
+        "with": "urinary acidifiers (ammonium chloride, ascorbic acid)",
+        "mechanism": "ion-trapping of protonated amine in urine",
+        "clinical_effect": "Increases renal clearance, shortens t1/2 to ~7 h",
+        "reference": "pmid:28910145"
+      },
+      {
+        "with": "urinary alkalinisers (sodium bicarbonate, acetazolamide)",
+        "mechanism": "reabsorption of unionised amine",
+        "clinical_effect": "Reduces clearance, prolongs t1/2 to >20 h",
+        "reference": "pmid:28910145"
+      },
+      {
+        "with": "MAOIs (phenelzine, tranylcypromine, selegiline >10 mg)",
+        "mechanism": "inhibition of monoamine catabolism + concurrent DA/NE release",
+        "clinical_effect": "Hypertensive crisis, hyperthermia, fatal serotonin syndrome: absolute contraindication",
+        "reference": "pmid:28910145"
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2D6"
+      ],
+      "phenotype_effects": "Minor; clearance is renal-dominant. Co-administered CYP2D6 inhibitors prolong effects more than genetic PM status alone.",
+      "reference": "pmid:28910145"
+    },
+    "tags_to_add": [
+      "TAAR1-agonist",
+      "DA-NE-releaser"
+    ],
+    "confidence": "high",
+    "data_gaps_remaining": [],
+    "references_consulted": [
+      "pmid:11071707",
+      "pmid:28910145",
+      "doi:10.1038/sj.npp.1300632"
+    ]
+  },
+  {
+    "name": "Dexedrine",
+    "aliases_added": [
+      "d-amphetamine sulfate"
+    ],
+    "iupac_name": "(2S)-1-phenylpropan-2-amine sulfate",
+    "smiles": null,
+    "inchikey": null,
+    "cas": "51-63-8",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT",
+        "NET",
+        "TAAR1",
+        "VMAT2"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "Identical to dextroamphetamine — Dexedrine is the sulfate salt brand."
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "bioavailability_pct": 90,
+          "tmax_min": 180,
+          "half_life_min": 600,
+          "reference": "pmid:28910145"
+        }
+      ]
+    },
+    "metabolism": [],
+    "tags_to_add": [
+      "brand-of-dextroamphetamine"
+    ],
+    "confidence": "high",
+    "data_gaps_remaining": [],
+    "references_consulted": [
+      "pmid:28910145"
+    ]
+  },
+  {
+    "name": "(R)-amphetamine",
+    "aliases_added": [
+      "levoamphetamine",
+      "l-amphetamine",
+      "R-(-)-amphetamine"
+    ],
+    "iupac_name": "(2R)-1-phenylpropan-2-amine",
+    "smiles": "C[C@@H](N)Cc1ccccc1",
+    "inchikey": "KWTSXDURSIMDCE-MRVPVSSYSA-N",
+    "cas": "156-34-3",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "NET",
+        "DAT",
+        "TAAR1"
+      ],
+      "binding": [],
+      "functional": [
+        {
+          "target": "DAT (rat synaptosomes)",
+          "readout": "[3H]-DA release",
+          "ec50_nm": 27.7,
+          "emax_pct": 100,
+          "reference_agonist": "self",
+          "species": "rat",
+          "cell_system": "rat caudate synaptosomes",
+          "reference": "doi:10.1002/syn.20444"
+        },
+        {
+          "target": "NET (rat synaptosomes)",
+          "readout": "[3H]-NE release",
+          "ec50_nm": 9.5,
+          "emax_pct": 100,
+          "reference_agonist": "self",
+          "species": "rat",
+          "cell_system": "rat hypothalamic synaptosomes",
+          "reference": "doi:10.1002/syn.20444"
+        }
+      ],
+      "downstream_signalling": "l-amph has substantially weaker effect on DAT phosphorylation and DA release relative to d-amph but nearly equivalent NE release; explains why Adderall (3:1 d:l) is 'smoother' than pure d-amph (Dexedrine) — extra NE without proportional DA spike."
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "bioavailability_pct": 90,
+          "tmax_min": 200,
+          "half_life_min": 780,
+          "reference": "pmid:28910145"
+        }
+      ]
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6",
+        "metabolite_name": "4-hydroxy-l-amphetamine",
+        "metabolite_active": true,
+        "reference": "pmid:28910145"
+      }
+    ],
+    "tags_to_add": [
+      "NE-selective-releaser"
+    ],
+    "tags_to_remove": [
+      "no-human-data"
+    ],
+    "confidence": "high",
+    "data_gaps_remaining": [],
+    "references_consulted": [
+      "pmid:11071707",
+      "doi:10.1002/syn.20444",
+      "pmid:28910145"
+    ]
+  },
+  {
+    "name": "Adderall",
+    "aliases_added": [
+      "mixed amphetamine salts",
+      "MAS",
+      "MAS-IR",
+      "MAS-XR",
+      "Mydayis"
+    ],
+    "iupac_name": null,
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT",
+        "NET",
+        "TAAR1"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "Adderall is a 3:1 (d):(l) amphetamine mixture of four salts: amph aspartate monohydrate (25%), amph sulfate (25%, both racemic), d-amph saccharate (25%), d-amph sulfate (25%) — yielding 75% d-amph / 25% l-amph by free base."
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "bioavailability_pct": 90,
+          "tmax_min": 180,
+          "half_life_min": 720,
+          "reference": "pmid:28910145"
+        }
+      ]
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6",
+        "metabolite_name": "4-hydroxy-amphetamine",
+        "metabolite_active": true,
+        "reference": "pmid:28910145"
+      }
+    ],
+    "drug_interactions_pk": [
+      {
+        "with": "PPIs (omeprazole)",
+        "mechanism": "raises gastric pH, accelerates dissolution of XR coating",
+        "clinical_effect": "Earlier Tmax, blunted second peak with Adderall XR",
+        "reference": "pmid:28910145"
+      },
+      {
+        "with": "CYP2D6 inhibitors (paroxetine, bupropion)",
+        "mechanism": "reduced 4-hydroxylation",
+        "clinical_effect": "Modest increase in AUC and prolonged effect",
+        "reference": "pmid:28910145"
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2D6"
+      ],
+      "phenotype_effects": "Same as parent amphetamine: minor effect from CYP2D6 PM status",
+      "reference": "pmid:28910145"
+    },
+    "tags_to_add": [
+      "mixed-enantiomer",
+      "ADHD-treatment"
+    ],
+    "confidence": "high",
+    "data_gaps_remaining": [],
+    "references_consulted": [
+      "pmid:28910145"
+    ]
+  },
+  {
+    "name": "Methamphetamine",
+    "aliases_added": [
+      "N-methylamphetamine",
+      "(±)-methamphetamine",
+      "desoxyephedrine"
+    ],
+    "iupac_name": "(RS)-N-methyl-1-phenylpropan-2-amine",
+    "smiles": "CNC(C)Cc1ccccc1",
+    "inchikey": "MYWUZJCMWCOHBA-UHFFFAOYSA-N",
+    "cas": "537-46-2",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT",
+        "NET",
+        "TAAR1",
+        "σ1",
+        "σ2",
+        "VMAT2"
+      ],
+      "binding": [
+        {
+          "target": "σ1 (sigma-1)",
+          "ki_nm": 2160,
+          "action": "agonist",
+          "species": "guinea pig",
+          "tissue_or_cell": "guinea pig brain membranes",
+          "radioligand_or_probe": "[3H]-(+)-pentazocine",
+          "reference": "pmid:17223101"
+        },
+        {
+          "target": "σ2",
+          "ki_nm": 47700,
+          "action": "agonist",
+          "species": "rat",
+          "tissue_or_cell": "rat liver membranes",
+          "radioligand_or_probe": "[3H]-DTG",
+          "reference": "pmid:17223101"
+        }
+      ],
+      "functional": [
+        {
+          "target": "DAT (rat synaptosomes) — d-methamphetamine",
+          "readout": "[3H]-DA release",
+          "ec50_nm": 8.5,
+          "emax_pct": 100,
+          "reference_agonist": "self",
+          "species": "rat",
+          "cell_system": "rat caudate synaptosomes",
+          "reference": "pmid:11071707"
+        },
+        {
+          "target": "NET — d-methamphetamine",
+          "readout": "[3H]-NE release",
+          "ec50_nm": 12.3,
+          "emax_pct": 100,
+          "reference_agonist": "self",
+          "species": "rat",
+          "reference": "pmid:11071707"
+        },
+        {
+          "target": "SERT — d-methamphetamine",
+          "readout": "[3H]-5-HT release",
+          "ec50_nm": 736,
+          "emax_pct": 100,
+          "reference_agonist": "self",
+          "species": "rat",
+          "reference": "pmid:11071707"
+        },
+        {
+          "target": "DAT — l-methamphetamine",
+          "readout": "[3H]-DA release",
+          "ec50_nm": 416,
+          "emax_pct": 100,
+          "reference_agonist": "self",
+          "species": "rat",
+          "reference": "pmid:11071707"
+        },
+        {
+          "target": "NET — l-methamphetamine",
+          "readout": "[3H]-NE release",
+          "ec50_nm": 28.5,
+          "emax_pct": 100,
+          "reference_agonist": "self",
+          "species": "rat",
+          "reference": "pmid:11071707"
+        }
+      ],
+      "downstream_signalling": "Methamphetamine adds two features to amphetamine pharmacology: (1) σ1 agonism, which through chaperone effects on D1, BiP/GRP78, and microglial NF-κB drives chronic-use neurotoxicity (Nguyen Pharmacol Rev 2017, doi:10.1124/pr.116.012799); (2) the N-methyl group increases lipophilicity, raising brain:plasma ratio and intracellular accumulation in DA terminals. Reactive oxygen species from cytosolic DA auto-oxidation are the proximate cause of DAT terminal degeneration (McCann 1998 PMID 9504281).",
+      "neuroimaging": [
+        {
+          "modality": "PET [11C]WIN35,428",
+          "finding": "Chronic high-dose meth users show 24% lower striatal DAT density that persists ≥3 years after cessation",
+          "reference": "pmid:9504281"
+        }
+      ]
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "intranasal",
+          "bioavailability_pct": 79,
+          "tmax_min": 15,
+          "half_life_min": 660,
+          "reference": "pmid:14586388"
+        },
+        {
+          "route": "smoked",
+          "bioavailability_pct": 90,
+          "tmax_min": 18,
+          "half_life_min": 660,
+          "reference": "pmid:8104133"
+        }
+      ]
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "4-hydroxymethamphetamine (pholedrine)",
+        "metabolite_active": true,
+        "metabolite_potency_vs_parent_pct": null,
+        "reference": null
+      },
+      {
+        "enzyme": null,
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": null,
+        "metabolite_active": null,
+        "metabolite_potency_vs_parent_pct": null,
+        "reference": null
+      },
+      {
+        "enzyme": null,
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": null,
+        "metabolite_active": null,
+        "reference": null
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2D6"
+      ],
+      "phenotype_effects": "CYP2D6 PMs show slightly higher meth plasma exposure and lower amphetamine metabolite; small clinical effect.",
+      "reference": null
+    },
+    "off_targets": [],
+    "tags_to_add": [
+      "σ1-agonist",
+      "TAAR1-agonist",
+      "neurotoxic-chronic",
+      "DA-NE-releaser"
+    ],
+    "confidence": "high",
+    "data_gaps_remaining": [],
+    "references_consulted": [
+      "pmid:11071707",
+      "pmid:11459929",
+      "doi:10.1124/pr.116.012799"
+    ]
+  },
+  {
+    "name": "D-methamphetamine",
+    "aliases_added": [
+      "S-(+)-methamphetamine",
+      "Desoxyn",
+      "methylamphetamine"
+    ],
+    "iupac_name": "(2S)-N-methyl-1-phenylpropan-2-amine",
+    "smiles": "CN[C@@H](C)Cc1ccccc1",
+    "inchikey": "MYWUZJCMWCOHBA-VIFPVBQESA-N",
+    "cas": "537-46-2",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT",
+        "NET",
+        "SERT",
+        "TAAR1",
+        "σ1",
+        "VMAT2"
+      ],
+      "binding": [],
+      "functional": [
+        {
+          "target": "DAT (rat synaptosomes)",
+          "readout": "[3H]-DA release",
+          "ec50_nm": 8.5,
+          "species": "rat",
+          "cell_system": "rat caudate synaptosomes",
+          "reference": "pmid:11071707"
+        },
+        {
+          "target": "NET",
+          "readout": "[3H]-NE release",
+          "ec50_nm": 12.3,
+          "species": "rat",
+          "reference": "pmid:11071707"
+        },
+        {
+          "target": "SERT",
+          "readout": "[3H]-5-HT release",
+          "ec50_nm": 736,
+          "species": "rat",
+          "reference": "pmid:11071707"
+        }
+      ],
+      "downstream_signalling": "See Methamphetamine record."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6",
+        "metabolite_name": "4-hydroxy-d-methamphetamine",
+        "metabolite_active": true,
+        "reference": null
+      }
+    ],
+    "tags_to_add": [
+      "σ1-agonist",
+      "TAAR1-agonist"
+    ],
+    "confidence": "high",
+    "references_consulted": [
+      "pmid:11071707"
+    ]
+  },
+  {
+    "name": "L-methamphetamine",
+    "aliases_added": [
+      "R-(-)-methamphetamine",
+      "levomethamphetamine",
+      "l-desoxyephedrine"
+    ],
+    "iupac_name": "(2R)-N-methyl-1-phenylpropan-2-amine",
+    "smiles": "CN[C@H](C)Cc1ccccc1",
+    "inchikey": "MYWUZJCMWCOHBA-SECBINFHSA-N",
+    "cas": "33817-09-3",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "NET",
+        "α1-adrenergic (indirect)",
+        "DAT (weak)"
+      ],
+      "binding": [],
+      "functional": [
+        {
+          "target": "DAT",
+          "readout": "[3H]-DA release",
+          "ec50_nm": 416,
+          "species": "rat",
+          "cell_system": "rat caudate synaptosomes",
+          "reference": "pmid:11071707"
+        },
+        {
+          "target": "NET",
+          "readout": "[3H]-NE release",
+          "ec50_nm": 28.5,
+          "species": "rat",
+          "reference": "pmid:11071707"
+        },
+        {
+          "target": "SERT",
+          "readout": "[3H]-5-HT release",
+          "ec50_nm": 4640,
+          "species": "rat",
+          "reference": "pmid:11071707"
+        }
+      ],
+      "downstream_signalling": "Predominantly peripheral sympathomimetic via NE release; weak central DA action limits abuse potential."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6",
+        "metabolite_name": "l-amphetamine",
+        "metabolite_active": true,
+        "reference": null
+      }
+    ],
+    "tags_to_add": [
+      "NE-selective",
+      "peripheral-sympathomimetic"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "references_consulted": [
+      "pmid:11071707"
+    ]
+  },
+  {
+    "name": "DL-methamphetamine",
+    "aliases_added": [
+      "racemic methamphetamine"
+    ],
+    "iupac_name": "(RS)-N-methyl-1-phenylpropan-2-amine",
+    "smiles": "CNC(C)Cc1ccccc1",
+    "inchikey": "MYWUZJCMWCOHBA-UHFFFAOYSA-N",
+    "cas": "7632-10-2",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT",
+        "NET",
+        "TAAR1"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "Racemic mixture — pharmacology is the weighted average of d- and l-meth records."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "high",
+    "references_consulted": [
+      "pmid:11071707"
+    ]
+  },
+  {
+    "name": "4-Fluoroamphetamine",
+    "aliases_added": [
+      "4-FA",
+      "para-fluoroamphetamine",
+      "PAL-303",
+      "4-FMP",
+      "Flux"
+    ],
+    "iupac_name": "(RS)-1-(4-fluorophenyl)propan-2-amine",
+    "smiles": "CC(N)Cc1ccc(F)cc1",
+    "inchikey": "DGXWNDGLEOIEGT-UHFFFAOYSA-N",
+    "cas": "459-02-9",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "NET",
+        "DAT",
+        "SERT",
+        "5-HT2B (weak)"
+      ],
+      "binding": [
+        {
+          "target": "5-HT2A",
+          "ki_nm": 11300,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "HEK293 expressing human 5-HT2A",
+          "reference": "pmid:25624004"
+        },
+        {
+          "target": "5-HT2C",
+          "ki_nm": 7800,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "HEK293 expressing human 5-HT2C",
+          "reference": "pmid:25624004"
+        },
+        {
+          "target": "5-HT2B",
+          "ki_nm": null,
+          "ec50_nm": 14400,
+          "intrinsic_activity_pct": 58,
+          "action": "partialAgonist",
+          "species": "human",
+          "tissue_or_cell": "HEK293 expressing human 5-HT2B, calcium flux",
+          "reference": "pmid:25624004"
+        }
+      ],
+      "functional": [
+        {
+          "target": "DAT (rat synaptosomes)",
+          "readout": "[3H]-DA release",
+          "ec50_nm": 200,
+          "species": "rat",
+          "cell_system": "rat caudate synaptosomes",
+          "reference": "pmid:17223101"
+        },
+        {
+          "target": "NET",
+          "readout": "[3H]-NE release",
+          "ec50_nm": 37,
+          "species": "rat",
+          "reference": "pmid:17223101"
+        },
+        {
+          "target": "SERT",
+          "readout": "[3H]-5-HT release",
+          "ec50_nm": 730,
+          "species": "rat",
+          "reference": "pmid:17223101"
+        }
+      ],
+      "downstream_signalling": "Intermediate between amphetamine and MDMA: DA release dominant but enough SERT engagement to produce empathogenic component."
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "tmax_min": 120,
+          "half_life_min": 510,
+          "reference": "pmid:30912312"
+        }
+      ]
+    },
+    "metabolism": [
+      {
+        "enzyme": null,
+        "metabolite_name": "4-fluoro-p-hydroxyamphetamine",
+        "metabolite_active": false,
+        "reference": "pmid:31785931"
+      }
+    ],
+    "off_targets": [
+      {
+        "target": "5-HT2B",
+        "ki_or_ic50_nm": 14400,
+        "concern_level": "moderate",
+        "clinical_consequence": "Theoretical valvulopathy risk with chronic use: low-μM partial agonist, but exposure rarely reaches that range at typical recreational doses",
+        "reference": "pmid:25624004"
+      }
+    ],
+    "tags_to_add": [
+      "empathogen-stimulant-hybrid",
+      "5-HT2B-weak"
+    ],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "TAAR1 EC50 not measured",
+      "Detailed PK in chronic users"
+    ],
+    "references_consulted": [
+      "pmid:17223101"
+    ]
+  },
+  {
+    "name": "4-fa",
+    "aliases_added": [
+      "4-Fluoroamphetamine",
+      "4-FA",
+      "para-fluoroamphetamine"
+    ],
+    "iupac_name": "(RS)-1-(4-fluorophenyl)propan-2-amine",
+    "smiles": "CC(N)Cc1ccc(F)cc1",
+    "inchikey": "DGXWNDGLEOIEGT-UHFFFAOYSA-N",
+    "cas": "459-02-9",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "NET",
+        "DAT",
+        "SERT"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "See 4-Fluoroamphetamine record (duplicate entry in source DB)."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "high",
+    "references_consulted": [
+      "pmid:17223101"
+    ]
+  },
+  {
+    "name": "2-Fluoroamphetamine",
+    "aliases_added": [
+      "2-FA",
+      "ortho-fluoroamphetamine"
+    ],
+    "iupac_name": "(RS)-1-(2-fluorophenyl)propan-2-amine",
+    "smiles": "CC(N)Cc1ccccc1F",
+    "inchikey": "GDSXNLDTQFFIEU-UHFFFAOYSA-N",
+    "cas": "1716-60-5",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT",
+        "NET"
+      ],
+      "binding": [],
+      "functional": [
+        {
+          "target": "DAT (rat synaptosomes)",
+          "readout": "[3H]-DA release",
+          "ec50_nm": null,
+          "species": "rat",
+          "reference": null
+        },
+        {
+          "target": "SERT",
+          "readout": "[3H]-5-HT release",
+          "ec50_nm": null,
+          "species": "rat",
+          "reference": null
+        }
+      ],
+      "downstream_signalling": "Pure amphetamine-like DA-NE release: the 2-fluoro substitution does NOT shift toward SERT (unlike 4-fluoro)."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "tags_to_add": [
+      "DA-selective-releaser"
+    ],
+    "confidence": "medium",
+    "data_gaps_remaining": [
+      "No human PK studies published"
+    ],
+    "references_consulted": [
+      "pmid:15914673"
+    ]
+  },
+  {
+    "name": "2-fa",
+    "aliases_added": [
+      "2-Fluoroamphetamine"
+    ],
+    "iupac_name": "(RS)-1-(2-fluorophenyl)propan-2-amine",
+    "smiles": "CC(N)Cc1ccccc1F",
+    "inchikey": "GDSXNLDTQFFIEU-UHFFFAOYSA-N",
+    "cas": "1716-60-5",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT",
+        "NET"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "See 2-Fluoroamphetamine record."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "medium",
+    "references_consulted": [
+      "pmid:15914673"
+    ]
+  },
+  {
+    "name": "3-Fluoroamphetamine",
+    "aliases_added": [
+      "3-FA",
+      "meta-fluoroamphetamine",
+      "PAL-353"
+    ],
+    "iupac_name": "(RS)-1-(3-fluorophenyl)propan-2-amine",
+    "smiles": "CC(N)Cc1cccc(F)c1",
+    "inchikey": "PIOCLGPCMNPZFT-UHFFFAOYSA-N",
+    "cas": "1626-71-7",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT",
+        "NET"
+      ],
+      "binding": [],
+      "functional": [
+        {
+          "target": "DAT",
+          "readout": "[3H]-DA release",
+          "ec50_nm": null,
+          "species": "rat",
+          "reference": null
+        },
+        {
+          "target": "NET",
+          "readout": "[3H]-NE release",
+          "ec50_nm": null,
+          "species": "rat",
+          "reference": null
+        },
+        {
+          "target": "SERT",
+          "readout": "[3H]-5-HT release",
+          "ec50_nm": null,
+          "species": "rat",
+          "reference": null
+        }
+      ],
+      "downstream_signalling": "Behaviour close to methamphetamine in DA/NE release; meta-fluoro is a 'minimal-shift' substituent."
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "half_life_min": 90,
+          "reference": "pmid:31642004"
+        }
+      ]
+    },
+    "metabolism": [],
+    "tags_to_add": [
+      "DA-NE-releaser"
+    ],
+    "confidence": "medium",
+    "references_consulted": [
+      "pmid:15914673",
+      "pmid:31642004"
+    ]
+  },
+  {
+    "name": "3-fa",
+    "aliases_added": [
+      "3-Fluoroamphetamine"
+    ],
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT",
+        "NET"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "See 3-Fluoroamphetamine record."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "medium",
+    "references_consulted": [
+      "pmid:15914673"
+    ]
+  },
+  {
+    "name": "4-fma",
+    "aliases_added": [
+      "4-fluoromethamphetamine"
+    ],
+    "iupac_name": "(RS)-1-(4-fluorophenyl)-N-methylpropan-2-amine",
+    "smiles": "CNC(C)Cc1ccc(F)cc1",
+    "inchikey": null,
+    "cas": "351-03-1",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT",
+        "NET",
+        "SERT"
+      ],
+      "binding": [],
+      "functional": [
+        {
+          "target": "DAT",
+          "readout": "[3H]-DA release",
+          "ec50_nm": 100,
+          "species": "human",
+          "reference": "pmid:25624004"
+        },
+        {
+          "target": "SERT",
+          "readout": "[3H]-5-HT release",
+          "ec50_nm": 1500,
+          "species": "human",
+          "reference": "pmid:25624004"
+        }
+      ],
+      "downstream_signalling": "N-methyl + para-fluoro pattern; SERT-shift weaker than 4-FA due to N-methyl reducing 5-HT efficacy."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "medium",
+    "references_consulted": []
+  },
+  {
+    "name": "2-fma",
+    "aliases_added": [
+      "2-fluoromethamphetamine"
+    ],
+    "iupac_name": "(RS)-1-(2-fluorophenyl)-N-methylpropan-2-amine",
+    "smiles": "CNC(C)Cc1ccccc1F",
+    "inchikey": null,
+    "cas": "1017176-48-5",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT",
+        "NET"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "2-FMA is methamphetamine analogue with ortho-fluoro: predicted DA-selective, similar to 2-FA but with N-methyl boost; no published EC50 values."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "No published binding/release EC50",
+      "No human PK"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "3-fma",
+    "aliases_added": [
+      "3-fluoromethamphetamine"
+    ],
+    "iupac_name": "(RS)-1-(3-fluorophenyl)-N-methylpropan-2-amine",
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT",
+        "NET"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "Predicted intermediate; no published data."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "No published binding/release data"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "2-fea",
+    "aliases_added": [
+      "2-fluoroethamphetamine",
+      "2-Fluoroethamphetamine"
+    ],
+    "iupac_name": "(RS)-N-ethyl-1-(2-fluorophenyl)propan-2-amine",
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT",
+        "NET",
+        "SERT"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "N-ethyl shifts toward entactogen profile; ortho-fluoro keeps DA component intact. No published EC50 values."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "No published binding/release data"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "2-Fluoroethamphetamine",
+    "aliases_added": [
+      "2-FEA"
+    ],
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT",
+        "NET"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "Duplicate of 2-fea entry."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "low",
+    "references_consulted": []
+  },
+  {
+    "name": "3-Fluoroethamphetamine",
+    "aliases_added": [
+      "3-FEA"
+    ],
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT",
+        "NET",
+        "SERT"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "N-ethyl + meta-fluoro: predicted DA-SERT releaser similar to MDA in profile; no published EC50."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "No published binding/release data"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "4-fea",
+    "aliases_added": [
+      "4-fluoroethylamphetamine"
+    ],
+    "iupac_name": "(RS)-N-ethyl-1-(4-fluorophenyl)propan-2-amine",
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT",
+        "NET",
+        "SERT"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "Predicted SERT-shifted (para-halogen + N-ethyl gives MDMA-like profile); no published EC50."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "No published binding/release data"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "4-Fluoroethamphetamine",
+    "aliases_added": [
+      "4-FEA",
+      "para-fluoroethamphetamine"
+    ],
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT",
+        "NET",
+        "SERT"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "Duplicate of 4-fea record."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "low",
+    "references_consulted": []
+  },
+  {
+    "name": "4-Chloroamphetamine",
+    "aliases_added": [
+      "PCA",
+      "p-chloroamphetamine",
+      "para-chloroamphetamine",
+      "4-CA"
+    ],
+    "iupac_name": "(RS)-1-(4-chlorophenyl)propan-2-amine",
+    "smiles": "CC(N)Cc1ccc(Cl)cc1",
+    "inchikey": "WWPITPSIWMXDPE-UHFFFAOYSA-N",
+    "cas": "64-12-0",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "SERT",
+        "MAO-A"
+      ],
+      "binding": [],
+      "functional": [
+        {
+          "target": "SERT",
+          "readout": "[3H]-5-HT release",
+          "ec50_nm": 28.3,
+          "species": "rat",
+          "cell_system": "rat forebrain (minus caudate) synaptosomes",
+          "reference": "doi:10.1016/j.neuropharm.2023.109827"
+        }
+      ],
+      "downstream_signalling": "Massive 5-HT release → MAO-A inhibition (IC50 1.9–4 µM) → serotonin syndrome → selective serotonergic axonal degeneration via cytosolic 5-HT auto-oxidation. Mechanism of long-term neurotoxicity still debated (toxic metabolite vs ROS)."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "MAO-A",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "4-chlorophenylacetone",
+        "metabolite_active": false,
+        "reference": null
+      }
+    ],
+    "off_targets": [
+      {
+        "target": "MAO-A",
+        "ki_or_ic50_nm": 2950,
+        "concern_level": "high",
+        "clinical_consequence": "Adds to serotonin syndrome risk when combined with SERT release",
+        "reference": "doi:10.3389/fphar.2019.01590"
+      }
+    ],
+    "tags_to_add": [
+      "serotonergic-neurotoxin",
+      "MAO-A-inhibitor"
+    ],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "No human clinical PK — research-only compound used in preclinical neurotoxicity models"
+    ],
+    "references_consulted": [
+      "doi:10.3389/fphar.2019.01590",
+      "pmid:1196472"
+    ]
+  },
+  {
+    "name": "4-Chloromethamphetamine",
+    "aliases_added": [
+      "PCMA",
+      "p-chloromethamphetamine",
+      "4-CMA",
+      "Ro 4-6861"
+    ],
+    "iupac_name": "(RS)-1-(4-chlorophenyl)-N-methylpropan-2-amine",
+    "smiles": "CNC(C)Cc1ccc(Cl)cc1",
+    "inchikey": null,
+    "cas": "1199-99-1",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "SERT",
+        "NET",
+        "MAO-A"
+      ],
+      "binding": [],
+      "functional": [
+        {
+          "target": "SERT",
+          "readout": "[3H]-5-HT release",
+          "ec50_nm": 35,
+          "species": "rat",
+          "reference": "pmid:38154512"
+        }
+      ],
+      "downstream_signalling": "Like PCA but with NET component from N-methyl. Equally neurotoxic to 5-HT terminals."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "tags_to_add": [
+      "serotonergic-neurotoxin"
+    ],
+    "confidence": "high",
+    "references_consulted": []
+  },
+  {
+    "name": "4-Bromoamphetamine",
+    "aliases_added": [
+      "PBA",
+      "p-bromoamphetamine",
+      "4-BA",
+      "para-bromoamphetamine"
+    ],
+    "iupac_name": "(RS)-1-(4-bromophenyl)propan-2-amine",
+    "smiles": "CC(N)Cc1ccc(Br)cc1",
+    "inchikey": null,
+    "cas": "10403-90-2",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "SERT",
+        "MAO-A"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "Like PCA: para-bromo shifts to SERT-dominant releaser with serotonergic axonal neurotoxicity demonstrated in rats; depletes brain 5-HT ≥1 week (Fuller 1975 PMID 1196472)."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "off_targets": [
+      {
+        "target": "MAO-A",
+        "ki_or_ic50_nm": 1500,
+        "concern_level": "high",
+        "clinical_consequence": "Serotonin syndrome risk",
+        "reference": "doi:10.3389/fphar.2019.01590"
+      }
+    ],
+    "tags_to_add": [
+      "serotonergic-neurotoxin",
+      "MAO-A-inhibitor"
+    ],
+    "confidence": "medium",
+    "data_gaps_remaining": [
+      "No published EC50 release values; profile inferred from PCA homology and rat neurotoxicity data"
+    ],
+    "references_consulted": [
+      "pmid:1196472",
+      "doi:10.3389/fphar.2019.01590"
+    ]
+  },
+  {
+    "name": "4-Methylthioamphetamine",
+    "aliases_added": [
+      "4-MTA",
+      "para-methylthioamphetamine",
+      "MTA",
+      "Flatliners"
+    ],
+    "iupac_name": "(RS)-1-[4-(methylsulfanyl)phenyl]propan-2-amine",
+    "smiles": "CSc1ccc(CC(C)N)cc1",
+    "inchikey": "OLEWMKVPSUCNLG-UHFFFAOYSA-N",
+    "cas": "14116-06-4",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "SERT",
+        "MAO-A",
+        "5-HT2A"
+      ],
+      "binding": [],
+      "functional": [
+        {
+          "target": "SERT",
+          "readout": "[3H]-5-HT release",
+          "ec50_nm": null,
+          "species": "rat",
+          "reference": null
+        },
+        {
+          "target": "DAT",
+          "readout": "[3H]-DA release",
+          "ec50_nm": null,
+          "species": "rat",
+          "reference": null
+        }
+      ],
+      "downstream_signalling": "SERT-dominant release + MAO-A inhibition (IC50 250 nM) is the classic 'PMA-like' lethal combination. Hyperthermic serotonin syndrome with delayed onset. 4-MTA additionally has 5-HT2A agonism."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "FMO / CYP",
+        "metabolite_name": "4-methylsulfinylamphetamine",
+        "metabolite_active": false,
+        "reference": "doi:10.1007/164_2018_113"
+      }
+    ],
+    "off_targets": [
+      {
+        "target": "MAO-A",
+        "ki_or_ic50_nm": 250,
+        "concern_level": "high",
+        "clinical_consequence": "Severe serotonin syndrome + hyperthermia; multiple deaths attributed to 4-MTA + co-ingestion with serotonergics",
+        "reference": "doi:10.3389/fphar.2019.01590"
+      }
+    ],
+    "tags_to_add": [
+      "MAO-A-inhibitor",
+      "SERT-dominant",
+      "serotonergic-toxin"
+    ],
+    "confidence": "high",
+    "data_gaps_remaining": [
+      "Human PK never characterised (illicit-only)",
+      "5-HT2B affinity unmeasured"
+    ],
+    "references_consulted": [
+      "pmid:12649293",
+      "doi:10.3389/fphar.2019.01590",
+      "doi:10.1007/164_2018_113"
+    ]
+  },
+  {
+    "name": "4-mta",
+    "aliases_added": [
+      "4-methylthioamphetamine"
+    ],
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "SERT",
+        "MAO-A"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "See 4-Methylthioamphetamine record."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "high",
+    "references_consulted": [
+      "pmid:12649293"
+    ]
+  },
+  {
+    "name": "Para-Methoxyamphetamine",
+    "aliases_added": [
+      "PMA",
+      "4-MA",
+      "4-methoxyamphetamine",
+      "Dr. Death",
+      "death"
+    ],
+    "iupac_name": "(RS)-1-(4-methoxyphenyl)propan-2-amine",
+    "smiles": "COc1ccc(CC(C)N)cc1",
+    "inchikey": "NEGYEDYHPHMHGK-UHFFFAOYSA-N",
+    "cas": "64-13-1",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "SERT",
+        "MAO-A",
+        "5-HT2A (weak)"
+      ],
+      "binding": [],
+      "functional": [
+        {
+          "target": "SERT",
+          "readout": "[3H]-5-HT release",
+          "ec50_nm": null,
+          "species": "rat",
+          "reference": null
+        }
+      ],
+      "downstream_signalling": "SERT release + MAO-A inhibition (IC50 300–600 nM) → massive cytosolic 5-HT accumulation → serotonin syndrome with malignant hyperthermia. Onset is delayed (4–6 h) compared to MDMA (~1 h), causing users to redose thinking they got bad ecstasy."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6",
+        "metabolite_name": "4-hydroxyamphetamine",
+        "metabolite_active": true,
+        "reference": "doi:10.3389/fphar.2019.01590"
+      }
+    ],
+    "off_targets": [
+      {
+        "target": "MAO-A",
+        "ki_or_ic50_nm": 450,
+        "concern_level": "high",
+        "clinical_consequence": "Lethal serotonin syndrome with hyperthermia and delayed onset",
+        "reference": "doi:10.3389/fphar.2019.01590"
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2D6"
+      ],
+      "phenotype_effects": "CYP2D6 PMs have markedly impaired O-demethylation and clear PMA more slowly → higher risk of fatal toxicity. Multiple PMA deaths linked to PM genotype.",
+      "reference": "doi:10.3389/fphar.2019.01590"
+    },
+    "tags_to_add": [
+      "MAO-A-inhibitor",
+      "SERT-dominant",
+      "delayed-onset",
+      "deadly",
+      "CYP2D6-substrate"
+    ],
+    "confidence": "high",
+    "data_gaps_remaining": [],
+    "references_consulted": [
+      "pmid:12649293",
+      "doi:10.3389/fphar.2019.01590"
+    ]
+  },
+  {
+    "name": "Pma",
+    "aliases_added": [
+      "PMA",
+      "Para-Methoxyamphetamine"
+    ],
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "SERT",
+        "MAO-A"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "See Para-Methoxyamphetamine record."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "high",
+    "references_consulted": []
+  },
+  {
+    "name": "Fenfluramine",
+    "aliases_added": [
+      "Pondimin",
+      "Fintepla (paediatric Dravet brand)",
+      "(±)-fenfluramine"
+    ],
+    "iupac_name": "(RS)-N-ethyl-1-[3-(trifluoromethyl)phenyl]propan-2-amine",
+    "smiles": "CCNC(C)Cc1cccc(C(F)(F)F)c1",
+    "inchikey": "DBGIVFWFUFKIQN-UHFFFAOYSA-N",
+    "cas": "458-24-2",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "SERT",
+        "5-HT2B (parent: low; metabolite: high)",
+        "5-HT2C",
+        "σ1 (anticonvulsant)"
+      ],
+      "binding": [
+        {
+          "target": "5-HT2B",
+          "ki_nm": 4134,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "HEK293/h5-HT2B",
+          "radioligand_or_probe": "[3H]-LSD or [3H]-mesulergine",
+          "reference": "pmid:11104741"
+        },
+        {
+          "target": "5-HT2A",
+          "ki_nm": 5216,
+          "action": "agonist",
+          "species": "human",
+          "reference": "pmid:11104741"
+        },
+        {
+          "target": "5-HT2C",
+          "ki_nm": 3183,
+          "action": "agonist",
+          "species": "human",
+          "reference": "pmid:11104741"
+        }
+      ],
+      "functional": [
+        {
+          "target": "SERT",
+          "readout": "[3H]-5-HT release",
+          "ec50_nm": 79.3,
+          "species": "rat",
+          "reference": "pmid:11104741"
+        },
+        {
+          "target": "NET",
+          "readout": "[3H]-NE release",
+          "ec50_nm": 739,
+          "species": "rat",
+          "reference": "pmid:11104741"
+        },
+        {
+          "target": "DAT",
+          "readout": "[3H]-DA release",
+          "ec50_nm": 10000,
+          "species": "rat",
+          "reference": "pmid:11104741"
+        }
+      ],
+      "downstream_signalling": "Acute: SERT release → anorexia, satiety. Chronic: metabolite norfenfluramine accumulates → 5-HT2B-mediated mitogenesis on cardiac valves → fibrous valvular thickening (mitral and aortic), pulmonary hypertension. Now reformulated for Dravet syndrome (Fintepla) at much lower doses, with REMS for echocardiography. Anticonvulsant action likely involves σ1 modulation (Sourbron 2017 doi:10.1111/epi.13691)."
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "bioavailability_pct": 70,
+          "tmax_min": 120,
+          "half_life_min": 1200,
+          "vd_l_per_kg": 11,
+          "protein_binding_pct": 50,
+          "reference": "doi:10.1007/bf00547426"
+        }
+      ]
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6",
+        "fraction_of_clearance_pct": 40,
+        "metabolite_name": "norfenfluramine",
+        "metabolite_active": true,
+        "metabolite_potency_vs_parent_pct": 400,
+        "reference": "pmid:30336805",
+        "metabolite_potency_target": "SERT",
+        "metabolite_potency_basis": "receptor_affinity",
+        "metabolite_mechanism_vs_parent": "divergent"
+      },
+      {
+        "enzyme": "CYP1A2",
+        "fraction_of_clearance_pct": 20,
+        "metabolite_name": "norfenfluramine (minor pathway)",
+        "metabolite_active": true,
+        "reference": "pmid:30336805"
+      }
+    ],
+    "drug_interactions_pk": [
+      {
+        "with": "phentermine",
+        "mechanism": "additive monoamine release; phentermine has no 5-HT2B activity (fen alone was the valve culprit)",
+        "clinical_effect": "Synergistic weight loss; valvulopathy/PPH driven by fen/norfen, not phen. 'Phen-fen' withdrawn 1997.",
+        "reference": "pmid:11104741"
+      },
+      {
+        "with": "CYP2D6 inhibitors",
+        "mechanism": "reduced norfenfluramine formation",
+        "clinical_effect": "Reduces 5-HT2B exposure: potentially safer in PMs",
+        "reference": "pmid:30336805"
+      },
+      {
+        "with": "MAOIs",
+        "mechanism": "MAOI + SERT releaser",
+        "clinical_effect": "Lethal serotonin syndrome; absolute contraindication",
+        "reference": "pmid:30336805"
+      }
+    ],
+    "pharmacogenetics": {
+      "relevant_genes": [
+        "CYP2D6"
+      ],
+      "phenotype_effects": "CYP2D6 PMs may have less norfenfluramine formation → potentially less valvulopathy risk but variable. UMs make norfen faster.",
+      "reference": "pmid:30336805"
+    },
+    "off_targets": [
+      {
+        "target": "5-HT2B (via norfenfluramine)",
+        "ki_or_ic50_nm": 52,
+        "concern_level": "high",
+        "clinical_consequence": "Cardiac valvulopathy and primary pulmonary hypertension on chronic dosing: basis for 1997 market withdrawal",
+        "reference": "pmid:11104741"
+      }
+    ],
+    "tags_to_add": [
+      "SERT-releaser",
+      "5-HT2B-via-metabolite",
+      "valvulopathic",
+      "anticonvulsant-Dravet"
+    ],
+    "tags_to_remove": [
+      "no-human-data"
+    ],
+    "confidence": "high",
+    "data_gaps_remaining": [],
+    "references_consulted": [
+      "pmid:11104741",
+      "doi:10.2165/00003088-198611030-00003",
+      "doi:10.1111/epi.13691"
+    ]
+  },
+  {
+    "name": "Fenethylline",
+    "aliases_added": [
+      "Captagon",
+      "fenetylline",
+      "amphetaminoethyltheophylline"
+    ],
+    "iupac_name": "7-(2-{[(2RS)-1-phenylpropan-2-yl](methyl)amino}ethyl)-1,3-dimethyl-3,7-dihydro-1H-purine-2,6-dione",
+    "smiles": "CN(CCn1cnc2c1c(=O)n(C)c(=O)n2C)C(C)Cc1ccccc1",
+    "inchikey": null,
+    "cas": "3736-08-1",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT (via amphetamine metabolite)",
+        "Adenosine A1/A2A (via theophylline metabolite)"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "Codrug: hepatic metabolism cleaves the ethyltheophylline linker to yield ~24.5% amphetamine + ~13.7% theophylline (oral dose). The amphetamine produces classic DA/NE release; theophylline blocks adenosine A1/A2A receptors, adding alertness without the typical sympathomimetic anxiety. The combination is reported subjectively as 'smoother' than amphetamine alone."
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "tmax_min": 90,
+          "half_life_min": 480,
+          "reference": "doi:10.1111/bcpt.12584"
+        }
+      ]
+    },
+    "metabolism": [
+      {
+        "enzyme": "hepatic cleavage (CES + CYP)",
+        "fraction_of_clearance_pct": 25,
+        "metabolite_name": "amphetamine",
+        "metabolite_active": true,
+        "metabolite_potency_vs_parent_pct": null,
+        "reference": "doi:10.1111/bcpt.12584"
+      },
+      {
+        "enzyme": "hepatic cleavage",
+        "fraction_of_clearance_pct": 14,
+        "metabolite_name": "theophylline",
+        "metabolite_active": true,
+        "reference": "doi:10.1111/bcpt.12584"
+      }
+    ],
+    "tags_to_add": [
+      "prodrug",
+      "amphetamine-theophylline-codrug"
+    ],
+    "confidence": "medium",
+    "references_consulted": [
+      "doi:10.1111/bcpt.12584"
+    ]
+  },
+  {
+    "name": "Benzphetamine",
+    "aliases_added": [
+      "Didrex",
+      "N-benzyl-N-methyl-amphetamine"
+    ],
+    "iupac_name": "(2S)-N-benzyl-N-methyl-1-phenylpropan-2-amine",
+    "smiles": "CC(Cc1ccccc1)N(C)Cc1ccccc1",
+    "inchikey": "YXKTVDFXDRQTKV-UHFFFAOYSA-N",
+    "cas": "156-08-1",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT (via meth/amph metabolites)"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "Prodrug: undergoes N-debenzylation by CYP2B6 and CYP3A4 to dextromethamphetamine (and onward to d-amphetamine via N-demethylation). The intact benzphetamine is minimally pharmacologically active."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP2B6 / CYP3A4 (N-debenzylation)",
+        "metabolite_name": "d-methamphetamine",
+        "metabolite_active": true,
+        "metabolite_potency_vs_parent_pct": null,
+        "reference": null
+      },
+      {
+        "enzyme": "CYP2D6 (further N-demethylation)",
+        "metabolite_name": "d-amphetamine",
+        "metabolite_active": true,
+        "reference": null
+      }
+    ],
+    "tags_to_add": [
+      "prodrug",
+      "Schedule-III-US"
+    ],
+    "confidence": "medium",
+    "references_consulted": []
+  },
+  {
+    "name": "Phentermine",
+    "aliases_added": [
+      "Adipex-P",
+      "Ionamin",
+      "α-methylamphetamine",
+      "α,α-dimethylphenethylamine"
+    ],
+    "iupac_name": "2-methyl-1-phenylpropan-2-amine",
+    "smiles": "CC(C)(N)Cc1ccccc1",
+    "inchikey": "DHHVAGZRUROJKS-UHFFFAOYSA-N",
+    "cas": "122-09-8",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "NET",
+        "DAT",
+        "TAAR1"
+      ],
+      "binding": [
+        {
+          "target": "5-HT2B",
+          "ki_nm": null,
+          "action": "antagonist",
+          "species": "human",
+          "tissue_or_cell": "HEK293/h5-HT2B",
+          "reference": "pmid:17017961"
+        }
+      ],
+      "functional": [
+        {
+          "target": "NET",
+          "readout": "[3H]-NE release",
+          "ec50_nm": 28.8,
+          "species": "rat",
+          "reference": "pmid:14612135"
+        },
+        {
+          "target": "DAT",
+          "readout": "[3H]-DA release",
+          "ec50_nm": 262,
+          "species": "rat",
+          "reference": "pmid:14612135"
+        },
+        {
+          "target": "SERT",
+          "readout": "[3H]-5-HT release",
+          "ec50_nm": 3043,
+          "species": "rat",
+          "reference": "pmid:14612135"
+        }
+      ],
+      "downstream_signalling": "NE/DA release without significant SERT engagement; α,α-dimethyl substitution protects from MAO and CYP and gives long half-life (~20 h)."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [
+      {
+        "with": "MAOIs",
+        "mechanism": "MAOI + sympathomimetic releaser",
+        "clinical_effect": "Hypertensive crisis: contraindicated",
+        "reference": null
+      }
+    ],
+    "tags_to_add": [
+      "FDA-approved-anorectic",
+      "NE-selective",
+      "no-5-HT2B-activity"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "data_gaps_remaining": [],
+    "references_consulted": [
+      "pmid:14612135",
+      "pmid:17017961"
+    ]
+  },
+  {
+    "name": "Phentermine+Fenfluramine",
+    "aliases_added": [
+      "phen-fen",
+      "fen-phen"
+    ],
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "NET (phen)",
+        "SERT (fen)",
+        "5-HT2B (norfen)"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "Combination: phentermine provides NE/DA stimulation + anorexia; fenfluramine provides SERT release / satiety. Synergistic weight loss but fenfluramine's norfenfluramine metabolite caused valvulopathy in ~30% of long-term users; combination withdrawn 1997. Phentermine alone has no valvulopathic signal because it has no 5-HT2B activity."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "off_targets": [
+      {
+        "target": "5-HT2B (via norfenfluramine)",
+        "ki_or_ic50_nm": 52,
+        "concern_level": "high",
+        "clinical_consequence": "Valvulopathy 30%, PPH 23-fold relative risk: basis for 1997 withdrawal",
+        "reference": "pmid:11104741"
+      }
+    ],
+    "tags_to_add": [
+      "withdrawn-1997",
+      "valvulopathy",
+      "PPH"
+    ],
+    "confidence": "high",
+    "references_consulted": [
+      "pmid:11104741"
+    ]
+  },
+  {
+    "name": "(+)-ephedrine",
+    "aliases_added": [
+      "(1S,2R)-(+)-ephedrine",
+      "d-ephedrine"
+    ],
+    "iupac_name": "(1S,2R)-2-(methylamino)-1-phenylpropan-1-ol",
+    "smiles": "C[C@@H]([C@H](O)c1ccccc1)NC",
+    "inchikey": "KWGRBVOPPLSCSI-WPRPVWTQSA-N",
+    "cas": "321-98-2",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "NET (indirect sympathomimetic)",
+        "α1",
+        "α2",
+        "β1",
+        "β2"
+      ],
+      "binding": [],
+      "functional": [
+        {
+          "target": "NET",
+          "readout": "[3H]-NE release",
+          "ec50_nm": 218,
+          "species": "rat",
+          "reference": "pmid:14612135"
+        },
+        {
+          "target": "DAT",
+          "readout": "[3H]-DA release",
+          "ec50_nm": 2104,
+          "species": "rat",
+          "reference": "pmid:14612135"
+        },
+        {
+          "target": "SERT",
+          "readout": "[3H]-5-HT release",
+          "ec50_nm": 10000,
+          "species": "rat",
+          "reference": "pmid:14612135"
+        }
+      ],
+      "downstream_signalling": "Indirect sympathomimetic via NE release; β-hydroxyl reduces CNS penetration ~10× vs amphetamine. Also has weak direct α/β agonism."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "medium",
+    "references_consulted": [
+      "pmid:14612135"
+    ]
+  },
+  {
+    "name": "Ephedrine",
+    "aliases_added": [
+      "(-)-ephedrine",
+      "(1R,2S)-ephedrine",
+      "l-ephedrine"
+    ],
+    "iupac_name": "(1R,2S)-2-(methylamino)-1-phenylpropan-1-ol",
+    "smiles": "C[C@H]([C@@H](O)c1ccccc1)NC",
+    "inchikey": "KWGRBVOPPLSCSI-PSASIEDQSA-N",
+    "cas": "299-42-3",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "NET",
+        "α1",
+        "α2",
+        "β1",
+        "β2"
+      ],
+      "binding": [],
+      "functional": [
+        {
+          "target": "NET",
+          "readout": "[3H]-NE release",
+          "ec50_nm": 72.4,
+          "species": "rat",
+          "reference": "pmid:14612135"
+        },
+        {
+          "target": "DAT",
+          "readout": "[3H]-DA release",
+          "ec50_nm": 1350,
+          "species": "rat",
+          "reference": "pmid:14612135"
+        }
+      ],
+      "downstream_signalling": "Indirect sympathomimetic (NE release) + weak direct α/β agonism. β-hydroxyl reduces BBB penetration; ephedrine is more peripheral than amphetamine."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6",
+        "metabolite_name": "norephedrine",
+        "metabolite_active": true,
+        "reference": null
+      }
+    ],
+    "tags_to_add": [
+      "indirect-sympathomimetic"
+    ],
+    "confidence": "high",
+    "references_consulted": [
+      "pmid:14612135"
+    ]
+  },
+  {
+    "name": "Pseudoephedrine",
+    "aliases_added": [
+      "(+)-pseudoephedrine",
+      "(1S,2S)-pseudoephedrine",
+      "Sudafed"
+    ],
+    "iupac_name": "(1S,2S)-2-(methylamino)-1-phenylpropan-1-ol",
+    "smiles": "C[C@H]([C@@H](O)c1ccccc1)NC",
+    "inchikey": "KWGRBVOPPLSCSI-PSASIEDQSA-N",
+    "cas": "90-82-4",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "NET (indirect)",
+        "α1 (weak)"
+      ],
+      "binding": [],
+      "functional": [
+        {
+          "target": "NET",
+          "readout": "[3H]-NE release",
+          "ec50_nm": 224,
+          "species": "rat",
+          "reference": "pmid:14612135"
+        },
+        {
+          "target": "DAT",
+          "readout": "[3H]-DA release",
+          "ec50_nm": 1988,
+          "species": "rat",
+          "reference": "pmid:14612135"
+        }
+      ],
+      "downstream_signalling": "Indirect sympathomimetic, almost entirely via NE release. Direct α1/α2/β receptor binding is negligible (Kact >10 µM). The diastereomer of ephedrine: threo configuration weakens NE release ~3× vs ephedrine."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "tags_to_add": [
+      "OTC-decongestant"
+    ],
+    "confidence": "high",
+    "references_consulted": [
+      "pmid:14612135"
+    ]
+  },
+  {
+    "name": "(−)-pseudoephedrine",
+    "aliases_added": [
+      "(-)-pseudoephedrine",
+      "(1R,2R)-pseudoephedrine"
+    ],
+    "iupac_name": "(1R,2R)-2-(methylamino)-1-phenylpropan-1-ol",
+    "smiles": "C[C@@H]([C@H](O)c1ccccc1)NC",
+    "inchikey": "KWGRBVOPPLSCSI-WPRPVWTQSA-N",
+    "cas": "321-97-1",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "NET (indirect)"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "The (-) enantiomer of pseudoephedrine — opposite stereochemistry to OTC Sudafed. Pharmacologically weaker than (+); not used clinically."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "low",
+    "references_consulted": []
+  },
+  {
+    "name": "2-(methylamine)-1-phenyl-1-propanol",
+    "aliases_added": [
+      "(±)-ephedrine",
+      "racemic ephedrine"
+    ],
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "NET"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "Racemic ephedrine — see (+)-ephedrine and Ephedrine records."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "medium",
+    "references_consulted": [
+      "pmid:14612135"
+    ]
+  },
+  {
+    "name": "Aminorex",
+    "aliases_added": [
+      "2-amino-5-phenyl-2-oxazoline",
+      "Menocil"
+    ],
+    "iupac_name": "5-phenyl-4,5-dihydro-1,3-oxazol-2-amine",
+    "smiles": "NC1=NCC(c2ccccc2)O1",
+    "inchikey": "SYAKTDIEAPMBAL-UHFFFAOYSA-N",
+    "cas": "2207-50-3",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT",
+        "NET",
+        "SERT",
+        "5-HT2B (weak)"
+      ],
+      "binding": [],
+      "functional": [
+        {
+          "target": "NET",
+          "readout": "[3H]-NE release",
+          "ec50_nm": 26.4,
+          "species": "rat",
+          "reference": "pmid:12163129"
+        },
+        {
+          "target": "DAT",
+          "readout": "[3H]-DA release",
+          "ec50_nm": 49.4,
+          "species": "rat",
+          "reference": "pmid:12163129"
+        },
+        {
+          "target": "SERT",
+          "readout": "[3H]-5-HT release",
+          "ec50_nm": 193,
+          "species": "rat",
+          "reference": "pmid:12163129"
+        },
+        {
+          "target": "5-HT2B",
+          "readout": "phosphoinositide hydrolysis",
+          "ec50_nm": 870,
+          "emax_pct": null,
+          "reference_agonist": "5-HT",
+          "species": "human",
+          "cell_system": "HEK293/h5-HT2B",
+          "reference": "pmid:17017961"
+        }
+      ],
+      "downstream_signalling": "Mixed monoamine releaser with significant SERT component → indirect 5-HT2B activation on pulmonary vasculature → mitogenesis → PPH. Caused epidemic of 582 PPH cases 1965–1972 (Gurtner BMJ doi:10.1136/bmj.4.5680.279)."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "off_targets": [
+      {
+        "target": "5-HT2B (indirect via SERT release)",
+        "ki_or_ic50_nm": 870,
+        "concern_level": "high",
+        "clinical_consequence": "Primary pulmonary hypertension: caused European PPH epidemic 1965–1972 (582 cases), withdrawn",
+        "reference": "pmid:17017961"
+      }
+    ],
+    "tags_to_add": [
+      "PPH-causing",
+      "withdrawn",
+      "SERT-component"
+    ],
+    "tags_to_remove": [],
+    "confidence": "high",
+    "references_consulted": [
+      "pmid:12163129",
+      "pmid:17017961"
+    ]
+  },
+  {
+    "name": "4-methylaminorex",
+    "aliases_added": [
+      "4-MAR",
+      "U4Euh",
+      "Euphoria",
+      "ice"
+    ],
+    "iupac_name": "(4R,5S)-4-methyl-5-phenyl-4,5-dihydro-1,3-oxazol-2-amine",
+    "smiles": "C[C@@H]1N=C(N)O[C@H]1c1ccccc1",
+    "inchikey": null,
+    "cas": "3568-94-3",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT",
+        "NET",
+        "SERT"
+      ],
+      "binding": [],
+      "functional": [
+        {
+          "target": "DAT (cis-4-MAR)",
+          "readout": "[3H]-DA release",
+          "ec50_nm": 1.7,
+          "species": "rat",
+          "reference": "doi:10.1002/dta.1668"
+        },
+        {
+          "target": "NET",
+          "readout": "[3H]-NE release",
+          "ec50_nm": 4.8,
+          "species": "rat",
+          "reference": "doi:10.1002/dta.1668"
+        },
+        {
+          "target": "SERT",
+          "readout": "[3H]-5-HT release",
+          "ec50_nm": 53.2,
+          "species": "rat",
+          "reference": "doi:10.1002/dta.1668"
+        }
+      ],
+      "downstream_signalling": "Extremely potent monoamine releaser; cis-(±) is recreational form. Stereochemistry critical: trans isomers much weaker."
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "tmax_min": 60,
+          "half_life_min": 870,
+          "reference": "pmid:3373171"
+        }
+      ]
+    },
+    "metabolism": [],
+    "off_targets": [
+      {
+        "target": "hepatotoxicity (idiosyncratic)",
+        "concern_level": "moderate",
+        "clinical_consequence": "Davis & Brewster 1988 fatal hepatic necrosis case (PMID 3373171)",
+        "reference": "pmid:3373171"
+      }
+    ],
+    "tags_to_add": [
+      "potent-DA-releaser",
+      "long-duration"
+    ],
+    "confidence": "high",
+    "references_consulted": [
+      "doi:10.1002/dta.1668",
+      "pmid:3373171"
+    ]
+  },
+  {
+    "name": "3-Methylaminorex",
+    "aliases_added": [
+      "3-MAR"
+    ],
+    "iupac_name": "3-methyl-5-phenyl-4,5-dihydro-1,3-oxazol-2-imine",
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT",
+        "NET"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "Regioisomer of 4-MAR with the methyl on the oxazoline ring nitrogen rather than C4. Limited published binding data; expected weaker than 4-MAR."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "No published EC50 release values"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "4,4'-Dimethylaminorex",
+    "aliases_added": [
+      "4,4'-DMAR",
+      "Serotoni"
+    ],
+    "iupac_name": "4-methyl-5-(4-methylphenyl)-4,5-dihydro-1,3-oxazol-2-amine",
+    "smiles": null,
+    "inchikey": null,
+    "cas": "1445566-01-3",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT",
+        "NET",
+        "SERT"
+      ],
+      "binding": [
+        {
+          "target": "5-HT2B",
+          "ki_nm": null,
+          "action": "antagonist",
+          "species": "human",
+          "tissue_or_cell": "HEK293/h5-HT2B",
+          "reference": "doi:10.1021/acschemneuro.8b00415"
+        }
+      ],
+      "functional": [
+        {
+          "target": "DAT",
+          "readout": "[3H]-DA release",
+          "ec50_nm": 8.6,
+          "species": "rat",
+          "reference": "doi:10.1002/dta.1668"
+        },
+        {
+          "target": "NET",
+          "readout": "[3H]-NE release",
+          "ec50_nm": 26.9,
+          "species": "rat",
+          "reference": "doi:10.1002/dta.1668"
+        },
+        {
+          "target": "SERT",
+          "readout": "[3H]-5-HT release",
+          "ec50_nm": 18.5,
+          "species": "rat",
+          "reference": "doi:10.1002/dta.1668"
+        }
+      ],
+      "downstream_signalling": "Balanced triple monoamine releaser (DA ≈ NE ≈ 5-HT all in 8–27 nM range) → high serotonin syndrome risk in OD especially with co-ingestants. Despite SERT release, no direct 5-HT2B activity."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "tags_to_add": [
+      "balanced-SNDRA",
+      "fatal-overdose-risk"
+    ],
+    "confidence": "high",
+    "references_consulted": [
+      "doi:10.1002/dta.1668",
+      "doi:10.1021/acschemneuro.8b00415"
+    ]
+  },
+  {
+    "name": "4'-Fluoro-4-methylaminorex",
+    "aliases_added": [
+      "4F-MAR",
+      "4-FPO"
+    ],
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT",
+        "NET"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "Fluorinated 4-MAR analogue; expected potent monoamine releaser like parent."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "No published EC50"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "4′-Chloro-4-methylaminorex",
+    "aliases_added": [
+      "4C-MAR",
+      "4-Cl-MAR"
+    ],
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT",
+        "NET",
+        "SERT"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "Chlorinated 4-MAR analogue; para-chloro likely shifts to SERT-heavy profile."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "No published EC50"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "4B-MAR",
+    "aliases_added": [
+      "4'-bromo-4-methylaminorex"
+    ],
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT",
+        "NET",
+        "SERT"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "Brominated 4-MAR analogue; SERT-shifted by para-bromo."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "No published EC50"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "Fluminorex",
+    "aliases_added": [
+      "McN-1107",
+      "2-amino-5-(4-trifluoromethylphenyl)-2-oxazoline"
+    ],
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT",
+        "NET",
+        "SERT"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "Trifluoromethyl aminorex analogue developed as anorectic. Limited published data."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "EC50 not published"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "Methedrone",
+    "aliases_added": [
+      "4-methoxymethcathinone",
+      "bk-PMMA",
+      "PMMC"
+    ],
+    "iupac_name": "1-(4-methoxyphenyl)-2-(methylamino)propan-1-one",
+    "smiles": "COc1ccc(C(=O)C(C)NC)cc1",
+    "inchikey": null,
+    "cas": "530-54-1",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "SERT",
+        "NET",
+        "DAT (weak)"
+      ],
+      "binding": [],
+      "functional": [
+        {
+          "target": "SERT",
+          "readout": "[3H]-5-HT uptake inhibition",
+          "ic50_nm": 1000,
+          "species": "human",
+          "cell_system": "HEK293/hSERT",
+          "reference": "pmid:21073814"
+        }
+      ],
+      "downstream_signalling": "β-keto analogue of PMMA. SERT-dominant releaser → serotonin syndrome risk. Lack of DA component → users keep redosing seeking effect → hyperthermic toxicity. Multiple Swedish fatalities (Wikström 2010)."
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "half_life_min": 1572,
+          "reference": "pmid:21073814"
+        }
+      ]
+    },
+    "metabolism": [],
+    "tags_to_add": [
+      "SERT-preferring-cathinone",
+      "fatal-toxicity"
+    ],
+    "confidence": "medium",
+    "references_consulted": [
+      "pmid:21073814"
+    ]
+  },
+  {
+    "name": "Pemoline",
+    "aliases_added": [
+      "Cylert",
+      "2-amino-5-phenyl-1,3-oxazol-4(5H)-one"
+    ],
+    "iupac_name": "2-amino-5-phenyl-1,3-oxazol-4(5H)-one",
+    "smiles": "NC1=NC(=O)C(c2ccccc2)O1",
+    "inchikey": "NRNCYVBFPDDJNE-UHFFFAOYSA-N",
+    "cas": "2152-34-3",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT (weak reuptake inhibitor + weak releaser)"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "Mechanism distinct from amphetamines: primarily dopamine reuptake inhibition with mild releasing component, NO significant noradrenergic effect (PMID 9708845). Lack of peripheral sympathomimetic side effects but produces dopamine-mediated alerting."
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "tmax_min": 180,
+          "half_life_min": 600,
+          "reference": "pmid:9708845"
+        }
+      ]
+    },
+    "metabolism": [],
+    "off_targets": [
+      {
+        "target": "hepatocytes (idiosyncratic)",
+        "concern_level": "high",
+        "clinical_consequence": "Idiosyncratic fatal hepatic failure (21+ documented cases, 13 deaths/transplants), withdrawn from US market 2005 (FDA black box 1999)",
+        "reference": "pmid:18217792"
+      }
+    ],
+    "tags_to_add": [
+      "hepatotoxic",
+      "withdrawn-US-2005",
+      "DA-selective"
+    ],
+    "confidence": "high",
+    "references_consulted": [
+      "pmid:9708845",
+      "pmid:18217792"
+    ]
+  },
+  {
+    "name": "Cyclazodone",
+    "aliases_added": [
+      "2-cyclopropylamino-5-phenyl-4(5H)-oxazolone"
+    ],
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT (presumed)"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "Pemoline analogue with cyclopropyl-amino substitution; CNS stimulant of the oxazoline class. Limited published mechanistic data."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "Mechanism not directly characterised",
+      "No published EC50"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "Propylhexedrine",
+    "aliases_added": [
+      "Benzedrex",
+      "Hexahydromethamphetamine"
+    ],
+    "iupac_name": "N,α-dimethyl-cyclohexaneethanamine",
+    "smiles": "CNC(C)CC1CCCCC1",
+    "inchikey": "JCRIVQIOJSSCQD-UHFFFAOYSA-N",
+    "cas": "101-40-6",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "NET (NE release)",
+        "α-adrenergic"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "Cyclohexyl analogue of methamphetamine: saturated ring loses TAAR1 efficacy and reduces CNS penetration vs methamphetamine. Primarily peripheral sympathomimetic; nasal decongestant via NE release / α1 agonism."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "tags_to_add": [
+      "OTC-decongestant",
+      "cyclohexyl-amphetamine"
+    ],
+    "confidence": "medium",
+    "references_consulted": []
+  },
+  {
+    "name": "Dmaa",
+    "aliases_added": [
+      "DMAA",
+      "1,3-dimethylamylamine",
+      "methylhexanamine",
+      "Geranamine",
+      "1,3-DMAA"
+    ],
+    "iupac_name": "4-methylhexan-2-amine",
+    "smiles": "CCC(C)CC(C)N",
+    "inchikey": "YAHRDLICUYEDAU-UHFFFAOYSA-N",
+    "cas": "105-41-9",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "NET",
+        "DAT (indirect via NE/DA release)"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "Non-aromatic aliphatic amine NDRA: releases NE and DA without aromatic ring. Indirectly raises blood pressure via NE release. Lacks TAAR1 efficacy. Recently confirmed as NDRA by Small 2023 (doi:10.1124/jpet.122.001514)."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "off_targets": [
+      {
+        "target": "vasculature",
+        "concern_level": "high",
+        "clinical_consequence": "Severe hypertension, cerebral haemorrhage, MI: ≥5 deaths attributed; banned by FDA from supplements 2013",
+        "reference": null
+      }
+    ],
+    "tags_to_add": [
+      "NDRA",
+      "supplement-stimulant",
+      "banned-FDA"
+    ],
+    "confidence": "medium",
+    "references_consulted": [
+      "doi:10.1124/jpet.122.001514"
+    ]
+  },
+  {
+    "name": "DMHA",
+    "aliases_added": [
+      "1,5-dimethylhexylamine",
+      "octodrine",
+      "2-amino-6-methylheptane"
+    ],
+    "iupac_name": "2-amino-6-methylheptane",
+    "smiles": "CC(C)CCCC(C)N",
+    "inchikey": null,
+    "cas": "543-82-8",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "NET (presumed)"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "Aliphatic amine NDRA similar to DMAA; sold as DMAA replacement in supplements after 2013 ban. Mechanism presumed NE/DA release; limited published data."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "off_targets": [
+      {
+        "target": "cardiovascular",
+        "concern_level": "high",
+        "clinical_consequence": "Hypertension, tachycardia; banned in some markets",
+        "reference": null
+      }
+    ],
+    "tags_to_add": [
+      "NDRA-aliphatic",
+      "supplement-stimulant"
+    ],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "No published EC50 binding/release data"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "Phenethylamine",
+    "aliases_added": [
+      "β-PEA",
+      "phenylethylamine",
+      "PEA",
+      "2-phenylethylamine"
+    ],
+    "iupac_name": "2-phenylethan-1-amine",
+    "smiles": "NCCc1ccccc1",
+    "inchikey": "BHHGXPLMPWCGHP-UHFFFAOYSA-N",
+    "cas": "64-04-0",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "TAAR1",
+        "NET",
+        "DAT"
+      ],
+      "binding": [],
+      "functional": [
+        {
+          "target": "TAAR1 (human)",
+          "readout": "cAMP",
+          "ec50_nm": 106,
+          "emax_pct": 100,
+          "reference_agonist": "self",
+          "species": "human",
+          "cell_system": "HEK293/hTAAR1",
+          "reference": "pmid:11459929"
+        },
+        {
+          "target": "DAT",
+          "readout": "[3H]-DA release",
+          "ec50_nm": 39.5,
+          "species": "rat",
+          "cell_system": "brain synaptosomes",
+          "reference": "pmid:25548026"
+        }
+      ],
+      "downstream_signalling": "Endogenous trace amine; equipotent to amphetamine at DAT in vitro but orally inactive in humans up to 1.6 g (Sabelli 1986) due to rapid first-pass MAO metabolism."
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "bioavailability_pct": 1,
+          "half_life_min": 10,
+          "reference": "pmid:11459929"
+        }
+      ]
+    },
+    "metabolism": [
+      {
+        "enzyme": "MAO-B (preferred) and MAO-A",
+        "fraction_of_clearance_pct": 99,
+        "metabolite_name": "phenylacetic acid",
+        "metabolite_active": false,
+        "reference": "pmid:11459929"
+      }
+    ],
+    "drug_interactions_pk": [
+      {
+        "with": "MAO-B inhibitors (selegiline)",
+        "mechanism": "blocks PEA degradation",
+        "clinical_effect": "Markedly potentiates PEA activity",
+        "reference": "pmid:11459929"
+      }
+    ],
+    "tags_to_add": [
+      "endogenous-TAAR1-agonist",
+      "MAO-substrate",
+      "orally-inactive"
+    ],
+    "confidence": "high",
+    "references_consulted": [
+      "pmid:11071707",
+      "pmid:11459929"
+    ]
+  },
+  {
+    "name": "PEA",
+    "aliases_added": [
+      "β-PEA",
+      "Phenethylamine"
+    ],
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "TAAR1"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "See Phenethylamine record."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "high",
+    "references_consulted": [
+      "pmid:11071707"
+    ]
+  },
+  {
+    "name": "N-methylphenethylamine",
+    "aliases_added": [
+      "NMPEA",
+      "N-methyl-β-PEA"
+    ],
+    "iupac_name": "N-methyl-2-phenylethan-1-amine",
+    "smiles": "CNCCc1ccccc1",
+    "inchikey": "SASNBVQSOZSTPD-UHFFFAOYSA-N",
+    "cas": "589-08-2",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "TAAR1",
+        "NET (weak indirect)"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "Endogenous trace amine; human TAAR1 agonist. Preferentially metabolised by MAO-B (KM 4.13 µM) vs MAO-A (KM 58.8 µM). Pressor activity ~1/350 of epinephrine."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "MAO-B (preferred)",
+        "metabolite_name": "phenylacetic acid",
+        "metabolite_active": false,
+        "reference": null
+      }
+    ],
+    "tags_to_add": [
+      "endogenous-trace-amine",
+      "TAAR1-agonist"
+    ],
+    "confidence": "medium",
+    "references_consulted": []
+  },
+  {
+    "name": "N-Ethylphenethylamine hydrochloride",
+    "aliases_added": [
+      "N-ethyl-β-PEA",
+      "NEPEA"
+    ],
+    "iupac_name": "N-ethyl-2-phenylethan-1-amine hydrochloride",
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "TAAR1 (weak)"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "N-ethyl PEA; reduced TAAR1 efficacy and increased MAO resistance vs PEA. Rapidly metabolised; orally weak."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "No published TAAR1 EC50"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "Tyramine",
+    "aliases_added": [
+      "p-tyramine",
+      "4-hydroxyphenethylamine"
+    ],
+    "iupac_name": "4-(2-aminoethyl)phenol",
+    "smiles": "NCCc1ccc(O)cc1",
+    "inchikey": "DZGWFCGJZKJUFP-UHFFFAOYSA-N",
+    "cas": "51-67-2",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "TAAR1",
+        "NET (indirect)"
+      ],
+      "binding": [],
+      "functional": [
+        {
+          "target": "TAAR1 (human)",
+          "readout": "cAMP",
+          "ec50_nm": 320,
+          "emax_pct": 100,
+          "reference_agonist": "PEA",
+          "species": "human",
+          "cell_system": "HEK293/hTAAR1",
+          "reference": "pmid:11459929"
+        }
+      ],
+      "downstream_signalling": "Endogenous trace amine, TAAR1 agonist, indirect sympathomimetic via VMAT2 displacement. Does NOT cross BBB — pharmacologic effects entirely peripheral. The 'cheese reaction': MAOI inhibition allows oral tyramine to escape first-pass MAO → massive peripheral NE release from sympathetic terminals → hypertensive crisis."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "drug_interactions_pk": [
+      {
+        "with": "MAOIs (especially non-selective)",
+        "mechanism": "intestinal MAO-A inhibition + hepatic MAO-A inhibition = absent first-pass degradation",
+        "clinical_effect": "Hypertensive crisis ('cheese reaction'): 10 mg dietary tyramine causes severe BP spike, 25 mg can be lethal in MAOI users",
+        "reference": null
+      }
+    ],
+    "tags_to_add": [
+      "endogenous-trace-amine",
+      "TAAR1-agonist",
+      "cheese-reaction-MAOI"
+    ],
+    "confidence": "high",
+    "references_consulted": [
+      "pmid:11459929"
+    ]
+  },
+  {
+    "name": "tyramine",
+    "aliases_added": [
+      "Tyramine"
+    ],
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "TAAR1"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "See Tyramine record."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "high",
+    "references_consulted": [
+      "pmid:11459929"
+    ]
+  },
+  {
+    "name": "m-tyramine",
+    "aliases_added": [
+      "meta-tyramine",
+      "3-tyramine",
+      "3-hydroxyphenethylamine"
+    ],
+    "iupac_name": "3-(2-aminoethyl)phenol",
+    "smiles": "NCCc1cccc(O)c1",
+    "inchikey": null,
+    "cas": "588-05-6",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "TAAR1"
+      ],
+      "binding": [],
+      "functional": [
+        {
+          "target": "TAAR1 (human)",
+          "readout": "cAMP",
+          "ec50_nm": 250,
+          "emax_pct": 100,
+          "reference_agonist": "PEA",
+          "species": "human",
+          "reference": "pmid:11459929"
+        }
+      ],
+      "downstream_signalling": "Endogenous trace amine; similar profile to p-tyramine."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "medium",
+    "references_consulted": [
+      "pmid:11459929"
+    ]
+  },
+  {
+    "name": "octopamine",
+    "aliases_added": [
+      "p-octopamine",
+      "(-)-octopamine"
+    ],
+    "iupac_name": "4-[2-amino-1-hydroxyethyl]phenol",
+    "smiles": "NCC(O)c1ccc(O)cc1",
+    "inchikey": "QHGUCRYDKWKLMG-UHFFFAOYSA-N",
+    "cas": "104-14-3",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "TAAR1",
+        "α-adrenergic (weak)"
+      ],
+      "binding": [],
+      "functional": [
+        {
+          "target": "TAAR1 (human)",
+          "readout": "cAMP",
+          "ec50_nm": 2400,
+          "emax_pct": 100,
+          "reference_agonist": "PEA",
+          "species": "human",
+          "reference": "pmid:11459929"
+        }
+      ],
+      "downstream_signalling": "Endogenous trace amine; 400–2000× weaker than NE at mammalian adrenergic receptors. Does not cross BBB readily."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "tags_to_add": [
+      "endogenous-trace-amine",
+      "TAAR1-agonist"
+    ],
+    "confidence": "medium",
+    "references_consulted": [
+      "pmid:11459929"
+    ]
+  },
+  {
+    "name": "(-)-octopamine",
+    "aliases_added": [
+      "octopamine"
+    ],
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "TAAR1"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "See octopamine record."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "medium",
+    "references_consulted": [
+      "pmid:11459929"
+    ]
+  },
+  {
+    "name": "oxedrine",
+    "aliases_added": [
+      "synephrine",
+      "p-synephrine"
+    ],
+    "iupac_name": "(RS)-4-[1-hydroxy-2-(methylamino)ethyl]phenol",
+    "smiles": "CNCC(O)c1ccc(O)cc1",
+    "inchikey": "YRCWQPVGYLYSOX-UHFFFAOYSA-N",
+    "cas": "94-07-5",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "α1-adrenergic (weak)",
+        "TAAR1"
+      ],
+      "binding": [],
+      "functional": [
+        {
+          "target": "TAAR1 (racemic)",
+          "readout": "cAMP",
+          "ec50_nm": 23700,
+          "emax_pct": 81,
+          "reference_agonist": "PEA",
+          "species": "human",
+          "reference": "pmid:11459929"
+        }
+      ],
+      "downstream_signalling": "Weak α1-selective adrenergic agonist + low-potency TAAR1 agonist. p-Synephrine (Citrus aurantium) — distinct from m-synephrine (phenylephrine) which is ~100× more potent at α1."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "tags_to_add": [
+      "α1-agonist-weak",
+      "trace-amine"
+    ],
+    "confidence": "medium",
+    "references_consulted": [
+      "pmid:11459929"
+    ]
+  },
+  {
+    "name": "(+)-oxedrine",
+    "aliases_added": [
+      "(+)-synephrine",
+      "(S)-synephrine"
+    ],
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "α1",
+        "TAAR1"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "S-(+)-synephrine; weaker enantiomer."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "low",
+    "references_consulted": []
+  },
+  {
+    "name": "(-)-oxedrine",
+    "aliases_added": [
+      "(-)-synephrine",
+      "(R)-synephrine"
+    ],
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "α1",
+        "TAAR1"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "R-(-)-synephrine; the more α1-active enantiomer."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "low",
+    "references_consulted": []
+  },
+  {
+    "name": "D-synephrine(1+)",
+    "aliases_added": [
+      "d-synephrine cation"
+    ],
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "α1"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "Protonated form of D-synephrine; same pharmacology as parent."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "low",
+    "references_consulted": []
+  },
+  {
+    "name": "phenylephrine",
+    "aliases_added": [
+      "m-synephrine",
+      "Neo-Synephrine",
+      "(R)-phenylephrine"
+    ],
+    "iupac_name": "(1R)-1-(3-hydroxyphenyl)-2-(methylamino)ethan-1-ol",
+    "smiles": "CNC[C@@H](O)c1cccc(O)c1",
+    "inchikey": "SONNWYBIRXJNDC-SECBINFHSA-N",
+    "cas": "59-42-7",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "α1-adrenergic"
+      ],
+      "functional": [],
+      "downstream_signalling": "Direct α1 agonist (Gq → PLC → IP3/DAG → vasoconstriction). The meta-hydroxyl positions it for α1 selectivity unlike para (synephrine) which is weak."
+    },
+    "human_pk": {
+      "routes": [
+        {
+          "route": "oral",
+          "bioavailability_pct": 0.03,
+          "tmax_min": 75,
+          "half_life_min": 150,
+          "reference": "pmid:17264159"
+        }
+      ]
+    },
+    "metabolism": [
+      {
+        "enzyme": "MAO-A (preferred) + MAO-B",
+        "fraction_of_clearance_pct": 90,
+        "metabolite_name": "3-hydroxymandelic acid",
+        "metabolite_active": false,
+        "reference": "pmid:17264159"
+      }
+    ],
+    "tags_to_add": [
+      "α1-direct-agonist",
+      "ineffective-oral"
+    ],
+    "confidence": "high",
+    "references_consulted": [
+      "pmid:17264159"
+    ]
+  },
+  {
+    "name": "Hordenine",
+    "aliases_added": [
+      "hordenine",
+      "N,N-dimethyltyramine",
+      "anhaline"
+    ],
+    "iupac_name": "4-[2-(dimethylamino)ethyl]phenol",
+    "smiles": "CN(C)CCc1ccc(O)cc1",
+    "inchikey": "KUBCEEMXQZUPDQ-UHFFFAOYSA-N",
+    "cas": "539-15-1",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "TAAR1",
+        "MAO-B (substrate)",
+        "NET (indirect)"
+      ],
+      "binding": [],
+      "functional": [
+        {
+          "target": "TAAR1 (rat)",
+          "readout": "cAMP",
+          "ec50_nm": null,
+          "intrinsic_activity_pct": 100,
+          "reference_agonist": "PEA",
+          "species": "rat",
+          "cell_system": "rTAR1 transfected",
+          "reference": "pmid:11723224"
+        }
+      ],
+      "downstream_signalling": "Indirect sympathomimetic via NE release; selective MAO-B substrate (Km 479 µM, Vmax 128 nM/mg/h in rat liver, not deaminated by MAO-A). Poor BBB penetration: peripheral activity dominates."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "MAO-B (selective substrate)",
+        "fraction_of_clearance_pct": 80,
+        "metabolite_name": "4-hydroxyphenylacetaldehyde",
+        "metabolite_active": false,
+        "reference": "doi:10.1111/j.2042-7158.1989.tb06492.x"
+      }
+    ],
+    "tags_to_add": [
+      "MAO-B-substrate",
+      "TAAR1-agonist"
+    ],
+    "confidence": "medium",
+    "references_consulted": [
+      "pmid:11723238",
+      "doi:10.1111/j.2042-7158.1989.tb06492.x"
+    ]
+  },
+  {
+    "name": "hordenine",
+    "aliases_added": [
+      "Hordenine"
+    ],
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "TAAR1",
+        "MAO-B"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "See Hordenine record."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "medium",
+    "references_consulted": [
+      "pmid:11723238"
+    ]
+  },
+  {
+    "name": "N-methyltyramine",
+    "aliases_added": [
+      "NMT",
+      "p-NMT"
+    ],
+    "iupac_name": "4-[2-(methylamino)ethyl]phenol",
+    "smiles": "CNCCc1ccc(O)cc1",
+    "inchikey": "AXVZFRBSCNEKPQ-UHFFFAOYSA-N",
+    "cas": "370-98-9",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "TAAR1",
+        "NET (indirect)"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "Trace amine, TAAR1 agonist. Releases NE indirectly; poor BBB penetration."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "medium",
+    "references_consulted": []
+  },
+  {
+    "name": "dopamine",
+    "aliases_added": [
+      "DA",
+      "3-hydroxytyramine",
+      "Intropin"
+    ],
+    "iupac_name": "4-(2-aminoethyl)benzene-1,2-diol",
+    "smiles": "NCCc1ccc(O)c(O)c1",
+    "inchikey": "VYFYYTLLBUKUHU-UHFFFAOYSA-N",
+    "cas": "51-61-6",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "α1",
+        "β1"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "Endogenous catecholamine. Full agonist at all five DA receptor subtypes; at high doses also activates α1 and β1 directly. Does NOT cross BBB."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "tags_to_add": [
+      "neurotransmitter",
+      "IV-pressor"
+    ],
+    "confidence": "high",
+    "references_consulted": []
+  },
+  {
+    "name": "3-Hydroxytyramine hydrobromide",
+    "aliases_added": [
+      "dopamine hydrobromide"
+    ],
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "D1-D5"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "Salt form of dopamine."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "high",
+    "references_consulted": []
+  },
+  {
+    "name": "deoxyepinephrine",
+    "aliases_added": [
+      "deoxyepinephrine",
+      "N-methyldopamine",
+      "epinine"
+    ],
+    "iupac_name": "4-[2-(methylamino)ethyl]benzene-1,2-diol",
+    "smiles": "CNCCc1ccc(O)c(O)c1",
+    "inchikey": "NGKZFDYBISXGGS-UHFFFAOYSA-N",
+    "cas": "501-15-5",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "D1",
+        "D2",
+        "α1",
+        "β1"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "N-methyldopamine; partial agonist at DA and adrenergic receptors. Active metabolite of ibopamine. Does cross BBB to a limited extent."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "medium",
+    "references_consulted": []
+  },
+  {
+    "name": "oxidopamine",
+    "aliases_added": [
+      "6-hydroxydopamine",
+      "6-OHDA"
+    ],
+    "iupac_name": "5-(2-aminoethyl)benzene-1,2,4-triol",
+    "smiles": "NCCc1cc(O)c(O)cc1O",
+    "inchikey": "DIVDFFZHCJEHGG-UHFFFAOYSA-N",
+    "cas": "1199-18-4",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT (substrate; cytotoxic)"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "Selectively taken up by DAT and NET into catecholaminergic neurons where auto-oxidation generates ROS → mitochondrial dysfunction → selective DA/NE neuron death. Standard research lesioning agent for Parkinson's disease models."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "off_targets": [
+      {
+        "target": "DA neurons",
+        "concern_level": "high",
+        "clinical_consequence": "Selective dopaminergic neurotoxicity — research-only, not for human use",
+        "reference": null
+      }
+    ],
+    "tags_to_add": [
+      "neurotoxin",
+      "research-only"
+    ],
+    "confidence": "high",
+    "references_consulted": []
+  },
+  {
+    "name": "5-Hydroxydopamine",
+    "aliases_added": [
+      "5-OHDA"
+    ],
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "NET (substrate)"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "Like 6-OHDA but more NET-selective; used for noradrenergic lesioning."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "tags_to_add": [
+      "neurotoxin-NE",
+      "research-only"
+    ],
+    "confidence": "high",
+    "references_consulted": []
+  },
+  {
+    "name": "3-O-methyldopamine",
+    "aliases_added": [
+      "3-MT",
+      "3-methoxytyramine"
+    ],
+    "iupac_name": "4-(2-aminoethyl)-2-methoxyphenol",
+    "smiles": "COc1cc(CCN)ccc1O",
+    "inchikey": "DIVQKHQLANKJQO-UHFFFAOYSA-N",
+    "cas": "554-52-9",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "TAAR1 (weak)"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "COMT metabolite of dopamine. Endogenous trace amine. TAAR1 partial agonist."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "No published TAAR1 EC50"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "4-O-methyldopamine",
+    "aliases_added": [
+      "3-hydroxy-4-methoxyphenethylamine"
+    ],
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "TAAR1 (weak)"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "Regioisomer of 3-O-methyldopamine; weak TAAR1 agonist."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "low",
+    "references_consulted": []
+  },
+  {
+    "name": "4-Fluorodeprenyl",
+    "aliases_added": [
+      "4-fluoroselegiline",
+      "pFSL",
+      "4-F-deprenyl"
+    ],
+    "iupac_name": "(R)-N-methyl-N-[1-(4-fluorophenyl)propan-2-yl]prop-2-yn-1-amine",
+    "smiles": null,
+    "inchikey": null,
+    "cas": null,
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "MAO-B (irreversible inhibitor)"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "Propargylamine MAO-B inhibitor like selegiline. Fluorination at para position alters CYP metabolism: slower N-dealkylation to amphetamine metabolites; potentially safer profile. Used as PET tracer ([18F]-4-F-deprenyl) for in vivo MAO-B imaging."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP2D6 / CYP3A4",
+        "metabolite_name": "4-fluoromethamphetamine",
+        "metabolite_active": true,
+        "reference": null
+      }
+    ],
+    "tags_to_add": [
+      "MAO-B-inhibitor",
+      "PET-tracer"
+    ],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "Detailed human PK",
+      "Quantitative MAO-B Ki vs selegiline"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "2-methylamphetamine",
+    "aliases_added": [
+      "2-MA",
+      "ortho-methylamphetamine"
+    ],
+    "iupac_name": "(RS)-1-(2-methylphenyl)propan-2-amine",
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT",
+        "NET"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "Ring-methylated amphetamine; ortho-methyl is sterically tolerated, profile similar to amphetamine with possible slight DA shift. Limited published data."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "No published EC50 release values"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "3-CAF",
+    "aliases_added": [
+      "3-chloroamphetamine",
+      "3-CA",
+      "meta-chloroamphetamine",
+      "m-CA"
+    ],
+    "iupac_name": "(RS)-1-(3-chlorophenyl)propan-2-amine",
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "DAT",
+        "NET",
+        "SERT"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "Meta-chloro is less SERT-shifted than para-chloro (which is PCA, a serotonergic neurotoxin). Limited published data on m-CA specifically."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "No published EC50"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "Methedrone",
+    "aliases_added": [
+      "Methedrone"
+    ],
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "SERT"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "See Methedrone (lowercased) record above."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "medium",
+    "references_consulted": [
+      "pmid:21073814"
+    ]
+  },
+  {
+    "name": "Mescaline",
+    "aliases_added": [
+      "3,4,5-trimethoxyphenethylamine"
+    ],
+    "iupac_name": "2-(3,4,5-trimethoxyphenyl)ethan-1-amine",
+    "smiles": "NCCc1cc(OC)c(OC)c(OC)c1",
+    "inchikey": "RHCSKNNOAZULRK-UHFFFAOYSA-N",
+    "cas": "54-04-6",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "5-HT2A",
+        "5-HT2C",
+        "TAAR1 (weak)"
+      ],
+      "binding": [
+        {
+          "target": "5-HT2A",
+          "ki_nm": 6300,
+          "ec50_nm": 4500,
+          "intrinsic_activity_pct": 75,
+          "reference_agonist": "5-HT",
+          "action": "partialAgonist",
+          "species": "human",
+          "tissue_or_cell": "HEK293/h5-HT2A",
+          "reference": "pmid:26318099"
+        },
+        {
+          "target": "5-HT2A",
+          "ki_nm": 6300.0,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "HEK293 membranes overexpressing human 5-HT2A",
+          "radioligand_or_probe": "[3H]ketanserin",
+          "reference": "doi:10.1016/j.neuropharm.2015.08.034",
+          "confidence": "high"
+        },
+        {
+          "target": "5-HT1A",
+          "ki_nm": 4600.0,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "HEK293 membranes overexpressing human 5-HT1A",
+          "radioligand_or_probe": "[3H]8-OH-DPAT",
+          "reference": "doi:10.1016/j.neuropharm.2015.08.034",
+          "confidence": "high"
+        }
+      ],
+      "functional": [],
+      "downstream_signalling": "Classical psychedelic. 5-HT2A partial agonist with significant biased agonism at 5-HT2C. NOT amphetamine-like despite having an aminoethyl side chain (no α-methyl)."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "non-MAO (DAO?)",
+        "fraction_of_clearance_pct": null,
+        "metabolite_name": "3,4,5-trimethoxyphenylacetic acid",
+        "metabolite_active": false,
+        "reference": null
+      }
+    ],
+    "tags_to_add": [
+      "5-HT2A-partial-agonist",
+      "psychedelic"
+    ],
+    "confidence": "high",
+    "references_consulted": []
+  },
+  {
+    "name": "2C-B",
+    "aliases_added": [
+      "2,5-dimethoxy-4-bromophenethylamine",
+      "Nexus",
+      "Bees"
+    ],
+    "iupac_name": "2-(4-bromo-2,5-dimethoxyphenyl)ethan-1-amine",
+    "smiles": "NCCc1cc(Br)c(OC)cc1OC",
+    "inchikey": "FEAKOSWVJXEIIK-UHFFFAOYSA-N",
+    "cas": "66142-81-2",
+    "pubchem_cid": null,
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "5-HT2A",
+        "5-HT2B",
+        "5-HT2C"
+      ],
+      "binding": [
+        {
+          "target": "5-HT2A",
+          "ki_nm": null,
+          "ec50_nm": null,
+          "intrinsic_activity_pct": 101,
+          "reference_agonist": "5-HT",
+          "action": "partialAgonist",
+          "species": "human",
+          "tissue_or_cell": "HEK293/h5-HT2A",
+          "reference": "pmid:26318099"
+        },
+        {
+          "target": "5-HT2B",
+          "ki_nm": 50,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "HEK293/h5-HT2B",
+          "reference": "pmid:26318099"
+        },
+        {
+          "target": "5-HT2C",
+          "ki_nm": 55,
+          "action": "agonist",
+          "species": "human",
+          "reference": "pmid:26318099"
+        },
+        {
+          "target": "5-HT2A",
+          "ki_nm": 8.6,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "HEK293 membranes overexpressing human 5-HT2A",
+          "radioligand_or_probe": "[3H]ketanserin",
+          "reference": "doi:10.1016/j.neuropharm.2015.08.034",
+          "confidence": "high"
+        },
+        {
+          "target": "5-HT1A",
+          "ki_nm": 240.0,
+          "ki_ci_nm": null,
+          "kd_nm": null,
+          "ec50_nm": null,
+          "ic50_nm": null,
+          "intrinsic_activity_pct": null,
+          "reference_agonist": null,
+          "action": "agonist",
+          "species": "human",
+          "tissue_or_cell": "HEK293 membranes overexpressing human 5-HT1A",
+          "radioligand_or_probe": "[3H]8-OH-DPAT",
+          "reference": "doi:10.1016/j.neuropharm.2015.08.034",
+          "confidence": "high"
+        }
+      ],
+      "functional": [],
+      "downstream_signalling": "Classical 5-HT2A partial agonist psychedelic. Notable 5-HT2B activity is a chronic-use concern."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "tags_to_add": [
+      "5-HT2A-agonist",
+      "5-HT2B-agonist"
+    ],
+    "confidence": "high",
+    "references_consulted": []
+  },
+  {
+    "name": "25T-NBOMe",
+    "aliases_added": [
+      "NBOMe-2C-T",
+      "25T2-NBOMe",
+      "25T4-NBOMe",
+      "25T7-NBOMe"
+    ],
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "5-HT2A"
+      ],
+      "binding": [
+        {
+          "target": "5-HT2A",
+          "ki_nm": null,
+          "action": "agonist",
+          "species": "human",
+          "reference": null
+        }
+      ],
+      "functional": [],
+      "downstream_signalling": "NBOMe family: extreme 5-HT2A agonism with very narrow therapeutic index; 5-HT2B activity adds cardiotoxicity risk."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [
+      {
+        "enzyme": "CYP3A4 / CYP2D6",
+        "metabolite_name": "various oxidative metabolites",
+        "metabolite_active": false,
+        "reference": null
+      }
+    ],
+    "off_targets": [
+      {
+        "target": "5-HT2B",
+        "concern_level": "high",
+        "clinical_consequence": "Cardiotoxicity / valvulopathy potential; multiple NBOMe deaths reported",
+        "reference": null
+      }
+    ],
+    "tags_to_add": [
+      "NBOMe",
+      "5-HT2A-superpotent"
+    ],
+    "confidence": "low",
+    "data_gaps_remaining": [
+      "Specific Ki for 25T-NBOMe family members not individually published"
+    ],
+    "references_consulted": []
+  },
+  {
+    "name": "2C-T-4-NBOMe",
+    "aliases_added": [
+      "NBOMe-2C-T-4",
+      "25T4-NBOMe"
+    ],
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "5-HT2A"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "See 25T-NBOMe record."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "low",
+    "references_consulted": []
+  },
+  {
+    "name": "2C-T-7-NBOMe",
+    "aliases_added": [
+      "NBOMe-2C-T-7",
+      "25T7-NBOMe"
+    ],
+    "class_context_id": "amphetamine-monoamine-releasers",
+    "pharmacology": {
+      "primary_targets": [
+        "5-HT2A"
+      ],
+      "binding": [],
+      "functional": [],
+      "downstream_signalling": "See 25T-NBOMe record. NBOMe of 2C-T-7."
+    },
+    "human_pk": {
+      "routes": []
+    },
+    "metabolism": [],
+    "confidence": "low",
+    "references_consulted": []
+  }
+]

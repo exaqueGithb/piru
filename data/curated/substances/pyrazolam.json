@@ -1,0 +1,20 @@
+{
+  "name": "Pyrazolam",
+  "aliases": [],
+  "category": "Benzodiazepine",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Triazolobenzodiazepine selective for α2/α3 subunits",
+    "Anxiolytic with less sedation than typical benzos",
+    "Limited metabolism — excreted largely unchanged in urine"
+  ],
+  "halfLifeMinutes": 900,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Pyrazolam"
+  ],
+  "tags": [
+    "designer-benzo",
+    "triazolobenzodiazepine"
+  ]
+}

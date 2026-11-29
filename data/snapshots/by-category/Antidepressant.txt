@@ -1,0 +1,108 @@
+# Antidepressant — 34 substances (sorted by popularity)
+# fields: NAME [display] {aliases} <display_class> dose | #tags | also-categorized
+
+  Bupropion  <dual_use>  — oral mg: common 125-225, heavy 325
+      aka: Amfebutamone|Aplenzin|Forfivo|Forfivo XL|Wellbutrin|Wellbutrin SR|Wellbutrin XL|Zyban|威博隽|安非他酮|载班
+      #CYP2B6-substrate  #CYP2D6-inhibitor-strong  #NDRI  #antidepressant  #nAChR-antagonist  #prescription-only  #seizure-risk  #smoking-cessation
+      also: Stimulant
+  Sertraline  <medical_rx>
+      aka: Lustral|Sertraline Hydrochloride Tablets|Zoloft
+      #CYP2B6-substrate  #DAT-affinity  #SRI  #SSRI  #antidepressant  #prescription-only  #serotonin-syndrome-risk  #sigma-1-inverse-agonist
+  Trazodone  <dual_use>  — oral mg: common 50-100, heavy 150
+      aka: AF-1161|Desyrel|Desyrel Dividose|Donaren|Molipaxin|Oleptro|Raldesy|Thombran|Trazolan|Trazorel|Trittico
+      #5-HT2A-antagonist  #CYP3A4-substrate  #SARI  #SERT-inhibitor  #antidepressant  #class:Triazolopyridine derivative  #prescription-only  #priapism-risk  #serotonin-syndrome-risk  #ssri and 5ht2 receptor antagonist
+      also: Depressant
+  Fluoxetine  <medical_rx>
+      aka: Fontex|Prozac|Sarafem|Selfemra|Symbyax
+      #5-HT2C-antagonist  #CYP2D6-inhibitor  #CYP2D6-inhibitor-strong  #CYP3A4-inhibitor-moderate  #SRI  #SSRI  #activating-SSRI  #antidepressant  #prescription-only  #serotonin-syndrome-risk
+  Mirtazapine  <dual_use>  — oral mg: common 130-190, heavy 250
+      aka: 6-Azamianserin|Avanza|Axit|Mepirzapine|Mirtaz|Mirtazapinum|Mirtazon|Org 3770|Remeron|Remeron SolTab|Zispin|米氮平
+      #5-HT3-antagonist  #H1-strong-antagonist  #NaSSA  #alpha2-antagonist  #antidepressant  #antihistamine  #centrally-acting alpha-2 antagonist  #class:piperazinoazepine  #minimal-sexual-dysfunction  #prescription-only
+      also: Deliriant, Dysdelic
+  Amitriptyline  <medical_rx>
+      aka: Elavil|Endep|Tryptanol
+      #QTc-prolongation-risk  #TCA  #anticholinergic  #antidepressant  #overdose-risk  #prescription-only  #serotonin-syndrome-risk  #tertiary amine
+  Duloxetine  <medical_rx>
+      aka: Cymbalta|Drizalma|Irenka
+      #SNRI  #antidepressant  #hepatotoxicity-risk  #prescription-only  #serotonin-syndrome-risk
+  Venlafaxine  <medical_rx>
+      aka: Effexor|Effexor XR
+      #SNRI  #antidepressant  #hypertension-risk  #prescription-only  #serotonin-syndrome-risk
+  Citalopram  <dual_use>  — oral mg: common 20-40, heavy 40
+      aka: Celexa|Cipralex|Cipram|Cipramil|Escitalopram|Lexapro|Seroplex|Talohexal
+      #CYP2C19-substrate  #QTc-prolongation-risk  #QTc-risk  #SRI  #SSRI  #allosteric-self-potentiation  #antidepressant  #hERG-strong  #prescription-only  #serotonin-syndrome-risk
+  Paroxetine  <medical_rx>
+      aka: Aropax|Brisdelle|Paxil|Paxil CR|Pexeva|Seroxat
+      #CYP2D6-inhibitor  #CYP2D6-inhibitor-strong  #NOS-inhibitor  #SRI  #SSRI  #anticholinergic  #anticholinergic-SSRI  #antidepressant  #high-discontinuation-risk  #prescription-only  #serotonin-syndrome-risk
+  Vortioxetine  <medical_rx>
+      aka: Brintellix|Trintellix
+      #SSRI  #antidepressant  #prescription-only  #serotonin-modulator  #serotonin-syndrome-risk  #ssri, 5-ht ra, 5-ht1a agonist
+  Doxepin  <medical_rx>
+      aka: Adapin|Silenor|Sinequan
+      #QTc-prolongation-risk  #TCA  #anticholinergic  #antidepressant  #overdose-risk  #prescription-only  #tertiary amine
+  Fluvoxamine  <medical_rx>
+      aka: Dumirox|Fevarin|Floxyfral|Luvox|faverin
+      #CYP1A2-inhibitor  #CYP1A2-inhibitor-strong  #SSRI  #antidepressant  #prescription-only  #serotonin-syndrome-risk  #sigma-1-agonist  #sigma1-agonist
+  Desvenlafaxine  <medical_rx>
+      aka: Khedezla|Pristiq
+      #SNRI  #antidepressant  #prescription-only  #serotonin-syndrome-risk
+  Nortriptyline  <medical_rx>
+      aka: Aventyl|Pamelor
+      #QTc-prolongation-risk  #TCA  #anticholinergic  #antidepressant  #overdose-risk  #prescription-only  #secondary amine  #serotonin-syndrome-risk
+  Clomipramine  <medical_rx>
+      aka: Anafranil
+      #QTc-prolongation-risk  #TCA  #anticholinergic  #antidepressant  #overdose-risk  #prescription-only  #seizure-risk  #serotonin-syndrome-risk  #tertiary amine
+  Agomelatine  <medical_rx>
+      aka: Melitor|Thymanax|Valdoxan
+      #MT1-MT2-agonist  #antidepressant  #hepatotoxicity-risk  #melatonergic-antidepressant  #prescription-only
+  Selegiline  <medical_rx>
+      aka: Eldepryl|Emsam|L-Deprenyl|Zelapar|司来吉兰+苯乙胺|司来吉兰（Selegiline）|咪多吡（Eldepryl）|金思平
+      #MAO-B-selective  #MAOI  #antidepressant  #dietary-restriction  #dopamine-enhancer  #prescription-only  #serotonin-syndrome-risk
+  Imipramine  <medical_rx>
+      aka: Janimine|Tofranil
+      #QTc-prolongation-risk  #TCA  #anticholinergic  #antidepressant  #overdose-risk  #prescription-only  #serotonin-syndrome-risk  #tertiary amine
+  Vilazodone  <medical_rx>
+      aka: EMD-68843|SB-659746A|Viibryd
+      #5-HT1A-partial-agonist  #CYP3A4-substrate  #SPARI  #SSRI  #antidepressant  #prescription-only  #serotonin-syndrome-risk  #ssri & 5-ht1a partial agonist
+  Phenelzine  <medical_rx>
+      aka: 2-phenylethylhydrazine|Nardil|Nardil®|Phenelzinum|W-1544a|phenethyl-hydrazine|phenethylhydrazine|β-phenylethylhydrazine
+      #GABA-T-inhibitor  #MAOI  #MAOI-A  #MAOI-B  #aldehyde-scavenger  #antidepressant  #dietary-restriction  #hydrazine-hepatotoxic-risk  #hypertensive-crisis-risk  #irreversible-MAOI  #no-human-data  #phenethylamine
+  Nefazodone  <medical_rx>
+      aka: Serzone
+      #CYP3A4-inhibitor  #SARI  #antidepressant  #black-box-warning  #hepatotoxicity-risk  #prescription-only  #serotonin-syndrome-risk
+  Milnacipran  <medical_rx>
+      aka: Fetzima|Ixel|Levomilnacipran|Savella|Toledomin
+      #SNRI  #antidepressant  #prescription-only  #serotonin-syndrome-risk
+  Tranylcypromine  <medical_rx>
+      aka: Parnate|Racemic tranylcypromine|SKF-385
+      #LSD1-inhibitor  #MAOI  #amphetamine-scaffold  #antidepressant  #dietary-restriction  #hypertensive-crisis-risk  #irreversible-MAOI  #prescription-only  #serotonin-syndrome-risk  #tyramine-restricted
+  Brexanolone  <medical_rx>
+      aka: SAGE-547|Zulresso
+      #GABA-A-PAM  #REMS-required  #antidepressant  #inpatient-only  #neurosteroid  #postpartum-depression  #prescription-only
+  Desipramine  <medical_rx>
+      aka: Norpramin|Pertofrane
+      #QTc-prolongation-risk  #TCA  #antidepressant  #overdose-risk  #prescription-only  #secondary amine
+  Trimipramine  <medical_rx>
+      aka: Surmontil
+      #TCA  #tertiary amine
+  Maprotiline  <medical_rx>
+      aka: Ludiomil
+      #TCA  #secondary amine
+  Amoxapine  <medical_rx>
+      aka: Asendin
+      #TCA  #secondary amine
+  Isocarboxazid  <medical_rx>
+      aka: Marplan
+      #MAOI  #antidepressant  #dietary-restriction  #hypertensive-crisis-risk  #irreversible-MAOI  #prescription-only  #serotonin-syndrome-risk
+  Levomethorphan  <medical_rx>
+      aka: L-methorphan|LVM|Levomethorphanum|Levometorfano
+      #MOR-prodrug  #NMDA-antagonist  #SNRI  #class:Morphinan  #long-half-life
+  Protriptyline  <medical_rx>
+      aka: Vivactil
+      #TCA  #secondary amine
+  Befuraline  (STUB)  <medical_rx>
+      #BZP-metabolite  #antidepressant  #discontinued  #non-tricyclic  #phosphodiesterase-inhibitor
+  Tianeptine  <dual_use>  — oral mg: common 25-50, heavy 100
+      aka: Coaxil|Pegasus|Stablon|Stablon sodium salt|Tatinol|Tianeptin|Tianeptine sodium|Tianeptine sulfate|Tianna Red|ZaZa|gas station heroin|tianeptine Na|噻奈普汀|塔提诺|康耐喜|达体朗
+      #MOR-agonist  #MOR-full-agonist  #OPRM1-substrate  #antidepressant  #class:antidepressants  #dibenzothiazepine  #habit-forming  #high-abuse-liability  #high-dependence-risk  #non-CYP-metabolized  #nootropic  #opioid-withdrawal-on-cessation
+      also: Nootropic, Opioid

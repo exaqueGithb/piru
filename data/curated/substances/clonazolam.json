@@ -1,0 +1,40 @@
+{
+  "name": "Clonazolam",
+  "aliases": [
+    "Clam"
+  ],
+  "category": "Benzodiazepine",
+  "defaultRoute": "oral",
+  "routes": [
+    {
+      "route": "oral",
+      "unit": "mg",
+      "duration": {
+        "peak": {
+          "min": 60,
+          "max": 180
+        },
+        "offset": {
+          "min": 240,
+          "max": 600
+        }
+      }
+    }
+  ],
+  "effects": [
+    "Long-duration; serial-dosing risk leading to multi-day blackouts and dependence.",
+    "Extreme potency: 0.5 mg can produce blackout amnesia",
+    "Volumetric dosing required — never eyeball",
+    "Combination of clonazepam + alprazolam structure"
+  ],
+  "halfLifeMinutes": 900,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Clonazolam",
+    "https://psychonautwiki.org/wiki/Clonazolam"
+  ],
+  "tags": [
+    "designer-benzo",
+    "triazolobenzodiazepine",
+    "extreme-potency"
+  ]
+}

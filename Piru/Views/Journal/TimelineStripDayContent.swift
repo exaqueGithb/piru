@@ -1,0 +1,690 @@
+import SwiftData
+import SwiftUI
+
+/// The strip layout of one day: a single full-width canvas (hour gridlines,
+/// axis, curves, connectors, the Now line) with the gutter marks, dose dots
+/// and the glass bubble column layered over it. The curves get the lane from
+/// the axis to 60 % of the width beyond it and run under the bubbles — the
+/// eye reconstructs the covered part.
+struct TimelineStripDayContent: View {
+    let day: TimelineDayLayout
+    let onEntryTap: (TimelineDayLayout.CardItem) -> Void
+    let onSessionTap: (UUID) -> Void
+    @Environment(\.appNavigator) private var navigator
+    @Environment(\.selectedRecord) private var selectedRecord
+    @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiateWithoutColor
+
+    /// Horizontal inset of every bubble within its column, so a session
+    /// envelope's edge stays visible around the bubbles it wraps.
+    private static let bubbleInset: CGFloat = 6
+    /// A curve's full amplitude, as a fraction of the width available beyond
+    /// the axis — wider would add precision the model doesn't have.
+    private static let maxAmplitudeFraction: CGFloat = 0.38
+    /// The day tag's inset from the slice's top; a break above the slice is
+    /// inset enough on its own.
+    private static let dayTagTop: CGFloat = 4
+
+    static func dayTagTop(breakAbove: CGFloat) -> CGFloat {
+        breakAbove > 0 ? breakAbove : dayTagTop
+    }
+
+    var body: some View {
+        GeometryReader { geo in
+            let bubbleWidth = TimelineDoseBubble.width(for: day.style.bubbleStyle)
+            let columnWidth = bubbleWidth + 2 * Self.bubbleInset
+            let columnX = geo.size.width - TimelineGutter.edgeInset - columnWidth
+            let bubbleLeft = columnX + Self.bubbleInset
+
+            ZStack(alignment: .topLeading) {
+                strip(bubbleLeft: bubbleLeft, columnX: columnX)
+                noteMarks(bubbleLeft: bubbleLeft, laneWidth: max(0, Self.maxAmplitudeFraction * (geo.size.width - TimelineGutter.axisX)))
+                milestoneMarks(
+                    bubbleLeft: bubbleLeft,
+                    laneWidth: max(0, Self.maxAmplitudeFraction * (geo.size.width - TimelineGutter.axisX)),
+                    trailingEdge: geo.size.width - TimelineGutter.edgeInset,
+                )
+                gutterMarks
+                doseDots
+                bubbleColumn(width: columnWidth)
+                    .offset(x: columnX)
+            }
+        }
+        .frame(height: day.totalHeight)
+        .overlay(alignment: .topLeading) {
+            TimelineDayHeader(date: day.date, isToday: day.isToday)
+                .padding(.leading, TimelineGutter.edgeInset)
+                .padding(.top, Self.dayTagTop(breakAbove: day.breakAbove))
+        }
+    }
+
+    /// Slice-local y below which no gutter mark may start: the day tag and
+    /// its breathing room.
+    static func reservedTop(breakAbove: CGFloat) -> CGFloat {
+        dayTagTop(breakAbove: breakAbove) + TimelineGutterLabels.dayTagHeight
+    }
+
+    // MARK: Gutter marks
+
+    /// Hour pills, dose capsules and the Now tag, each hanging from the
+    /// strip's leading edge across the axis. Drawn under the dose dots, so a
+    /// capsule is pinned by the dot in its slot.
+    private var gutterMarks: some View {
+        ZStack(alignment: .topLeading) {
+            ForEach(day.hourTicks) { tick in
+                if let label = tick.label {
+                    TimelineHourMark(text: label)
+                        .offset(x: TimelineGutter.edgeInset, y: tick.y - TimelineGutterMarkMetrics.singleLineHeight / 2)
+                }
+            }
+            ForEach(day.cardGroups.filter(\.showsTimeLabel)) { group in
+                TimelineTimeCapsule(date: group.representativeTime)
+                    .offset(x: TimelineGutter.edgeInset, y: group.labelY - TimelineGutterMarkMetrics.singleLineHeight / 2)
+            }
+            if let y = day.nowY {
+                TimelineNowMark()
+                    .offset(x: TimelineGutter.edgeInset, y: y - TimelineGutterMarkMetrics.singleLineHeight / 2)
+            }
+            if let wordState = day.wordState {
+                TimelineWordStateMark(state: wordState)
+                    .offset(x: TimelineGutter.edgeInset, y: wordState.y - TimelineGutterMarkMetrics.singleLineHeight / 2)
+            }
+        }
+    }
+
+    /// The one running dose's phase boundaries, each in the lane at the outer
+    /// edge of the curves. The dot on the curve and the connector to the mark
+    /// are drawn on the canvas; only the marks are views, so each is one label
+    /// the reader can actually read at any text size.
+    private func milestoneMarks(bubbleLeft: CGFloat, laneWidth: CGFloat, trailingEdge: CGFloat) -> some View {
+        let x = TimelineMilestoneLane.markX(axisX: TimelineGutter.axisX, curveWidth: laneWidth)
+        return ForEach(day.milestones) { milestone in
+            if TimelineMilestoneLane.fits(
+                markX: x, bubbleLeft: bubbleLeft,
+                trailingEdge: trailingEdge, clearOfCards: milestone.clearOfCards,
+            ) {
+                TimelineMilestoneMark(milestone: milestone, color: milestoneColor)
+                    .offset(x: x, y: milestone.y - TimelineMilestoneLane.markHeight / 2)
+            }
+        }
+    }
+
+    /// A milestone takes the color of the curve it belongs to — the slice's
+    /// only series, since milestones draw only while one dose is running.
+    private var milestoneColor: Color {
+        day.series.first?.color ?? Theme.accent
+    }
+
+    /// Session notes in the lane, each at its own moment and pushed clear of
+    /// whatever curve runs past it.
+    private func noteMarks(bubbleLeft: CGFloat, laneWidth: CGFloat) -> some View {
+        ForEach(day.noteMarks) { mark in
+            let x = TimelineNoteLane.glyphX(
+                axisX: TimelineGutter.axisX,
+                curveWidth: laneWidth,
+                curveFraction: mark.curveFraction,
+                besideCapsule: mark.besideCapsule,
+            )
+            TimelineNoteMark(
+                mark: mark,
+                textWidth: TimelineNoteLane.textWidth(glyphX: x, bubbleLeft: bubbleLeft),
+            ) {
+                navigator.present(.sessionNoteEditor(sessionID: mark.sessionID, noteID: mark.id))
+            }
+            .offset(x: x, y: mark.y - TimelineNoteLane.glyphSize / 2)
+        }
+    }
+
+    /// Dose dots on the axis — the primary "something was taken here" mark,
+    /// drawn above the capsules so a capsule hanging across the axis is
+    /// pinned by its dot.
+    private var doseDots: some View {
+        ForEach(day.doseDots) { dot in
+            LegendDot(color: dot.color)
+                .padding(1.5)
+                .background(Theme.background, in: Circle())
+                .position(x: TimelineGutter.axisX, y: dot.y)
+                .accessibilityHidden(true)
+        }
+    }
+
+    // MARK: Bubble column
+
+    private func bubbleColumn(width: CGFloat) -> some View {
+        ZStack(alignment: .topLeading) {
+            ForEach(day.envelopes) { envelope in
+                SessionEnvelopeButton(
+                    sessionID: envelope.id,
+                    hiddenDoseCount: envelope.hiddenDoseCount,
+                    isSelected: selectedRecord == .session(id: envelope.id),
+                ) { onSessionTap(envelope.id) }
+                    .frame(width: width, height: envelope.yEnd - envelope.yStart)
+                    .offset(y: envelope.yStart)
+            }
+
+            // Zero spacing: stacked bubbles sit 8 pt apart, and a partial glass
+            // merge between neighbors reads as a smear, so they never blend.
+            GlassEffectContainer(spacing: 0) {
+                ZStack(alignment: .topLeading) {
+                    ForEach(day.cardGroups) { group in
+                        VStack(spacing: TimelineDayLayout.cardSpacing) {
+                            ForEach(group.visibleItems) { item in
+                                TimelineDoseBubble(
+                                    item: item,
+                                    style: day.style.bubbleStyle,
+                                    pkMode: day.style.pkMode,
+                                    sharedSessionID: group.sessionOpenedByBubble,
+                                ) {
+                                    if let sessionID = group.sessionOpenedByBubble {
+                                        onSessionTap(sessionID)
+                                    } else {
+                                        onEntryTap(item)
+                                    }
+                                }
+                            }
+                        }
+                        .padding(.horizontal, Self.bubbleInset)
+                        .offset(y: group.topY)
+                    }
+                }
+            }
+        }
+        .frame(width: width, alignment: .topLeading)
+    }
+
+    // MARK: The strip canvas
+
+    /// Height of one canvas tile. A slice at high zoom with compression off
+    /// runs many thousands of points tall, and one full-width canvas that
+    /// tall exceeds what Core Animation rasterizes — it silently draws
+    /// nothing. Each tile draws the whole slice translated to its origin, so
+    /// the tiles join seamlessly.
+    private static let tileHeight: CGFloat = 1_024
+    /// How far past its own edges a tile draws the repeated marks (gridlines,
+    /// chevrons), so a mark straddling two tiles is drawn by both.
+    private static let tileOverdraw: CGFloat = 16
+
+    private func strip(bubbleLeft: CGFloat, columnX: CGFloat) -> some View {
+        let tileYs = Array(stride(from: CGFloat(0), to: max(day.totalHeight, 1), by: Self.tileHeight))
+        return ForEach(tileYs, id: \.self) { tileY in
+            Canvas { context, size in
+                context.translateBy(x: 0, y: -tileY)
+                drawStrip(
+                    in: &context,
+                    size: CGSize(width: size.width, height: day.totalHeight),
+                    visibleY: (tileY - Self.tileOverdraw) ... (tileY + Self.tileHeight + Self.tileOverdraw),
+                    bubbleLeft: bubbleLeft,
+                    columnX: columnX,
+                )
+            }
+            .frame(height: min(Self.tileHeight, day.totalHeight - tileY))
+            .offset(y: tileY)
+        }
+    }
+
+    /// Gridlines end this far before the bubbles' left edge.
+    private static let gridlineInset: CGFloat = 12
+    /// A curve's fill fades to nothing this far right of its peak.
+    private static let fillFadeOverrun: CGFloat = 40
+    /// Stroke width of a solid curve.
+    private static let curveLineWidth: CGFloat = 1.5
+    /// A dotted curve (a substance with no dose ladder): round dots this
+    /// wide, centers this far apart along the line.
+    private static let dottedCurveDotSize: CGFloat = 2.2
+    private static let dottedCurveSpacing: CGFloat = 5
+
+    /// Draws the slice into one tile. `visibleY` is the tile's span (plus
+    /// overdraw) in slice coordinates: the repeated marks are drawn only there,
+    /// so a tall slice costs each tile its own marks, never the whole slice's.
+    private func drawStrip(
+        in context: inout GraphicsContext,
+        size: CGSize,
+        visibleY: ClosedRange<CGFloat>,
+        bubbleLeft: CGFloat,
+        columnX: CGFloat,
+    ) {
+        let mapHeight = day.mapHeight
+        guard mapHeight > 0 else { return }
+
+        let axisX = TimelineGutter.axisX
+        let curveWidth = max(0, Self.maxAmplitudeFraction * (size.width - axisX))
+
+        // Nothing draws in the break: the skipped days are an empty run.
+        if day.breakAbove > 0 {
+            context.clip(to: Path(CGRect(x: 0, y: day.breakAbove, width: size.width, height: size.height - day.breakAbove)))
+        }
+
+        // Hour gridlines across the strip, stopping short of the bubbles where
+        // a card stands at that hour and running to the trailing edge where
+        // none does; in a compressed gap they bunch together beside the axis
+        // break.
+        let cardGridlineEnd = max(axisX, bubbleLeft - Self.gridlineInset)
+        let openGridlineEnd = max(axisX, size.width - TimelineGutter.edgeInset)
+        for tick in day.hourTicks where visibleY.contains(tick.y) {
+            let inset = Self.gridlineInset
+            let besideCard = day.cardGroups.contains { $0.topY - inset < tick.y && $0.bottomY + inset > tick.y }
+                || day.envelopes.contains { $0.yStart - inset < tick.y && $0.yEnd + inset > tick.y }
+            var line = Path()
+            line.move(to: CGPoint(x: axisX, y: tick.y))
+            line.addLine(to: CGPoint(x: besideCard ? cardGridlineEnd : openGridlineEnd, y: tick.y))
+            context.stroke(line, with: .color(Color.primary.opacity(0.06)), lineWidth: 0.5)
+        }
+
+        drawAxis(in: &context, size: size, axisX: axisX)
+        drawHeartRate(in: &context, axisX: axisX, laneWidth: curveWidth)
+
+        // Per-substance curves, as wide as the dose is strong (see
+        // `TimelineStripBuilder.curveSeries`). The fill fades from the axis
+        // toward the peak so the lane stays airy under the bubbles.
+        for series in day.series {
+            guard series.points.count > 1 else { continue }
+            let peakX = axisX + curveWidth * CGFloat(series.points.map(\.v).max() ?? 0)
+
+            var fill = Path()
+            fill.move(to: CGPoint(x: axisX, y: series.points[0].y))
+            for p in series.points {
+                fill.addLine(to: CGPoint(x: axisX + curveWidth * CGFloat(p.v), y: p.y))
+            }
+            fill.addLine(to: CGPoint(x: axisX, y: series.points[series.points.count - 1].y))
+            fill.closeSubpath()
+            context.fill(
+                fill,
+                with: .linearGradient(
+                    Gradient(colors: [series.color.opacity(Theme.Opacity.tintActive), series.color.opacity(0)]),
+                    startPoint: CGPoint(x: axisX, y: 0),
+                    endPoint: CGPoint(x: peakX + Self.fillFadeOverrun, y: 0),
+                ),
+            )
+
+            strokeCurve(
+                in: &context,
+                series: series,
+                palette: TimelineCurvePalette(base: series.color, environment: context.environment),
+                axisX: axisX,
+                curveWidth: curveWidth,
+            )
+        }
+
+        drawMilestones(
+            in: &context, axisX: axisX, curveWidth: curveWidth,
+            bubbleLeft: bubbleLeft, trailingEdge: size.width - TimelineGutter.edgeInset,
+        )
+        drawConnectors(in: &context, axisX: axisX, bubbleLeft: bubbleLeft)
+        if differentiateWithoutColor {
+            drawCurveLabels(
+                in: &context, axisX: axisX, curveWidth: curveWidth,
+                bubbleLeft: bubbleLeft, trailingEdge: size.width - TimelineGutter.edgeInset,
+            )
+        }
+
+        if let y = day.nowY {
+            var nowLine = Path()
+            nowLine.move(to: CGPoint(x: axisX, y: y))
+            nowLine.addLine(to: CGPoint(x: max(axisX, columnX), y: y))
+            context.stroke(nowLine, with: .color(Theme.accent.opacity(0.65)), style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
+        }
+
+        // Only the strip's very top edge cuts curves mid-flight — fade
+        // them into the background there. Day boundaries fade nothing;
+        // the strip continues.
+        // Erased (destination-out), never painted: a skin's backdrop behind
+        // the strip is a gradient, so a band of the flat background color
+        // would read as a darker stripe across the top.
+        if day.showsLiveEdge {
+            let fadeHeight: CGFloat = 28
+            context.blendMode = .destinationOut
+            context.fill(
+                Path(CGRect(x: 0, y: 0, width: size.width, height: fadeHeight)),
+                with: .linearGradient(
+                    Gradient(colors: [.black, .black.opacity(0)]),
+                    startPoint: .zero,
+                    endPoint: CGPoint(x: 0, y: fadeHeight),
+                ),
+            )
+            context.blendMode = .normal
+        }
+    }
+
+    /// A milestone's dot on the curve, and the hairline rung out to its mark
+    /// in the lane. The rung fades toward the mark so the dot — the moment
+    /// itself — stays the darker end.
+    private func drawMilestones(
+        in context: inout GraphicsContext,
+        axisX: CGFloat,
+        curveWidth: CGFloat,
+        bubbleLeft: CGFloat,
+        trailingEdge: CGFloat,
+    ) {
+        let markX = TimelineMilestoneLane.markX(axisX: axisX, curveWidth: curveWidth)
+        let color = milestoneColor
+        for milestone in day.milestones where TimelineMilestoneLane.fits(
+            markX: markX, bubbleLeft: bubbleLeft,
+            trailingEdge: trailingEdge, clearOfCards: milestone.clearOfCards,
+        ) {
+            let dotX = axisX + curveWidth * CGFloat(milestone.curveFraction)
+            var rung = Path()
+            rung.move(to: CGPoint(x: dotX, y: milestone.y))
+            rung.addLine(to: CGPoint(x: markX, y: milestone.y))
+            context.stroke(
+                rung,
+                with: .linearGradient(
+                    Gradient(colors: [color.opacity(0.45), color.opacity(0.12)]),
+                    startPoint: CGPoint(x: dotX, y: 0),
+                    endPoint: CGPoint(x: markX, y: 0),
+                ),
+                lineWidth: 1,
+            )
+            let r = TimelineMilestoneLane.dotRadius
+            context.fill(
+                Path(ellipseIn: CGRect(x: dotX - r, y: milestone.y - r, width: r * 2, height: r * 2)),
+                with: .color(color),
+            )
+        }
+    }
+
+    /// Gap between a curve's peak and its name label.
+    private static let curveLabelGap: CGFloat = 4
+    private static let curveLabelPadding: CGFloat = 3
+
+    /// Each curve's substance name at its peak, on a background plate — the
+    /// Differentiate Without Color reading of a lane where overlapping curves
+    /// are otherwise told apart by hue alone. A label sits right of the peak,
+    /// running on past the bubbles' edge where no bubble stands at its height;
+    /// beside a bubble it slides left to end at the bubble's edge, over the
+    /// curve's own fill rather than into the hour gutter. It steps down past
+    /// any label already placed.
+    private func drawCurveLabels(
+        in context: inout GraphicsContext,
+        axisX: CGFloat,
+        curveWidth: CGFloat,
+        bubbleLeft: CGFloat,
+        trailingEdge: CGFloat,
+    ) {
+        var placed: [CGRect] = []
+        let plate = Color.platformSystemBackground.opacity(0.85)
+        for series in day.series where !series.label.isEmpty {
+            guard let peak = series.points.max(by: { $0.v < $1.v }) else { continue }
+            let text = context.resolve(
+                Text(verbatim: series.label)
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(Color.primary),
+            )
+            let size = text.measure(in: CGSize(width: max(0, bubbleLeft - axisX), height: .infinity))
+            let pad = Self.curveLabelPadding
+            let width = size.width + pad * 2
+            let height = size.height + pad * 2
+            let y = peak.y - height / 2
+            let besideBubble = day.cardGroups.contains { $0.topY < y + height && $0.bottomY > y }
+            let limit = besideBubble ? bubbleLeft - Self.curveLabelGap : trailingEdge
+            let rightX = axisX + curveWidth * CGFloat(peak.v) + Self.curveLabelGap
+            let x = max(axisX + Self.curveLabelGap, min(rightX, limit - width))
+            var rect = CGRect(x: x, y: y, width: width, height: height)
+            while let clash = placed.first(where: { $0.intersects(rect) }) {
+                rect.origin.y = clash.maxY + 1
+            }
+            placed.append(rect)
+            context.fill(Path(roundedRect: rect, cornerRadius: 4), with: .color(plate))
+            context.stroke(Path(roundedRect: rect, cornerRadius: 4), with: .color(series.color), lineWidth: 1)
+            context.draw(text, in: rect.insetBy(dx: pad, dy: pad))
+        }
+    }
+
+    /// Opacity of a curve's stroke.
+    private static let curveStrokeOpacity = 0.75
+
+    /// The heart-rate trace's share of the curve lane.
+    private static let heartRateLaneFraction: CGFloat = 0.5
+
+    /// Heart rate as a thin second trace in the lane — texture under the
+    /// curves, never a chart: no labels, no fill, and it draws only where
+    /// enough was recorded to make a line.
+    private func drawHeartRate(in context: inout GraphicsContext, axisX: CGFloat, laneWidth: CGFloat) {
+        guard day.heartRate.count > 1 else { return }
+        let width = laneWidth * Self.heartRateLaneFraction
+        var path = Path()
+        for (i, point) in day.heartRate.enumerated() {
+            let pt = CGPoint(x: axisX + width * CGFloat(point.v), y: point.y)
+            if i == 0 { path.move(to: pt) } else { path.addLine(to: pt) }
+        }
+        context.stroke(
+            path,
+            with: .color(Color.secondary.opacity(0.35)),
+            style: StrokeStyle(lineWidth: 1, lineCap: .round, lineJoin: .round),
+        )
+    }
+
+    /// One curve's stroke, split at its phase boundaries: each run of points
+    /// in one phase is stroked in that phase's color and blends into the next
+    /// run's color over the last tenth of its length, so the arc reads as a
+    /// shift along the line rather than a stack of bands.
+    private func strokeCurve(
+        in context: inout GraphicsContext,
+        series: TimelineDayLayout.CurveSeries,
+        palette: TimelineCurvePalette,
+        axisX: CGFloat,
+        curveWidth: CGFloat,
+    ) {
+        let points = series.points.map { CGPoint(x: axisX + curveWidth * CGFloat($0.v), y: $0.y) }
+        let segments = TimelineCurveSegment.segments(of: series.points.map(\.phase))
+        // Arc length walked so far, so a dotted curve's dots keep one even
+        // spacing across the phase segments instead of restarting at each.
+        var travelled: CGFloat = 0
+
+        for (index, segment) in segments.enumerated() {
+            guard segment.range.count > 1 else { continue }
+            var path = Path()
+            path.move(to: points[segment.range.lowerBound])
+            var length: CGFloat = 0
+            for i in segment.range.dropFirst() {
+                path.addLine(to: points[i])
+                length += hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y)
+            }
+            let style = series.isUnscaled
+                ? StrokeStyle(
+                    lineWidth: Self.dottedCurveDotSize,
+                    lineCap: .round,
+                    dash: [0, Self.dottedCurveSpacing],
+                    dashPhase: travelled,
+                )
+                : StrokeStyle(lineWidth: Self.curveLineWidth, lineCap: .round, lineJoin: .round)
+            travelled += length
+
+            let color = palette.color(for: segment.phase).opacity(Self.curveStrokeOpacity)
+            let next = segments.count > index + 1 ? segments[index + 1].phase : segment.phase
+            let shading: GraphicsContext.Shading
+            if next == segment.phase {
+                shading = .color(color)
+            } else {
+                let blended = palette.color(for: next).opacity(Self.curveStrokeOpacity)
+                shading = .linearGradient(
+                    Gradient(stops: [
+                        .init(color: color, location: 0),
+                        .init(color: color, location: 1 - TimelineCurvePalette.transitionFraction),
+                        .init(color: blended, location: 1),
+                    ]),
+                    startPoint: CGPoint(x: 0, y: points[segment.range.lowerBound].y),
+                    endPoint: CGPoint(x: 0, y: points[segment.range.upperBound].y),
+                )
+            }
+            context.stroke(path, with: shading, style: style)
+        }
+    }
+
+    /// Connectors from each dose's position on the axis to its bubble's left
+    /// edge: a gentle S-curve (control points at 40 % and 60 % of the run, on
+    /// the dot's y and the bubble's y) that fades out by the midpoint, so the
+    /// dot side says which bubble is whose and the bubble side stays clean.
+    private func drawConnectors(in context: inout GraphicsContext, axisX: CGFloat, bubbleLeft: CGFloat) {
+        let run = bubbleLeft - axisX
+        guard run > 0 else { return }
+        for connector in day.connectors {
+            var path = Path()
+            path.move(to: CGPoint(x: axisX, y: connector.fromY))
+            path.addCurve(
+                to: CGPoint(x: bubbleLeft, y: connector.toY),
+                control1: CGPoint(x: axisX + run * 0.4, y: connector.fromY),
+                control2: CGPoint(x: axisX + run * 0.6, y: connector.toY),
+            )
+            context.stroke(
+                path,
+                with: .linearGradient(
+                    Gradient(colors: [connector.color.opacity(0.5), connector.color.opacity(0.12)]),
+                    startPoint: CGPoint(x: axisX, y: 0),
+                    endPoint: CGPoint(x: bubbleLeft, y: 0),
+                ),
+                lineWidth: 1,
+            )
+        }
+    }
+
+    /// Length of the axis fade into a break below the slice.
+    private static let axisFadeLength: CGFloat = 40
+    /// Half the gap the axis leaves at a compressed stretch.
+    private static let axisBreakHalfGap: CGFloat = 3
+
+    /// The time axis, running the slice below any break at its top (bubbles
+    /// can spill past the mapped span; the axis keeps going so the strip
+    /// reads as unbroken). The newest slice carries an arrowhead at the top —
+    /// the axis runs past "now" to where the active doses wind down, and the
+    /// arrow says it keeps going up from there. Above a break the axis fades
+    /// to transparent, so skipped days read as a gap rather than a line. The
+    /// hour marks along it already say which way time runs, so the axis
+    /// carries no direction marks of its own.
+    private func drawAxis(in context: inout GraphicsContext, size: CGSize, axisX: CGFloat) {
+        let axisTop: CGFloat = day.breakAbove + (day.showsLiveEdge ? 16 : 0)
+        // The live stretch, the newest slice and today's under it, draws heavier.
+        let isLive = day.showsLiveEdge || day.isToday
+        let axisColor = Color.primary.opacity(isLive ? 0.22 : 0.12)
+        // The axis breaks at each compressed stretch: a gap between two short
+        // slanted strokes, the chart convention for "time is cut here".
+        let breaks = day.compressionMarks.filter { $0 > axisTop + Self.axisBreakHalfGap }.sorted()
+        var axisLine = Path()
+        var segmentTop = axisTop
+        for y in breaks {
+            axisLine.move(to: CGPoint(x: axisX, y: segmentTop))
+            axisLine.addLine(to: CGPoint(x: axisX, y: y - Self.axisBreakHalfGap))
+            segmentTop = y + Self.axisBreakHalfGap
+        }
+        axisLine.move(to: CGPoint(x: axisX, y: segmentTop))
+        axisLine.addLine(to: CGPoint(x: axisX, y: size.height))
+        let shading: GraphicsContext.Shading = if day.fadesAxisBelow, size.height > axisTop + Self.axisFadeLength {
+            .linearGradient(
+                Gradient(stops: [
+                    .init(color: axisColor, location: 0),
+                    .init(color: axisColor, location: 1 - Self.axisFadeLength / (size.height - axisTop)),
+                    .init(color: axisColor.opacity(0), location: 1),
+                ]),
+                startPoint: CGPoint(x: axisX, y: axisTop),
+                endPoint: CGPoint(x: axisX, y: size.height),
+            )
+        } else {
+            .color(axisColor)
+        }
+        context.stroke(axisLine, with: shading, lineWidth: isLive ? 1 : 0.7)
+        var breakMarks = Path()
+        for y in breaks {
+            for edge in [y - Self.axisBreakHalfGap, y + Self.axisBreakHalfGap] {
+                breakMarks.move(to: CGPoint(x: axisX - 4, y: edge + 1.5))
+                breakMarks.addLine(to: CGPoint(x: axisX + 4, y: edge - 1.5))
+            }
+        }
+        context.stroke(breakMarks, with: .color(Color.primary.opacity(0.35)), style: StrokeStyle(lineWidth: 1, lineCap: .round))
+        if day.showsLiveEdge {
+            var arrow = Path()
+            arrow.move(to: CGPoint(x: axisX - 4.5, y: axisTop + 6))
+            arrow.addLine(to: CGPoint(x: axisX, y: axisTop - 2))
+            arrow.addLine(to: CGPoint(x: axisX + 4.5, y: axisTop + 6))
+            context.stroke(arrow, with: .color(Color.primary.opacity(0.3)), style: StrokeStyle(lineWidth: 1.5, lineCap: .round, lineJoin: .round))
+        }
+    }
+}
+
+// MARK: - Session envelope
+
+/// The tappable tray a session's bubbles sit in — a frosted material with a
+/// hairline and the same top highlight the bubbles carry, one step quieter,
+/// with a "Session ›" footer that opens the session. When the strip had no
+/// room for every bubble, the footer also counts the doses it stands in for.
+/// Material rather than glass: the bubbles are glass already, and glass
+/// stacked on glass smears.
+struct SessionEnvelopeButton: View {
+    /// The session it opens; its footer marks who else was in it.
+    var sessionID: UUID?
+    var hiddenDoseCount = 0
+    var isSelected = false
+    let onTap: () -> Void
+    @Environment(\.colorScheme) private var colorScheme
+
+    private static let cornerRadius: CGFloat = 16
+
+    /// The envelope is chrome, not graph: under glass it is the timeline's
+    /// frosted frame; an edged skin draws it as one of its cards (solid,
+    /// stroked, hard shadow).
+    @ViewBuilder
+    private var envelopeSurface: some View {
+        switch SkinStore.shared.current.surface {
+        case .glass:
+            RoundedRectangle(cornerRadius: Self.cornerRadius, style: .continuous)
+                .fill(.ultraThinMaterial)
+                .overlay {
+                    RoundedRectangle(cornerRadius: Self.cornerRadius, style: .continuous)
+                        .fill(Color.primary.opacity(0.015))
+                }
+                .overlay {
+                    RoundedRectangle(cornerRadius: Self.cornerRadius, style: .continuous)
+                        .strokeBorder(
+                            TimelineGlass.edgeHighlight(colorScheme: colorScheme, floor: Color.primary.opacity(0.06)),
+                            lineWidth: 0.5,
+                        )
+                }
+                .shadow(color: .black.opacity(colorScheme == .dark ? 0.2 : 0.04), radius: 12, y: 4)
+        case .edged, .soft, .paper, .neon, .frosted:
+            // An explicit shape, not the concentric card: concentric takes
+            // the radius as a minimum and inherits the screen's corner here,
+            // which is how the envelope stopped matching its bubbles.
+            Color.clear.modifier(ThemedBackground(
+                shape: RoundedRectangle(cornerRadius: Self.cornerRadius, style: .continuous),
+                insetDash: true,
+            ))
+        }
+    }
+
+    var body: some View {
+        Button(action: onTap) {
+            envelopeSurface
+                .overlay {
+                    if isSelected {
+                        RoundedRectangle(cornerRadius: Self.cornerRadius)
+                            .strokeBorder(Theme.accent, lineWidth: 2)
+                    }
+                }
+                .accessibilityAddTraits(isSelected ? .isSelected : [])
+                .overlay(alignment: .bottom) {
+                    // Chevron styled and inset identically to the bubbles'
+                    // (bubble inset 6 + bubble padding 10), so the two columns
+                    // of chevrons align.
+                    HStack(spacing: Spacing.md) {
+                        if hiddenDoseCount > 0 {
+                            Text("+\(hiddenDoseCount) more")
+                                .font(.caption.weight(.medium))
+                                .foregroundStyle(Theme.secondaryLabel)
+                        }
+                        Spacer(minLength: 0)
+                        if let sessionID {
+                            SharedSessionMark(sessionID: sessionID, diameter: 16)
+                        }
+                        Text("Session")
+                            .font(.caption.weight(.medium))
+                            .foregroundStyle(Theme.secondaryLabel)
+                        Image(systemName: "chevron.right")
+                            .font(.caption2.weight(.semibold))
+                            .foregroundStyle(Theme.tertiaryLabel)
+                            .accessibilityHidden(true)
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, Spacing.sm)
+                }
+                .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+    }
+}

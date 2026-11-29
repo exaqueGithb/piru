@@ -1,0 +1,271 @@
+import Foundation
+import os
+import SwiftData
+import WidgetKit
+
+/// The single choke point for **mutating the dose log**, and the one place a "the dose log changed"
+/// signal is emitted. Derived caches (the tolerance engine) subscribe via ``changeStream()`` and refresh
+/// in the background, so no user-interactive path ever triggers a heavy recompute.
+///
+/// ## Why a service, not a notification
+/// SwiftData exposes no public save notification, and the dose-write paths are scattered (quick-log
+/// tray, entry form, daily-dose log, edits and deletes, import, the Watch receiver). Routing them
+/// through one type makes the change signal impossible to forget. The watch is phone-authoritative:
+/// its doses arrive over WatchConnectivity and the phone inserts
+/// them here, so this stays the sole writer and SwiftData History (a cross-process tool) isn't needed.
+///
+/// ## Canonical vs. batch
+/// ``log(_:in:recentEntries:)`` is the canonical single-dose pipeline (insert → session assignment →
+/// save → harm-reduction notifications → check-ins → signal) for callers that log exactly one dose
+/// (the entry form path, the Watch receiver). ``logBatch(_:colors:in:beforeSave:deferredBookkeeping:)``
+/// is the batch entry point: many inserts behind one `save()` for frame-budget reasons (the quick-log
+/// tray, both daily-med surfaces, the intents), with site-specific mutations riding the same commit via
+/// `beforeSave` and per-entry notification work deferred past the dismissal via `deferredBookkeeping`.
+/// Both hand the sessions they touched to ``CheckInScheduler/dosesLogged(in:)``. Import keeps its
+/// own commit shape and just calls ``changed()`` afterward.
+@Observable @MainActor
+final class DoseLogService {
+    static let shared = DoseLogService()
+
+    /// Monotonic commit counter, bumped once per committed dose-log change. Views key `.task(id:)`
+    /// off this instead of hashing model arrays in `body` — one observed `Int`, one invalidation
+    /// per commit, and no per-field Observation subscriptions on the models themselves.
+    private(set) var revision = 0
+
+    /// One continuation per live subscriber — ``changed()`` broadcasts to all of them.
+    @ObservationIgnored private var changeContinuations: [UUID: AsyncStream<Void>.Continuation] = [:]
+
+    /// The in-flight deferred-bookkeeping task. Superseded (not abandoned) by a
+    /// fresh ``scheduleDeferredBookkeeping(forSubstances:in:bookkeeping:)`` — see
+    /// that method's note on why pending work accumulates rather than dropping.
+    @ObservationIgnored private var deferralTask: Task<Void, Never>?
+    /// Each store with deferred work owed, in the order first scheduled: its
+    /// context, the profile it belongs to, and the substances whose inventory
+    /// still needs a scoped recompute, unioned across every schedule since the
+    /// last flush. Kept per store so a dose logged for someone else recomputes
+    /// their inventory, never the active profile's.
+    @ObservationIgnored private var pendingStores: [PendingStore] = []
+    /// Per-site notification work (one closure per commit) still owed, run in
+    /// order on the next flush. `@MainActor` — they touch `@Model` entries.
+    @ObservationIgnored private var pendingBookkeeping: [@MainActor () -> Void] = []
+
+    /// A fresh stream of dose-log change ticks for one subscriber. Every caller MUST mint its
+    /// own stream: `AsyncStream` is single-consumer, and several loops iterating a shared one
+    /// compete — each tick resumes exactly one of them, so the others silently go stale.
+    /// `bufferingNewest(1)`: a burst coalesces to a single pending tick (consumers debounce
+    /// regardless) and the most recent signal is never dropped.
+    func changeStream() -> AsyncStream<Void> {
+        let id = UUID()
+        let (stream, continuation) = AsyncStream.makeStream(of: Void.self, bufferingPolicy: .bufferingNewest(1))
+        changeContinuations[id] = continuation
+        continuation.onTermination = { _ in
+            Task { @MainActor in
+                DoseLogService.shared.changeContinuations[id] = nil
+            }
+        }
+        return stream
+    }
+
+    /// Delay before the deferred bookkeeping runs — long enough to clear a
+    /// sheet's dismissal animation so it doesn't drop frames.
+    private static let deferralDelay: Duration = .milliseconds(450)
+
+    /// Canonical single-dose log: insert, assign its session, save, fire harm-reduction notifications,
+    /// then signal. For the entry-form path and the Watch receiver — callers that log exactly one dose.
+    func log(_ entry: DoseEntry, in context: ModelContext, recentEntries: [DoseEntry] = []) {
+        context.insert(entry)
+        SessionService.assignSession(for: entry, in: context)
+        let colors = (try? context.fetch(FetchDescriptor<SubstanceColor>())) ?? []
+        SubstanceColorStore.ensureRow(for: entry.substance, existing: colors, in: context)
+        try? context.save()
+        DoseNotificationManager.doseLogged(entry: entry, recentEntries: recentEntries)
+        CheckInScheduler.dosesLogged(in: [entry.session].compactMap(\.self))
+        // A logged dose may satisfy a routine — reconcile so its remaining
+        // follow-up re-asks for today are cancelled.
+        DoseNotificationManager.syncMedReminders(in: context)
+        changed()
+        WidgetCenter.shared.reloadAllTimelines()
+    }
+
+    /// Batch log: insert every dose, assign sessions, commit once, then run the shared post-commit
+    /// pipeline (live-session update → change signal → deferred bookkeeping). `colors` is the caller's
+    /// current `SubstanceColor` snapshot; a first-time substance gets a deterministic palette color
+    /// inserted in the same commit and visible to the Live Activity immediately. `beforeSave` runs
+    /// extra mutations inside the same commit (e.g. quick-log chip curation), so the per-save `@Query`
+    /// invalidation storm fires once. `deferredBookkeeping` carries per-entry notification work into
+    /// ``scheduleDeferredBookkeeping(forSubstances:in:bookkeeping:)``'s post-dismissal flush. An empty
+    /// batch is a complete no-op — no save, no signal.
+    func logBatch(
+        _ doses: [(entry: DoseEntry, substance: Substance?)],
+        colors: [SubstanceColor],
+        in context: ModelContext,
+        beforeSave: () -> Void = {},
+        deferredBookkeeping: @escaping @MainActor () -> Void = {},
+    ) {
+        guard !doses.isEmpty else { return }
+        var colors = colors
+        for (entry, _) in doses {
+            context.insert(entry)
+            SessionService.assignSession(for: entry, in: context)
+            // A brand-new substance gets its class-color row up front, tracked
+            // in the local snapshot so the live session picks it up without a
+            // store round-trip.
+            if let newColor = SubstanceColorStore.ensureRow(for: entry.substance, existing: colors, in: context) {
+                colors.append(newColor)
+            }
+        }
+        beforeSave()
+        do {
+            try context.save()
+        } catch {
+            // Callers fire their success feedback and dismissal before this
+            // commit (deliberately — the sheet must slide immediately), so a
+            // failure here leaves the live session showing doses the store
+            // doesn't have. The inserts stay pending on the context, so the
+            // next save — SwiftData's autosave or the next commit — retries
+            // them; record it loudly instead of vanishing the evidence.
+            Logger.doseLog.fault("Batch dose commit save failed for \(doses.count) dose(s): \(error)")
+        }
+        // The live session and its Live Activity are the journal on screen; a
+        // dose logged for someone else stays in their store.
+        if ProfileScope.isActive {
+            ActiveSessionManager.shared.addDoses(entries: doses, allColors: colors)
+        }
+        CheckInScheduler.dosesLogged(in: doses.compactMap(\.entry.session))
+        changed()
+        scheduleDeferredBookkeeping(
+            forSubstances: Set(doses.map(\.entry.substance)),
+            in: context,
+            bookkeeping: deferredBookkeeping,
+        )
+    }
+
+    /// Announce that the dose log changed after a commit the caller performed itself — an in-place edit,
+    /// the quick-log tray's batched multi-insert, or an import. The caller owns insert/edit + `save()`;
+    /// this only emits the change tick that wakes the derived caches.
+    /// Persistent counterpart of ``revision``: bumped on every commit and kept
+    /// in the app-group defaults, so a cache written in one launch can be
+    /// validated in the next (``revision`` restarts at 0 per process).
+    /// Kept per profile (``ProfileScope``): each store has its own commits.
+    nonisolated static var storeGeneration: Int {
+        UserDefaults(suiteName: AppIdentity.appGroup)?.integer(forKey: storeGenerationKey) ?? 0
+    }
+
+    private nonisolated static var storeGenerationKey: String {
+        ProfileScope.key("doseLogStoreGeneration")
+    }
+
+    /// ``storeGeneration`` of any profile's store, active or not.
+    nonisolated static func storeGeneration(for profileID: UUID) -> Int {
+        UserDefaults(suiteName: AppIdentity.appGroup)?
+            .integer(forKey: ProfileScope.key("doseLogStoreGeneration", for: profileID)) ?? 0
+    }
+
+    /// Record a commit to `profileID`'s store made from outside its own screens
+    /// (linking a shared session from another profile): its generation moves,
+    /// and everything memoized on ``revision`` re-reads.
+    func changed(in profileID: UUID) {
+        ProfileScope.$pinned.withValue(profileID) {
+            changed()
+        }
+    }
+
+    /// The active profile changed: everything memoized on ``revision`` is about
+    /// another store now, and every change-stream subscriber re-reads.
+    func storeSwitched() {
+        revision += 1
+        for continuation in changeContinuations.values {
+            continuation.yield(())
+        }
+    }
+
+    func cancelPendingBookkeeping() {
+        deferralTask?.cancel()
+        deferralTask = nil
+        pendingStores = []
+        pendingBookkeeping = []
+    }
+
+    func changed() {
+        revision += 1
+        if let defaults = UserDefaults(suiteName: AppIdentity.appGroup) {
+            defaults.set(defaults.integer(forKey: Self.storeGenerationKey) + 1, forKey: Self.storeGenerationKey)
+        }
+        for continuation in changeContinuations.values {
+            continuation.yield(())
+        }
+    }
+
+    /// Schedule the post-commit bookkeeping that is off screen (the scoped
+    /// inventory recompute, the per-entry notifications, one `WidgetCenter`
+    /// timeline reload) to run after the UI transition settles. Run before
+    /// `dismiss()`, the on-main inventory recompute and the `reloadAllTimelines()`
+    /// IPC drop frames on the dismissal.
+    ///
+    /// A utility `Task` + `Task.sleep` rather than `DispatchQueue.main.asyncAfter`:
+    /// it is cancellable, and the scheduler can stall it further while the main
+    /// actor is busy. A rapid second commit supersedes the timer but accumulates
+    /// its work (`substances` is unioned, the `bookkeeping` closure is queued), so
+    /// coalescing merges two flushes into one widget reload and one inventory pass
+    /// and never drops a recompute or a notification. `bookkeeping` carries the
+    /// site-specific notification work (e.g. `DoseNotificationManager.doseLogged`
+    /// per created entry); the inventory recompute and widget reload are owned here.
+    func scheduleDeferredBookkeeping(
+        forSubstances substances: Set<String>,
+        in context: ModelContext,
+        bookkeeping: @escaping @MainActor () -> Void = {},
+    ) {
+        // A context does not retain its container; hold it until the pass
+        // runs, or a container released in the meantime (a test's in-memory
+        // store) leaves `context` fetching from nothing and SwiftData traps.
+        // Each piece of bookkeeping holds its own: a later call replaces the
+        // task, and the work queued before it still reads the earlier store.
+        let container = context.container
+        // The profile whose store this is, so work that runs after a switch
+        // still schedules under that profile's notification identifiers.
+        let profile = ProfileScope.currentID
+        if let index = pendingStores.firstIndex(where: { $0.context === context }) {
+            pendingStores[index].substances.formUnion(substances)
+        } else {
+            pendingStores.append(PendingStore(context: context, container: container, profile: profile, substances: substances))
+        }
+        pendingBookkeeping.append {
+            withExtendedLifetime(container) { ProfileScope.$pinned.withValue(profile) { bookkeeping() } }
+        }
+        deferralTask?.cancel()
+        deferralTask = Task(priority: .utility) { [weak self] in
+            try? await Task.sleep(for: Self.deferralDelay)
+            guard !Task.isCancelled, let self else { return }
+            let stores = self.pendingStores
+            let bookkeeping = self.pendingBookkeeping
+            self.pendingStores = []
+            self.pendingBookkeeping = []
+            defer { withExtendedLifetime(stores) {} }
+            for store in stores {
+                await InventoryService.recompute(forSubstances: store.substances, replayingOffMainIn: store.context)
+            }
+            guard !Task.isCancelled else { return }
+            for work in bookkeeping {
+                work()
+            }
+            // Batched commits (quick-log tray, import) may satisfy a routine —
+            // reconcile so its remaining follow-up re-asks are cancelled.
+            for store in stores {
+                ProfileScope.$pinned.withValue(store.profile) {
+                    DoseNotificationManager.syncMedReminders(in: store.context)
+                }
+            }
+            WidgetCenter.shared.reloadAllTimelines()
+        }
+    }
+}
+
+/// One store's share of the deferred bookkeeping (``DoseLogService/scheduleDeferredBookkeeping(forSubstances:in:bookkeeping:)``).
+/// Holds the container so the context stays readable until the flush.
+@MainActor
+private struct PendingStore {
+    let context: ModelContext
+    let container: ModelContainer
+    let profile: UUID
+    var substances: Set<String>
+}

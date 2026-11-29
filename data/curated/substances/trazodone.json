@@ -1,0 +1,43 @@
+{
+  "name": "Trazodone",
+  "aliases": [
+    "Desyrel",
+    "Oleptro",
+    "Trittico"
+  ],
+  "category": "Antidepressant",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Reduces depressive symptoms; widely used at low doses (25–100 mg) as a non-habit-forming hypnotic",
+    "SARI: inhibits SERT + potently antagonizes 5-HT2A — antidepressant without full agonism risk",
+    "Sedation (alpha-1 and H1 blockade) — helpful for comorbid insomnia in depression",
+    "Priapism risk (rare but serious — requires emergency intervention)",
+    "Orthostatic hypotension, dizziness",
+    "Minimal anticholinergic and sexual dysfunction effects",
+    "Risk of serotonin syndrome at high doses or in combination"
+  ],
+  "halfLifeMinutesMin": 240,
+  "halfLifeMinutesMax": 900,
+  "halfLifeSource": "Wikipedia: Trazodone (revision 1377081496); https://en.wikipedia.org/w/index.php?title=Trazodone&oldid=1377081496",
+  "halfLifeEvidence": {
+    "quote": "Elimination half-life • Trazodone ( IR ): 4–15 hours",
+    "section": "Infobox",
+    "identity": "the source is about this substance",
+    "value": "4-15 hours (immediate release)",
+    "accessed": "2026-10-31",
+    "via": "hand"
+  },
+  "sources": [
+    "https://www.accessdata.fda.gov/drugsatfda_docs/label/2010/018207s030lbl.pdf",
+    "https://en.wikipedia.org/wiki/Trazodone",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/5533"
+  ],
+  "tags": [
+    "antidepressant",
+    "SARI",
+    "prescription-only",
+    "serotonin-syndrome-risk",
+    "priapism-risk"
+  ]
+}

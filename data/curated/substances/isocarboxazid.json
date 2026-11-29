@@ -1,0 +1,31 @@
+{
+  "name": "Isocarboxazid",
+  "aliases": [
+    "Marplan"
+  ],
+  "category": "Antidepressant",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Irreversible non-selective MAO-A/B inhibitor — treatment-resistant and atypical depression",
+    "Tyramine dietary restriction MANDATORY — hypertensive crisis risk (can be fatal)",
+    "Orthostatic hypotension, dizziness, sedation, dry mouth",
+    "Requires 14-day washout before/after serotonergic drugs",
+    "Least commonly used classic MAOI — limited clinical data vs phenelzine/tranylcypromine"
+  ],
+  "halfLifeMinutes": 150,
+  "sources": [
+    "https://www.accessdata.fda.gov/drugsatfda_docs/label/2008/010632s041lbl.pdf",
+    "https://en.wikipedia.org/wiki/Isocarboxazid",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/3759"
+  ],
+  "tags": [
+    "antidepressant",
+    "MAOI",
+    "irreversible-MAOI",
+    "prescription-only",
+    "serotonin-syndrome-risk",
+    "dietary-restriction",
+    "hypertensive-crisis-risk"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Lithium orotate",
+  "aliases": [],
+  "category": "Anticonvulsant",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Low-dose lithium orotate salt — ~3.83 mg elemental Li per 100 mg orotate",
+    "Mood-stabilising and neuroprotective effects at sub-pharmaceutical doses",
+    "Monitor renal function with chronic use"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Lithium_orotate"
+  ],
+  "tags": [
+    "nootropic",
+    "supplement",
+    "mood-stabilizer"
+  ]
+}

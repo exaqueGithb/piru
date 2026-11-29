@@ -1,0 +1,74 @@
+{
+  "name": "Clozapine",
+  "aliases": [
+    "Clozaril",
+    "FazaClo",
+    "Versacloz"
+  ],
+  "category": "Antipsychotic",
+  "defaultRoute": "oral",
+  "routes": [
+    {
+      "route": "oral",
+      "unit": "mg",
+      "duration": {
+        "onset": {
+          "min": 60,
+          "max": 180
+        },
+        "peak": {
+          "min": 120,
+          "max": 480
+        },
+        "offset": {
+          "min": 480,
+          "max": 1440
+        },
+        "total": {
+          "min": 720,
+          "max": 1440
+        }
+      }
+    }
+  ],
+  "effects": [
+    "Treatment-resistant schizophrenia gold standard — requires REMS/ANC monitoring",
+    "Agranulocytosis risk (~1–2%): mandatory weekly→biweekly→monthly ANC monitoring",
+    "No EPS or tardive dyskinesia — lowest D2 affinity of any antipsychotic",
+    "Greatest metabolic burden: weight gain, diabetes, myocarditis risk",
+    "Strong sedation, hypersalivation, seizure risk (dose-dependent above 600 mg)",
+    "Reduces suicidality in schizophrenia — FDA-approved for this indication",
+    "Multiple serious interactions; mandatory dispensing through REMS program"
+  ],
+  "halfLifeMinutes": 852,
+  "halfLifeMinutesMin": 240,
+  "halfLifeMinutesMax": 1560,
+  "halfLifeSource": "Wikipedia: Clozapine (revision 1380640192); https://en.wikipedia.org/w/index.php?title=Clozapine&oldid=1380640192",
+  "halfLifeEvidence": {
+    "quote": "Elimination half-life 4–26 hours (mean value 14.2 hours in steady state conditions)",
+    "section": "Infobox",
+    "identity": "the source is about this substance",
+    "value": "4-26 hours, mean 14.2 hours at steady state",
+    "note": "The source states the steady-state mean as well as the range.",
+    "accessed": "2026-10-31",
+    "via": "hand"
+  },
+  "sources": [
+    "Clozaril (clozapine) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0cf63b13-48b2-4b07-b241-617725b52f6b",
+    "https://en.wikipedia.org/wiki/Clozapine",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/2818"
+  ],
+  "tags": [
+    "antipsychotic",
+    "atypical-antipsychotic",
+    "D2-antagonist",
+    "5HT2A-antagonist",
+    "muscarinic-antagonist",
+    "alpha1-blocker",
+    "H1-antagonist",
+    "prescription-only",
+    "REMS-required",
+    "treatment-resistant",
+    "dibenzodiazepine"
+  ]
+}

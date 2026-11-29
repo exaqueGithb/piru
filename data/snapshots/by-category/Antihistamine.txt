@@ -1,0 +1,71 @@
+# Antihistamine — 22 substances (sorted by popularity)
+# fields: NAME [display] {aliases} <display_class> dose | #tags | also-categorized
+
+  Cetirizine  <otc>  — oral mg: common 5-10, heavy 20
+      aka: 24 Hour Allergy|All Day Allergy|Childrens Cetirizine Hydrochloride Allergy|Good Neighbor Pharmacy Childrens All Day Allergy|Harris Teeter All Day Allergy|Kirkland Signature Aller Tec|Leader All Day Allergy|Reactine|Zirtec|Zyrtec
+      #H1-antagonist  #OTC  #antihistamine  #non-sedating  #second-gen-antihistamine
+  Hydroxyzine  <dual_use>  — oral mg: common 25-100, heavy 100
+      aka: Atarax|Ataraxoid|Hyzine|Rezine|Vistaject|Vistaril|羟嗪
+      #5-HT2A-antagonist  #H1-antagonist  #H1-strong  #anticholinergic  #antihistamine  #anxiolytic  #cetirizine-prodrug  #first-gen-antihistamine  #prescription-only  #sedating
+      also: Depressant
+  Promethazine  <dual_use>  — intramuscular mg: common 25-50, heavy 75
+      aka: Avomine|Lergigan|Phenergan|Pipolphen|Promethegan|Romergan|异丙嗪
+      #Beers-criteria-avoid-elderly  #D2-antagonist  #FDA-black-box-IV-tissue-injury  #FDA-black-box-pediatric-respiratory-depression  #H1-antagonist  #H1-inverse-agonist  #anticholinergic  #antiemetic  #antihistamine  #first-gen-antihistamine  #hERG-strong  #phenothiazine
+      also: Dysdelic, Other
+  Famotidine  <otc>  — intravenous mg: common 20-20, heavy 40
+      aka: 7 Select Acid Controller|Good Neighbor Pharmacy Acid Reducer|Good Sense Acid Reducer|Pepcid|Pepcid AC|Signature Care Acid Controller|Sunmark Dual Action Complete|Up And Up Famotidine|Zantac 360|famotidine/magnesium/calcium
+      #H2-antagonist  #OTC  #acid-reducer  #antacid agent  #antihistamine  #non-sedating
+  Loratadine  <otc>  — oral mg: common 10-10, heavy 20
+      aka: Alavert|Allergy Relief-d|Berkley And Jensen Allergy Relief|Childrens Loratadine|Claritin|Clarityn|Healthy Accents Allergy Relief|Hy-vee|Signature Care Allergy And Congestion Relief|Sunmark Loratadine|Wal Itin|cetirizine/pseudoephedrine|loratadine/pseudoephedrine
+      #H1-antagonist  #OTC  #antihistamine  #non-sedating  #second-gen-antihistamine
+  Fexofenadine  <otc>  — oral mg: common 120-180, heavy 360
+      aka: Allegra|Care One Aller Ease|Childrens Allegra Allergy|Fastofen|Leader Aller Ease|Telfast
+      #H1-antagonist  #OTC  #antihistamine  #non-sedating  #second-gen-antihistamine  #third-gen-antihistamine
+  Chlorpheniramine  <otc>  — oral mg: common 4-8, heavy 24
+      aka: Aller-Chlor|Chlor-Trimeton|Chlorphenamine|Chlorphenaminum|Chlorpheniramine polistirex|Chlorprophenpyridamine|Chlortab|Chlortabs|Clorfeniramina|Piriton|hydrocodone/pseudoephedrine/chlorpheniramine
+      #CYP2D6-substrate  #H1-antagonist  #H1-inverse-agonist  #OTC  #SERT-inhibitor-clinically-relevant  #anticholinergic  #antihistamine  #first-gen-antihistamine  #hERG-moderate-overdose-only  #sedating  #stereoselective-pharmacology
+  Cyproheptadine  <medical_rx>
+      aka: Ciplactin|Cyprodine|Cyproheptadinum|Periactin|Peritol|Vimicon
+      #H1-antagonist  #anticholinergic  #antihistamine  #appetite-stimulant  #first-gen-antihistamine  #prescription-only  #sedating  #serotonin-antagonist
+  Levocetirizine  <otc>  — oral mg: common 2.5-5, heavy 10
+      aka: Xuzal|Xyzal
+      #H1-antagonist  #OTC  #antihistamine  #non-sedating  #second-gen-antihistamine  #third-gen-antihistamine
+  Bilastine  <medical_rx>
+      aka: Blexten|Ilaxten|Obalix
+      #H1-antagonist  #antihistamine  #non-sedating  #prescription-only  #second-gen-antihistamine
+  Ranitidine  <otc>  — oral mg: common 150-150, heavy 300
+      aka: Acid Reducer 150|Basic Care Acid Reducer 150|Equaline Heartburn Relief|Harris Teeter Acid Reducer 150|Heratburn Relief|Taladine|WAL-zan 75|Zantac|Zantac 75
+      #H2-antagonist  #acid-reducer  #antacid agent  #antihistamine  #non-sedating  #withdrawn-US
+  Azelastine  <otc>  — insufflation sprays: common 2-2, heavy 4
+      aka: Astelin|Astepro|Dymista|Optivar
+      #H1-antagonist  #antihistamine  #mast-cell-stabilizer  #non-sedating  #prescription-only  #second-gen-antihistamine
+  Meclizine  <otc>  — oral mg: common 25-50, heavy 100
+      aka: Antivert|Bonine|Dramamine Less Drowsy
+      #H1-antagonist  #OTC  #anticholinergic  #antiemetic  #antihistamine  #first-gen-antihistamine  #sedating
+  Ketotifen  <medical_rx>
+      aka: Alaway|Ketof|Zaditen|Zaditor
+      #H1-antagonist  #OTC  #anticholinergic  #antihistamine  #first-gen-antihistamine  #mast-cell-stabilizer  #sedating
+  Cimetidine  <medical_rx>
+      aka: Tagamet|Tagamet HB
+      #H2-antagonist  #OTC  #acid-reducer  #antacid agent  #antihistamine  #non-sedating
+  Desloratadine  <medical_rx>
+      aka: Aerius|Clarinex|NeoClarityn
+      #H1-antagonist  #antihistamine  #non-sedating  #prescription-only  #second-gen-antihistamine  #third-gen-antihistamine
+  Olopatadine  <medical_rx>
+      aka: Olopatadine-nasal|Pataday|Patanase|Patanol|Pazeo
+      #H1-antagonist  #antihistamine  #mast-cell-stabilizer  #non-sedating  #prescription-only  #second-gen-antihistamine
+  Rupatadine  <medical_rx>
+      aka: Rinialer|Rupa|Rupafin
+      #H1-antagonist  #PAF-antagonist  #antihistamine  #non-sedating  #prescription-only  #second-gen-antihistamine
+  Brompheniramine  <medical_rx>
+      aka: Bromfed|Dimetapp|J-Tan
+      #H1-antagonist  #OTC  #anticholinergic  #antihistamine  #first-gen-antihistamine  #sedating
+  Pyrilamine  <medical_rx>
+      aka: Mepyramine|Neo-Synephrine Nighttime|PBZ
+      #H1-antagonist  #OTC  #anticholinergic  #antihistamine  #first-gen-antihistamine  #sedating
+  Nizatidine  <medical_rx>
+      aka: Axid|Tazac
+      #H2-antagonist  #OTC  #acid-reducer  #antihistamine  #non-sedating
+  Azelastine-Fluticasone  (STUB)  <medical_rx>
+      aka: Dymista
+      #corticosteroid  #second-gen-antihistamine

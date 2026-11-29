@@ -1,0 +1,23 @@
+{
+  "name": "Ethylone",
+  "aliases": [
+    "bk-MDEA",
+    "MDEC"
+  ],
+  "category": "Stimulant",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "β-keto MDEA — milder than methylone",
+    "Often misrepresented as MDMA in EU/US markets",
+    "Cardiovascular strain at high doses"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Ethylone"
+  ],
+  "tags": [
+    "cathinone",
+    "MDMA-analog",
+    "research-chemical"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Citalopram",
+  "aliases": [
+    "Celexa",
+    "Cipramil"
+  ],
+  "category": "Antidepressant",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Reduces depressive and anxious symptoms over 2–6 weeks",
+    "Nausea, dry mouth, sweating",
+    "QTc prolongation — FDA limits to 40 mg/day (20 mg/day in elderly, hepatic impairment, CYP2C19 poor metabolizers)",
+    "Sexual dysfunction",
+    "Discontinuation syndrome on abrupt stop",
+    "Risk of serotonin syndrome with other serotonergic agents"
+  ],
+  "halfLifeMinutes": 2160,
+  "sources": [
+    "Celexa (citalopram) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4259d9b1-de34-43a4-85a8-41dd214e9177",
+    "https://en.wikipedia.org/wiki/Citalopram",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/2771"
+  ],
+  "tags": [
+    "antidepressant",
+    "SSRI",
+    "prescription-only",
+    "serotonin-syndrome-risk",
+    "QTc-prolongation-risk"
+  ]
+}

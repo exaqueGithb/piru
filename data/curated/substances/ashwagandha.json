@@ -1,0 +1,37 @@
+{
+  "name": "Ashwagandha",
+  "aliases": [
+    "KSM-66",
+    "Sensoril",
+    "Withania somnifera",
+    "Indian Ginseng",
+    "Winter Cherry"
+  ],
+  "category": "Supplement",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "HPA axis modulator — reduces cortisol, attenuates stress response",
+    "Among the best-evidenced adaptogens with multiple RCTs",
+    "KSM-66 (root extract) and Sensoril (root+leaf) differ in withanolide profile",
+    "Improvements in anxiety, sleep quality, and strength demonstrated in trials",
+    "Sedating — take at night for most people",
+    "Rare liver injury reports — likely adulteration but caution warranted; cycle use"
+  ],
+  "halfLifeMinutes": 720,
+  "sources": [
+    "https://pubchem.ncbi.nlm.nih.gov/compound/11988940",
+    "https://en.wikipedia.org/wiki/Withania_somnifera",
+    "https://examine.com/supplements/ashwagandha/"
+  ],
+  "tags": [
+    "supplement",
+    "adaptogen",
+    "herbal",
+    "OTC",
+    "anxiolytic",
+    "sleep",
+    "HPA-modulator",
+    "cortisol-reducer"
+  ]
+}

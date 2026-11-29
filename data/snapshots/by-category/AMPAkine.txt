@@ -1,0 +1,18 @@
+# AMPAkine — 5 substances (sorted by popularity)
+# fields: NAME [display] {aliases} <display_class> dose | #tags | also-categorized
+
+  Aniracetam  <recreational>  — oral mg: common 750-1500, heavy 4500
+      aka: Ampamet|Draganon|Memodrin|Ro 13-5057|Sarple/Sarpul|Sarpul|茴拉西坦
+      #AMPA-PAM  #nootropic  #racetam  #research-chemical
+      also: Nootropic
+  Sunifiram  (STUB)  <recreational>
+      aka: DM-235
+      #AMPA-PAM  #investigational  #mechanism-uncertain  #no-direct-AMPA-binding-shown  #no-human-data  #racetam-adjacent  #research-chemical  #research-chemical-popular
+  IDRA-21  (STUB)  <recreational>
+      #AMPA-PAM  #AMPA-PAM-prototype  #benzothiadiazine  #investigational  #no-human-PK  #no-human-data  #research-chemical  #research-chemical-popular
+  Unifiram  (STUB)  <recreational>
+      aka: DM-232
+      #AMPA-PAM  #investigational  #mechanism-uncertain  #no-direct-AMPA-binding-shown  #no-human-data  #preclinical-only  #racetam-adjacent  #research-chemical
+  CX-516  (STUB)  <recreational>
+      aka: Ampalex|BDP-12
+      #AMPA-PAM  #Cortex-Pharmaceuticals  #abandoned-clinical-development  #deactivation-slower  #high-impact-AMPAkine  #investigational  #research-chemical

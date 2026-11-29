@@ -1,0 +1,74 @@
+{
+  "name": "Hydroxyzine",
+  "aliases": [
+    "Vistaril",
+    "Atarax"
+  ],
+  "category": "Antihistamine",
+  "defaultRoute": "oral",
+  "routes": [
+    {
+      "route": "oral",
+      "unit": "mg",
+      "duration": {
+        "offset": {
+          "min": 240,
+          "max": 480
+        }
+      }
+    },
+    {
+      "route": "intramuscular",
+      "unit": "mg",
+      "duration": {
+        "onset": {
+          "min": 15,
+          "max": 30
+        },
+        "peak": {
+          "min": 60,
+          "max": 120
+        },
+        "offset": {
+          "min": 240,
+          "max": 360
+        },
+        "total": {
+          "min": 300,
+          "max": 480
+        }
+      }
+    }
+  ],
+  "effects": [
+    "Sedation and anxiolysis",
+    "Antipruritic — widely used for chronic urticaria",
+    "Antiemetic",
+    "Anticholinergic: dry mouth, blurred vision",
+    "No respiratory depression at therapeutic doses"
+  ],
+  "halfLifeMinutes": 1200,
+  "halfLifeSource": "Wikipedia: Hydroxyzine, §Pharmacokinetics (revision 1379310850); https://en.wikipedia.org/w/index.php?title=Hydroxyzine&oldid=1379310850#Pharmacokinetics",
+  "halfLifeEvidence": {
+    "quote": "its elimination half-life is around 20.0 hours in adults (mean age 29.3 years)",
+    "section": "Pharmacokinetics",
+    "identity": "Wikidata sitelink of InChIKey ZQDWXGKKHFNSQK-UHFFFAOYSA-N",
+    "value": "20.0 hours",
+    "accessed": "2026-10-30",
+    "via": "haiku-assisted 2026-10-30"
+  },
+  "sources": [
+    "https://www.accessdata.fda.gov/drugsatfda_docs/label/2014/011459s060lbl.pdf",
+    "https://en.wikipedia.org/wiki/Hydroxyzine",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/3658"
+  ],
+  "tags": [
+    "antihistamine",
+    "H1-antagonist",
+    "first-gen-antihistamine",
+    "sedating",
+    "anticholinergic",
+    "anxiolytic",
+    "prescription-only"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Fluoxetine",
+  "aliases": [
+    "Prozac",
+    "Sarafem",
+    "Symbyax (w/ olanzapine)",
+    "Selfemra"
+  ],
+  "category": "Antidepressant",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Reduces depressive and anxious symptoms over 2–6 weeks",
+    "Activating/energizing — may cause insomnia and agitation early in treatment",
+    "Nausea, GI upset (common early, often resolves)",
+    "Sexual dysfunction (decreased libido, anorgasmia, delayed ejaculation)",
+    "Minimal discontinuation syndrome due to ultralong half-life",
+    "Risk of serotonin syndrome in combination with other serotonergic drugs",
+    "Potent CYP2D6 inhibitor — significant drug interaction potential"
+  ],
+  "sources": [
+    "Prozac (fluoxetine hydrochloride) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4b8fcce1-abfc-4631-9975-9d66e178dab6",
+    "https://en.wikipedia.org/wiki/Fluoxetine",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/3386"
+  ],
+  "tags": [
+    "antidepressant",
+    "SSRI",
+    "prescription-only",
+    "serotonin-syndrome-risk",
+    "CYP2D6-inhibitor"
+  ]
+}

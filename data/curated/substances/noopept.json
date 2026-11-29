@@ -1,0 +1,25 @@
+{
+  "name": "Noopept",
+  "aliases": [
+    "GVS-111",
+    "N-Phenylacetyl-L-prolylglycine ethyl ester"
+  ],
+  "category": "Nootropic",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Glutamate modulator and NGF/BDNF expression enhancer",
+    "Reported subtle cognitive enhancement",
+    "Russian prescription anxiolytic — not approved elsewhere"
+  ],
+  "halfLifeMinutes": 30,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Noopept",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/180496"
+  ],
+  "tags": [
+    "nootropic",
+    "glutamate-modulator",
+    "racetam-adjacent"
+  ]
+}

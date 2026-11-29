@@ -1,0 +1,48 @@
+{
+  "name": "Tadalafil",
+  "aliases": [
+    "Cialis",
+    "Adcirca"
+  ],
+  "category": "Other",
+  "defaultRoute": "oral",
+  "routes": [
+    {
+      "route": "oral",
+      "unit": "mg",
+      "duration": {
+        "onset": {
+          "min": 30,
+          "max": 45
+        },
+        "comeup": {
+          "min": 75,
+          "max": 135
+        },
+        "peak": {
+          "min": 120,
+          "max": 360
+        },
+        "offset": {
+          "min": 1200,
+          "max": 1920
+        }
+      }
+    }
+  ],
+  "halfLifeMinutes": 1050,
+  "halfLifeSource": "DailyMed: tadalafil (tadalafil) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00cbc656-768d-4995-bb6d-a0d4b32a248c",
+  "halfLifeEvidence": {
+    "quote": "the mean terminal half-life is 17.5 hours in healthy subjects",
+    "section": "Label",
+    "identity": "active ingredient names 'Tadalafil' as whole words",
+    "value": "17.5 hours",
+    "accessed": "2026-10-30",
+    "via": "haiku-assisted 2026-10-30"
+  },
+  "sources": [
+    "Cialis (tadalafil) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0e747223-2740-4e45-9bef-ae5f7798064a",
+    "https://doi.org/10.1111/j.1365-2125.2005.02553.x",
+    "https://en.wikipedia.org/wiki/Tadalafil"
+  ]
+}

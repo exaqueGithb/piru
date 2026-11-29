@@ -1,0 +1,22 @@
+{
+  "transporters": {
+    "substances": 113,
+    "plottable": 35
+  },
+  "serotonin": {
+    "substances": 104,
+    "plottable": 45
+  },
+  "muOpioid": {
+    "substances": 70,
+    "plottable": 40
+  },
+  "cannabinoid1": {
+    "substances": 37,
+    "plottable": 20
+  },
+  "nmda": {
+    "substances": 37,
+    "plottable": 9
+  }
+}

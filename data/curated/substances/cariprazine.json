@@ -1,0 +1,33 @@
+{
+  "name": "Cariprazine",
+  "aliases": [
+    "Vraylar"
+  ],
+  "category": "Antipsychotic",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "High D3 > D2 partial agonism — unique pro-cognitive and anti-negative symptom profile",
+    "Active metabolite DCAR has half-life of 2–3 weeks — dose changes take weeks to stabilize",
+    "Approved for schizophrenia, bipolar I mania, bipolar depression",
+    "Moderate akathisia and EPS risk",
+    "Modest weight gain; minimal metabolic burden",
+    "D3 selectivity rationale: addresses negative symptoms and cognitive deficits"
+  ],
+  "halfLifeMinutes": 30240,
+  "sources": [
+    "Vraylar (cariprazine) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4b5f7c65-aa2d-452a-b3db-bc85c06ff12f",
+    "https://en.wikipedia.org/wiki/Cariprazine",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/11520894"
+  ],
+  "tags": [
+    "antipsychotic",
+    "atypical-antipsychotic",
+    "D2-partial-agonist",
+    "D3-partial-agonist",
+    "5HT2A-antagonist",
+    "5HT1A-partial-agonist",
+    "prescription-only",
+    "bipolar-depression"
+  ]
+}

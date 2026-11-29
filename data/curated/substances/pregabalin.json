@@ -1,0 +1,20 @@
+{
+  "name": "Pregabalin",
+  "aliases": [
+    "普瑞巴林"
+  ],
+  "category": "GABAergic",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Pregabalin"
+  ],
+  "tags": [
+    "gabapentinoid",
+    "alpha2-delta-ligand",
+    "prescription-only",
+    "anticonvulsant",
+    "anxiolytic"
+  ]
+}

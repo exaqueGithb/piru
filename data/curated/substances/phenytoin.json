@@ -1,0 +1,30 @@
+{
+  "name": "Phenytoin",
+  "aliases": [
+    "Dilantin",
+    "Phenytek",
+    "Diphenylhydantoin"
+  ],
+  "category": "Anticonvulsant",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Sodium channel blocker — classic anticonvulsant",
+    "Sedation, ataxia, nystagmus at therapeutic levels",
+    "Narrow therapeutic index — toxicity manifests as cognitive impairment, cerebellar ataxia",
+    "Zero-order kinetics at high doses — dangerous nonlinear accumulation",
+    "Gingival hyperplasia, hirsutism with chronic use",
+    "Strong CYP450 inducer — many drug interactions"
+  ],
+  "halfLifeMinutes": 1320,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Phenytoin",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/1775"
+  ],
+  "tags": [
+    "anticonvulsant",
+    "sodium-channel-blocker",
+    "narrow-therapeutic-index",
+    "prescription-only"
+  ]
+}

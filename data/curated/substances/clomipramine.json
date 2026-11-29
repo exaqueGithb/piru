@@ -1,0 +1,34 @@
+{
+  "name": "Clomipramine",
+  "aliases": [
+    "Anafranil"
+  ],
+  "category": "Antidepressant",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Gold standard for OCD pharmacotherapy — most serotonergic TCA",
+    "Also reduces depressive symptoms",
+    "Strong anticholinergic effects, sedation, weight gain",
+    "Sexual dysfunction (most among TCAs due to high 5-HT activity)",
+    "Lowers seizure threshold — dose-dependent",
+    "QTc prolongation, cardiotoxic in overdose",
+    "Risk of serotonin syndrome with other serotonergic agents"
+  ],
+  "halfLifeMinutes": 1980,
+  "sources": [
+    "Anafranil (clomipramine hydrochloride) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4074b555-7635-41a9-809d-fae3b3610059",
+    "https://en.wikipedia.org/wiki/Clomipramine",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/2801"
+  ],
+  "tags": [
+    "antidepressant",
+    "TCA",
+    "prescription-only",
+    "serotonin-syndrome-risk",
+    "anticholinergic",
+    "QTc-prolongation-risk",
+    "overdose-risk",
+    "seizure-risk"
+  ]
+}

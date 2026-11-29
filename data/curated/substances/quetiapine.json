@@ -1,0 +1,44 @@
+{
+  "name": "Quetiapine",
+  "aliases": [
+    "Seroquel",
+    "Seroquel XR"
+  ],
+  "category": "Antipsychotic",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Transient D2 blockade plus strong H1/5HT2A antagonism",
+    "Strong sedation at low doses (H1 dominant) — widely misused for insomnia",
+    "Moderate metabolic effects: weight gain, dyslipidemia, glucose elevation",
+    "Very low EPS risk due to rapid D2 dissociation",
+    "Active metabolite norquetiapine has norepinephrine reuptake inhibition",
+    "Orthostatic hypotension, particularly in elderly"
+  ],
+  "halfLifeMinutes": 360,
+  "halfLifeSource": "DailyMed: SEROQUEL (quetiapine fumarate) immediate-release label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8ae62aaf-f8c5-417f-baac-0098369ca322",
+  "halfLifeEvidence": {
+    "quote": "Elimination of quetiapine is mainly via hepatic metabolism with a mean terminal half-life of about 6 hours within the proposed clinical dose range.",
+    "section": "12.3 Pharmacokinetics",
+    "identity": "active ingredient names 'quetiapine' as whole words",
+    "value": "6 hours",
+    "note": "The extended-release (SEROQUEL XR) label states approximately 7 hours; the immediate-release figure is the one this row carries.",
+    "accessed": "2026-10-31",
+    "via": "hand"
+  },
+  "sources": [
+    "Seroquel Xr (quetiapine fumarate) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2a74e8a0-b2fd-4d7f-8bf8-72148b1d3ae7",
+    "https://en.wikipedia.org/wiki/Quetiapine",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/5978"
+  ],
+  "tags": [
+    "antipsychotic",
+    "atypical-antipsychotic",
+    "D2-antagonist",
+    "5HT2A-antagonist",
+    "H1-antagonist",
+    "alpha1-blocker",
+    "prescription-only",
+    "dibenzothiazepine"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Caffeine",
+  "aliases": [
+    "咖啡因"
+  ],
+  "combinations": [
+    {
+      "severity": "note",
+      "name": "Stimulants",
+      "description": "Adds heart rate and jitter, not function. If a stronger stimulant is already on board, the coffee is mostly redundant.",
+      "note": "additive"
+    },
+    {
+      "severity": "note",
+      "name": "Alcohol",
+      "description": "Caffeine makes you feel less drunk without being less drunk (the 'wide-awake drunk' effect). Impairment is unchanged; only your sense of it is.",
+      "note": "masks"
+    }
+  ]
+}

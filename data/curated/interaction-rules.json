@@ -1,0 +1,817 @@
+{
+  "_meta": {
+    "what": "The class-pair interaction rules Piru asserts: which two DrugClass values interact, and how badly.",
+    "why": "The pair set and the severity are pharmacological judgments — data. They live here so a rebuild can change them without an app release, and so the citation/provenance machinery can see them. TripSit's community matrix is ingested into the same table from data/sources/tripsit.json; a pair curated here WINS, because these carry adjudications that deliberately contradict folk ordering (MDMA + SSRI is blockade, not danger; the real serotonergic danger is MAOI).",
+    "note": "`note` is the English sentence for readers of the database and for any pair with no Swift copy. The app renders the LOCALIZED sentence from `InteractionRuleCopy`, keyed by the same sorted class pair, and falls back to this text when it has none. `InteractionRuleCopyTests` pins the English of every curated pair against this field, so the two cannot drift.",
+    "shape": "Every note is written the same way: the effect, an em dash, then the elaboration. Compact surfaces show the first half (`InteractionResult.leadClause`), so the part before the dash has to stand alone.",
+    "severity": "One of caution / unsafe / dangerous. Ordered — the checker keeps the worst rule across every class-pair combination of two substances."
+  },
+  "source": "piru-curated",
+  "rules": [
+    {
+      "classA": "opioid",
+      "classB": "benzodiazepine",
+      "severity": "dangerous",
+      "note": "Combined respiratory depression. The leading cause of overdose death."
+    },
+    {
+      "classA": "opioid",
+      "classB": "ghb",
+      "severity": "dangerous",
+      "note": "Severe respiratory depression. Both substances suppress breathing.",
+      "citation": "DailyMed: XYREM (sodium oxybate) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=926eb076-a4a8-45e4-91ef-411f0aa4f3ca",
+      "citationEvidence": {
+        "quote": "The concurrent use of Xyrem with other CNS depressants, including but not limited to opioid analgesics, benzodiazepines, sedating antidepressants or antipsychotics, sedating anti-epileptic drugs, general anesthetics, muscle relaxants, and/or illicit CNS depressants, may increase the risk of respiratory depression, hypotension, profound sedation, syncope, and death.",
+        "section": "5 Warnings and Precautions",
+        "identity": "the label's active ingredient is sodium oxybate, the sodium salt of GHB; the quote names opioid analgesics",
+        "accessed": "2026-10-31",
+        "via": "hand"
+      }
+    },
+    {
+      "classA": "opioid",
+      "classB": "alcohol",
+      "severity": "dangerous",
+      "note": "Respiratory depression and CNS shutdown. A potentially fatal combination.",
+      "citation": "Wikipedia: Opioid, §With other depressant drugs (revision 1376500140); https://en.wikipedia.org/w/index.php?title=Opioid&oldid=1376500140#With_other_depressant_drugs",
+      "citationEvidence": {
+        "quote": "The concurrent use of opioids with other depressant drugs such as benzodiazepines or ethanol increases the rates of adverse events and overdose. … the combination of an opioid and another depressant may precipitate respiratory depression often leading to death.",
+        "section": "With other depressant drugs",
+        "identity": "class article 'Opioid' for opioid",
+        "accessed": "2026-10-30",
+        "via": "haiku-assisted 2026-10-30"
+      }
+    },
+    {
+      "classA": "maoi",
+      "classB": "empathogen",
+      "severity": "dangerous",
+      "note": "Risk of fatal serotonin syndrome. MAOIs block the enzyme that clears the serotonin an empathogen releases."
+    },
+    {
+      "classA": "maoi",
+      "classB": "ssri",
+      "severity": "dangerous",
+      "note": "Serotonin syndrome, potentially fatal. The labels require a washout of weeks between them."
+    },
+    {
+      "classA": "maoi",
+      "classB": "snri",
+      "severity": "dangerous",
+      "note": "Serotonin syndrome, potentially fatal. The labels require a washout of weeks between them."
+    },
+    {
+      "classA": "maoi",
+      "classB": "tca",
+      "severity": "dangerous",
+      "note": "Risk of serotonin syndrome and hypertensive crisis."
+    },
+    {
+      "classA": "maoi",
+      "classB": "stimulant",
+      "severity": "dangerous",
+      "note": "Hypertensive crisis. A potentially fatal spike in blood pressure.",
+      "citation": "DailyMed: Adderall XR (amphetamine, dextroamphetamine) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=aff45863-ffe1-4d4f-8acf-c7081512a6c0",
+      "citationEvidence": {
+        "quote": "Concomitant use of MAOIs and CNS stimulants can cause hypertensive crisis. Potential outcomes include death, stroke, myocardial infarction, aortic dissection … taking monoamine oxidase inhibitors (MAOIs), or within 14 days of stopping MAOIs (including MAOIs such as linezolid or intravenous methylene blue), because of an increased risk of hypertensive crisis",
+        "section": "7.1 Clinically Important Interactions with Amphetamines",
+        "identity": "active ingredient names 'Amphetamine' as whole words",
+        "accessed": "2026-10-30",
+        "via": "haiku-assisted 2026-10-30"
+      }
+    },
+    {
+      "classA": "maoi",
+      "classB": "opioid",
+      "severity": "dangerous",
+      "note": "Risk of serotonin syndrome, especially with meperidine/pethidine, tramadol, and tapentadol.",
+      "citation": "Wikipedia: Monoamine oxidase inhibitor, §Mechanism based interactions (revision 1371725034); https://en.wikipedia.org/w/index.php?title=Monoamine_oxidase_inhibitor&oldid=1371725034#Mechanism_based_interactions",
+      "citationEvidence": {
+        "quote": "The main risk is serotonin toxicity, a dose-related condition that can include tremor, hyperreflexia, clonus, agitation, autonomic instability, and, in severe cases, life-threatening toxicity. … Examples generally avoided for this reason include SSRIs, SNRIs, clomipramine, imipramine, chlorpheniramine, brompheniramine, MDMA, meperidine, tramadol, methadone, tapentadol, dextromethorphan, dextropropoxyphene, pentazocine, and levorphanol.",
+        "section": "Mechanism based interactions",
+        "identity": "class article 'Monoamine oxidase inhibitor' for maoi",
+        "accessed": "2026-10-30",
+        "via": "haiku-assisted 2026-10-30"
+      }
+    },
+    {
+      "classA": "lithium",
+      "classB": "psychedelic",
+      "severity": "dangerous",
+      "note": "Of 62 reports of this combination, 47% described a seizure and 39% involved medical attention, against none of 34 reports for lamotrigine. Self-reported, so the rate is not a measured one, but no other pairing shows a signal like it.",
+      "citation": "doi:10.1055/a-1524-2794"
+    },
+    {
+      "classA": "ghb",
+      "classB": "alcohol",
+      "severity": "dangerous",
+      "note": "Respiratory depression and loss of consciousness. Very narrow safety margin."
+    },
+    {
+      "classA": "ghb",
+      "classB": "benzodiazepine",
+      "severity": "dangerous",
+      "note": "Severe respiratory depression. Both are GABAergic depressants."
+    },
+    {
+      "classA": "benzodiazepine",
+      "classB": "alcohol",
+      "severity": "dangerous",
+      "note": "Life-threatening respiratory depression. This combination is a leading cause of overdose death."
+    },
+    {
+      "classA": "opioid",
+      "classB": "gabapentinoid",
+      "severity": "unsafe",
+      "note": "Enhanced respiratory depression. Gabapentinoids increase opioid overdose risk."
+    },
+    {
+      "classA": "opioid",
+      "classB": "opioid",
+      "severity": "unsafe",
+      "note": "Stacking opioids is unpredictable. Respiratory depression risk compounds."
+    },
+    {
+      "classA": "opioid",
+      "classB": "antihistamine",
+      "severity": "unsafe",
+      "note": "Additive CNS and respiratory depression. Antihistamines potentiate opioid sedation."
+    },
+    {
+      "classA": "opioid",
+      "classB": "stimulant",
+      "severity": "unsafe",
+      "note": "Stimulants mask overdose signs. When they wear off, respiratory depression can emerge."
+    },
+    {
+      "classA": "benzodiazepine",
+      "classB": "gabapentinoid",
+      "severity": "unsafe",
+      "note": "Excessive sedation and respiratory depression risk."
+    },
+    {
+      "classA": "benzodiazepine",
+      "classB": "antihistamine",
+      "severity": "unsafe",
+      "note": "Compounded CNS depression. Excessive sedation and impaired breathing."
+    },
+    {
+      "classA": "ssri",
+      "classB": "empathogen",
+      "severity": "caution",
+      "note": "SSRIs usually blunt MDMA. It may feel much weaker, and the documented harm is taking more to compensate (overheating, heart strain). Case reports don't show serotonin syndrome from this pair alone; MAOIs are the documented danger.",
+      "citation": "doi:10.1371/journal.pone.0036476",
+      "citationEvidence": {
+        "quote": "In humans, duloxetine inhibited the effects of MDMA including elevations in circulating NE, increases in blood pressure and heart rate, and the subjective drug effects.",
+        "section": "Abstract",
+        "identity": "randomized placebo-controlled study of a serotonin reuptake inhibitor given with MDMA",
+        "accessed": "2026-10-31",
+        "via": "hand",
+        "evidence": "Hysek 2012 is the blunting half of the note, replicating Liechti 2000 (pmid:10731626, cited for the same claim in mdma.json). The MAOI danger is the maoi + empathogen rule's own citation; a general list naming MDMA among serotonergic drugs is not a case of this pair alone."
+      },
+      "why": "Antidepressant SERT blockers + empathogen: a myth-buster, not a danger. These compete for SERT and *blunt* the empathogen (it may feel much weaker or not work) — on their own they do not cause serotonin syndrome; the real lethal serotonergic edge is the MAOI rules above. Kept visible (and bypassing the relevance gate via `persistentClasses`) so people aren't blindsided when their dose does nothing, but colored `.caution`, not danger."
+    },
+    {
+      "classA": "snri",
+      "classB": "empathogen",
+      "severity": "caution",
+      "note": "SNRIs usually blunt MDMA. It may feel weaker, and the documented harm is taking more to compensate (overheating, heart strain). Case reports don't show serotonin syndrome from this pair alone; MAOIs are the documented danger."
+    },
+    {
+      "classA": "tca",
+      "classB": "empathogen",
+      "severity": "caution",
+      "note": "TCAs usually blunt MDMA rather than boosting it, which leads people to take more; the bigger concern is added strain on heart rate and blood pressure."
+    },
+    {
+      "classA": "dissociative",
+      "classB": "alcohol",
+      "severity": "unsafe",
+      "note": "Risk of respiratory depression, aspiration, and loss of consciousness."
+    },
+    {
+      "classA": "dissociative",
+      "classB": "benzodiazepine",
+      "severity": "unsafe",
+      "note": "Severe respiratory depression and loss of consciousness."
+    },
+    {
+      "classA": "benzodiazepine",
+      "classB": "benzodiazepine",
+      "severity": "unsafe",
+      "note": "Stacking benzodiazepines dramatically increases sedation and respiratory depression risk."
+    },
+    {
+      "classA": "ssri",
+      "classB": "snri",
+      "severity": "unsafe",
+      "note": "Overlapping serotonin reuptake inhibition. Increased serotonin syndrome risk."
+    },
+    {
+      "classA": "ssri",
+      "classB": "tca",
+      "severity": "unsafe",
+      "note": "SSRIs inhibit TCA metabolism. Risk of TCA toxicity and serotonin syndrome."
+    },
+    {
+      "classA": "gabapentinoid",
+      "classB": "alcohol",
+      "severity": "unsafe",
+      "note": "Enhanced CNS depression. Risk of respiratory depression and death."
+    },
+    {
+      "classA": "serotonergic",
+      "classB": "empathogen",
+      "severity": "dangerous",
+      "note": "Serotonin syndrome risk. These drugs add serotonin on top of an empathogen's surge. Some (tramadol, meperidine) can also trigger seizures.",
+      "why": "=== SEROTONIN-ADDING AGENTS (tramadol, meperidine, DXM) === Genuine additive serotonin-toxicity risk — these RAISE serotonin (unlike antidepressant SERT blockers, which blunt empathogens), so they stack rather than compete. Grounded in the Foundation-C serotonergic evidence run (2026-06-22): tramadol SS grade B/HIGH, seizure A/HIGH."
+    },
+    {
+      "classA": "serotonergic",
+      "classB": "maoi",
+      "severity": "dangerous",
+      "note": "Serotonin syndrome, potentially fatal. MAOIs block the enzyme that clears serotonin."
+    },
+    {
+      "classA": "serotonergic",
+      "classB": "serotonergic",
+      "severity": "unsafe",
+      "note": "Serotonin syndrome risk. Two serotonin-raising drugs stacked together."
+    },
+    {
+      "classA": "serotonergic",
+      "classB": "ssri",
+      "severity": "unsafe",
+      "note": "Serotonin syndrome risk. A serotonin-raising drug stacked with an SSRI.",
+      "citation": "Wikipedia: Selective serotonin reuptake inhibitor, §Serotonin syndrome (revision 1381909312); https://en.wikipedia.org/w/index.php?title=Selective_serotonin_reuptake_inhibitor&oldid=1381909312#Serotonin_syndrome",
+      "citationEvidence": {
+        "quote": "Serotonin syndrome is typically caused by the use of two or more serotonergic drugs, including SSRIs. … Serotonin syndrome is a condition that can range from mild (most common) to deadly.",
+        "section": "Serotonin syndrome",
+        "identity": "class article 'Selective serotonin reuptake inhibitor' for ssri",
+        "accessed": "2026-10-30",
+        "via": "haiku-assisted 2026-10-30"
+      }
+    },
+    {
+      "classA": "serotonergic",
+      "classB": "snri",
+      "severity": "unsafe",
+      "note": "Serotonin syndrome risk. A serotonin-raising drug stacked with an SNRI.",
+      "citation": "DailyMed: Effexor XR (venlafaxine) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c848a5d8-ba94-4c84-80e3-0bf35fb8e32e",
+      "citationEvidence": {
+        "quote": "The risk is increased with concomitant use of other serotonergic drugs … Concomitant use of Effexor XR with other serotonergic drugs (including other SNRIs, SSRIs … increases the risk of serotonin syndrome",
+        "section": "5.2 Serotonin Syndrome",
+        "identity": "active ingredient names 'Venlafaxine' as whole words",
+        "accessed": "2026-10-30",
+        "via": "haiku-assisted 2026-10-30"
+      }
+    },
+    {
+      "classA": "serotonergic",
+      "classB": "tca",
+      "severity": "unsafe",
+      "note": "Serotonin syndrome risk. A serotonin-raising drug stacked with a tricyclic antidepressant.",
+      "citation": "DailyMed: ANAFRANIL (clomipramine) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4074b555-7635-41a9-809d-fae3b3610059",
+      "citationEvidence": {
+        "quote": "patients should be made aware of a potential increased risk for serotonin syndrome, particularly during treatment initiation and dose increases. … particularly with concomitant use of other serotonergic drugs (including triptans, tricyclic antidepressants, fentanyl",
+        "section": "Label",
+        "identity": "active ingredient names 'Clomipramine' as whole words",
+        "accessed": "2026-10-30",
+        "via": "haiku-assisted 2026-10-30"
+      }
+    },
+    {
+      "classA": "serotonergic",
+      "classB": "lithium",
+      "severity": "unsafe",
+      "note": "A large serotonin load on top of lithium's own. The lithium label names tramadol and fentanyl in this group; serotonin syndrome can start within hours.",
+      "citation": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01c4facd-ed79-4078-ba33-2044de372d0f"
+    },
+    {
+      "classA": "alpha2Agonist",
+      "classB": "opioid",
+      "severity": "dangerous",
+      "note": "Heavy sedation with a dangerously slow heart rate and breathing. Naloxone reverses the opioid but NOT the alpha-2 part. Give rescue breaths and call for help even after naloxone.",
+      "citation": "NIDA: Xylazine research topic; https://nida.nih.gov/research-topics/xylazine",
+      "citationEvidence": {
+        "quote": "Opioid overdose reversal medications such as naloxone and nalmefene do not reverse xylazine's effects. … Xylazine can slow breathing, heart rate, and blood pressure to dangerously low levels. … Xylazine is a central nervous system depressant.",
+        "section": "Xylazine",
+        "identity": "NIDA page about xylazine, an alpha-2 agonist found in the illicit opioid supply",
+        "accessed": "2026-10-31",
+        "via": "hand",
+        "evidence": "Both halves of the note: naloxone not reversing the alpha-2 component, and the slow breathing and heart rate. The clonidine-and-naloxone case reports a reader may meet elsewhere do not establish reversal."
+      },
+      "why": "=== ALPHA-2 AGONISTS & BETA-BLOCKERS === Grounded in the Foundation-C alpha-2/beta-blocker evidence run (2026-06-22). Key corrections: the alpha-2 + opioid danger is the xylazine/\"tranq\" reality (naloxone won't reverse the alpha-2 part); the genuine \"unopposed alpha\" is alpha-2 *withdrawal* while beta-blocked, NOT routine beta-blocker + stimulant (that contraindication is contested dogma → caution, not danger)."
+    },
+    {
+      "classA": "alpha2Agonist",
+      "classB": "alcohol",
+      "severity": "caution",
+      "note": "Adds up sedation and lowers blood pressure further. Stronger drowsiness and dizziness."
+    },
+    {
+      "classA": "alpha2Agonist",
+      "classB": "benzodiazepine",
+      "severity": "caution",
+      "note": "Compounded sedation and low blood pressure. Stronger drowsiness and dizziness.",
+      "citation": "DailyMed: CATAPRES (clonidine hydrochloride) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=39e1d35e-533c-4647-8649-8168a6e92dfa",
+      "citationEvidence": {
+        "quote": "Clonidine may potentiate the CNS-depressive effects of alcohol, barbiturates or other sedating drugs. … Since patients may experience a possible sedative effect, dizziness, or accommodation disorder with use of clonidine",
+        "section": "Drug Interactions; Precautions",
+        "identity": "active ingredient names 'clonidine' as whole words, an alpha2Agonist",
+        "accessed": "2026-10-31",
+        "via": "hand",
+        "evidence": "The label states the potentiation of other sedating drugs and clonidine's own sedation and dizziness. The blood-pressure half of the note is the alpha-2 agonist's own hypotensive effect, which the same label carries; the label asserts additive hypotension only for neuroleptics."
+      }
+    },
+    {
+      "classA": "alpha2Agonist",
+      "classB": "gabapentinoid",
+      "severity": "caution",
+      "note": "Additive sedation and low blood pressure. More drowsiness and dizziness."
+    },
+    {
+      "classA": "alpha2Agonist",
+      "classB": "tca",
+      "severity": "caution",
+      "note": "Tricyclics can cancel out clonidine-type blood-pressure lowering, so blood pressure may rise. That is a medical issue more than an overdose risk.",
+      "citation": "DailyMed: Duraclon (clonidine) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8c126bb8-732a-4949-8754-2f50b5543638",
+      "citationEvidence": {
+        "quote": "Tricyclic anti-depressants may antagonize the hypotensive effects of clonidine.",
+        "section": "Drug Interactions",
+        "identity": "active ingredient names 'Clonidine' as whole words",
+        "accessed": "2026-10-30",
+        "via": "haiku-assisted 2026-10-30"
+      }
+    },
+    {
+      "classA": "betaBlocker",
+      "classB": "alpha2Agonist",
+      "severity": "unsafe",
+      "note": "Stopping the clonidine-type drug suddenly while on a beta-blocker can spike blood pressure to dangerous levels.",
+      "citation": "DailyMed: Duraclon (clonidine) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8c126bb8-732a-4949-8754-2f50b5543638",
+      "citationEvidence": {
+        "quote": "accompanied or followed by a rapid rise in blood pressure … The likelihood of such reactions appears to be greater after administration of higher doses or with concomitant beta-blocker treatment. … Rare instances of hypertensive encephalopathy, cerebrovascular accidents and death have been reported after abrupt clonidine withdrawal.",
+        "section": "Withdrawal",
+        "identity": "active ingredient names 'Clonidine' as whole words",
+        "accessed": "2026-10-30",
+        "via": "haiku-assisted 2026-10-30"
+      }
+    },
+    {
+      "classA": "betaBlocker",
+      "classB": "stimulant",
+      "severity": "caution",
+      "note": "The old “never mix” warning rests on little: large reviews did not find the harm it predicts. Both still strain the heart."
+    },
+    {
+      "classA": "betaBlocker",
+      "classB": "alcohol",
+      "severity": "caution",
+      "note": "Both can lower blood pressure and add to dizziness. You may feel faint, especially standing up."
+    },
+    {
+      "classA": "orexinAntagonist",
+      "classB": "opioid",
+      "severity": "caution",
+      "note": "Added drowsiness and next-day grogginess, with more fall and coordination risk. The labels warn about combining with other CNS depressants, opioids included.",
+      "why": "=== OREXIN ANTAGONISTS (DORAs) === Suvorexant / lemborexant / daridorexant. Grounded in the FDA labels + respiratory-safety literature: DORAs block OX1R/OX2R rather than enhancing GABA, so combining with other CNS depressants adds next-day sedation and psychomotor/fall risk, but they do NOT depress the brainstem respiratory drive — so the lethal respiratory synergy of benzo+opioid does not apply. All `.caution`, deliberately two tiers below that danger, with wording that says so."
+    },
+    {
+      "classA": "orexinAntagonist",
+      "classB": "alcohol",
+      "severity": "caution",
+      "note": "Alcohol stacks psychomotor and memory impairment on top of the sleep med (and raises lemborexant's blood levels). Expect worse next-day grogginess and unsteadiness. The labels advise against drinking with these."
+    },
+    {
+      "classA": "orexinAntagonist",
+      "classB": "benzodiazepine",
+      "severity": "caution",
+      "note": "Stacking two sleep-promoting drugs adds next-day sedation, fall risk and impaired coordination. The labels warn about combining with other CNS depressants.",
+      "citation": "DailyMed: BELSOMRA (suvorexant) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e5b72731-1acb-45b7-9c13-290ad12d3951",
+      "citationEvidence": {
+        "quote": "Co-administration with other CNS depressants (e.g., benzodiazepines, opioids, tricyclic antidepressants, alcohol) increases the risk of CNS depression. … Dosage adjustments of BELSOMRA and of concomitant CNS depressants may be necessary when administered together because of potentially additive effects.",
+        "section": "5.1 CNS Depressant Effects and Daytime Impairment",
+        "identity": "active ingredient names 'Suvorexant' as whole words",
+        "accessed": "2026-10-30",
+        "via": "haiku-assisted 2026-10-30"
+      }
+    },
+    {
+      "classA": "orexinAntagonist",
+      "classB": "gabapentinoid",
+      "severity": "caution",
+      "note": "Additive sedation and next-day grogginess. More drowsiness, dizziness, and fall risk."
+    },
+    {
+      "classA": "orexinAntagonist",
+      "classB": "ghb",
+      "severity": "caution",
+      "note": "Compounded sedation and deeper drowsiness. GHB suppresses breathing on its own, and added sedation makes that harder to notice."
+    },
+    {
+      "classA": "orexinAntagonist",
+      "classB": "antihistamine",
+      "severity": "caution",
+      "note": "Both cause drowsiness, so next-day sedation and grogginess add up."
+    },
+    {
+      "classA": "dissociative",
+      "classB": "opioid",
+      "severity": "unsafe",
+      "note": "Respiratory depression risk. Dissociatives can mask overdose signs."
+    },
+    {
+      "classA": "opioid",
+      "classB": "antipsychotic",
+      "severity": "unsafe",
+      "note": "Additive CNS and respiratory depression.",
+      "citation": "DailyMed: OXYCONTIN (oxycodone hydrochloride) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bfdfe235-d717-4855-a3c8-a13d26dadede",
+      "citationEvidence": {
+        "quote": "Due to additive pharmacologic effect, the concomitant use of benzodiazepines or other CNS depressants, including alcohol, can increase the risk of hypotension, respiratory depression, profound sedation, coma, and death. … Examples: Benzodiazepines and other sedatives/hypnotics, anxiolytics, tranquilizers, muscle relaxants, general anesthetics, antipsychotics, gabapentinoids (gabapentin or pregabalin), other opioids, alcohol.",
+        "section": "7 Drug Interactions, Table 4",
+        "identity": "active ingredient names 'oxycodone' as whole words, an opioid; the quote names antipsychotics",
+        "accessed": "2026-10-31",
+        "via": "hand"
+      }
+    },
+    {
+      "classA": "lithium",
+      "classB": "ssri",
+      "severity": "caution",
+      "note": "Both raise serotonin, so serotonin syndrome is possible (agitation, tremor, sweating, a racing heart), most likely in the first weeks. This pairing is prescribed and monitored on purpose; SSRIs do not raise lithium levels.",
+      "citation": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01c4facd-ed79-4078-ba33-2044de372d0f"
+    },
+    {
+      "classA": "lithium",
+      "classB": "snri",
+      "severity": "caution",
+      "note": "Both raise serotonin, so serotonin syndrome is possible (agitation, tremor, sweating, a racing heart), most likely in the first weeks. This pairing is prescribed and monitored on purpose; SNRIs do not raise lithium levels.",
+      "citation": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01c4facd-ed79-4078-ba33-2044de372d0f"
+    },
+    {
+      "classA": "maoi",
+      "classB": "dissociative",
+      "severity": "unsafe",
+      "note": "Serotonin syndrome risk. Especially with DXM and other serotonergic dissociatives."
+    },
+    {
+      "classA": "barbiturate",
+      "classB": "opioid",
+      "severity": "dangerous",
+      "note": "Combined respiratory depression with no ceiling. Barbiturates deepen an opioid's suppression of breathing until it stops.",
+      "why": "=== BARBITURATES === Kept as one block across all three severities because the ordering is the point: a barbiturate sits ABOVE a benzodiazepine on every depressant pairing, not level with it. Direct chloride-channel opening has no modulator ceiling, so the respiratory depression keeps deepening with dose instead of plateauing."
+    },
+    {
+      "classA": "barbiturate",
+      "classB": "benzodiazepine",
+      "severity": "dangerous",
+      "note": "Life-threatening respiratory depression. A barbiturate opens the GABA-A channel directly rather than modulating it, so this stacks past the point where benzodiazepines alone level off."
+    },
+    {
+      "classA": "barbiturate",
+      "classB": "alcohol",
+      "severity": "dangerous",
+      "note": "Life-threatening respiratory depression and loss of consciousness. The classic fatal combination."
+    },
+    {
+      "classA": "barbiturate",
+      "classB": "ghb",
+      "severity": "dangerous",
+      "note": "Severe respiratory depression. Two direct-acting depressants with no shared ceiling.",
+      "citation": "DailyMed: XYREM (sodium oxybate) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=926eb076-a4a8-45e4-91ef-411f0aa4f3ca",
+      "citationEvidence": {
+        "quote": "Xyrem is contraindicated for use in combination with alcohol or sedative hypnotics. … The concurrent use of Xyrem with other CNS depressants … may increase the risk of respiratory depression, hypotension, profound sedation, syncope, and death.",
+        "section": "4 Contraindications; 5 Warnings and Precautions",
+        "identity": "the label's active ingredient is sodium oxybate, the sodium salt of GHB; barbiturates are the sedative hypnotics the contraindication names as a class",
+        "accessed": "2026-10-31",
+        "via": "hand",
+        "evidence": "The label names the class, not the word 'barbiturate'. The 'no shared ceiling' clause is this database's own framing and the label does not state it."
+      }
+    },
+    {
+      "classA": "barbiturate",
+      "classB": "barbiturate",
+      "severity": "dangerous",
+      "note": "Doses add with no plateau, and the gap between a sedating dose and a fatal one is narrow to begin with."
+    },
+    {
+      "classA": "barbiturate",
+      "classB": "gabapentinoid",
+      "severity": "unsafe",
+      "note": "Additive sedation and respiratory depression."
+    },
+    {
+      "classA": "barbiturate",
+      "classB": "antihistamine",
+      "severity": "unsafe",
+      "note": "Heavy additive sedation. Deep drowsiness and impaired breathing."
+    },
+    {
+      "classA": "barbiturate",
+      "classB": "dissociative",
+      "severity": "unsafe",
+      "note": "Additive CNS and respiratory depression, with a raised risk of vomiting while unresponsive."
+    },
+    {
+      "classA": "barbiturate",
+      "classB": "alpha2Agonist",
+      "severity": "caution",
+      "note": "Additive sedation, low blood pressure, and slow heart rate."
+    },
+    {
+      "classA": "barbiturate",
+      "classB": "orexinAntagonist",
+      "severity": "caution",
+      "note": "Additive sedation and next-day impairment."
+    },
+    {
+      "classA": "barbiturate",
+      "classB": "cannabinoid",
+      "severity": "caution",
+      "note": "Additive sedation, dizziness, and slowed reaction time.",
+      "citation": "DailyMed: MARINOL (dronabinol) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d0efeeec-640d-43c3-8f0a-d31324a11c68",
+      "citationEvidence": {
+        "quote": "Alert patients to the potential for additive central nervous system depression if MARINOL is used concomitantly with alcohol or other CNS depressants such as benzodiazepines and barbiturates. … Concomitant use of other drugs that cause dizziness, confusion, sedation, or somnolence such as CNS depressants may increase this effect (e.g., barbiturates, benzodiazepines,",
+        "section": "17 PATIENT COUNSELING INFORMATION",
+        "identity": "active ingredient names 'Dronabinol' as whole words",
+        "accessed": "2026-10-30",
+        "via": "haiku-assisted 2026-10-30"
+      }
+    },
+    {
+      "classA": "barbiturate",
+      "classB": "antipsychotic",
+      "severity": "caution",
+      "note": "Additive CNS depression. More sedation and impairment."
+    },
+    {
+      "classA": "stimulant",
+      "classB": "stimulant",
+      "severity": "caution",
+      "note": "Cardiovascular strain. Combined stimulants raise heart rate and blood pressure."
+    },
+    {
+      "classA": "stimulant",
+      "classB": "psychedelic",
+      "severity": "caution",
+      "note": "Increased anxiety and vasoconstriction. Stimulants can intensify difficult trips."
+    },
+    {
+      "classA": "cannabinoid",
+      "classB": "psychedelic",
+      "severity": "caution",
+      "note": "Unpredictable intensification. Cannabis can trigger anxiety or thought loops."
+    },
+    {
+      "classA": "ssri",
+      "classB": "psychedelic",
+      "severity": "caution",
+      "note": "SSRIs typically reduce psychedelic effects but may increase risk with some compounds."
+    },
+    {
+      "classA": "ssri",
+      "classB": "ssri",
+      "severity": "caution",
+      "note": "Serotonin accumulation risk. Combining serotonergic agents increases toxicity chance."
+    },
+    {
+      "classA": "stimulant",
+      "classB": "dissociative",
+      "severity": "caution",
+      "note": "Increased heart rate and blood pressure: cardiovascular strain."
+    },
+    {
+      "classA": "alcohol",
+      "classB": "stimulant",
+      "severity": "caution",
+      "note": "Stimulants mask alcohol impairment, so it is easy to drink too much."
+    },
+    {
+      "classA": "alcohol",
+      "classB": "antihistamine",
+      "severity": "caution",
+      "note": "Compounded drowsiness and impaired coordination."
+    },
+    {
+      "classA": "alcohol",
+      "classB": "antipsychotic",
+      "severity": "caution",
+      "note": "Additive CNS depression. More sedation and impairment.",
+      "citation": "DailyMed: SEROQUEL XR (quetiapine) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2a74e8a0-b2fd-4d7f-8bf8-72148b1d3ae7",
+      "citationEvidence": {
+        "quote": "Quetiapine potentiated the cognitive and motor effects of alcohol in a clinical trial in subjects with selected psychotic disorders, and alcoholic beverages should be limited while taking quetiapine. … caution should be used when it is taken in combination with other centrally acting drugs",
+        "section": "7 DRUG INTERACTIONS",
+        "identity": "active ingredient names 'Quetiapine' as whole words",
+        "accessed": "2026-10-30",
+        "via": "haiku-assisted 2026-10-30"
+      }
+    },
+    {
+      "classA": "gabapentinoid",
+      "classB": "gabapentinoid",
+      "severity": "caution",
+      "note": "Stacking gabapentinoids compounds sedation and respiratory depression risk."
+    },
+    {
+      "classA": "dissociative",
+      "classB": "dissociative",
+      "severity": "caution",
+      "note": "Compounded dissociation. Disorientation and loss of motor control."
+    },
+    {
+      "classA": "empathogen",
+      "classB": "empathogen",
+      "severity": "caution",
+      "note": "Serotonin depletion and neurotoxicity risk. Allow adequate recovery between uses."
+    },
+    {
+      "classA": "lithium",
+      "classB": "empathogen",
+      "severity": "dangerous",
+      "note": "MDMA releases serotonin in bulk and lithium adds to it, so serotonin syndrome is the main risk. Seizures are reported for lithium with classic psychedelics; MDMA has not been looked at the same way.",
+      "citation": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01c4facd-ed79-4078-ba33-2044de372d0f"
+    },
+    {
+      "classA": "lithium",
+      "classB": "maoi",
+      "severity": "unsafe",
+      "note": "MAOIs block the enzyme that clears serotonin, so the load builds instead of levelling off. Serotonin syndrome is the risk; MAOIs do not raise lithium levels.",
+      "citation": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01c4facd-ed79-4078-ba33-2044de372d0f"
+    },
+    {
+      "classA": "stimulant",
+      "classB": "ssri",
+      "severity": "caution",
+      "note": "Some combinations increase serotonin or seizure risk. Monitor for symptoms."
+    },
+    {
+      "classA": "stimulant",
+      "classB": "snri",
+      "severity": "caution",
+      "note": "Cardiovascular strain and serotonin risk. Watch your heart rate and blood pressure."
+    },
+    {
+      "classA": "antipsychotic",
+      "classB": "antipsychotic",
+      "severity": "caution",
+      "note": "Combined QTc prolongation risk. Monitor cardiac rhythm."
+    },
+    {
+      "classA": "gabapentinoid",
+      "classB": "antihistamine",
+      "severity": "caution",
+      "note": "Additive CNS depression. More sedation and impaired coordination."
+    },
+    {
+      "classA": "cannabinoid",
+      "classB": "benzodiazepine",
+      "severity": "caution",
+      "note": "Additive sedation. Drowsiness and impaired coordination may increase.",
+      "citation": "DailyMed: MARINOL (dronabinol) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d0efeeec-640d-43c3-8f0a-d31324a11c68",
+      "citationEvidence": {
+        "quote": "Alert patients to the potential for additive central nervous system depression if MARINOL is used concomitantly with alcohol or other CNS depressants such as benzodiazepines and barbiturates. … MARINOL can cause and may impair the mental and/or physical abilities required for the performance of hazardous tasks such as driving a motor vehicle or operating machinery. … Concomitant use of other drugs that cause dizziness, confusion, sedation, or somnolence such as CNS depressants may increase this effect (e.g., barbiturates, benzodiazepines, ethanol",
+        "section": "17 PATIENT COUNSELING INFORMATION",
+        "identity": "active ingredient names 'Dronabinol' as whole words",
+        "accessed": "2026-10-30",
+        "via": "haiku-assisted 2026-10-30"
+      }
+    },
+    {
+      "classA": "cannabinoid",
+      "classB": "opioid",
+      "severity": "caution",
+      "note": "Additive CNS depression. Sedation and respiratory depression risk may rise."
+    },
+    {
+      "classA": "cannabinoid",
+      "classB": "alcohol",
+      "severity": "caution",
+      "note": "Additive impairment. More dizziness, drowsiness, and slower reactions."
+    },
+    {
+      "classA": "alcohol",
+      "classB": "maoi",
+      "severity": "unsafe",
+      "note": "Tap beer can spike blood pressure. In 98 beer samples, every bottled or canned one was low in tyramine; the four high enough to matter on an irreversible MAOI (phenelzine, tranylcypromine) were all on tap.",
+      "citation": "doi:10.1097/00004714-199402000-00002",
+      "citationEvidence": {
+        "quote": "Of these 98 beers, 49 were bottled or canned beers and 49 were beers on tap. All of the bottled beers analyzed had safe tyramine concentrations (< or = 10 mg/liter; range, 0 to 3.16 mg/liter) … Only 4 of 98 beer samples studied were found to have a dangerous (> 10 mg/liter) tyramine concentration … All four of these beers were tap beers … it is recommended that patients on irreversible MAOIs avoid beers on tap.",
+        "section": "Abstract",
+        "identity": "Tailor et al. 1994, J Clin Psychopharmacol 14:5-14 (pmid:8151003): tyramine assay of 98 beer samples prompted by a phenelzine + tap beer hypertensive crisis",
+        "accessed": "2026-11-13",
+        "via": "hand",
+        "evidence": "The full text is a scanned PDF; the quote is the PubMed abstract. Gardner et al. 1996 (pmid:8617704), from the same group, keeps wine and bottled or canned beer in moderation off the restricted list and tap beer on it. The NARDIL label still lists all beer and wine to avoid; the assay is why the note names tap beer rather than restating the blanket rule."
+      },
+      "why": "TripSit's note says tyramine in alcoholic drinks can raise blood pressure. That is true of tap beer and overstated for the rest: the measured risk sits in a few tap beers, and only on irreversible MAOIs. Kept unsafe: the reaction it describes is a hypertensive crisis."
+    },
+    {
+      "classA": "alcohol",
+      "classB": "ssri",
+      "severity": "caution",
+      "note": "Sertraline and escitalopram showed no added impairment in trials. They did not deepen alcohol's effects on thinking or coordination, though the escitalopram label still advises against drinking.",
+      "citation": "DailyMed: ZOLOFT (sertraline) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fda754f6-d0f3-4dce-a17a-927d64f912f7",
+      "citationEvidence": {
+        "quote": "In healthy subjects, the acute cognitive and psychomotor effects of alcohol were not potentiated by ZOLOFT.",
+        "section": "12.2 Pharmacodynamics",
+        "identity": "active ingredient names 'Sertraline' as whole words",
+        "accessed": "2026-11-13",
+        "via": "hand",
+        "evidence": "LEXAPRO label (setid 13bb8267-1cab-43e5-acae-55a4d957630a), 12.3: 'Lexapro did not potentiate the cognitive and motor effects of alcohol in a clinical trial … the use of alcohol by patients taking Lexapro is not recommended.'"
+      },
+      "why": "TripSit's note is a generic CNS-depressant line. The two SSRI labels that tested it found no potentiation, so the note says what was measured and names which drugs it was measured for."
+    },
+    {
+      "classA": "cannabinoid",
+      "classB": "gabapentinoid",
+      "severity": "caution",
+      "note": "Added dizziness and drowsiness. Gabapentinoids cause both on their own, and the dronabinol (THC) label warns that drugs causing them add to its effect.",
+      "citation": "DailyMed: MARINOL (dronabinol) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d0efeeec-640d-43c3-8f0a-d31324a11c68",
+      "citationEvidence": {
+        "quote": "Concomitant use of other drugs that cause dizziness, confusion, sedation, or somnolence such as CNS depressants may increase this effect",
+        "section": "5.1 Neuropsychiatric Adverse Reactions",
+        "identity": "active ingredient names 'Dronabinol' as whole words",
+        "accessed": "2026-11-13",
+        "via": "hand",
+        "evidence": "LYRICA label 5.5: 'dizziness was experienced by 30% of LYRICA-treated patients compared to 8% of placebo-treated patients; somnolence was experienced by 23% of LYRICA-treated patients compared to 8%'."
+      },
+      "why": "TripSit's note also claims raised heart rate and lowered blood pressure from the pair; neither label says so for this combination, so the note keeps the additive sedation the labels do support."
+    },
+    {
+      "classA": "cannabinoid",
+      "classB": "stimulant",
+      "severity": "caution",
+      "note": "Heart rate and blood pressure add up. THC raises heart rate on its own, and the dronabinol (THC) label advises against combining it with amphetamines and similar stimulants.",
+      "citation": "DailyMed: MARINOL (dronabinol) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d0efeeec-640d-43c3-8f0a-d31324a11c68",
+      "citationEvidence": {
+        "quote": "Patients may experience occasional hypotension, possible hypertension, syncope, or tachycardia while taking MARINOL … Avoid concomitant use of other drugs that are also associated with similar cardiac effects (e.g., amphetamines, other sympathomimetic agents, … ). … Dronabinol-induced sympathomimetic activity may result in tachycardia",
+        "section": "5.2 Hemodynamic Instability; 12.2 Pharmacodynamics",
+        "identity": "active ingredient names 'Dronabinol' as whole words",
+        "accessed": "2026-11-13",
+        "via": "hand"
+      },
+      "why": "TripSit's note is about anxiety and thought loops, which nothing cited here measures. The label's cardiovascular warning is the sourced half."
+    },
+    {
+      "classA": "gabapentinoid",
+      "classB": "ghb",
+      "severity": "dangerous",
+      "note": "Severe respiratory depression. The sodium oxybate (GHB) label lists sedating anti-epileptic drugs among the depressants that raise its risk of respiratory depression and death, and the pregabalin label warns of the same.",
+      "citation": "DailyMed: XYREM (sodium oxybate) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=926eb076-a4a8-45e4-91ef-411f0aa4f3ca",
+      "citationEvidence": {
+        "quote": "The concurrent use of Xyrem with other CNS depressants, including but not limited to opioid analgesics, benzodiazepines, sedating antidepressants or antipsychotics, sedating anti-epileptic drugs, general anesthetics, muscle relaxants, and/or illicit CNS depressants, may increase the risk of respiratory depression, hypotension, profound sedation, syncope, and death.",
+        "section": "5 Warnings and Precautions",
+        "identity": "the label's active ingredient is sodium oxybate, the sodium salt of GHB; gabapentin and pregabalin are anti-epileptic drugs that sedate",
+        "accessed": "2026-11-13",
+        "via": "hand",
+        "evidence": "LYRICA label 5.4: 'There is evidence from case reports, human studies, and animal studies associating LYRICA with serious, life-threatening, or fatal respiratory depression when co-administered with central nervous system (CNS) depressants'."
+      }
+    },
+    {
+      "classA": "gabapentinoid",
+      "classB": "stimulant",
+      "severity": "caution",
+      "note": "Seizure risk at heavy doses. Pregabalin overdoses have caused seizures, and the amphetamine label warns that stimulants can lower the seizure threshold.",
+      "citation": "DailyMed: LYRICA (pregabalin) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=60185c88-ecfd-46f9-adb9-b97c6b00a553",
+      "citationEvidence": {
+        "quote": "In the postmarketing experience, the most commonly reported adverse events observed with pregabalin when taken in overdose include reduced consciousness, depression/anxiety, confusional state, agitation, and restlessness. Seizures and heart block have also been reported.",
+        "section": "10 Overdosage",
+        "identity": "active ingredient names 'Pregabalin' as whole words",
+        "accessed": "2026-11-13",
+        "via": "hand",
+        "evidence": "Adderall XR label 5.6: 'There is some clinical evidence that stimulants may lower the convulsive threshold'. No study of the pair together was found (PubMed, 2026-11-13)."
+      },
+      "why": "Moved from TripSit's unsafe to caution. TripSit's seizure warning rests on recreational pregabalin doses, and its respiratory-arrest scenario (the stimulant wears off first) has no source behind it for gabapentinoids. Each label describes its half on its own; nothing has measured the two together."
+    },
+    {
+      "classA": "serotonergic",
+      "classB": "stimulant",
+      "severity": "unsafe",
+      "note": "Serotonin syndrome risk. A serotonin-raising drug stacked with a stimulant; the amphetamine label warns about this pairing.",
+      "citation": "DailyMed: Adderall XR (amphetamine, dextroamphetamine) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=aff45863-ffe1-4d4f-8acf-c7081512a6c0",
+      "citationEvidence": {
+        "quote": "Serotonin syndrome, a potentially life-threatening reaction, may occur when amphetamines are used in combination with other drugs that affect the serotonergic neurotransmitter systems such as MAOIs, selective serotonin reuptake inhibitors (SSRIs), serotonin norepinephrine reuptake inhibitors (SNRIs), triptans, tricyclic antidepressants, fentanyl, lithium, tramadol, tryptophan, buspirone, and St. John's Wort",
+        "section": "5.8 Serotonin Syndrome",
+        "identity": "active ingredient names 'Amphetamine' as whole words",
+        "accessed": "2026-11-13",
+        "via": "hand"
+      },
+      "why": "Replaces TripSit's tramadol column, which read 'Tramadol and stimulants both increase the risk of seizures' onto DXM, 4-MA and naphyrone too. The serotonin warning is the class-level claim. Moved from dangerous to unsafe to match the other serotonergic pairs (SSRI, SNRI, TCA, lithium). Tramadol and meperidine reach a stimulant through their opioid class first, so this sentence is read for the members that are not opioids."
+    },
+    {
+      "classA": "dissociative",
+      "classB": "ghb",
+      "severity": "dangerous",
+      "note": "Sudden unconsciousness and slowed breathing. The sodium oxybate (GHB) label warns that general anesthetics and other depressants raise its risk of respiratory depression and death.",
+      "citation": "DailyMed: XYREM (sodium oxybate) label; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=926eb076-a4a8-45e4-91ef-411f0aa4f3ca",
+      "citationEvidence": {
+        "quote": "The concurrent use of Xyrem with other CNS depressants, including but not limited to opioid analgesics, benzodiazepines, sedating antidepressants or antipsychotics, sedating anti-epileptic drugs, general anesthetics, muscle relaxants, and/or illicit CNS depressants, may increase the risk of respiratory depression, hypotension, profound sedation, syncope, and death.",
+        "section": "5 Warnings and Precautions",
+        "identity": "the label's active ingredient is sodium oxybate, the sodium salt of GHB; ketamine and nitrous oxide are general anesthetics",
+        "accessed": "2026-11-13",
+        "via": "hand"
+      },
+      "why": "DXM + GHB was warned about only through TripSit's tramadol column, which no longer maps to `serotonergic`. The danger belongs to the dissociative class, and it covered nothing else: ketamine, PCP or nitrous with GHB returned no rule at all."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "name": "Amitriptyline",
+  "aliases": [
+    "Elavil",
+    "Endep",
+    "Tryptanol"
+  ],
+  "category": "Antidepressant",
+  "defaultRoute": "oral",
+  "routes": [],
+  "effects": [
+    "Reduces depressive symptoms and used off-label for neuropathic pain, migraine prophylaxis, insomnia",
+    "Strong anticholinergic effects: dry mouth, constipation, urinary retention, blurred vision, cognitive impairment",
+    "Sedation (strong H1 antagonism) — often used at low dose for insomnia",
+    "Orthostatic hypotension (alpha-1 blockade)",
+    "QTc prolongation — cardiac monitoring warranted at higher doses",
+    "Cardiotoxic in overdose — narrow therapeutic index (avoid in patients with cardiac disease)",
+    "Serious potential lethality in overdose (seized in toxicology as high-risk TCA)"
+  ],
+  "halfLifeMinutes": 1260,
+  "halfLifeSource": "Wikipedia: Amitriptyline (revision 1380905598); https://en.wikipedia.org/w/index.php?title=Amitriptyline&oldid=1380905598",
+  "halfLifeEvidence": {
+    "quote": "Amitriptyline has an elimination half life of 21 hours",
+    "section": "Pharmacokinetics",
+    "identity": "article title is the substance's own name",
+    "value": "21 hours",
+    "accessed": "2026-10-31",
+    "via": "hand"
+  },
+  "sources": [
+    "https://www.accessdata.fda.gov/drugsatfda_docs/label/2014/012036s098lbl.pdf",
+    "https://en.wikipedia.org/wiki/Amitriptyline",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/2160"
+  ],
+  "tags": [
+    "antidepressant",
+    "TCA",
+    "prescription-only",
+    "serotonin-syndrome-risk",
+    "anticholinergic",
+    "QTc-prolongation-risk",
+    "overdose-risk"
+  ]
+}
